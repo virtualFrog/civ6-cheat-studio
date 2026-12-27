@@ -254,5 +254,19 @@
     <Row Tag="LOC_CHEATSTUDIO_M_REPAIRED"><Text>Improvement repaired.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_UNITS_REMOVED"><Text>Units removed: {1_Num}.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_ERROR"><Text>That did not work. The details are in Lua.log.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NOT_MET"><Text>Not met</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PICK_DIPLOMACY"><Text>Pick a civilization or city-state</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MEET"><Text>Meet</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MEET_ALL"><Text>Meet everyone</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MEET_ALL_TIP"><Text>Introduces this player to every civilization and city-state.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ALLY"><Text>Form alliance</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_OPINION"><Text>Their opinion: {1_Text}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DELEGATION_SENT"><Text>Delegation sent</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NOTHING_HERE"><Text>Nothing here.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_ALLIED"><Text>End the alliance first.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_RELATION"><Text>{1_Name}, {2_Name}: {3_State}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_MET"><Text>{1_Name} has met {2_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_MET_ALL"><Text>New contacts: {1_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_DELEGATION"><Text>Delegation sent to {1_Name}.</Text></Row>
   </BaseGameText>
 </GameData>

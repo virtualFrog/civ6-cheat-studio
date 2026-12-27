@@ -16,15 +16,25 @@ By nevi0.
 - **City:** add or remove buildings and districts, place wonders, make a free city or raze it.
 - **Map:** change features, improvements, roads and terrain by clicking tiles.
 - **Empire:** gold, faith, diplomatic favor, envoys, governor titles, era score and Great People points; heal all units, repair all cities, reveal the map.
-- **Eras:** units, research and buildings are grouped by era. Past eras look faded, the current one stands out, and future ones are only outlined.
+- **Diplomacy:** meet anyone, declare war, make peace, send delegations, and form or end alliances, also between two other players.
+- **Eras:** units, resources, research and buildings are grouped by era. Past eras look faded, the current one stands out, and future ones are only outlined.
 - **Docked menu:** the most used cheats, above your research and civics. Turn it off in the window or in the World Tracker's list.
 - **Bar for the selected unit or city:** heal, restore moves, level up, duplicate, finish production, add population and more.
 - **Other players:** most cheats also work for any civilization or city-state you pick.
+
+## Screenshots
+
+| | |
+| --- | --- |
+| ![Units by era](publishing/screenshots/01-units.jpg) | ![Diplomacy](publishing/screenshots/02-diplomacy.jpg) |
+| ![Research](publishing/screenshots/03-research.jpg) | ![City](publishing/screenshots/04-city.jpg) |
+| ![Placing a unit](publishing/screenshots/07-placing.jpg) | ![Docked menu](publishing/screenshots/08-docked-menu.jpg) |
 
 ## Use
 
 Press **Ctrl+K** in game, or click the hexagon button in the row at the top left.
 Right-click that button to show or hide the bar for the selected unit or city.
+Drag the window by its title to move it.
 When placing something, left-click tiles and right-click to stop.
 More hotkeys can be set in the game's key bindings.
 
@@ -41,6 +51,7 @@ More hotkeys can be set in the game's key bindings.
 - Cheats are disabled in multiplayer.
 - "Now" is the era the world is in, not your own progress.
 - Great People cannot be spawned, only their points added.
+- Alliances made here may lack a type, such as research or military, and its bonuses.
 - Map editing keeps mountains and water as they are, and leaves cities, districts, wonders and volcanoes alone.
 - Terrain changes may only show after you save and reload.
 - The mod follows the language of your game (all 12 that Civilization VI offers). Corrections to the translations are welcome.
@@ -60,6 +71,7 @@ The scripts need PowerShell 7.
 - `tests\Run-Tests.ps1` runs the mod against a mocked game. It reads the names of interface calls from your own copy of the game; pass `-GamePath` if it is not in the default Steam folder. The first run downloads the MoonSharp Lua interpreter from NuGet.
 - `tests\Check-Texts.ps1` checks the translations in `CheatStudio\Text`: nothing missing, and labels that fit their buttons.
 - `tools\make-art.ps1` paints the textures, `tools\make-cover.ps1` the cover images.
+- `tools\capture-game.ps1` takes screenshots while you play.
 
 ## Licence
 

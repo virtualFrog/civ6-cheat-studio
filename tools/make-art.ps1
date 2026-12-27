@@ -181,4 +181,78 @@ for ($e = 0; $e -lt 3; $e++) { for ($i = 0; $i -lt $paints.Count; $i++) {
   $g.ResetClip()
 } }
 $g.Dispose(); Save-Art $b 'CheatStudio_TilesEra'
+# Empire tab: large versions of the symbols for gold, faith, favor, envoys, governor titles and era score.
+# Each is drawn on a 48 unit square, eight times too big, and then scaled down.
+$K = 8; $big = New-Bmp (48 * 6 * $K) (48 * $K); $g = New-Gfx $big; $g.ScaleTransform($K, $K)
+$dark = '1A0E06'
+function Get-Fill($top, $bottom) { [Drawing.Drawing2D.LinearGradientBrush]::new([Drawing.PointF]::new(0, 2), [Drawing.PointF]::new(0, 46), (Get-Color $top), (Get-Color $bottom)) }
+function Get-Line($hex, $width) { $q = [Drawing.Pen]::new((Get-Color $hex), $width); $q.LineJoin = 'Round'; $q.StartCap = 'Round'; $q.EndCap = 'Round'; $q }
+function New-Shape([double[]]$xy, [switch]$Curved) {
+  $q = [Drawing.Drawing2D.GraphicsPath]::new()
+  $pts = [Drawing.PointF[]](0..($xy.Count / 2 - 1) | ForEach-Object { [Drawing.PointF]::new($xy[2 * $_], $xy[2 * $_ + 1]) })
+  if ($Curved) { $q.AddClosedCurve($pts, 0.5) } else { $q.AddPolygon($pts) }
+  $q }
+function Add-Shape($path, $brush, $outline = 3.2) { if ($outline) { $g.DrawPath((Get-Line $dark $outline), $path) }; $g.FillPath($brush, $path) }
+function Add-Disc($cx, $cy, $rad, $brush, $outline = 3.2) { $q = [Drawing.Drawing2D.GraphicsPath]::new(); $q.AddEllipse([float]($cx - $rad), [float]($cy - $rad), [float](2 * $rad), [float](2 * $rad)); Add-Shape $q $brush $outline }
+function Move-Cell($i) { $g.ResetTransform(); $g.ScaleTransform($K, $K); $g.TranslateTransform(48 * $i, 0) }
+
+# Gold: three coins
+Move-Cell 0
+foreach ($coin in @(@(32, 15), @(16, 18), @(26, 30))) {
+  $x, $y = $coin
+  Add-Disc $x $y 13 (Get-Fill 'FFE27A' 'C98A1E')
+  $g.DrawEllipse((Get-Line '9A6412' 1.5), [float]($x - 9.2), [float]($y - 9.2), 18.4, 18.4)
+  $g.DrawArc((Get-Line 'FFF6C4' 1.8), [float]($x - 11.4), [float]($y - 11.4), 22.8, 22.8, 195, 75)
+  $star = [double[]](0..9 | ForEach-Object { $a = [Math]::PI / 5 * $_ - [Math]::PI / 2; $q = if ($_ % 2) { 2.6 } else { 6.2 }; $x + $q * [Math]::Cos($a); $y + $q * [Math]::Sin($a) })
+  Add-Shape (New-Shape $star) (Get-Fill 'FFF1B0' 'F0C050') 1.2
+}
+
+# Faith: white wings on a blue disc
+Move-Cell 1
+Add-Disc 24 24 20.5 (Get-Fill '8FB4E6' '2F5596')
+$g.DrawEllipse((Get-Line 'DCE8F8' 1.4), 5.4, 5.4, 37.2, 37.2)
+foreach ($side in 1, -1) {
+  foreach ($f in @(@(0,33, 6,31, 15.5,13, 12,15, 5,22), @(0,34, 7,32, 16.5,20, 12.5,20.5, 5,26), @(0,35, 7,34.5, 15,27.5, 10.5,27, 4,30))) {
+    $q = [double[]](0..4 | ForEach-Object { 24 + $side * $f[2 * $_]; $f[2 * $_ + 1] })
+    Add-Shape (New-Shape $q -Curved) (Get-Fill 'FFFFFF' 'CFDDF2') 1.3
+  }
+}
+Add-Shape (New-Shape (24,12, 27.5,20, 26.5,33, 24,39, 21.5,33, 20.5,20) -Curved) (Get-Fill 'FFFFFF' 'DCE6F6') 1.3
+
+# Diplomatic favor: a golden cup on bronze
+Move-Cell 2
+Add-Disc 24 24 20.5 (Get-Fill '9A6A4C' '4E2E1E')
+$g.DrawEllipse((Get-Line 'D9A878' 1.4), 5.4, 5.4, 37.2, 37.2)
+Add-Shape (New-Shape (13,12, 35,12, 32,24, 27,29, 26,33, 32,36, 32,38.5, 16,38.5, 16,36, 22,33, 21,29, 16,24)) (Get-Fill 'FFEBA0' 'D09428') 2.2
+$g.DrawLine((Get-Line 'A06E1C' 1.6), 15, 17, 33, 17)
+$g.DrawLine((Get-Line 'FFFBE0' 1.8), 18.5, 20, 20.5, 25)
+
+# Envoys: a messenger with a hat, and the pin of a place
+Move-Cell 3
+Add-Shape (New-Shape (3,43, 4,34, 10,30, 23,30, 29,34, 30,43)) (Get-Fill 'E6EEF4' '9FB4C4')
+Add-Disc 16.5 21 7.5 (Get-Fill 'F4F8FB' 'B4C6D4')
+Add-Shape (New-Shape (3.5,17, 9,14.5, 10.5,6, 22.5,6, 24,14.5, 29.5,17, 16.5,19.5) ) (Get-Fill 'FFFFFF' 'A8BCCC') 2.8
+$g.DrawLine((Get-Line '3A7C9C' 2), 10.2, 13, 22.8, 13)
+Add-Shape (New-Shape (37,42, 30.5,29, 31,22, 37,18.5, 43,22, 43.5,29) -Curved) (Get-Fill 'FFE08A' 'D4972E')
+Add-Disc 37 26.5 2.8 ([Drawing.SolidBrush]::new((Get-Color $dark))) 0
+
+# Governor titles: a quill signing its line
+Move-Cell 4
+$g.DrawLine((Get-Line $dark 5.4), 7, 41, 38, 41); $g.DrawLine((Get-Line 'E8D7FF' 2.4), 7, 41, 38, 41)
+Add-Shape (New-Shape (12,36, 14,25, 22,13, 34,5.5, 44,4, 41,13, 36.5,15.5, 37.5,18, 31,22, 31.5,25, 24,28.5, 16,31) ) (Get-Fill 'FFFFFF' 'C4B4E0')
+$g.DrawLine((Get-Line '6C5494' 1.7), 13, 35, 38.5, 9)
+foreach ($v in @(@(20,28,20,20), @(26,22,26.5,13.5), @(26,22,33,20), @(20.5,27.5,27.5,26))) { $g.DrawLine((Get-Line '9A86BE' 1.1), $v[0], $v[1], $v[2], $v[3]) }
+Add-Shape (New-Shape (9.5,38.5, 11.5,33, 15,35.5)) (Get-Fill 'E6BE6C' 'D8A848') 2
+
+# Era score: the half dark, half bright disc of a normal age
+Move-Cell 5
+Add-Disc 24 24 20.5 (Get-Fill 'E6BE6C' 'A87628')
+Add-Disc 24 24 16 (Get-Fill '24406E' '14264A') 1.6
+$g.FillPie((Get-Fill 'A8D0FF' '4C86D0'), 8, 8, 32, 32, -90, 180)
+$g.DrawLine((Get-Line 'E6BE6C' 1.6), 24, 8.5, 24, 39.5)
+$g.DrawArc((Get-Line 'E8F4FF' 1.8), 11.5, 11.5, 25, 25, -70, 60)
+$g.Dispose()
+$b = New-Bmp 288 48; $g = New-Gfx $b; $g.InterpolationMode = 'HighQualityBicubic'
+$g.DrawImage($big, [Drawing.Rectangle]::new(0, 0, 288, 48)); $big.Dispose()
+$g.Dispose(); Save-Art $b 'CheatStudio_Empire'
 Get-ChildItem $ArtDir | Select-Object Name, Length

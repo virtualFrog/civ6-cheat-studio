@@ -75,19 +75,21 @@ function Test-Fit($l, $key, $width, $size, $isFlair = $false, $smallest = $size 
   $w = Get-Width $l $s $smallest $isFlair
   if ($w -gt $width) { $problems.Add("${l}: '$s' is $([int]$w) wide, room for $width ($key)") }
 }
-$tabs = 'LOC_PEDIA_UNITS_TITLE', 'LOC_PEDIA_RESOURCES_TITLE', 'RESEARCH', 'CITY', 'MAP', 'LOC_HUD_EMPIRE_LENS'
+$tabs = 'LOC_PEDIA_UNITS_TITLE', 'LOC_PEDIA_RESOURCES_TITLE', 'RESEARCH', 'CITY', 'MAP', 'LOC_HUD_EMPIRE_LENS', 'LOC_HUD_REPORTS_TRADE_DIPLOMACY'
 $slip = 'PLACE_ON_MAP', 'SPAWN_CAPITAL', 'ADD_STOCKPILE', 'ADD_STRATEGIC', 'ADD_LUXURY', 'COMPLETE', 'REMOVE', 'FINISH_TECH', 'FINISH_CIVIC', 'ALL_TECHS', 'ALL_CIVICS',
   'FREE_CITY', 'FREE_CITY_ASK', 'RAZE', 'RAZE_ASK', 'ADD_BUILDING', 'REMOVE_BUILDING', 'REMOVE_DISTRICT', 'USE_ON_MAP', 'MY_VIEW', 'WHOLE_MAP', 'ADD', 'TAKE', 'HEAL_ALL',
-  'MOVES_ALL', 'REPAIR_ALL', 'REVEAL', 'CHAIN_ONE', 'CHAIN_ALL', 'NO_CITY'
+  'MOVES_ALL', 'REPAIR_ALL', 'REVEAL', 'CHAIN_ONE', 'CHAIN_ALL', 'NO_CITY', 'MEET', 'MEET_ALL', 'ALLY', 'LOC_DIPLOACTION_MAKE_PEACE_NAME', 'LOC_DIPLOACTION_DECLARE_FORMAL_WAR_NAME',
+  'LOC_DIPLO_RENEW_ALLIANCE_BUTTON_REJECT', 'LOC_DIPLOACTION_DIPLOMATIC_DELEGATION_NAME'
 $quick = 'HEAL', 'MOVES', 'MOVES5', 'LEVELUP', 'CORPS', 'ARMY', 'DUPLICATE', 'DELETE', 'DELETE_ASK', 'REPAIR', 'BUILD', 'LOYALTY', 'POPULATION', 'LOC_PEDIA_BUILDINGS_TITLE', 'LOC_PEDIA_DISTRICTS_TITLE'
 $filters = @(
   @('ALL', 'LAND', 'NAVAL', 'AIR', 'CIVILIAN', 'RELIGIOUS'),
   @('ALL', 'LOC_RESOURCECLASS_STRATEGIC_NAME', 'LOC_RESOURCECLASS_LUXURY_NAME', 'LOC_RESOURCECLASS_BONUS_NAME'),
   @('TECHS', 'CIVICS'), @('LOC_PEDIA_BUILDINGS_TITLE', 'LOC_PEDIA_DISTRICTS_TITLE', 'LOC_HUD_CITY_WONDERS'),
   @('LOC_WORLDBUILDER_PLACEMENT_MODE_FEATURES', 'LOC_TECH_FILTER_IMPROVEMENTS', 'LOC_PEDIA_CONCEPTS_PAGE_MOVEMENT_2_CHAPTER_CONTENT_TITLE', 'LOC_OPTIONS_TERRAIN', 'ERASE'),
-  @('ALL', 'TREASURY', 'LOC_PEDIA_GREATPEOPLE_TITLE'))
+  @('ALL', 'TREASURY', 'LOC_PEDIA_GREATPEOPLE_TITLE'),
+  @('ALL', 'LOC_DIPLO_STATE_WAR_NAME', 'LOC_DIPLOPANEL_AT_PEACE', 'LOC_DIPLO_STATE_ALLIED_NAME', 'NOT_MET'))
 foreach ($l in $languages) {
-  foreach ($k in $tabs) { Test-Fit $l $k 102 18 $true }
+  foreach ($k in $tabs) { Test-Fit $l $k 89 18 $true }
   foreach ($k in $slip) { Test-Fit $l $k 188 14 }
   foreach ($k in $quick) { Test-Fit $l $k 102 14 }
   foreach ($k in $text.en_US.Keys | Where-Object { $_ -match '_(SEARCH_\w+|SEARCH)$' -and $_ -like "$prefix*" }) { Test-Fit $l $k 175 14 }
@@ -99,7 +101,7 @@ foreach ($l in $languages) {
     foreach ($word in $text[$l][$tag] -split ' ') { $w = Get-Width $l $word 12 $false; if ($w -gt 92) { $problems.Add("${l}: '$word' is $([int]$w) wide on a tile, room for 92") } }
   }
   # Three lines under the picked tile
-  foreach ($k in $text.en_US.Keys | Where-Object { $_ -match 'NOTE$|ERASE_\w+_TIP$|REPAIR_TIP$' }) { $w = Get-Width $l $text[$l][$k] 14 $false; if ($w -gt 560) { $problems.Add("${l}: $k needs more than three lines") } }
+  foreach ($k in $text.en_US.Keys | Where-Object { $_ -match 'NOTE$|ERASE_\w+_TIP$|REPAIR_TIP$' }) { $w = Get-Width $l $text[$l][$k] 14 $false; if ($w -gt 560) { $problems.Add("${l}: $k needs more than three lines") } elseif ($k -match '(STRATEGIC|LUXURY|BONUS|IMPROVEMENT)_NOTE$' -and $w -gt 370) { $problems.Add("${l}: $k needs more than two lines below its era") } }
   foreach ($set in $filters) {
     $total = 4 * ($set.Count - 1)
     foreach ($k in $set) {

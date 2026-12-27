@@ -70,6 +70,10 @@
     <Image Anchor="C,C" Size="parent,parent" Texture="CheatStudio_Wood.dds" StretchMode="Tile"/>
 
     <Label Style="FontFlair26" Anchor="L,T" Offset="20,14" Color="240,220,178,255" String="LOC_CHEATSTUDIO_NAME"/>
+    <!-- The strip with the title moves the window -->
+    <Button ID="TitleBar" Anchor="L,T" Size="580,50" ToolTip="LOC_CLICK_TO_DRAG">
+      <Drag ID="TitleDrag" Size="parent,parent" Buttons="L" SnapBackSpeed="0" DragThreshold="0"/>
+    </Button>
     <Button ID="CloseButton" Anchor="R,T" Offset="0,0" Size="44,44" Texture="Controls_CloseLarge"/>
     <Container ID="TargetArea" Anchor="R,T" Offset="56,14" Size="336,28">
       <Label Style="FontNormal14" Anchor="L,C" Color="205,182,142,255" String="LOC_SLOTLABEL_PLAYER"/>
@@ -122,7 +126,6 @@
       <Container ID="PickTile" Anchor="C,T" Offset="0,12" Size="104,120">
         <Image ID="PickPaint" Anchor="C,C" Size="104,120" Texture="CheatStudio_Tiles.dds"/>
         <Image ID="PickIcon" Anchor="C,C" Size="50,50"/>
-        <Label ID="PickGlyph" Style="FontFlair26" Anchor="C,C" String=""/>
       </Container>
       <Label ID="PickName" Style="FontFlair20" Anchor="C,T" Offset="0,136" WrapWidth="200" Align="Center" Color="58,32,14,255" String=""/>
       <Label ID="PickInfo" Style="FontNormal14" Anchor="C,T" Offset="0,188" WrapWidth="200" Align="Center" Color="92,62,36,255" String=""/>
@@ -133,7 +136,7 @@
 
   <!-- Instances -->
   <Instance Name="TabInstance">
-    <GridButton ID="Button" Size="112,32" Texture="CheatStudio_ButtonWood.dds" SliceCorner="8,8" SliceSize="16,16" SliceTextureSize="32,32" StateOffsetIncrement="0,32">
+    <GridButton ID="Button" Size="97,32" Texture="CheatStudio_ButtonWood.dds" SliceCorner="8,8" SliceSize="16,16" SliceTextureSize="32,32" StateOffsetIncrement="0,32">
       <Grid ID="Marker" Anchor="C,C" Size="parent,parent" Texture="CheatStudio_ButtonBrass.dds" SliceStart="0,0" SliceCorner="8,8" SliceSize="16,16" SliceTextureSize="32,32" Hidden="1"/>
       <Label ID="Text" Style="FontFlair18" Anchor="C,C" String=""/>
     </GridButton>
@@ -190,10 +193,10 @@
     <Stack ID="Group" StackGrowth="Down" Padding="3">
       <Label ID="Title" Style="FontNormal14" Color="92,62,36,255" String=""/>
       <Stack ID="Chips" StackGrowth="Right" WrapWidth="202" WrapGrowth="Down" Padding="3" WrapPadding="3"/>
-      <Grid ID="TypeBox" Style="EditTextArea" Size="200,26" Hidden="1">
+      <Box ID="TypeBox" Size="200,26" Color="16,38,62,255" Hidden="1">
         <Label ID="TypeHint" Style="FontNormal14" Anchor="L,C" Offset="8,0" Color="150,160,170,255" String="LOC_CHEATSTUDIO_TYPE_AMOUNT"/>
         <EditBox ID="Edit" Style="FontNormal16" Anchor="L,C" Offset="8,0" Size="parent-16,16" MaxLength="6" EditMode="1" NumberInput="1" String="" CallOnChar="1"/>
-      </Grid>
+      </Box>
     </Stack>
   </Instance>
 
@@ -216,7 +219,6 @@
       <Image ID="Paint" Anchor="C,C" Size="104,120" Texture="CheatStudio_Tiles.dds"/>
       <Image ID="Hover" Anchor="C,C" Size="104,120" Texture="CheatStudio_Hover.dds" Hidden="1"/>
       <Image ID="Icon" Anchor="C,C" Offset="0,-20" Size="50,50"/>
-      <Label ID="Glyph" Style="FontFlair26" Anchor="C,C" Offset="0,-20" String=""/>
       <Label ID="Name" Style="FontNormal12" Anchor="C,T" Offset="0,67" WrapWidth="90" Align="Center" Color="255,248,232,255" String=""/>
       <Image ID="Owned" Anchor="C,T" Offset="28,20" Size="24,24" Texture="CheatStudio_Owned.dds" Hidden="1"/>
       <Image ID="Ring" Anchor="C,C" Size="104,120" Texture="CheatStudio_Ring.dds" Hidden="1"/>

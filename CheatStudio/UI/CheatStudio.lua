@@ -28,7 +28,7 @@ local NAME_TEXT		= UI.GetColorValueFromHexLiteral(0xFFE8F8FF);
 local DIM_TEXT		= UI.GetColorValueFromHexLiteral(0xFF8EB6CD);
 
 local Tabs			= {};		-- key -> definition, see the tab sections below
-local TAB_ORDER		= { "Units", "Resources", "Research", "City", "Map", "Empire" };
+local TAB_ORDER		= { "Units", "Resources", "Research", "City", "Map", "Empire", "Diplomacy" };
 
 local m_tab			= "Units";
 local m_pool		= {};		-- tile instances, reused by every tab
@@ -59,6 +59,10 @@ local m_tracker			= nil;		-- the World Tracker's stack, once found
 local m_status			= { "", true };
 local m_confirmAction	= nil;		-- slip action waiting for its second click
 local m_isBarOff		= false;	-- the player hid the quick bar
+local m_windowX			= 0;
+local m_windowY			= 0;
+local m_drag			= nil;		-- window position minus mouse position while dragging
+local m_reopenAfter		= false;	-- the window made room for an animation
 
 -- ===========================================================================
 -- Helpers
@@ -106,6 +110,12 @@ local function Send(command, params)
 	UI.RequestPlayerOperation(Game.GetLocalPlayer(), PlayerOperations.EXECUTE_SCRIPT, params);
 end
 
+-- Whether something is complete or built, straight from the gameplay script. Its answer is
+-- right at once, while the interface's own may stay out of date. nil when there is no answer.
+local function AskIsOwned(kind, playerID, index, cityID)
+	return Try(function() return ExposedMembers.CheatStudio.IsOwned(kind, playerID, index, cityID); end);
+end
+
 local function OnClick(button, fn)
 	button:RegisterCallback(Mouse.eLClick, function()
 		UI.PlaySound("Play_UI_Click");
@@ -138,6 +148,18 @@ local function SetIcon(control, names, sizes)
 		end
 	end
 	control:SetHide(true);
+end
+
+-- The first items of the Empire tab have their own pictures in CheatStudio_Empire.dds
+local EMPIRE_ART		= { Gold = 0, Faith = 1, Favor = 2, Envoys = 3, Governors = 4, EraScore = 5 };
+local EMPIRE_ART_SIZE	= 48;
+
+local function SetItemIcon(control, item)
+	local art = EMPIRE_ART[item.Kind or ""];
+	if art == nil then SetIcon(control, item.Icons); return; end
+	control:SetSizeVal(EMPIRE_ART_SIZE, EMPIRE_ART_SIZE);
+	control:SetTexture(EMPIRE_ART_SIZE * art, 0, "CheatStudio_Empire.dds");
+	control:SetHide(false);
 end
 
 -- Looks for items that belong to an era. Row is the row in CheatStudio_TilesEra.dds.
@@ -290,8 +312,7 @@ local function RefreshSlip()
 	else
 		local look = GetLook(item, GetEraNow());
 		SetPaint(Controls.PickPaint, item.Paint, look);
-		SetIcon(Controls.PickIcon, item.Icons);
-		Controls.PickGlyph:SetText(item.Glyph or "");
+		SetItemIcon(Controls.PickIcon, item);
 		Controls.PickName:SetText(tab.Title ~= nil and tab.Title(item) or item.Name);
 		Controls.PickInfo:SetText(tab.Info(item));
 	end
@@ -453,6 +474,7 @@ end
 -- Items with a Section are listed under headings and must already be in section order
 function RefreshTiles(keepScroll)
 	local tab = Tabs[m_tab];
+	if tab.Update ~= nil then tab.Update(); end
 	local typed = Controls.Search:GetText() or "";
 	local needle = Locale.ToLower(typed);
 	local eraNow = GetEraNow();
@@ -467,7 +489,7 @@ function RefreshTiles(keepScroll)
 		return index == 0 and top or top + math.ceil(index / COLUMNS) * STEP_Y + 31;
 	end
 	for _, item in ipairs(tab.Items) do
-		if (tab.Filter == "All" or item.Group == tab.Filter)
+		if not item.IsHidden and (tab.Filter == "All" or item.Group == tab.Filter)
 			and (needle == "" or string.find(item.Search, needle, 1, true) ~= nil) then
 			local look = GetLook(item, eraNow);
 			if item.Section ~= section then
@@ -481,12 +503,11 @@ function RefreshTiles(keepScroll)
 			shown = shown + 1;
 			local tile = m_pool[shown] or AddTile();
 			local inst = tile.Inst;
-			if tile.Item ~= item or tile.Look ~= look then
-				tile.Item, tile.Look = item, look;
+			if tile.Item ~= item or tile.Look ~= look or tile.Paint ~= item.Paint then
+				tile.Item, tile.Look, tile.Paint = item, look, item.Paint;
 				SetPaint(inst.Paint, item.Paint, look);
-				SetIcon(inst.Icon, item.Icons);
+				SetItemIcon(inst.Icon, item);
 				inst.Icon:SetAlpha(look.Icon);
-				inst.Glyph:SetText(item.Glyph or "");
 				inst.Name:SetText(item.Name);
 				inst.Name:SetColor(look.Text);
 				inst.Button:SetToolTipString(item.Name .. (section ~= nil and "[NEWLINE]" .. section.Name or ""));
@@ -503,14 +524,14 @@ function RefreshTiles(keepScroll)
 	for i = headings + 1, #m_headings do m_headings[i].Group:SetHide(true); end
 
 	Controls.TilesEmpty:SetHide(shown > 0);
-	Controls.TilesEmpty:SetText(T("NO_MATCH", typed));
+	Controls.TilesEmpty:SetText(typed == "" and T("NOTHING_HERE") or T("NO_MATCH", typed));
 	local height = math.max(EndOfSection(), 1);
 	Controls.TileField:SetSizeVal(COLUMNS * STEP_X + STEP_X / 2 + 2, height);
 	Controls.TileScroll:CalculateSize();
 	if not keepScroll then
 		-- Start at the current era, or at the top while searching
 		local hidden = height - TRAY_H;
-		Controls.TileScroll:SetScrollValue((needle == "" and hidden > 0) and math.min(nowY / hidden, 1) or 0);
+		Controls.TileScroll:SetScrollValue((needle == "" and hidden > 0 and not tab.StartsAtTop) and math.min(nowY / hidden, 1) or 0);
 	end
 end
 -- ===========================================================================
@@ -525,7 +546,33 @@ local function DropFocus()
 	m_options.Amount.Inst.Edit:DropFocus();
 end
 
+-- Moving the window by its title strip. Offsets count from the middle of the screen.
+local WINDOW_W, WINDOW_H	= 980, 690;
+local KEEP_W, KEEP_H		= 200, 50;		-- this much of the title strip stays on screen
+
+local function StopDragging()
+	if m_drag == nil then return; end
+	m_drag = nil;
+	LuaEvents.Tutorial_DisableMapDrag(false);
+end
+
+local function OnDragWindow()
+	local mouseX, mouseY = UIManager:GetMousePos();
+	if m_drag == nil then
+		m_drag = { X = m_windowX - mouseX, Y = m_windowY - mouseY };
+		LuaEvents.Tutorial_DisableMapDrag(true);	-- or the map scrolls along
+	end
+	local screenW, screenH = UIManager:GetScreenSizeVal();
+	local maxX = (screenW + WINDOW_W) / 2 - KEEP_W;
+	local minY = math.min((WINDOW_H - screenH) / 2, 0);
+	local maxY = (screenH + WINDOW_H) / 2 - KEEP_H;
+	m_windowX = math.floor(math.max(-maxX, math.min(maxX, m_drag.X + mouseX)));
+	m_windowY = math.floor(math.max(minY, math.min(maxY, m_drag.Y + mouseY)));
+	Controls.Window:SetOffsetVal(m_windowX, m_windowY);
+end
+
 local function CloseWindow()
+	StopDragging();
 	DropFocus();
 	Controls.Window:SetHide(true);
 end
@@ -567,9 +614,31 @@ end
 
 local function OnInterfaceModeChanged(eOldMode, eNewMode)
 	if m_isPlacing and eNewMode ~= InterfaceModeTypes.WB_SELECT_PLOT then
+		if eNewMode == InterfaceModeTypes.CINEMATIC then m_reopenAfter = true; end
 		StopPlacing(false);
 	end
 end
+
+-- The game plays animations for new wonders and the like, and leaders appear for a talk.
+-- The window makes room and returns afterwards.
+local function OnAnimationShown()
+	if not IsWindowOpen() then return; end
+	m_reopenAfter = true;
+	CloseWindow();
+end
+
+local function OnAnimationClosed()
+	if not m_reopenAfter then return; end
+	m_reopenAfter = false;
+	if not IsWindowOpen() then OpenWindow(); end
+end
+
+local ANIMATIONS = {
+	{ "WonderBuiltPopup_Shown", "WonderBuiltPopup_Closed" },
+	{ "NaturalWonderPopup_Shown", "NaturalWonderPopup_Closed" },
+	{ "ProjectBuiltPopup_Shown", "ProjectBuiltPopup_Closed" },
+	{ "DiplomacyActionView_HideIngameUI", "DiplomacyActionView_ShowIngameUI" },
+};
 
 -- ===========================================================================
 -- Units tab
@@ -601,8 +670,9 @@ local function MakeDater()
 end
 
 local function SortByEra(items)
+	local function Order(item) return item.Section ~= nil and item.Section.Order or 0; end
 	table.sort(items, function(a, b)
-		if a.Section.Order ~= b.Section.Order then return a.Section.Order < b.Section.Order; end
+		if Order(a) ~= Order(b) then return Order(a) < Order(b); end
 		return Locale.Compare(a.Name, b.Name) == -1;
 	end);
 	return items;
@@ -640,6 +710,16 @@ local function MakeCityDater()
 		return row.PurchaseYield == "YIELD_FAITH" and dater.Any or dater.First;
 	end
 end
+
+-- Roads name their era, except railroads, which come with a tech
+local function MakeRouteDater()
+	local dater = MakeDater();
+	return function(row)
+		local kExtra = GameInfo.Routes_XP2 ~= nil and GameInfo.Routes_XP2[row.RouteType] or nil;
+		return dater.OfEra(row.PrereqEra or "") or dater.OfUnlock(kExtra or {}) or dater.First;
+	end
+end
+
 local function UnitParams(item, x, y)
 	return { target = m_target, unitType = item.Row.UnitType, count = m_count, formation = m_formation, x = x, y = y };
 end
@@ -703,17 +783,21 @@ Tabs.Resources = {
 		{ "RESOURCECLASS_LUXURY", Locale.Lookup("LOC_RESOURCECLASS_LUXURY_NAME"), 76, nil, VIOLET },
 		{ "RESOURCECLASS_BONUS", Locale.Lookup("LOC_RESOURCECLASS_BONUS_NAME"), 72, nil, GRASS } },
 	Options = { "Amount" },
+	StartsAtTop = true,		-- most resources belong to no era, and those come first
 	Build = function()
+		local dater = MakeDater();
 		local items = {};
 		for row in GameInfo.Resources() do
 			local paint = RESOURCE_PAINT[row.ResourceClassType];
 			if paint ~= nil then
-				table.insert(items, MakeItem(Locale.Lookup(row.Name), row.ResourceClassType, paint, { "ICON_" .. row.ResourceType }, row));
+				local item = MakeItem(Locale.Lookup(row.Name), row.ResourceClassType, paint, { "ICON_" .. row.ResourceType }, row);
+				item.Section = dater.OfUnlock(row) or dater.Any;	-- by the tech that reveals it
+				table.insert(items, item);
 			end
 		end
-		return SortByName(items);
+		return SortByEra(items);
 	end,
-	Info = function(item) return RESOURCE_NOTE[item.Row.ResourceClassType]; end,
+	Info = function(item) return item.Section.Name .. "[NEWLINE]" .. RESOURCE_NOTE[item.Row.ResourceClassType]; end,
 	Actions = function(item)
 		local function AddClass(class)
 			return function() Send("AddResourceClass", { target = m_target, class = class, amount = m_amount }); end;
@@ -779,6 +863,8 @@ Tabs.Research = {
 		return items;
 	end,
 	IsOwned = function(item)
+		local isOwned = AskIsOwned(item.Kind, m_target, item.Row.Index);
+		if isOwned ~= nil then return isOwned; end
 		local pPlayer = Players[m_target];
 		if item.Kind == "Tech" then return pPlayer:GetTechs():HasTech(item.Row.Index); end
 		return pPlayer:GetCulture():HasCivic(item.Row.Index);
@@ -872,6 +958,8 @@ Tabs.City = {
 	IsOwned = function(item)
 		local pCity = FindCity();
 		if pCity == nil then return false; end
+		local isOwned = AskIsOwned(item.Kind, m_cityOwner, item.Row.Index, m_cityID);
+		if isOwned ~= nil then return isOwned; end
 		if item.Kind == "District" then return pCity:GetDistricts():HasDistrict(item.Row.Index); end
 		return pCity:GetBuildings():HasBuilding(item.Row.Index);
 	end,
@@ -928,12 +1016,16 @@ Tabs.Map = {
 		{ "Terrain", Locale.Lookup("LOC_OPTIONS_TERRAIN"), 78, nil, COAST }, { "Erase", T("ERASE"), 68, nil, CLAY } },
 	Options = {},
 	HidesPlayer = true,
+	-- Only improvements and roads have an era
 	Build = function()
+		local dater = MakeDater();
+		local GetRouteSection = MakeRouteDater();
 		local items = {};
 		local function Add(row, group, paint, typeName, icons)
 			local item = MakeItem(Locale.Lookup(row.Name), group, paint, icons, row);
 			item.Edit, item.TypeName = group, typeName;
 			table.insert(items, item);
+			return item;
 		end
 		for row in GameInfo.Features() do
 			local isUnsafe = row.NaturalWonder or row.FeatureType == "FEATURE_VOLCANO"
@@ -942,18 +1034,19 @@ Tabs.Map = {
 		end
 		for row in GameInfo.Improvements() do
 			if not row.BarbarianCamp then
-				Add(row, "Improvement", PLAINS, row.ImprovementType, { row.Icon or "", "ICON_" .. row.ImprovementType });
+				local item = Add(row, "Improvement", PLAINS, row.ImprovementType, { row.Icon or "", "ICON_" .. row.ImprovementType });
+				item.Section = dater.OfUnlock(row) or dater.Any;
 			end
 		end
 		for row in GameInfo.Routes() do
-			Add(row, "Route", SLATE, row.RouteType, { "ICON_UNITOPERATION_BUILD_ROUTE" });
+			Add(row, "Route", SLATE, row.RouteType, { "ICON_UNITOPERATION_BUILD_ROUTE" }).Section = GetRouteSection(row);
 		end
 		for row in GameInfo.Terrains() do
 			if not row.Water and not row.Mountain then
 				Add(row, "Terrain", COAST, row.TerrainType, { "ICON_" .. row.TerrainType });
 			end
 		end
-		SortByName(items);
+		SortByEra(items);
 		for _, def in ipairs(ERASERS) do
 			local item = MakeItem(def[2], "Erase", CLAY, { def[3] });
 			item.Edit, item.Note = def[1], def[4];
@@ -964,7 +1057,8 @@ Tabs.Map = {
 	Info = function(item)
 		if item.Note ~= nil then return item.Note; end
 		if item.Group == "Terrain" then return T("TERRAIN_NOTE"); end
-		if item.Group == "Improvement" then return T("IMPROVEMENT_NOTE"); end
+		if item.Group == "Improvement" then return item.Section.Name .. "[NEWLINE]" .. T("IMPROVEMENT_NOTE"); end
+		if item.Section ~= nil then return item.Section.Name; end
 		return "";
 	end,
 	Actions = function(item)
@@ -1045,6 +1139,126 @@ Tabs.Empire = {
 };
 
 -- ===========================================================================
+-- Diplomacy tab: what the chosen player is to everyone else
+-- ===========================================================================
+local RELATION_PAINT	= { War = CLAY, Peace = GRASS, Allied = OCEAN, Unmet = SLATE };
+local RELATION_NAME		= {
+	War = Locale.Lookup("LOC_DIPLO_STATE_WAR_NAME"), Peace = Locale.Lookup("LOC_DIPLOPANEL_AT_PEACE"),
+	Allied = Locale.Lookup("LOC_DIPLO_STATE_ALLIED_NAME"), Unmet = T("NOT_MET"),
+};
+
+-- Asks the gameplay script first, like AskIsOwned. Returns the relation and whether there is a delegation.
+local function AskRelation(playerID, otherID)
+	local relation, hasDelegation = nil, false;
+	Try(function() relation, hasDelegation = ExposedMembers.CheatStudio.GetRelation(playerID, otherID); end);
+	if relation ~= nil then return relation, hasDelegation; end
+	local pDiplomacy = Players[playerID]:GetDiplomacy();
+	if pDiplomacy:IsAtWarWith(otherID) then return "War", false; end
+	return pDiplomacy:HasMet(otherID) and "Peace" or "Unmet", false;
+end
+
+-- The game's rules keep a war going for a number of turns
+local function GetTurnsToPeace(playerID, otherID)
+	return Try(function()
+		local began = Players[playerID]:GetDiplomacy():GetAtWarChangeTurn(otherID);
+		return GlobalParameters.DIPLOMACY_WAR_MIN_TURNS + began - Game.GetCurrentGameTurn();
+	end) or 0;
+end
+
+-- What a leader thinks of a player: the name of the state and the sum of the reasons the game lists
+local function GetOpinion(leaderID, playerID)
+	return Try(function()
+		local pAI = Players[leaderID]:GetDiplomaticAI();
+		local score = 0;
+		for _, reason in ipairs(pAI:GetDiplomaticModifiers(playerID) or {}) do score = score + reason.Score; end
+		score = math.floor(score + 0.5);
+		local name = Locale.Lookup(GameInfo.DiplomaticStates[pAI:GetDiplomaticStateIndex(playerID)].Name);
+		return name .. " (" .. (score > 0 and "+" or "") .. score .. ")";
+	end);
+end
+
+Tabs.Diplomacy = {
+	Label = Locale.Lookup("LOC_HUD_REPORTS_TRADE_DIPLOMACY"), Hint = T("SEARCH"), Prompt = T("PICK_DIPLOMACY"), Filter = "All",
+	Filters = { { "All", T("ALL"), 40 }, { "War", RELATION_NAME.War, 68, nil, CLAY }, { "Peace", RELATION_NAME.Peace, 76, nil, GRASS },
+		{ "Allied", RELATION_NAME.Allied, 68, nil, OCEAN }, { "Unmet", RELATION_NAME.Unmet, 76, nil, SLATE } },
+	Options = {},
+	StartsAtTop = true,
+	Build = function()
+		local items = {};
+		local function AddAll(ids, sectionName, iconMethod, isMajor)
+			local section = { Order = 0, Name = sectionName };
+			local list = {};
+			for _, playerID in ipairs(ids) do
+				local pConfig = PlayerConfigurations[playerID];
+				-- The game counts free cities as a city-state at war with everyone
+				if pConfig:GetCivilizationTypeName() ~= "CIVILIZATION_FREE_CITIES" then
+					local item = MakeItem(Locale.Lookup(pConfig:GetCivilizationShortDescription()), "Unmet", SLATE,
+						{ "ICON_" .. pConfig[iconMethod](pConfig) });
+					item.PlayerID, item.IsMajor, item.Section = playerID, isMajor, section;
+					table.insert(list, item);
+				end
+			end
+			for _, item in ipairs(SortByName(list)) do table.insert(items, item); end
+		end
+		AddAll(PlayerManager.GetAliveMajorIDs(), Locale.Lookup("LOC_CITY_STATES_CIVILIZATION_HEADER"), "GetLeaderTypeName", true);
+		AddAll(PlayerManager.GetAliveMinorIDs(), Locale.Lookup("LOC_CITY_STATES_TITLE"), "GetCivilizationTypeName", false);
+		return items;
+	end,
+	-- Relations change all the time, so every refresh starts here
+	Update = function()
+		local tab = Tabs.Diplomacy;
+		for _, item in ipairs(tab.Items) do
+			item.IsHidden = item.PlayerID == m_target or not Players[item.PlayerID]:IsAlive();
+			if not item.IsHidden then
+				item.Group, item.HasDelegation = AskRelation(m_target, item.PlayerID);
+				item.Paint = RELATION_PAINT[item.Group];
+			elseif tab.Pick == item then
+				tab.Pick = nil;
+			end
+		end
+	end,
+	Info = function(item)
+		local text = RELATION_NAME[item.Group];
+		if item.Group == "War" then
+			local turns = GetTurnsToPeace(m_target, item.PlayerID);
+			if turns > 0 then text = Locale.Lookup("LOC_DIPLOPANEL_AT_WAR_TURNS", turns); end
+		end
+		if not item.IsMajor or item.Group == "Unmet" or not Players[m_target]:IsMajor() then return text; end
+		local opinion = GetOpinion(item.PlayerID, m_target);
+		if opinion ~= nil then text = text .. "[NEWLINE]" .. T("OPINION", opinion); end
+		if item.HasDelegation then text = text .. "[NEWLINE]" .. T("DELEGATION_SENT"); end
+		return text;
+	end,
+	Actions = function(item)
+		local relation = item ~= nil and item.Group or "Unmet";
+		local function Do(command, relationWanted)
+			return function() Send(command, { target = m_target, other = item.PlayerID, relation = relationWanted }); end;
+		end
+		local actions = {};
+		if relation == "Unmet" then
+			table.insert(actions, { Label = T("MEET"), Enabled = item ~= nil, Do = Do("Meet") });
+		elseif relation == "War" then
+			table.insert(actions, { Label = Locale.Lookup("LOC_DIPLOACTION_MAKE_PEACE_NAME"), Do = Do("SetRelation", "Peace") });
+		else
+			local isAllied = relation == "Allied";
+			table.insert(actions, { Label = Locale.Lookup("LOC_DIPLOACTION_DECLARE_FORMAL_WAR_NAME"), Enabled = not isAllied,
+				Tip = isAllied and T("E_ALLIED") or "", Do = Do("SetRelation", "War") });
+			-- City-states know neither delegations nor alliances
+			if item.IsMajor and Players[m_target]:IsMajor() then
+				table.insert(actions, isAllied
+					and { Label = Locale.Lookup("LOC_DIPLO_RENEW_ALLIANCE_BUTTON_REJECT"), Do = Do("SetRelation", "EndAlliance") }
+					or { Label = T("ALLY"), Do = Do("SetRelation", "Ally") });
+				table.insert(actions, { Label = Locale.Lookup("LOC_DIPLOACTION_DIPLOMATIC_DELEGATION_NAME"),
+					Enabled = not item.HasDelegation, Do = Do("SendDelegation") });
+			end
+		end
+		table.insert(actions, { Label = T("MEET_ALL"), Tip = T("MEET_ALL_TIP"),
+			Do = function() Send("MeetAll", { target = m_target }); end });
+		return actions;
+	end,
+};
+
+-- ===========================================================================
 -- Window
 -- ===========================================================================
 local function BuildPlayerPullDown()
@@ -1116,7 +1330,7 @@ local function BuildTabs()
 		tab.Items = tab.Build();
 		tab.Inst = {};
 		ContextPtr:BuildInstanceForControl("TabInstance", tab.Inst, Controls.TabStack);
-		SetFitted(tab.Inst.Text, tab.Label, 102, 18);
+		SetFitted(tab.Inst.Text, tab.Label, 89, 18);
 		OnClick(tab.Inst.Button, function() ShowTab(key); end);
 		tab.Chips = BuildChips(Controls.FilterStack, tab.Filters, function(filter)
 			tab.Filter = filter;
@@ -1400,6 +1614,24 @@ end
 -- ===========================================================================
 -- Events
 -- ===========================================================================
+-- What the game tells the interface about techs, buildings and districts can lag behind
+-- the result of a command, so ticks and states are read again a moment later.
+local REFRESH_DELAY = 0.4;
+
+local function RefreshSoon()
+	local left = REFRESH_DELAY;
+	ContextPtr:SetUpdate(function(seconds)
+		left = left - seconds;
+		if left > 0 then return; end
+		ContextPtr:ClearUpdate();
+		RefreshQuickBar();
+		if IsWindowOpen() then
+			RefreshTiles(true);
+			RefreshSlip();
+		end
+	end);
+end
+
 local function CheckForResult()
 	local kShared = ExposedMembers.CheatStudio;
 	if kShared == nil or kShared.Seq == nil or kShared.Seq == m_lastSeq then return; end
@@ -1410,7 +1642,13 @@ local function CheckForResult()
 	if IsWindowOpen() then
 		RefreshTiles(true);
 		RefreshSlip();
+		local pick = Tabs.Diplomacy.Pick;
+		if not kShared.Ok and m_tab == "Diplomacy" and pick ~= nil and pick.Group == "War" then
+			local turns = GetTurnsToPeace(m_target, pick.PlayerID);
+			if turns > 0 then SetStatus(Locale.Lookup("LOC_DIPLOPANEL_AT_WAR_TURNS", turns), false); end
+		end
 	end
+	if kShared.Ok then RefreshSoon(); end
 end
 
 local function OnSelectionChanged()
@@ -1451,6 +1689,7 @@ local function OnInputAction(actionId)
 end
 
 local function OnInput(pInputStruct)
+	if pInputStruct:GetMessageType() == MouseEvents.LButtonUp then StopDragging(); end
 	if pInputStruct:GetMessageType() == KeyEvents.KeyUp and pInputStruct:GetKey() == Keys.VK_ESCAPE then
 		if m_isPlacing then StopPlacing(true); return true; end
 		if IsWindowOpen() then CloseWindow(); return true; end
@@ -1502,7 +1741,12 @@ local EVENT_HANDLERS = {
 };
 
 local function OnShutdown()
+	StopDragging();
 	LuaEvents.WorldInput_WBSelectPlot.Remove(OnMapPlotSelected);
+	for _, pair in ipairs(ANIMATIONS) do
+		LuaEvents[pair[1]].Remove(OnAnimationShown);
+		LuaEvents[pair[2]].Remove(OnAnimationClosed);
+	end
 	for _, entry in ipairs(EVENT_HANDLERS) do Events[entry[1]].Remove(entry[2]); end
 	-- These live in other contexts now, so they have to be taken back by hand
 	if m_isAttached then
@@ -1555,6 +1799,12 @@ local function Initialize()
 		if isReload then AttachToHud(); end
 	end);
 	LuaEvents.WorldInput_WBSelectPlot.Add(OnMapPlotSelected);
+	for _, pair in ipairs(ANIMATIONS) do
+		LuaEvents[pair[1]].Add(OnAnimationShown);
+		LuaEvents[pair[2]].Add(OnAnimationClosed);
+	end
+	Controls.TitleDrag:RegisterCallback(Drag.eDrag, OnDragWindow);
+	Controls.TitleDrag:RegisterCallback(Drag.eDrop, StopDragging);
 	for _, entry in ipairs(EVENT_HANDLERS) do Events[entry[1]].Add(entry[2]); end
 
 	local counts = {};

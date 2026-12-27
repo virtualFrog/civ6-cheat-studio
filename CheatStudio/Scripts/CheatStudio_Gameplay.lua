@@ -12,8 +12,9 @@ local Handlers = {};
 -- Helpers
 -- ===========================================================================
 -- Texts are in Text\CheatStudio_Text_*.xml. Numbers go in as text so that they always look the same.
-local function T(key, a, b)
+local function T(key, a, b, c)
 	local tag = "LOC_CHEATSTUDIO_" .. key;
+	if c ~= nil then return Locale.Lookup(tag, tostring(a), tostring(b), tostring(c)); end
 	if b ~= nil then return Locale.Lookup(tag, tostring(a), tostring(b)); end
 	if a ~= nil then return Locale.Lookup(tag, tostring(a)); end
 	return Locale.Lookup(tag);
@@ -613,6 +614,19 @@ function Handlers.PlaceWonder(params)
 	return T("M_BUILT", name);
 end
 
+-- Some districts only go on certain features, such as the Mbanza on woods or rainforest
+local function HasRequiredFeature(kDistrict, pPlot)
+	local kFeature = GameInfo.Features[pPlot:GetFeatureType()];
+	local isPicky = false;
+	for row in GameInfo.District_RequiredFeatures() do
+		if row.DistrictType == kDistrict.DistrictType then
+			if kFeature ~= nil and row.FeatureType == kFeature.FeatureType then return true; end
+			isPicky = true;
+		end
+	end
+	return not isPicky;
+end
+
 function Handlers.PlaceDistrict(params)
 	local pCity, err = GetCityFromParams(params);
 	if pCity == nil then return nil, err; end
@@ -635,6 +649,8 @@ function Handlers.PlaceDistrict(params)
 		if kFeature == nil or string.find(kFeature.FeatureType, "FLOODPLAINS", 1, true) == nil then
 			return nil, T("E_FLOODPLAINS", name);
 		end
+	elseif not HasRequiredFeature(kDistrict, pPlot) then
+		return nil, T("E_NO_FIT", name);
 	end
 	pCity:GetBuildQueue():CreateIncompleteDistrict(kDistrict.Index, pPlot:GetIndex(), 100);
 	if pPlot:GetDistrictType() ~= kDistrict.Index then
@@ -771,6 +787,91 @@ function Handlers.EditTile(params)
 end
 
 -- ===========================================================================
+-- Diplomacy between any two players
+-- ===========================================================================
+local function CivName(iPlayer)
+	return Locale.Lookup(PlayerConfigurations[iPlayer]:GetCivilizationShortDescription());
+end
+
+local function IsAllied(pDiplomacy, iOther)
+	return pDiplomacy.HasAllied ~= nil and pDiplomacy:HasAllied(iOther);
+end
+
+-- "War", "Unmet", "Allied" or "Peace", and whether the first player has a delegation at the second
+local function GetRelation(iPlayer, iOther)
+	local pDiplomacy = Players[iPlayer]:GetDiplomacy();
+	local hasDelegation = pDiplomacy.HasDelegationAt ~= nil and pDiplomacy:HasDelegationAt(iOther);
+	if pDiplomacy:IsAtWarWith(iOther) then return "War", hasDelegation; end
+	if not pDiplomacy:HasMet(iOther) then return "Unmet", hasDelegation; end
+	return IsAllied(pDiplomacy, iOther) and "Allied" or "Peace", hasDelegation;
+end
+
+local function Introduce(iPlayer, iOther)
+	if not Players[iPlayer]:GetDiplomacy():HasMet(iOther) then Players[iPlayer]:GetDiplomacy():SetHasMet(iOther); end
+	if not Players[iOther]:GetDiplomacy():HasMet(iPlayer) then Players[iOther]:GetDiplomacy():SetHasMet(iPlayer); end
+	return Players[iPlayer]:GetDiplomacy():HasMet(iOther);
+end
+
+local function SetAllied(iPlayer, iOther, isAllied)
+	local pDiplomacy = Players[iPlayer]:GetDiplomacy();
+	if pDiplomacy.SetHasAllied == nil then return; end
+	pDiplomacy:SetHasAllied(iOther, isAllied);
+	local pTheirs = Players[iOther]:GetDiplomacy();
+	if IsAllied(pTheirs, iPlayer) ~= isAllied then pTheirs:SetHasAllied(iPlayer, isAllied); end
+end
+
+-- What to do, and the relation it has to lead to
+local Relations = {
+	War = { Label = "LOC_DIPLOACTION_DECLARE_FORMAL_WAR_NAME", State = "LOC_DIPLO_STATE_WAR_NAME", Result = "War",
+		Do = function(iPlayer, iOther) Players[iPlayer]:GetDiplomacy():DeclareWarOn(iOther, WarTypes.FORMAL_WAR, true); end },
+	Peace = { Label = "LOC_DIPLOACTION_MAKE_PEACE_NAME", State = "LOC_DIPLOPANEL_AT_PEACE", Result = "Peace",
+		-- true skips the usual limits when declaring war. Whether peace knows it too is not documented.
+		Do = function(iPlayer, iOther) Players[iPlayer]:GetDiplomacy():MakePeaceWith(iOther, true); end },
+	Ally = { Label = "LOC_DIPLOACTION_ALLIANCE_NAME", State = "LOC_DIPLO_STATE_ALLIED_NAME", Result = "Allied",
+		Do = function(iPlayer, iOther) SetAllied(iPlayer, iOther, true); end },
+	EndAlliance = { Label = "LOC_DIPLO_RENEW_ALLIANCE_BUTTON_REJECT", State = "LOC_DIPLOPANEL_AT_PEACE", Result = "Peace",
+		Do = function(iPlayer, iOther) SetAllied(iPlayer, iOther, false); end },
+};
+
+function Handlers.SetRelation(params)
+	local def = Relations[params.relation];
+	if params.relation == "War" and GetRelation(params.target, params.other) == "Allied" then return nil, T("E_ALLIED"); end
+	def.Do(params.target, params.other);
+	-- The game has the last word, so look at what came of it
+	if GetRelation(params.target, params.other) ~= def.Result then return nil, T("E_REFUSED", Locale.Lookup(def.Label)); end
+	return T("M_RELATION", CivName(params.target), CivName(params.other), Locale.Lookup(def.State));
+end
+
+function Handlers.Meet(params)
+	if not Introduce(params.target, params.other) then return nil, T("E_REFUSED", T("MEET")); end
+	return T("M_MET", CivName(params.target), CivName(params.other));
+end
+
+function Handlers.MeetAll(params)
+	local n = 0;
+	for _, list in ipairs({ PlayerManager.GetAliveMajorIDs(), PlayerManager.GetAliveMinorIDs() }) do
+		for _, iOther in ipairs(list) do
+			if iOther ~= params.target and PlayerConfigurations[iOther]:GetCivilizationTypeName() ~= "CIVILIZATION_FREE_CITIES"
+				and not Players[params.target]:GetDiplomacy():HasMet(iOther)
+				and Introduce(params.target, iOther) then
+				n = n + 1;
+			end
+		end
+	end
+	return T("M_MET_ALL", n);
+end
+
+function Handlers.SendDelegation(params)
+	local pDiplomacy = Players[params.target]:GetDiplomacy();
+	pDiplomacy:SetHasDelegationAt(params.other, true);
+	pDiplomacy:RecheckVisibilityOnAll();
+	if pDiplomacy.HasDelegationAt ~= nil and not pDiplomacy:HasDelegationAt(params.other) then
+		return nil, T("E_REFUSED", Locale.Lookup("LOC_DIPLOACTION_DIPLOMATIC_DELEGATION_NAME"));
+	end
+	return T("M_DELEGATION", CivName(params.other));
+end
+
+-- ===========================================================================
 -- Dispatch
 -- ===========================================================================
 local function Report(isOk, message, command)
@@ -803,5 +904,18 @@ function OnCheatStudioCommand(ePlayer, params)
 end
 
 if ExposedMembers.CheatStudio == nil then ExposedMembers.CheatStudio = {}; end
+
+-- The interface's own copy follows changes made by a script late, and for techs not at all
+-- within a turn, so the window asks here whether something is complete or built.
+ExposedMembers.CheatStudio.IsOwned = function(kind, playerID, index, cityID)
+	local pPlayer = Players[playerID];
+	if pPlayer == nil then return false; end
+	if Research[kind] ~= nil then return Research[kind].Has(pPlayer, index); end
+	local pCity = pPlayer:GetCities():FindID(cityID);
+	if pCity == nil then return false; end
+	if kind == "District" then return pCity:GetDistricts():HasDistrict(index); end
+	return pCity:GetBuildings():HasBuilding(index);
+end
+ExposedMembers.CheatStudio.GetRelation = GetRelation;
 GameEvents.CheatStudio_Command.Add(OnCheatStudioCommand);
 print("CheatStudio: gameplay script loaded");

@@ -254,5 +254,19 @@
     <Row Tag="LOC_CHEATSTUDIO_M_REPAIRED" Language="it_IT"><Text>Miglioramento riparato.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_UNITS_REMOVED" Language="it_IT"><Text>Unità rimosse: {1_Num}.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_ERROR" Language="it_IT"><Text>Non ha funzionato. I dettagli sono in Lua.log.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NOT_MET" Language="it_IT"><Text>Ignoti</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PICK_DIPLOMACY" Language="it_IT"><Text>Scegli una civiltà o una città-stato</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MEET" Language="it_IT"><Text>Incontra</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MEET_ALL" Language="it_IT"><Text>Incontra tutti</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MEET_ALL_TIP" Language="it_IT"><Text>Presenta questo giocatore a tutte le civiltà e città-stato.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ALLY" Language="it_IT"><Text>Forma alleanza</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_OPINION" Language="it_IT"><Text>La loro opinione: {1_Text}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DELEGATION_SENT" Language="it_IT"><Text>Delegazione inviata</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NOTHING_HERE" Language="it_IT"><Text>Qui non c'è nulla.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_ALLIED" Language="it_IT"><Text>Prima termina l'alleanza.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_RELATION" Language="it_IT"><Text>{1_Name}, {2_Name}: {3_State}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_MET" Language="it_IT"><Text>{1_Name} e {2_Name} ora si conoscono.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_MET_ALL" Language="it_IT"><Text>Nuovi contatti: {1_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_DELEGATION" Language="it_IT"><Text>Delegazione inviata: {1_Name}.</Text></Row>
   </LocalizedText>
 </GameData>

@@ -16,7 +16,7 @@ local P=Players[0]
 INIT(false); eq(ContextPtr._hidden,true,"normal start waits for the game")
 Events.LoadGameViewStateDone.fire()
 eq(Controls.Window._hidden,true,"starts closed"); eq(Controls.QuickBar._hidden,true,"no quick bar without selection")
-Click(Controls.LaunchButton); eq(Controls.Window._hidden,false,"opens"); eq(ContextPtr._hidden,false,"mod layer is visible"); eq(#Controls.PlayerPullDown._entries,2,"players")
+Click(Controls.LaunchButton); eq(Controls.Window._hidden,false,"opens"); eq(ContextPtr._hidden,false,"mod layer is visible"); eq(#Controls.PlayerPullDown._entries,4,"players")
 eq(Controls.PickName._text,"Pick a unit","prompt"); eq(tile("GREAT_GENERAL"),nil,"no great people units")
 -- search and filter reuse tiles
 Controls.Search._text="WaR"; Controls.Search._changed(Controls.Search); eq(tile("GALLEY"),nil,"search hides"); assert(tile("WARRIOR"))
@@ -43,6 +43,9 @@ eq(P.techs[7] and P.techs[8] and P.techs[9],true,"chain"); eq(status(),"Complete
 eq(tile("Pottery").Owned._hidden,false,"tick"); eq(tile("Future Tech").Owned._hidden,true,"no tick")
 act("Remove"); eq(P.techs[9],false,"removed"); eq(P.techs[8],true,"earlier kept"); eq(tile("Currency").Owned._hidden,true,"tick gone")
 chip("Only this one"); act("Remove"); eq(status(),"Currency is not complete yet.","remove twice")
+-- ticks follow the gameplay script even when the interface's own copy is out of date
+local ask=ExposedMembers.CheatStudio.IsOwned; ExposedMembers.CheatStudio.IsOwned=function(kind,p,i) return kind=="Tech" and i==9 end; chip("Techs"); eq(tile("Currency").Owned._hidden,false,"asks gameplay"); eq(tile("Pottery").Owned._hidden,true,"only gameplay counts"); eq(Controls.PickInfo._text:find("Complete",1,true)~=nil,true,"slip agrees")
+ExposedMembers.CheatStudio.IsOwned=nil; chip("Techs"); eq(tile("Pottery").Owned._hidden,false,"falls back to the interface"); ExposedMembers.CheatStudio.IsOwned=ask; chip("Techs")
 act("Complete all techs"); eq(P.techs[9],true,"all"); eq(P.techs[10],nil,"repeatable skipped"); act("Finish current tech"); eq(P.tech,25,"current")
 chip("Civics"); pick("Code of Laws"); act("Complete"); eq(P.civics[3],true,"civic")
 act("Finish current civic"); eq(status(),"That player is not working on a civic.","civic reason"); act("Complete all civics")
@@ -55,6 +58,14 @@ place(2); eq(PLOTS[2].dist,2,"seowon"); eq(Controls.Window._hidden,false,"window
 pick("Campus"); act("Place on map"); place(4); eq(Controls.PlacingStatus._text,"The city already has this: Campus.","replacement counts"); done()
 chip("Buildings"); pick("Library"); act("Add building"); eq(P.blds[1],true,"library in seowon")
 chip("Districts"); pick("Seowon"); act("Remove district"); eq(P.dists[2],nil,"district gone"); eq(P.blds[1],nil,"its buildings gone"); PLOTS[2].dist=-1
+-- a district that needs a feature
+pick("Mbanza"); act("Place on map"); place(2); eq(P.dists[5],nil,"mbanza needs woods"); assert(string.find(Controls.StatusLabel._text,"does not fit",1,true),"says why"); done()
+PLOTS[2].feat=0; pick("Mbanza"); act("Place on map"); place(2); eq(P.dists[5],true,"mbanza on woods")
+P.dists[5]=nil; PLOTS[2].feat=-1; PLOTS[2].dist=-1
+-- the interface hears about a change late, so ticks are read again a moment later
+assert(UPDATE,"refresh is waiting"); eq(tile("Mbanza").Owned._hidden,false,"tick before")
+UPDATE(0.1); assert(UPDATE,"still waiting"); eq(tile("Mbanza").Owned._hidden,false,"not read again yet")
+UPDATE(0.4); eq(UPDATE,nil,"refresh done"); eq(tile("Mbanza").Owned._hidden,true,"tick read again")
 pick("Harbor"); act("Place on map"); place(2); eq(P.dists[3],nil,"harbor on land"); done()
 chip("Wonders"); pick("Great Lighthouse"); act("Place on map"); place(2); eq(P.blds[4],nil,"needs water"); place(3); eq(P.blds[4],true,"wonder")
 act("Place on map"); place(3); eq(Controls.PlacingStatus._text,"Great Lighthouse already exists.","one per world"); done(); PLOTS[3].wonder=-1
@@ -73,7 +84,7 @@ local n=#P.units; pick("Remove units"); act("Use on map"); place(1); assert(#P.u
 tab("Empire")
 local function give(label,key,want) pick(label); act("Add"); eq(P[key],want,label) end
 give("Gold","gold",1050); give("Faith","faith",1000); give("Diplomatic Favor","favor",100); give("Envoys","env",1); give("Governor Title","gov",1); give("Era Score","era",10)
-pick("Gold"); eq(Controls.PickInfo._text,"Now: 1050","value"); act("Take away"); eq(P.gold,50,"taken"); eq(status(),"Took away 1000 Gold.","take text")
+pick("Gold"); eq(tile("Gold").Icon._tex,"CheatStudio_Empire.dds","large gold icon"); eq(Controls.PickIcon._tex,"CheatStudio_Empire.dds","on the slip too"); eq(tile("Great General").Icon._tex,"sheet","portraits stay"); eq(Controls.PickInfo._text,"Now: 1050","value"); act("Take away"); eq(P.gold,50,"taken"); eq(status(),"Took away 1000 Gold.","take text")
 pick("Great General"); act("Add"); eq(P.gpp[0],100,"points"); eq(find("SecondaryInstance",nil,"Take away").Button._disabled,true,"no taking points")
 P.units={}; tab("Units"); pick("WARRIOR"); act("Spawn at capital"); tab("Empire"); act("Heal all units"); eq(P.units[1].dmg,0,"healed")
 act("Reveal map"); eq(REVEALED,true,"reveal"); act("Repair all cities"); eq(P.garrison,0,"cities"); act("Restore all moves")
@@ -126,11 +137,46 @@ eq(heading("Classical").Now._hidden,false,"now plate"); eq(heading("Ancient").No
 eq(heading("Any era").Group._y,0,"first"); eq(tile("BUILDER").Tile._y,36,"below its heading"); eq(heading("Ancient").Group._y,36+89+31,"next section"); eq(tile("WARRIOR").Tile._y,36+89+31+36,"tile follows")
 assert(Controls.TileScroll._scroll>0,"opens at current era"); pick("GALLEY"); assert(Controls.PickInfo._text:find("Classical"),"era on slip"); eq(Controls.PickPaint._ty,120,"slip look")
 chip("Naval"); eq(heading("Ancient"),nil,"empty eras have no heading"); chip("All"); ERA=2; Click(Controls.CloseButton); Click(Controls.LaunchButton); eq(look("GALLEY"),0,"ages with the world"); eq(look("BOMBER"),1,"future arrives")
-tab("Resources"); eq(heading("Ancient"),nil,"no headings elsewhere"); eq(look("Iron"),"plain","plain elsewhere"); eq(Controls.TileScroll._scroll,0,"top elsewhere")
+tab("Resources"); eq(look("Iron"),0,"iron ages"); eq(look("Fish"),"plain","fish has no era"); eq(heading("Any era").Group._y,0,"no era first"); eq(Controls.TileScroll._scroll,0,"resources open at the top"); pick("Iron"); assert(Controls.PickInfo._text:find("Classical[NEWLINE]",1,true),"resource era on slip")
+ERA=1; tab("Map"); chip("Improvements"); eq(look("Farm"),"plain","farm any era"); eq(look("Airstrip"),2,"future improvement"); chip("Roads"); eq(look("Ancient Road"),0,"old road"); eq(look("Classical Road"),1,"road now"); eq(look("Railroad"),2,"railroad by its tech")
+chip("Features"); eq(look("Woods"),"plain","features have no era"); eq(heading("Any era"),nil,"nor a heading"); tab("Empire"); eq(look("Gold"),"plain","nor the empire tab"); eq(heading("Any era"),nil,"no headings there")
 ERA=1; tab("Research"); chip("Techs"); eq(look("Pottery"),0,"old tech"); eq(look("Currency"),1,"current tech"); eq(look("Future Tech"),2,"future tech"); eq(heading("Classical").Now._hidden,false,"research heading")
 tab("City"); chip("Buildings"); eq(look("Monument"),0,"monument is ancient"); eq(look("Library"),1,"library now"); eq(look("Wat"),"plain","worship building any era"); eq(look("Gov Hall"),1,"earliest government of its tier")
 pick("Library"); eq(Controls.PickInfo._text,"Classical[NEWLINE]Goes in: Campus","era on slip"); pick("Gov Hall"); eq(Controls.PickInfo._text,"Classical[NEWLINE]Building","no district")
 chip("Wonders"); eq(look("Oracle"),2,"future wonder"); chip("Districts"); assert(heading("Ancient"),"district heading")
 SHUTDOWN()
+for _,l in ipairs(LOG) do assert(not l:find("Error in"), l) end
+
+-- moving the window
+local mapLocked; LuaEvents.Tutorial_DisableMapDrag.Add(function(v) mapLocked=v end)
+if Controls.Window._hidden then Click(Controls.LaunchButton) end
+local bar=Controls.TitleDrag; MOUSE={500,100}; bar._cb[1](); eq(Controls.Window._x,0,"no jump"); eq(mapLocked,true,"map stays still"); MOUSE={600,160}; bar._cb[1](); eq(Controls.Window._x,100,"moves right"); eq(Controls.Window._y,60,"moves down")
+bar._cb[2](); eq(mapLocked,false,"map free again"); MOUSE={10,10}; bar._cb[1](); eq(Controls.Window._x,100,"second drag starts where it was"); MOUSE={-9000,-9000}; bar._cb[1](); eq(Controls.Window._x,-1250,"stays reachable"); eq(Controls.Window._y,-195,"title never above the screen")
+INPUT({GetMessageType=function() return 6 end}); eq(mapLocked,false,"letting go anywhere ends it"); Click(Controls.CloseButton); Click(Controls.LaunchButton); eq(Controls.Window._x,-1250,"keeps its place")
+-- wonder animation: after the window came back, or while still placing
+LuaEvents.WonderBuiltPopup_Shown.fire(); eq(Controls.Window._hidden,true,"makes room"); LuaEvents.WonderBuiltPopup_Closed.fire(); eq(Controls.Window._hidden,false,"comes back")
+tab("Units"); pick("WARRIOR"); act("Place on map"); UI.SetInterfaceMode(3); LuaEvents.WonderBuiltPopup_Shown.fire(); eq(Controls.Window._hidden,true,"stays away"); LuaEvents.WonderBuiltPopup_Closed.fire(); eq(Controls.Window._hidden,false,"back after placing"); UI.SetInterfaceMode(1)
+Click(Controls.CloseButton); LuaEvents.WonderBuiltPopup_Shown.fire(); LuaEvents.WonderBuiltPopup_Closed.fire(); eq(Controls.Window._hidden,true,"stays closed if it was")
+-- diplomacy
+Click(Controls.LaunchButton); tab("Diplomacy"); local E=Players[1]
+local function paint(t) return tile(t).Paint._tx/104 end
+local function info() return Controls.PickInfo._text end
+eq(Controls.PickName._text,"Pick a civilization or city-state","prompt"); eq(tile("Rome"),nil,"not yourself"); eq(tile("FREE_CITIES"),nil,"free cities are no city-state"); eq(paint("Egypt"),2,"unmet is grey"); assert(heading("City-States") and heading("Civilizations"),"two groups")
+eq(look("Egypt"),"plain","no era look"); eq(find("PrimaryInstance",nil,"Meet").Button._disabled,true,"needs a pick")
+pick("Egypt"); eq(info(),"Not met","state"); act("Meet"); eq(P.met[1] and E.met[0],true,"met both ways"); eq(status(),"Rome has met Egypt.","meet text"); eq(paint("Egypt"),5,"turns green at once")
+eq(info(),"At Peace[NEWLINE]Their opinion: Friendly (+6)","opinion")
+act("Declare War"); eq(E.war[0],true,"war"); eq(paint("Egypt"),0,"red"); eq(status(),"Rome, Egypt: At War.","war text")
+STUBBORN=true; act("Make Peace"); eq(status(),"The game did not accept this: Make Peace.","refusal is told"); eq(paint("Egypt"),0,"still red"); BEGAN=57; act("Make Peace"); assert(status():find("peace possible in 7 turns",1,true),"tells the wait"); assert(info():find("in 7 turns",1,true),"on the slip too"); BEGAN=40; STUBBORN=nil; act("Make Peace"); eq(P.war[1],nil,"peace")
+act("Send Delegation"); eq(P.deleg[1],true,"delegation"); eq(E.deleg[0],nil,"one way"); assert(info():find("Delegation sent",1,true),"shown"); eq(find("SecondaryInstance",nil,"Send Delegation").Button._disabled,true,"only once")
+act("Form alliance"); eq(P.ally[1] and E.ally[0],true,"allied both ways"); eq(paint("Egypt"),1,"blue"); eq(find("PrimaryInstance",nil,"Declare War").Button._disabled,true,"no war on an ally")
+UI.RequestPlayerOperation(0,99,{command="SetRelation",OnStart="CheatStudio_Command",target=0,other=1,relation="War"}); eq(P.war[1],nil,"nor from the script"); eq(status(),"End the alliance first.","says why")
+act("End Alliance"); eq(P.ally[1] or E.ally[0],false,"over"); eq(paint("Egypt"),5,"green again")
+chip("At War"); eq(tile("Egypt"),nil,"filter"); eq(Controls.TilesEmpty._text,"Nothing here.","empty filter"); chip("All")
+act("Meet everyone"); eq(P.met[2],true,"all met"); eq(status(),"New contacts: 1.","count"); pick("Geneva"); eq(info(),"At Peace","city-state has no opinion"); eq(pcall(act,"Form alliance"),false,"nor alliances"); act("Declare War"); eq(Players[2].war[0],true,"war on city-state")
+Click(Controls.PlayerPullDown._entries[2].Button); eq(tile("Egypt"),nil,"now everyone but Egypt"); assert(tile("Rome")); eq(paint("Geneva"),2,"their own relations"); act("Meet"); act("Declare War"); eq(E.war[2],true,"others can fight too")
+Click(Controls.PlayerPullDown._entries[3].Button); eq(Controls.PickName._text,"Pick a civilization or city-state","pick cleared when it becomes the player"); pick("Egypt"); eq(info(),"At War","city-state side"); Click(Controls.PlayerPullDown._entries[1].Button)
+Players[2].dead=true; chip("All"); eq(tile("Geneva"),nil,"dead ones disappear"); Players[2].dead=nil
+local rel=ExposedMembers.CheatStudio.GetRelation; ExposedMembers.CheatStudio.GetRelation=nil; chip("All"); eq(paint("Geneva"),0,"falls back to the interface"); ExposedMembers.CheatStudio.GetRelation=rel
+LuaEvents.DiplomacyActionView_HideIngameUI.fire(); eq(Controls.Window._hidden,true,"makes room for leaders"); LuaEvents.DiplomacyActionView_ShowIngameUI.fire(); eq(Controls.Window._hidden,false,"and returns")
 for _,l in ipairs(LOG) do assert(not l:find("Error in"), l) end
 return pass

@@ -254,5 +254,19 @@
     <Row Tag="LOC_CHEATSTUDIO_M_REPAIRED" Language="ru_RU"><Text>Улучшение починено.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_UNITS_REMOVED" Language="ru_RU"><Text>Убрано юнитов: {1_Num}.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_ERROR" Language="ru_RU"><Text>Не получилось. Подробности в Lua.log.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NOT_MET" Language="ru_RU"><Text>Не знакомы</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PICK_DIPLOMACY" Language="ru_RU"><Text>Выберите цивилизацию или город-государство</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MEET" Language="ru_RU"><Text>Познакомиться</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MEET_ALL" Language="ru_RU"><Text>Познакомиться со всеми</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MEET_ALL_TIP" Language="ru_RU"><Text>Знакомит этого игрока со всеми цивилизациями и городами-государствами.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ALLY" Language="ru_RU"><Text>Заключить союз</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_OPINION" Language="ru_RU"><Text>Их мнение: {1_Text}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DELEGATION_SENT" Language="ru_RU"><Text>Делегация отправлена</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NOTHING_HERE" Language="ru_RU"><Text>Здесь ничего нет.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_ALLIED" Language="ru_RU"><Text>Сначала расторгните союз.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_RELATION" Language="ru_RU"><Text>{1_Name}, {2_Name}: {3_State}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_MET" Language="ru_RU"><Text>Теперь знакомы: {1_Name}, {2_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_MET_ALL" Language="ru_RU"><Text>Новых знакомств: {1_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_DELEGATION" Language="ru_RU"><Text>Делегация отправлена: {1_Name}.</Text></Row>
   </LocalizedText>
 </GameData>

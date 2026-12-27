@@ -254,5 +254,19 @@
     <Row Tag="LOC_CHEATSTUDIO_M_REPAIRED" Language="ko_KR"><Text>시설을 수리했습니다.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_UNITS_REMOVED" Language="ko_KR"><Text>제거한 유닛: {1_Num}</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_ERROR" Language="ko_KR"><Text>실패했습니다. 자세한 내용은 Lua.log에 있습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NOT_MET" Language="ko_KR"><Text>미접촉</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PICK_DIPLOMACY" Language="ko_KR"><Text>문명이나 도시 국가 선택</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MEET" Language="ko_KR"><Text>만나기</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MEET_ALL" Language="ko_KR"><Text>모두 만나기</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MEET_ALL_TIP" Language="ko_KR"><Text>이 플레이어를 모든 문명과 도시 국가에 소개합니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ALLY" Language="ko_KR"><Text>동맹 맺기</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_OPINION" Language="ko_KR"><Text>상대의 평가: {1_Text}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DELEGATION_SENT" Language="ko_KR"><Text>대표단 파견됨</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NOTHING_HERE" Language="ko_KR"><Text>여기에는 아무것도 없습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_ALLIED" Language="ko_KR"><Text>먼저 동맹을 끝내십시오.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_RELATION" Language="ko_KR"><Text>{1_Name}, {2_Name}: {3_State}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_MET" Language="ko_KR"><Text>서로 만남: {1_Name}, {2_Name}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_MET_ALL" Language="ko_KR"><Text>새로운 접촉: {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_DELEGATION" Language="ko_KR"><Text>대표단 파견: {1_Name}</Text></Row>
   </LocalizedText>
 </GameData>

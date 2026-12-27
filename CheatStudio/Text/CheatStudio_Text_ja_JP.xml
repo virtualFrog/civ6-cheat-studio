@@ -254,5 +254,19 @@
     <Row Tag="LOC_CHEATSTUDIO_M_REPAIRED" Language="ja_JP"><Text>施設を修復しました。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_UNITS_REMOVED" Language="ja_JP"><Text>除去したユニット: {1_Num}</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_ERROR" Language="ja_JP"><Text>失敗しました。詳細はLua.logにあります。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NOT_MET" Language="ja_JP"><Text>未接触</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PICK_DIPLOMACY" Language="ja_JP"><Text>文明か都市国家を選択</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MEET" Language="ja_JP"><Text>接触する</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MEET_ALL" Language="ja_JP"><Text>全員と接触</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MEET_ALL_TIP" Language="ja_JP"><Text>このプレイヤーをすべての文明と都市国家に引き合わせます。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ALLY" Language="ja_JP"><Text>同盟を結ぶ</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_OPINION" Language="ja_JP"><Text>相手の評価: {1_Text}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DELEGATION_SENT" Language="ja_JP"><Text>使節を派遣済み</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NOTHING_HERE" Language="ja_JP"><Text>ここには何もありません。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_ALLIED" Language="ja_JP"><Text>先に同盟を終了してください。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_RELATION" Language="ja_JP"><Text>{1_Name}, {2_Name}: {3_State}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_MET" Language="ja_JP"><Text>{1_Name}と{2_Name}が接触しました。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_MET_ALL" Language="ja_JP"><Text>新たな接触: {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_DELEGATION" Language="ja_JP"><Text>使節を派遣しました: {1_Name}</Text></Row>
   </LocalizedText>
 </GameData>

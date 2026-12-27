@@ -254,5 +254,19 @@
     <Row Tag="LOC_CHEATSTUDIO_M_REPAIRED" Language="zh_Hant_HK"><Text>改良設施已修復。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_UNITS_REMOVED" Language="zh_Hant_HK"><Text>已移除單位：{1_Num}</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_ERROR" Language="zh_Hant_HK"><Text>操作失敗。詳情見 Lua.log。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NOT_MET" Language="zh_Hant_HK"><Text>未相遇</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PICK_DIPLOMACY" Language="zh_Hant_HK"><Text>選擇一個文明或城邦</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MEET" Language="zh_Hant_HK"><Text>相遇</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MEET_ALL" Language="zh_Hant_HK"><Text>與所有人相遇</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MEET_ALL_TIP" Language="zh_Hant_HK"><Text>讓該玩家與所有文明和城邦相遇。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ALLY" Language="zh_Hant_HK"><Text>結成同盟</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_OPINION" Language="zh_Hant_HK"><Text>對方的看法：{1_Text}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DELEGATION_SENT" Language="zh_Hant_HK"><Text>已派遣代表團</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NOTHING_HERE" Language="zh_Hant_HK"><Text>這裡什麼都沒有。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_ALLIED" Language="zh_Hant_HK"><Text>請先結束同盟。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_RELATION" Language="zh_Hant_HK"><Text>{1_Name}，{2_Name}：{3_State}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_MET" Language="zh_Hant_HK"><Text>{1_Name}與{2_Name}已相遇。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_MET_ALL" Language="zh_Hant_HK"><Text>新接觸：{1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_DELEGATION" Language="zh_Hant_HK"><Text>已派遣代表團：{1_Name}</Text></Row>
   </LocalizedText>
 </GameData>
