@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Context Name="CheatStudio">
+
+  <!-- Moved into the button row at the top left (techs, civics, government) once the game has loaded. -->
+  <Container ID="LaunchHolder" Anchor="L,T" Offset="10,120" Size="60,49">
+    <Button ID="LaunchButton" Anchor="L,C" Size="49,49" Texture="LaunchBar_Hook_GovernmentButton" StateOffsetIncrement="0,49" ToolTip="Cheat Studio (Ctrl+K)">
+      <Image Anchor="C,C" Offset="0,-3" Size="29,29" Texture="CheatStudio_Launch.dds"/>
+    </Button>
+    <Image ID="LaunchPip" Anchor="R,C" Offset="0,-2" Size="7,7" Texture="LaunchBar_TrackPip" Color="255,255,255,200"/>
+  </Container>
+
+  <!-- Bar for the selected unit or city. Moved into the HUD once the game has loaded. -->
+  <Container ID="QuickBar" Anchor="C,B" Offset="0,8" Size="496,114" ConsumeMouse="1" Hidden="1">
+    <Box Anchor="C,C" Size="parent,parent" Color="20,11,5,255"/>
+    <Box Anchor="C,C" Size="parent-4,parent-4" Color="185,138,60,255"/>
+    <Image Anchor="C,C" Size="parent-6,parent-6" Texture="CheatStudio_Wood.dds" StretchMode="Tile"/>
+    <Label ID="QuickName" Style="FontFlair18" Anchor="L,T" Offset="14,9" Color="240,220,178,255" String=""/>
+    <Label ID="QuickInfo" Style="FontNormal14" Anchor="R,T" Offset="44,12" Color="205,182,142,255" String=""/>
+    <GridButton ID="QuickClose" Anchor="R,T" Offset="12,9" Size="22,22" ToolTip="Hide this bar. Right-click the Cheat Studio icon to bring it back." Texture="CheatStudio_ButtonWood.dds" SliceCorner="8,8" SliceSize="16,16" SliceTextureSize="32,32" StateOffsetIncrement="0,32">
+      <Label Style="FontNormal14" Anchor="C,C" Color="240,220,178,255" String="x"/>
+    </GridButton>
+    <Stack ID="QuickUnitActions" Anchor="L,T" Offset="14,38" StackGrowth="Right" WrapWidth="480" WrapGrowth="Down" Padding="4" WrapPadding="4"/>
+    <Stack ID="QuickCityActions" Anchor="L,T" Offset="14,38" StackGrowth="Right" WrapWidth="480" WrapGrowth="Down" Padding="4" WrapPadding="4" Hidden="1"/>
+  </Container>
+
+  <!-- Docked menu. Moved into the World Tracker, above research, once the game has loaded. -->
+  <Container ID="DockPanel" Size="296,270" ConsumeMouse="1" Hidden="1">
+    <Image Anchor="L,T" Size="parent,parent" Texture="CheatStudio_Wood.dds" StretchMode="Tile"/>
+    <Button ID="DockHeader" Anchor="L,T" Size="230,28" ToolTip="Fold or unfold this menu">
+      <Label ID="DockFoldMark" Style="FontFlair18" Anchor="L,C" Offset="10,0" Color="230,190,108,255" String="-"/>
+      <Label Style="FontFlair16" Anchor="L,C" Offset="28,0" Color="240,220,178,255" String="LOC_CHEATSTUDIO_NAME"/>
+    </Button>
+    <GridButton ID="DockOpen" Anchor="R,T" Offset="6,3" Size="54,22" ToolTip="Open the full window (Ctrl+K)" Texture="CheatStudio_ButtonWood.dds" SliceCorner="8,8" SliceSize="16,16" SliceTextureSize="32,32" StateOffsetIncrement="0,32">
+      <Label Style="FontNormal14" Anchor="C,C" Color="240,220,178,255" String="Open"/>
+    </GridButton>
+    <Container ID="DockBody" Anchor="L,T" Offset="0,28" Size="296,242">
+      <Box Anchor="L,T" Size="parent,1" Color="185,138,60,150"/>
+      <Container ID="DockEmpire" Anchor="L,T" Offset="7,6" Size="282,96"/>
+      <Label ID="DockName" Style="FontNormal14" Anchor="L,T" Offset="10,106" Color="240,220,178,255" String=""/>
+      <Label ID="DockInfo" Style="FontNormal12" Anchor="R,T" Offset="10,107" Color="205,182,142,255" String=""/>
+      <Container ID="DockUnit" Anchor="L,T" Offset="42,124" Size="212,96" Hidden="1"/>
+      <Container ID="DockCity" Anchor="L,T" Offset="42,124" Size="212,96" Hidden="1"/>
+      <Label ID="DockHint" Style="FontNormal14" Anchor="C,T" Offset="0,158" WrapWidth="220" Align="Center" Color="205,182,142,255" String="Select a unit or city to change it here."/>
+      <Label ID="DockStatus" Style="FontNormal12" Anchor="L,B" Offset="10,5" Color="205,182,142,255" String=""/>
+    </Container>
+    <Box Anchor="L,B" Size="parent,2" Color="185,138,60,255"/>
+  </Container>
+
+  <!-- Moved into the World Tracker's own list of panels to show -->
+  <Container ID="DockCheckHolder" Size="auto,auto" Anchor="R,T" Hidden="1">
+    <CheckBox ID="DockCheck" Anchor="R,T" Style="WorldTrackerCheckBox" TextOffset="-5" String="LOC_CHEATSTUDIO_NAME" WrapWidth="180" Align="Right"/>
+  </Container>
+
+  <!-- Shown instead of the window while placing something on the map -->
+  <Container ID="PlacingBanner" Anchor="C,T" Offset="0,60" Size="640,66" ConsumeMouse="1" Hidden="1">
+    <Box Anchor="C,C" Size="parent,parent" Color="20,11,5,255"/>
+    <Box Anchor="C,C" Size="parent-4,parent-4" Color="185,138,60,255"/>
+    <Image Anchor="C,C" Size="parent-6,parent-6" Texture="CheatStudio_Wood.dds" StretchMode="Tile"/>
+    <Label ID="PlacingLabel" Style="FontFlair18" Anchor="L,T" Offset="18,12" Color="240,220,178,255" String=""/>
+    <Label ID="PlacingStatus" Style="FontNormal14" Anchor="L,B" Offset="18,12" Color="205,182,142,255" String=""/>
+    <GridButton ID="PlacingDone" Anchor="R,C" Offset="16,0" Size="86,32" Texture="CheatStudio_ButtonBrass.dds" SliceCorner="8,8" SliceSize="16,16" SliceTextureSize="32,32" StateOffsetIncrement="0,32">
+      <Label Style="FontNormal14" Anchor="C,C" Color="36,20,8,255" String="Done"/>
+    </GridButton>
+  </Container>
+
+  <!-- Main window: a walnut tray of tiles with a parchment slip beside it -->
+  <Container ID="Window" Anchor="C,C" Size="980,690" ConsumeMouse="1" Hidden="1">
+    <Box Anchor="C,C" Size="parent+6,parent+6" Color="20,11,5,255"/>
+    <Box Anchor="C,C" Size="parent+2,parent+2" Color="185,138,60,255"/>
+    <Image Anchor="C,C" Size="parent,parent" Texture="CheatStudio_Wood.dds" StretchMode="Tile"/>
+
+    <Label Style="FontFlair26" Anchor="L,T" Offset="20,14" Color="240,220,178,255" String="LOC_CHEATSTUDIO_NAME"/>
+    <Button ID="CloseButton" Anchor="R,T" Offset="0,0" Size="44,44" Texture="Controls_CloseLarge"/>
+    <Container ID="TargetArea" Anchor="R,T" Offset="56,14" Size="310,28">
+      <Label Style="FontNormal14" Anchor="L,C" Color="205,182,142,255" String="Player"/>
+      <PullDown ID="PlayerPullDown" Anchor="R,C" Size="250,26" ScrollThreshold="400" SpaceForScroll="0" AutoSizePopUp="1">
+        <ButtonData>
+          <GridButton Size="250,26" Style="FontNormal14" Texture="CheatStudio_ButtonWood.dds" SliceCorner="8,8" SliceSize="16,16" SliceTextureSize="32,32" StateOffsetIncrement="0,32"/>
+        </ButtonData>
+        <GridData Offset="0,26" Texture="CheatStudio_ButtonWood.dds" InnerPadding="4,4" SliceCorner="8,8" SliceSize="16,16" SliceTextureSize="32,32"/>
+        <ScrollPanelData Anchor="C,C" Vertical="1" Size="parent,parent" AutoScrollBar="1">
+          <ScrollBar Style="ScrollVerticalBarAlt" Size="11,parent" Anchor="R,C" AnchorSide="O,I"/>
+        </ScrollPanelData>
+        <StackData StackGrowth="Bottom" Anchor="C,T"/>
+        <InstanceData Name="InstanceOne">
+          <GridButton ID="Button" Anchor="L,T" Size="242,26" Style="FontNormal14" Texture="CheatStudio_ButtonWood.dds" SliceCorner="8,8" SliceSize="16,16" SliceTextureSize="32,32" StateOffsetIncrement="0,32"/>
+        </InstanceData>
+      </PullDown>
+    </Container>
+
+    <Stack ID="TabStack" Anchor="L,T" Offset="18,54" StackGrowth="Right" Padding="4"/>
+
+    <!-- Lines up with the slip below it. Underlined while the docked menu is on. -->
+    <GridButton ID="DockToggle" Anchor="R,T" Offset="16,54" Size="232,32" ToolTip="Keeps the most used cheats next to your research and civics." Texture="CheatStudio_ButtonWood.dds" SliceCorner="8,8" SliceSize="16,16" SliceTextureSize="32,32" StateOffsetIncrement="0,32">
+      <Box ID="DockMarker" Anchor="C,B" Offset="0,4" Size="parent-24,2" Color="230,190,108,255" Hidden="1"/>
+      <Label ID="DockText" Style="FontNormal14" Anchor="C,C" String="Show menu next to research"/>
+    </GridButton>
+
+    <!-- Search and filters -->
+    <Grid Anchor="L,T" Offset="18,96" Size="212,26" Texture="Controls_Search2" SliceCorner="30,13" SliceTextureSize="41,26">
+      <EditBox ID="Search" Style="FontNormal16" Anchor="L,C" Offset="28,0" Size="parent-56,16" MaxLength="40" EditMode="0" String="" CallOnChar="1" KeepFocus="1"/>
+      <Label ID="SearchHint" Style="FontNormal14" Anchor="L,C" Offset="30,0" Color="150,160,170,255" String=""/>
+    </Grid>
+    <GridButton ID="SearchClear" Anchor="L,T" Offset="234,96" Size="50,26" Texture="CheatStudio_ButtonWood.dds" SliceCorner="8,8" SliceSize="16,16" SliceTextureSize="32,32" StateOffsetIncrement="0,32" Hidden="1">
+      <Label Style="FontNormal14" Anchor="C,C" Color="240,220,178,255" String="Clear"/>
+    </GridButton>
+    <Stack ID="FilterStack" Anchor="R,T" Offset="258,96" StackGrowth="Right" Padding="4"/>
+
+    <!-- Tiles. Positions are set from Lua so rows interlock like the map. -->
+    <Box Anchor="L,T" Offset="18,130" Size="704,514" Color="18,10,5,150"/>
+    <ScrollPanel ID="TileScroll" Anchor="L,T" Offset="26,136" Size="690,502" Vertical="1" AutoScrollBar="1">
+      <Container ID="TileField" Anchor="L,T" Size="666,502"/>
+      <ScrollBar Anchor="R,C" Size="11,parent" AnchorSide="I,I" Style="ScrollVerticalBarAlt"/>
+    </ScrollPanel>
+    <Label ID="TilesEmpty" Style="FontFlair18" Anchor="L,T" Offset="40,370" WrapWidth="660" Align="Center" Color="205,182,142,255" String="" Hidden="1"/>
+
+    <Label ID="StatusLabel" Style="FontNormal14" Anchor="L,B" Offset="20,15" String=""/>
+
+    <!-- Parchment slip: what is picked, its options, and what to do with it -->
+    <Container Anchor="R,T" Offset="16,96" Size="232,574">
+      <Image Anchor="L,T" Size="232,574" Texture="CheatStudio_Paper.dds"/>
+      <Container ID="PickTile" Anchor="C,T" Offset="0,12" Size="104,120">
+        <Image ID="PickPaint" Anchor="C,C" Size="104,120" Texture="CheatStudio_Tiles.dds"/>
+        <Image ID="PickIcon" Anchor="C,C" Size="50,50"/>
+        <Label ID="PickGlyph" Style="FontFlair26" Anchor="C,C" String=""/>
+      </Container>
+      <Label ID="PickName" Style="FontFlair20" Anchor="C,T" Offset="0,136" WrapWidth="200" Align="Center" Color="58,32,14,255" String=""/>
+      <Label ID="PickInfo" Style="FontNormal14" Anchor="C,T" Offset="0,188" WrapWidth="200" Align="Center" Color="92,62,36,255" String=""/>
+      <Stack ID="OptionStack" Anchor="C,T" Offset="0,246" StackGrowth="Down" Padding="8"/>
+      <Stack ID="ActionStack" Anchor="C,B" Offset="0,16" StackGrowth="Down" Padding="4"/>
+    </Container>
+  </Container>
+
+  <!-- Instances -->
+  <Instance Name="TabInstance">
+    <GridButton ID="Button" Size="112,32" Texture="CheatStudio_ButtonWood.dds" SliceCorner="8,8" SliceSize="16,16" SliceTextureSize="32,32" StateOffsetIncrement="0,32">
+      <Grid ID="Marker" Anchor="C,C" Size="parent,parent" Texture="CheatStudio_ButtonBrass.dds" SliceStart="0,0" SliceCorner="8,8" SliceSize="16,16" SliceTextureSize="32,32" Hidden="1"/>
+      <Label ID="Text" Style="FontFlair18" Anchor="C,C" String=""/>
+    </GridButton>
+  </Instance>
+
+  <Instance Name="ChipInstance">
+    <GridButton ID="Button" Size="60,26" Texture="CheatStudio_ButtonWood.dds" SliceCorner="8,8" SliceSize="16,16" SliceTextureSize="32,32" StateOffsetIncrement="0,32">
+      <Grid ID="Marker" Anchor="C,C" Size="parent,parent" Texture="CheatStudio_ButtonBrass.dds" SliceStart="0,0" SliceCorner="8,8" SliceSize="16,16" SliceTextureSize="32,32" Hidden="1"/>
+      <Label ID="Text" Style="FontNormal14" Anchor="C,C" String=""/>
+    </GridButton>
+  </Instance>
+
+  <!-- A filter doubles as the key to the tile colours -->
+  <Instance Name="FilterInstance">
+    <GridButton ID="Button" Size="60,26" Texture="CheatStudio_ButtonQuiet.dds" SliceCorner="8,8" SliceSize="16,16" SliceTextureSize="32,32" StateOffsetIncrement="0,32">
+      <Stack Anchor="C,C" StackGrowth="Right" Padding="5">
+        <Image ID="Pip" Anchor="L,C" Size="14,16" Texture="CheatStudio_Pips.dds"/>
+        <Label ID="Text" Style="FontNormal14" Anchor="L,C" String=""/>
+      </Stack>
+      <Box ID="Marker" Anchor="C,B" Size="parent-8,2" Color="230,190,108,255" Hidden="1"/>
+    </GridButton>
+  </Instance>
+
+  <Instance Name="DockTileInstance">
+    <Container ID="Tile" Anchor="L,T" Size="48,54">
+      <Image ID="Paint" Anchor="C,C" Size="48,54" Texture="CheatStudio_TilesSmall.dds"/>
+      <Image ID="Hover" Anchor="C,C" Size="48,54" Texture="CheatStudio_HoverSmall.dds" Hidden="1"/>
+      <Image ID="Icon" Anchor="C,C" Size="38,38"/>
+      <Label ID="Glyph" Style="FontNormal16" Anchor="C,C" String=""/>
+      <Label ID="Foot" Style="FontNormal12" Anchor="C,C" Offset="0,10" Color="255,248,232,255" String=""/>
+      <Button ID="Button" Anchor="C,C" Size="45,40"/>
+    </Container>
+  </Instance>
+
+  <Instance Name="PrimaryInstance">
+    <GridButton ID="Button" Size="200,34" Texture="CheatStudio_ButtonBrass.dds" SliceCorner="8,8" SliceSize="16,16" SliceTextureSize="32,32" StateOffsetIncrement="0,32">
+      <Label ID="Text" Style="FontNormal16" Anchor="C,C" Color="36,20,8,255" String=""/>
+    </GridButton>
+  </Instance>
+
+  <Instance Name="SecondaryInstance">
+    <GridButton ID="Button" Size="200,28" Texture="CheatStudio_ButtonWood.dds" SliceCorner="8,8" SliceSize="16,16" SliceTextureSize="32,32" StateOffsetIncrement="0,32">
+      <Label ID="Text" Style="FontNormal14" Anchor="C,C" Color="240,220,178,255" String=""/>
+    </GridButton>
+  </Instance>
+
+  <Instance Name="QuickInstance">
+    <GridButton ID="Button" Size="112,30" Texture="CheatStudio_ButtonWood.dds" SliceCorner="8,8" SliceSize="16,16" SliceTextureSize="32,32" StateOffsetIncrement="0,32">
+      <Label ID="Text" Style="FontNormal14" Anchor="C,C" Color="240,220,178,255" String=""/>
+    </GridButton>
+  </Instance>
+
+  <Instance Name="OptionInstance">
+    <Stack ID="Group" StackGrowth="Down" Padding="3">
+      <Label ID="Title" Style="FontNormal14" Color="92,62,36,255" String=""/>
+      <Stack ID="Chips" StackGrowth="Right" WrapWidth="202" WrapGrowth="Down" Padding="3" WrapPadding="3"/>
+      <Grid ID="TypeBox" Style="EditTextArea" Size="200,26" Hidden="1">
+        <Label ID="TypeHint" Style="FontNormal14" Anchor="L,C" Offset="8,0" Color="150,160,170,255" String="Or type an amount"/>
+        <EditBox ID="Edit" Style="FontNormal16" Anchor="L,C" Offset="8,0" Size="parent-16,16" MaxLength="6" EditMode="1" NumberInput="1" String="" CallOnChar="1"/>
+      </Grid>
+    </Stack>
+  </Instance>
+
+  <!-- Heading for one era in the tray. The rule runs on behind the text. -->
+  <Instance Name="SectionInstance">
+    <Container ID="Group" Anchor="L,T" Size="656,32">
+      <Box ID="Rule" Anchor="L,B" Offset="2,2" Size="652,1" Color="185,138,60,110"/>
+      <Stack Anchor="L,C" Offset="4,0" StackGrowth="Right" Padding="10">
+        <Label ID="Title" Style="FontFlair20" Anchor="L,C" String=""/>
+        <Grid ID="Now" Anchor="L,C" Size="46,20" Texture="CheatStudio_ButtonBrass.dds" SliceStart="0,0" SliceCorner="8,8" SliceSize="16,16" SliceTextureSize="32,32" Hidden="1">
+          <Label Style="FontNormal14" Anchor="C,C" Color="36,20,8,255" String="Now"/>
+        </Grid>
+      </Stack>
+    </Container>
+  </Instance>
+
+  <!-- The button is shorter than the art so that interlocked rows never fight over a click -->
+  <Instance Name="TileInstance">
+    <Container ID="Tile" Anchor="L,T" Size="104,120">
+      <Image ID="Paint" Anchor="C,C" Size="104,120" Texture="CheatStudio_Tiles.dds"/>
+      <Image ID="Hover" Anchor="C,C" Size="104,120" Texture="CheatStudio_Hover.dds" Hidden="1"/>
+      <Image ID="Icon" Anchor="C,C" Offset="0,-20" Size="50,50"/>
+      <Label ID="Glyph" Style="FontFlair26" Anchor="C,C" Offset="0,-20" String=""/>
+      <Label ID="Name" Style="FontNormal12" Anchor="C,T" Offset="0,67" WrapWidth="90" Align="Center" Color="255,248,232,255" String=""/>
+      <Image ID="Owned" Anchor="C,T" Offset="28,20" Size="24,24" Texture="CheatStudio_Owned.dds" Hidden="1"/>
+      <Image ID="Ring" Anchor="C,C" Size="104,120" Texture="CheatStudio_Ring.dds" Hidden="1"/>
+      <Button ID="Button" Anchor="C,C" Size="100,88"/>
+    </Container>
+  </Instance>
+</Context>

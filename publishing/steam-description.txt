@@ -1,0 +1,29 @@
+Find any unit by name, drop an army next to your rival, or finish your research in one click. Cheat Studio puts it all in one searchable window made to look at home in Civilization VI.
+
+Press [b]Ctrl+K[/b] in game, or click the hexagon button in the row at the top left.
+
+[h2]What you can do[/h2]
+[list]
+[*][b]Spawn units:[/b] single, as a corps or as an army, on the map or at your capital.
+[*][b]Add resources:[/b] to your stockpile or on the map.
+[*][b]Steer research:[/b] complete or remove any tech or civic.
+[*][b]Build cities:[/b] add or remove buildings and districts, and place wonders.
+[*][b]Edit the map:[/b] features, improvements, roads and terrain.
+[*][b]Boost your empire:[/b] gold, faith, favor, envoys, governor titles, era score and Great People points.
+[*][b]Fix the selected unit or city:[/b] heal, restore moves, level up, duplicate, finish production, add population.
+[/list]
+
+Units, research and buildings are grouped by era, so you can see at a glance what belongs to the past, the present and the future. A small menu next to your research keeps the most used cheats at hand, and you can switch it off.
+
+[h2]Good to know[/h2]
+[list]
+[*][b]Save first.[/b] Cheats change your game and cannot be undone.
+[*]Cheats are disabled in multiplayer.
+[*]Terrain changes may only show after you save and reload.
+[*]The window is in English.
+[/list]
+
+[h2]Found a problem?[/h2]
+Leave a comment with what you clicked and the message at the bottom of the window.
+
+Inspired by Sparrow's Advanced Cheat Menu. Made by nevi0. This is an unofficial fan project, not affiliated with Firaxis Games or 2K.

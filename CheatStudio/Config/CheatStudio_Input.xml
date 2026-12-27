@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameInfo>
+  <InputCategories>
+    <Row CategoryId="CHEATSTUDIO" Name="LOC_CHEATSTUDIO_NAME" Visible="1" SortIndex="90"/>
+  </InputCategories>
+  <InputActions>
+    <Row ActionId="CheatStudio_Toggle" Name="LOC_CHEATSTUDIO_KEY_TOGGLE" Description="LOC_CHEATSTUDIO_KEY_TOGGLE" CategoryId="CHEATSTUDIO" ContextId="World"/>
+    <Row ActionId="CheatStudio_Heal" Name="LOC_CHEATSTUDIO_KEY_HEAL" Description="LOC_CHEATSTUDIO_KEY_HEAL" CategoryId="CHEATSTUDIO" ContextId="World"/>
+    <Row ActionId="CheatStudio_Moves" Name="LOC_CHEATSTUDIO_KEY_MOVES" Description="LOC_CHEATSTUDIO_KEY_MOVES" CategoryId="CHEATSTUDIO" ContextId="World"/>
+    <Row ActionId="CheatStudio_LevelUp" Name="LOC_CHEATSTUDIO_KEY_LEVELUP" Description="LOC_CHEATSTUDIO_KEY_LEVELUP" CategoryId="CHEATSTUDIO" ContextId="World"/>
+    <Row ActionId="CheatStudio_Build" Name="LOC_CHEATSTUDIO_KEY_BUILD" Description="LOC_CHEATSTUDIO_KEY_BUILD" CategoryId="CHEATSTUDIO" ContextId="World"/>
+    <Row ActionId="CheatStudio_Tech" Name="LOC_CHEATSTUDIO_KEY_TECH" Description="LOC_CHEATSTUDIO_KEY_TECH" CategoryId="CHEATSTUDIO" ContextId="World"/>
+    <Row ActionId="CheatStudio_Civic" Name="LOC_CHEATSTUDIO_KEY_CIVIC" Description="LOC_CHEATSTUDIO_KEY_CIVIC" CategoryId="CHEATSTUDIO" ContextId="World"/>
+    <Row ActionId="CheatStudio_Bar" Name="LOC_CHEATSTUDIO_KEY_BAR" Description="LOC_CHEATSTUDIO_KEY_BAR" CategoryId="CHEATSTUDIO" ContextId="World"/>
+  </InputActions>
+  <InputActionDefaultGestures>
+    <Row ActionId="CheatStudio_Toggle" Index="0" GestureType="KBMouse" GestureData="LOC_OPTIONS_KEY_CONTROL+LOC_OPTIONS_KEY_K"/>
+  </InputActionDefaultGestures>
+</GameInfo>

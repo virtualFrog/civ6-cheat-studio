@@ -1,0 +1,64 @@
+# Cheat Studio for Civilization VI
+
+One searchable window for spawning units, adding resources and fixing up your
+empire, plus a small menu next to your research. Inspired by Sparrow's
+[Advanced Cheat Menu](https://github.com/sparrow8332/Advanced-Cheat-Menu); no code is shared.
+
+By nevi0.
+
+## Features
+
+- **Units:** find any unit by name, spawn it alone, as a corps or as an army, and click tiles to place it.
+- **Resources:** add to your stockpile, or place resources on the map.
+- **Research:** complete or remove single techs and civics, with everything before them if you like.
+- **City:** add or remove buildings and districts, place wonders, make a free city or raze it.
+- **Map:** change features, improvements, roads and terrain by clicking tiles.
+- **Empire:** gold, faith, diplomatic favor, envoys, governor titles, era score and Great People points; heal all units, repair all cities, reveal the map.
+- **Eras:** units, research and buildings are grouped by era. Past eras look faded, the current one stands out, and future ones are only outlined.
+- **Docked menu:** the most used cheats, above your research and civics. Turn it off in the window or in the World Tracker's list.
+- **Bar for the selected unit or city:** heal, restore moves, level up, duplicate, finish production, add population and more.
+- **Other players:** most cheats also work for any civilization or city-state you pick.
+
+## Use
+
+Press **Ctrl+K** in game, or click the hexagon button in the row at the top left.
+Right-click that button to show or hide the bar for the selected unit or city.
+When placing something, left-click tiles and right-click to stop.
+More hotkeys can be set in the game's key bindings.
+
+## Install
+
+1. Download this repository with **Code > Download ZIP** and unzip it.
+2. Copy the `CheatStudio` folder into `Documents\My Games\Sid Meier's Civilization VI\Mods`, or run `Install.ps1`.
+3. Restart the game and check that Cheat Studio is enabled under Additional Content.
+
+## Good to know
+
+- Cheats change your game for good. Save first.
+- This is a first version. It has been played with Gathering Storm, but not every cheat has been tried in a real game yet.
+- Cheats are disabled in multiplayer.
+- "Now" is the era the world is in, not your own progress.
+- Great People cannot be spawned, only their points added.
+- Map editing keeps mountains and water as they are, and leaves cities, districts, wonders and volcanoes alone.
+- Terrain changes may only show after you save and reload.
+- The window is in English.
+
+## Reporting a problem
+
+Say what you clicked and which message the window showed, and attach
+`%LOCALAPPDATA%\Firaxis Games\Sid Meier's Civilization VI\Logs\Lua.log`.
+Check the log for personal details before you post it.
+
+## Development
+
+The scripts need PowerShell 7.
+
+- `Install.ps1` copies the mod into the Mods folder.
+- `Package.ps1` builds the zip in `dist`.
+- `tests\Run-Tests.ps1` runs the mod against a mocked game. It reads the names of interface calls from your own copy of the game; pass `-GamePath` if it is not in the default Steam folder. The first run downloads the MoonSharp Lua interpreter from NuGet.
+- `tools\make-art.ps1` paints the textures.
+
+## Licence
+
+MIT, see [LICENSE](LICENSE). This is an unofficial fan project, not affiliated
+with or endorsed by Firaxis Games or 2K. It contains no game files.
