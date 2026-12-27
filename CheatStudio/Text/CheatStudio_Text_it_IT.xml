@@ -137,6 +137,48 @@
     <Row Tag="LOC_CHEATSTUDIO_MOVES_ALL" Language="it_IT"><Text>Ripristina i movimenti</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_MOVES_ALL_TIP" Language="it_IT"><Text>Ogni unità può muoversi e attaccare di nuovo.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_REPAIR_ALL" Language="it_IT"><Text>Ripara tutte le città</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CLAIM" Language="it_IT"><Text>Rivendica caselle</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CLAIM_ALL" Language="it_IT"><Text>Caselle per tutte le città</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CLAIM_TIP" Language="it_IT"><Text>Prende ogni casella libera fino a 5 caselle dalla città. Quelle degli altri giocatori restano loro. I cittadini lavorano solo i primi 3 anelli.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_CLAIMED" Language="it_IT"><Text>Caselle rivendicate: {1_Count}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NO_TILES" Language="it_IT"><Text>Nessuna casella libera entro {1_Range} caselle.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CLAIM" Language="it_IT"><Text>Il gioco non ha ceduto le caselle.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTOMATIC" Language="it_IT"><Text>Automatico</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_HEAL" Language="it_IT"><Text>Cura unità</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_HEAL_NOTE" Language="it_IT"><Text>Cura tutte le unità all'inizio di ogni turno.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_BUILD" Language="it_IT"><Text>Completa opere</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_BUILD_NOTE" Language="it_IT"><Text>Completa la produzione di tutte le città all'inizio di ogni turno.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_GOLD" Language="it_IT"><Text>Ricarica oro</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_GOLD_NOTE" Language="it_IT"><Text>Riporta l'oro a 10000 all'inizio di ogni turno.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DISASTERS" Language="it_IT"><Text>Disastri</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STARTS_ON" Language="it_IT"><Text>Inizia su: {1_Places}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ANYWHERE" Language="it_IT"><Text>Inizia ovunque.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_DISASTER" Language="it_IT"><Text>Scatenato: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_DISASTER" Language="it_IT"><Text>{1_Name}: non può iniziare su questa casella.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_MOVES" Language="it_IT"><Text>Mosse senza limiti</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_MOVES_NOTE" Language="it_IT"><Text>Le tue unità recuperano mosse e attacchi dopo ogni azione.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_OWN_ONLY" Language="it_IT"><Text>Funziona solo con la tua civiltà.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PLACE_MARKED" Language="it_IT"><Text>Clicca su una casella evidenziata. Clic destro o Esc per annullare.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NO_SUITABLE" Language="it_IT"><Text>{1_Name}: nessuna casella adatta ancora scoperta.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_SAVE" Language="it_IT"><Text>Prima salva</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_SAVE_NOTE" Language="it_IT"><Text>Salva la partita prima dei trucchi importanti, come radere al suolo una città.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_PLAY" Language="it_IT"><Text>Gioco automatico</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_PLAY_NOTE" Language="it_IT"><Text>L'IA gioca per te, poi riprendi il controllo.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TURN_ON" Language="it_IT"><Text>Attiva</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TURN_OFF" Language="it_IT"><Text>Disattiva</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PLAY_TURNS" Language="it_IT"><Text>Gioca {1_Count} turni</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STOP" Language="it_IT"><Text>Ferma</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_ON" Language="it_IT"><Text>Attivo: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_OFF" Language="it_IT"><Text>Disattivato: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SAVING" Language="it_IT"><Text>Prima salvo la partita...</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_SAVE" Language="it_IT"><Text>Salvataggio non riuscito, quindi non è cambiato nulla. Disattiva "Prima salva" per procedere comunque.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_AUTOPLAY" Language="it_IT"><Text>Il gioco automatico non è disponibile.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_AUTOPLAY_OVER" Language="it_IT"><Text>Il gioco automatico è finito. Tocca a te.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAVORITES" Language="it_IT"><Text>Preferiti</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAV_ADD" Language="it_IT"><Text>Aggiungi ai preferiti</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAV_REMOVE" Language="it_IT"><Text>Togli dai preferiti</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_FAV_ADDED" Language="it_IT"><Text>Aggiunto ai preferiti: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_FAV_REMOVED" Language="it_IT"><Text>Tolto dai preferiti: {1_Name}.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_REVEAL" Language="it_IT"><Text>Rivela la mappa</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_REVEAL_TIP" Language="it_IT"><Text>Esplora l'intera mappa. Non si può annullare.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_SELECT_UNIT" Language="it_IT"><Text>Seleziona prima un'unità.</Text></Row>

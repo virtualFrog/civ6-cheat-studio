@@ -97,7 +97,7 @@ SEL=P.units[1]; SEL.dmg=30; SEL.form=0; Events.UnitSelectionChanged.fire(); eq(C
 local U="QuickUnitActions"; quick(U,"Heal"); eq(SEL.dmg,0,"heal"); quick(U,"Corps"); eq(SEL.form,1,"corps"); quick(U,"Duplicate"); eq(P.units[2].form,1,"copies corps"); quick(U,"Army"); eq(SEL.form,2,"army")
 quick(U,"Level up"); eq(SEL.xp,15,"xp"); quick(U,"Restore moves"); quick(U,"+5 moves"); quick(U,"Delete"); eq(#P.units,2,"confirm"); quick(U,"Really delete?"); eq(#P.units,1,"deleted")
 SEL=nil; SELCITY=P.city; P.garrison=50; Events.CitySelectionChanged.fire(); eq(Controls.QuickCityActions._hidden,false,"city bar")
-local C="QuickCityActions"; PLOTS[5].dist=3; quick(C,"Repair"); eq(P.garrison,0,"repair"); eq(P.outpost,0,"outer district repaired"); PLOTS[5].dist=-1; quick(C,"+5 population"); eq(P.pop,9,"pop"); quick(C,"-1 population"); eq(P.pop,8,"minus")
+local C="QuickCityActions"; PLOTS[4].dist=3; quick(C,"Repair"); eq(P.garrison,0,"repair"); eq(P.outpost,0,"outer district repaired"); PLOTS[4].dist=-1; quick(C,"+5 population"); eq(P.pop,9,"pop"); quick(C,"-1 population"); eq(P.pop,8,"minus")
 P.pop=1; quick(C,"-1 population"); eq(P.pop,1,"keeps last citizen"); quick(C,"Finish build"); eq(P.built,true,"built"); quick(C,"Full loyalty"); eq(P.loyal,true,"loyal")
 quick(C,"Buildings"); eq(Controls.Window._hidden,false,"opens city tab")
 Events.InputActionTriggered.fire("CheatStudio_Toggle"); eq(Controls.Window._hidden,true,"hotkey")
@@ -116,6 +116,12 @@ tab("City"); act("Raze city"); eq(P.gone,nil,"first click only asks"); act("Real
 P.capital={GetID=function() return 9 end}; Events.CitySelectionChanged.fire(); SELCITY=P.city; Events.CitySelectionChanged.fire()
 act("Raze city"); tab("City"); act("Raze city"); eq(P.gone,nil,"switching tabs cancels the question"); act("Really raze it?"); eq(P.gone,"razed","razed"); eq(status(),"Razed Rome.","text")
 P.gone=nil; SELCITY=P.city; Events.CitySelectionChanged.fire(); act("Make free city"); act("Really give it up?"); eq(P.gone,"free","freed")
+-- claiming tiles: free ones only, and nothing breaks when the game refuses
+P.gone=nil; SELCITY=P.city; Events.CitySelectionChanged.fire(); PLOTS[2].o.owner=-1; PLOTS[6].o.owner=-1; PLOTS[7].o.owner=-1; PLOTS[5].o.owner=1
+tab("City"); REFUSE=true; act("Claim tiles around city"); eq(status(),"The game did not hand over the tiles.","refused"); REFUSE=nil
+act("Claim tiles around city"); eq(status(),"Tiles claimed: 2.","claimed"); eq(PLOTS[2]:GetOwner(),0,"near tile"); eq(PLOTS[6]:GetOwner(),0,"fifth ring"); eq(PLOTS[7]:GetOwner(),-1,"sixth stays free"); eq(PLOTS[5]:GetOwner(),1,"foreign tile stays")
+act("Claim tiles around city"); eq(status(),"No free tiles left within 5 tiles.","none left"); PLOTS[2].o.owner=-1; tab("Empire"); act("Claim tiles for all cities"); eq(PLOTS[2]:GetOwner(),0,"all cities")
+PLOTS[5].o.owner=0; PLOTS[6].o.owner=1; PLOTS[7].o.owner=0; Click(Controls.CloseButton)
 -- docked menu
 P.gone=nil; P.capital=nil; SEL=nil; SELCITY=nil; Events.UnitSelectionChanged.fire(); if not Controls.Window._hidden then Click(Controls.CloseButton) end
 local function dock(p,n) local k=0; for _,b in ipairs(BUILT) do if b.name=="DockTileInstance" and b.parent==p then k=k+1; if k==n then return b.inst end end end error("no dock tile "..n) end
@@ -181,5 +187,100 @@ Click(Controls.PlayerPullDown._entries[3].Button); eq(Controls.PickName._text,"P
 Players[2].dead=true; chip("All"); eq(tile("Geneva"),nil,"dead ones disappear"); Players[2].dead=nil
 local rel=ExposedMembers.CheatStudio.GetRelation; ExposedMembers.CheatStudio.GetRelation=nil; chip("All"); eq(paint("Geneva"),0,"falls back to the interface"); ExposedMembers.CheatStudio.GetRelation=rel
 LuaEvents.DiplomacyActionView_HideIngameUI.fire(); eq(Controls.Window._hidden,true,"makes room for leaders"); LuaEvents.DiplomacyActionView_ShowIngameUI.fire(); eq(Controls.Window._hidden,false,"and returns")
+-- switches
+if Controls.Window._hidden then Click(Controls.LaunchButton) end
+local function ticked(t) return not tile(t).Owned._hidden end
+tab("Empire"); chip("Automatic"); eq(tile("Gold"),nil,"own filter"); eq(ticked("Heal units"),false,"off at first"); pick("Heal units"); eq(info(),"Heals all units at the start of every turn.","note")
+act("Turn on"); eq(status(),"On: Heal units.","on"); eq(ticked("Heal units"),true,"tick"); pick("Finish builds"); act("Turn on"); pick("Refill gold"); act("Turn on")
+P.units={}; UnitManager.InitUnit(0,"UNIT_WARRIOR",1); P.gold=5; P.built=nil; E.gold=5; E.units={}; UnitManager.InitUnit(1,"UNIT_WARRIOR",5); GameEvents.PlayerTurnStarted.fire(1); eq(E.gold,5,"others untouched"); eq(E.units[1].dmg,40,"nor healed")
+GameEvents.PlayerTurnStarted.fire(0); eq(P.units[1].dmg,0,"healed"); eq(P.gold,10000,"gold"); eq(P.built,true,"built"); P.gold=20000; GameEvents.PlayerTurnStarted.fire(0); eq(P.gold,20000,"never takes gold away")
+act("Turn off"); eq(ticked("Refill gold"),false,"tick gone"); P.gold=5; GameEvents.PlayerTurnStarted.fire(0); eq(P.gold,5,"off")
+Click(Controls.PlayerPullDown._entries[2].Button); eq(ticked("Heal units"),false,"each player has their own"); pick("Heal units"); act("Turn on"); eq(status(),"Egypt: On: Heal units.","names the other player"); act("Turn off"); Click(Controls.PlayerPullDown._entries[1].Button)
+-- saving before big cheats
+eq(ticked("Save first"),true,"on by default"); assert(#SAVES>0,"earlier big cheats saved"); eq(SAVES[1],"Cheat Studio turn 60 (1)","save name")
+local n=#SAVES; tab("Research"); chip("Techs"); P.techs={}; SLOWSAVE=true; act("Complete all techs"); eq(P.techs[9],nil,"waits for the save"); eq(status(),"Saving the game first...","says so"); Events.SaveComplete.fire(); eq(P.techs[9],true,"then goes ahead")
+P.techs={}; Events.SaveComplete.fire(); eq(P.techs[9],nil,"only once"); act("Complete all techs"); local turn=Game.GetCurrentGameTurn; Game.GetCurrentGameTurn=function() return 61 end; Events.SaveComplete.fire(); eq(P.techs[9],nil,"not in a later turn"); Game.GetCurrentGameTurn=turn; SLOWSAVE=nil
+NOSAVE=true; act("Complete all techs"); eq(P.techs[9],nil,"no save, no cheat"); assert(status():find("Could not save",1,true),"says why"); n=#SAVES
+tab("Empire"); pick("Save first"); act("Turn off"); eq(CONFIG.CheatStudio_SaveFirst,0,"remembered"); tab("Research"); act("Complete all techs"); eq(P.techs[9],true,"goes ahead without"); eq(#SAVES,n,"no save"); NOSAVE=nil; tab("Empire"); act("Turn on")
+-- autoplay
+pick("Autoplay"); act("Play 10 turns"); eq(#SAVES,n+1,"saves first"); eq(AUTO.on,true,"runs"); eq(AUTO.turns,10,"turns"); eq(AUTO.back,0,"gives back"); eq(Controls.Window._hidden,true,"window away"); eq(Controls.PlacingBanner._hidden,false,"banner"); eq(Controls.PlacingDoneText._text,"Stop","stop button")
+Click(Controls.LaunchButton); eq(Controls.Window._hidden,true,"no window while the AI plays"); Events.InputActionTriggered.fire("CheatStudio_Tech"); Click(Controls.PlacingDone); eq(AUTO.on,false,"stopped"); eq(Controls.Window._hidden,false,"window back"); eq(Controls.PlacingDoneText._text,"Done","button text back"); eq(Controls.PlacingBanner._hidden,true,"banner gone")
+chip("1000"); act("Play 200 turns"); eq(AUTO.turns,200,"has a limit"); AutoplayManager.SetActive(false); LuaEvents.AutoPlayEnd.fire(); eq(Controls.Window._hidden,false,"ends by itself"); eq(status(),"Autoplay is over. It is your turn.","says so")
+local am=AutoplayManager; AutoplayManager=nil; act("Play 200 turns"); eq(status(),"Autoplay is not available.","missing"); eq(Controls.Window._hidden,false,"stays open"); AutoplayManager=am
+-- favorites
+tab("Units"); chip("All"); eq(heading("Favorites"),nil,"none yet"); pick("BOMBER"); act("Add to favorites"); eq(heading("Favorites").Group._y,0,"at the top"); eq(tile("BOMBER").Tile._y,36,"listed there"); eq(look("BOMBER"),2,"keeps its era look")
+local function copies(t) local n=0; for _,b in ipairs(BUILT) do if b.name=="TileInstance" and b.inst.Name._text==t and not b.inst.Tile._hidden then n=n+1 end end return n end
+eq(copies("BOMBER"),2,"and in its era"); Controls.Search._text="bomb"; Controls.Search._changed(Controls.Search); eq(copies("BOMBER"),1,"once while searching"); Click(Controls.SearchClear)
+Click(Controls.CloseButton); Click(Controls.LaunchButton); eq(Controls.TileScroll._scroll,0,"opens at the top"); pick("BOMBER"); assert(info():find("Future",1,true),"era on slip"); act("Spawn at capital"); eq(status(),"Spawned 1 x BOMBER.","works like the original")
+act("Remove from favorites"); eq(copies("BOMBER"),1,"gone"); eq(heading("Favorites"),nil,"heading gone"); find("SecondaryInstance",nil,"Add to favorites"); eq(Controls.PickName._text,"BOMBER","still picked")
+-- disasters
+LuaEvents.NaturalDisasterPopup_Shown.fire(); eq(Controls.Window._hidden,true,"makes room for a disaster"); LuaEvents.NaturalDisasterPopup_Closed.fire(); eq(Controls.Window._hidden,false,"back after it")
+n=#SAVES; tab("Map"); chip("Disasters"); eq(tile("Phase I"),nil,"no climate phases"); eq(copies("Eruption"),1,"one tile for eruptions"); eq(copies("Forest Fire"),1,"and for fires"); eq(tile("Tornado").Icon._tex,"ClimateEventStat_X","picture"); eq(tile("Meltdown").Icon._tex,"sheet","icon")
+pick("Major Flood"); eq(info(),"Starts on: Floodplains.","where"); pick("Forest Fire"); eq(info(),"Starts on: Woods.","fire"); pick("Solar Flare"); eq(info(),"Starts anywhere.","anywhere"); pick("Meltdown"); eq(info(),"Starts on: Nuclear Power Plant.","reactor")
+local function strike(t,x) pick(t); act("Use on map"); place(x); return STRUCK[#STRUCK] end
+for _,p in ipairs(PLOTS) do p.feat=-1 end
+eq(strike("Tornado",2).EventType,3,"tornado"); eq(STRUCK[1].Location,2,"place"); eq(#SAVES,n+1,"saved first"); eq(status(),"Set off: Tornado.","text"); eq(Controls.Window._hidden,false,"window back"); eq(Controls.PlacingBanner._hidden,true,"one at a time")
+strike("Tornado",3); eq(#STRUCK,1,"not at sea"); eq(Controls.PlacingStatus._text,"Tornado cannot start on this tile.","says so"); eq(Controls.PlacingBanner._hidden,false,"try another tile"); place(5); eq(#STRUCK,2,"which works")
+PLOTS[2].feat=2; local s=strike("Eruption",2); eq(s.EventType,2,"volcano"); eq(s.NamedVolcano,31,"which one"); PLOTS[5].feat=3; s=strike("Eruption",5); eq(s.EventType,1,"wonder"); eq(s.FeatureType,"FEATURE_EVEREST","which wonder")
+PLOTS[2].feat=1; s=strike("Major Flood",2); eq(s.NamedRiver,22,"the river of the floodplain"); PLOTS[2].feat=0; eq(strike("Forest Fire",2).EventType,8,"the fire that fits"); eq(strike("Meltdown",1).Location,2,"a click on the city finds the reactor"); eq(strike("Solar Flare",3).EventType,9,"flare")
+pick("Tornado"); act("Use on map"); UI.SetInterfaceMode(3); LuaEvents.NaturalDisasterPopup_Shown.fire(); eq(Controls.PlacingBanner._hidden,true,"scene first"); LuaEvents.NaturalDisasterPopup_Closed.fire(); eq(Controls.Window._hidden,false,"then the window"); UI.SetInterfaceMode(1)
+for _,p in ipairs(PLOTS) do p.feat=-1 end
+-- the tiles that will do are marked
+for _,p in ipairs(PLOTS) do p.feat=-1 end; PLOTS[2].feat=1; PLOTS[6].feat=1
+pick("Major Flood"); act("Use on map"); eq(MARKED,"2,6","floodplains"); eq(status(),"Click a highlighted tile. Right-click or Esc to cancel.","says so"); eq(CAMERA,2,"camera stays when one is in view"); place(5); eq(MARKED,"2,6","marks stay after a miss"); done(); eq(MARKED,nil,"gone when cancelled")
+CAMERA=20; act("Use on map"); eq(CAMERA,6,"camera goes to the nearest"); place(6); eq(MARKED,nil,"gone when done"); HIDDEN=6; act("Use on map"); eq(MARKED,"2","nothing undiscovered is given away"); done(); PLOTS[2].feat=-1
+n=#SAVES; act("Use on map"); eq(status(),"Major Flood: no suitable tile discovered yet.","none"); eq(Controls.Window._hidden,false,"stays open"); eq(#SAVES,n,"no save for nothing"); HIDDEN=nil
+pick("Meltdown"); act("Use on map"); eq(MARKED,"1,2","city and reactor"); UI.SetInterfaceMode(3); eq(MARKED,nil,"gone for a scene"); UI.SetInterfaceMode(1); Click(Controls.LaunchButton)
+pick("Solar Flare"); act("Use on map"); eq(MARKED,nil,"no marks when any tile will do"); eq(status(),"Click a tile. Right-click or Esc to cancel.","plain text"); done()
+local gdt=ExposedMembers.CheatStudio.GetDisasterTiles; ExposedMembers.CheatStudio.GetDisasterTiles=nil; pick("Tornado"); act("Use on map"); eq(Controls.PlacingBanner._hidden,false,"works without marks"); done(); ExposedMembers.CheatStudio.GetDisasterTiles=gdt
+for _,p in ipairs(PLOTS) do p.feat=-1 end
+-- tribal villages
+PLOTS[2].imp=-1; chip("Improvements"); pick("Tribal Village"); eq(info():find("Belongs",1,true),nil,"no owner on the slip"); act("Use on map"); place(2); eq(PLOTS[2].imp,3,"village"); eq(PLOTS[2].impOwner,-1,"belongs to nobody"); done(); PLOTS[2].imp=-1
+pick("Farm"); act("Use on map"); place(2); eq(PLOTS[2].impOwner,0,"a farm has an owner"); done(); PLOTS[2].imp=-1
+-- unlimited moves
+P.units={}; UnitManager.InitUnit(0,"UNIT_WARRIOR",1); local u=P.units[1]; local function use(unit,left) unit.moves=left; Events.UnitMovementPointsChanged.fire(unit.owner,unit.id); SETTLE() end
+use(u,0); eq(u.moves,0,"off at first"); tab("Empire"); chip("Automatic"); pick("Unlimited moves"); act("Turn on"); eq(u.moves,2,"starts at once"); eq(status(),"On: Unlimited moves.","on"); u.attacks=0; use(u,0); eq(u.moves,12,"moves back"); eq(u.attacks,1,"attack back"); eq(status(),"On: Unlimited moves.","without a word")
+u.moves=0; Events.UnitMovementPointsCleared.fire(0,u.id); SETTLE(); eq(u.moves,12,"also when cleared"); GIVES=1; CLAMP=true; use(u,0); eq(u.moves,1,"less than the maximum does not go round in circles"); local r=RESTORES; Events.UnitMovementPointsChanged.fire(0,u.id); SETTLE(); eq(RESTORES,r,"nor when the event comes late"); use(u,0.5); eq(u.moves,1,"and still works"); GIVES=nil; CLAMP=nil
+UnitManager.InitUnit(1,"UNIT_WARRIOR",5); local foe=E.units[#E.units]; use(foe,0); eq(foe.moves,0,"not for others"); Events.UnitMovementPointsChanged.fire(0,9999)
+for i=1,300 do use(u,0) end; eq(u.moves,0,"has a limit"); local gt=Game.GetCurrentGameTurn; Game.GetCurrentGameTurn=function() return 61 end; use(u,0); eq(u.moves,12,"new turn, new start"); Game.GetCurrentGameTurn=gt
+GameEvents.PlayerTurnStarted.fire(0); Click(Controls.PlayerPullDown._entries[2].Button); act("Turn on"); eq(status(),"This only works for your own civilization.","never for the AI"); Click(Controls.PlayerPullDown._entries[1].Button)
+pick("Autoplay"); act("Play 10 turns"); use(u,0); eq(u.moves,0,"nor while the AI plays"); Click(Controls.PlacingDone); pick("Unlimited moves");
+-- the unit stays selected
+do
+local turnWas=Game.GetCurrentGameTurn; Game.GetCurrentGameTurn=function() return 62 end
+UnitManager.InitUnit(0,"UNIT_WARRIOR",2); local v=Players[0].units[#Players[0].units]
+local function drop(unit) SEL=nil; Events.UnitSelectionChanged.fire(0,unit:GetID(),0,0,0,false,true) end
+local function choose(unit) SEL=unit; Events.UnitSelectionChanged.fire(0,unit:GetID(),0,0,0,true,true) end
+local function wait() if UPDATE then UPDATE(0.2) end; if UPDATE then UPDATE(0.5) end end
+local function click() INPUT({GetMessageType=function() return 6 end}) end
+local function out(unit) NOW=NOW+20; SEL=unit; use(unit,0) end
+v.moves=2; choose(v); SETTLE(); eq(v.moves,12,"spare moves as soon as it is selected"); u.moves=2; Events.UnitMovementPointsChanged.fire(0,u.id); SETTLE(); eq(u.moves,2,"not for all the others")
+r=RESTORES; for i=1,100 do NOW=NOW+3; SEL=u; u.moves=0; for k=1,4 do Events.UnitMovementPointsChanged.fire(0,u.id) end; SETTLE(); SETTLE(); SETTLE(); assert(u.moves==12,"attack "..i) end; eq(RESTORES-r,100,"100 attacks, one request each")
+NOW=NOW+20; SEL=u; use(u,9); eq(u.moves,12,"topped up after a move"); drop(u); wait(); eq(SEL,nil,"the player may let go of it")
+out(u); drop(u); eq(SEL,u,"selected again at once"); drop(u); eq(SEL,u,"and when dropped twice"); for i=1,5 do drop(u) end; eq(SEL,nil,"but not for ever")
+out(u); wait(); NOW=NOW+3; drop(u); eq(SEL,u,"also after a fight"); NOW=NOW+40; drop(u); eq(SEL,nil,"later it is the player's doing")
+NOW=NOW+20; SEL=u; drop(u); use(u,0); wait(); eq(SEL,u,"also when dropped before the moves are known")
+NOW=NOW+20; SEL=nil; use(u,0); wait(); eq(SEL,nil,"a unit travelling on its own is not picked up")
+out(u); NOW=NOW+1; click(); drop(u); wait(); eq(SEL,nil,"not when the player clicked")
+out(u); NOW=NOW+1; click(); SEL=v; Events.UnitSelectionChanged.fire(0,u.id,0,0,0,false,true); wait(); eq(SEL,v,"not when the player picked another")
+out(u); drop(u); SEL=v; Events.CycleUnitSelectionRequest.fire(); eq(SEL,u,"back when the game goes on to the next")
+out(u); drop(u); NOW=NOW+10; SEL=v; Events.CycleUnitSelectionRequest.fire(); eq(SEL,v,"not much later")
+out(u); u.asleep=true; drop(u); wait(); eq(SEL,nil,"a sleeping unit is left alone"); u.asleep=nil
+out(u); Events.LocalPlayerTurnEnd.fire(); drop(u); wait(); eq(SEL,nil,"not after the turn")
+-- a way longer than its moves
+function u:GetAttacksRemaining() return self.noattack and 0 or 1 end
+local function settle() for i=1,20 do SETTLE() end end
+LEG=6; u.x=1; u.queued=7; out(u); settle(); eq(u.x,7,"gets there"); eq(ORDERS,3,"in three legs"); eq(SEL,u,"still selected"); NOW=NOW+15; drop(u); eq(SEL,u,"also when the walk takes long to show")
+-- as logged in the real game: dropped after each leg, the legs take longer to show than to work out
+Events.LocalPlayerTurnEnd.fire(); u.x=1; u.queued=7; out(u); drop(u); eq(SEL,u,"first leg"); settle(); for i=1,3 do NOW=NOW+12; drop(u); eq(SEL,u,"leg "..i) end
+NOW=NOW+12; SEL=v; Events.UnitSelectionChanged.fire(0,u.id,0,0,0,false,true); eq(SEL,u,"also when the game went on to the next unit"); NOW=NOW+5; click(); SEL=v; Events.UnitSelectionChanged.fire(0,u.id,0,0,0,false,true); eq(SEL,v,"but the player may pick another on the way")
+Events.LocalPlayerTurnEnd.fire()
+ORDERS=0; u.x=1; u.queued=7; u.noattack=true; out(u); settle(); eq(ORDERS,0,"no new order after a fight"); u.noattack=nil
+u.stuck=true; out(u); settle(); eq(ORDERS,1,"one try when the way is blocked"); u.stuck=nil; ORDERS=0; Events.LocalPlayerTurnEnd.fire()
+LEG=5; u.x=1; u.queued=7; NOW=NOW+20; SEL=u; use(u,2); settle(); eq(u.x,7,"also with too few moves for the next tile"); ORDERS=0; u.x=1
+LEG=100; u.queued=5; out(u); settle(); eq(ORDERS,1,"does not try again without getting anywhere"); u.queued=nil; ORDERS=0; out(u); settle(); eq(ORDERS,0,"nothing without a destination")
+out(u); eq(u.moves,12,"spare moves"); act("Turn off"); eq(u.moves,2,"gone when switched off"); out(u); eq(u.moves,0,"off again"); drop(u); wait(); eq(SEL,nil,"dropped as usual")
+Game.GetCurrentGameTurn=turnWas
+end
 for _,l in ipairs(LOG) do assert(not l:find("Error in"), l) end
 return pass

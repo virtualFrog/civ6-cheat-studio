@@ -417,6 +417,47 @@ function Handlers.FullLoyalty(params)
 	return T("M_LOYALTY");
 end
 
+-- Borders stop growing at this distance in the game's rules as well
+local CLAIM_RANGE = tonumber(GlobalParameters.PLOT_INFLUENCE_MAX_ACQUIRE_DISTANCE) or 5;
+
+local function ClaimPlot(pCity, pPlot)
+	local iOwner = pCity:GetOwner();
+	if WorldBuilder ~= nil and WorldBuilder.CityManager ~= nil then
+		WorldBuilder.CityManager():SetPlotOwner(pPlot:GetX(), pPlot:GetY(), iOwner, pCity:GetID());
+	end
+	if pPlot:GetOwner() ~= iOwner then pPlot:SetOwner(iOwner, pCity:GetID()); end
+	return pPlot:GetOwner() == iOwner;
+end
+
+-- Works outwards ring by ring, so that a tile between two cities goes to the nearer one
+local function ClaimTiles(cities)
+	local claimed, refused = 0, 0;
+	for range = 1, CLAIM_RANGE do
+		for _, pCity in ipairs(cities) do
+			for _, pPlot in ipairs(Map.GetNeighborPlots(pCity:GetX(), pCity:GetY(), range)) do
+				if pPlot:GetOwner() == -1 then
+					if ClaimPlot(pCity, pPlot) then claimed = claimed + 1; else refused = refused + 1; end
+				end
+			end
+		end
+	end
+	print("CheatStudio: tiles claimed: " .. claimed .. ", refused: " .. refused);
+	if claimed == 0 then return nil, T(refused > 0 and "E_CLAIM" or "E_NO_TILES", CLAIM_RANGE); end
+	return T("M_CLAIMED", claimed);
+end
+
+function Handlers.ClaimTiles(params)
+	local pCity, err = GetCityFromParams(params);
+	if pCity == nil then return nil, err; end
+	return ClaimTiles({ pCity });
+end
+
+function Handlers.ClaimAllTiles(params)
+	local cities = {};
+	for _, pCity in Players[params.target]:GetCities():Members() do table.insert(cities, pCity); end
+	return ClaimTiles(cities);
+end
+
 local function IsCapital(pCity)
 	local pCapital = Players[pCity:GetOwner()]:GetCities():GetCapitalCity();
 	return pCapital ~= nil and pCapital:GetID() == pCity:GetID();
@@ -743,7 +784,8 @@ function Edits.Improvement(pPlot, typeName)
 	if not ImprovementBuilder.CanHaveImprovement(pPlot, row.Index, -1) then
 		return nil, T("E_NO_FIT", name);
 	end
-	ImprovementBuilder.SetImprovementType(pPlot, row.Index, pPlot:GetOwner());
+	-- Tribal villages belong to nobody, wherever they stand
+	ImprovementBuilder.SetImprovementType(pPlot, row.Index, row.Goody and -1 or pPlot:GetOwner());
 	return T("M_BUILT", name);
 end
 
@@ -803,6 +845,120 @@ function Handlers.EditTile(params)
 		if reason ~= nil then return nil, reason; end
 	end
 	return Edits[params.edit](pPlot, params.typeName);
+end
+
+-- ===========================================================================
+-- Disasters. The fields of an event are those in Debug\Random Events.ltp, Firaxis' own debug panel.
+-- Each function fills in what its kind of event needs, and returns false when the tile does not fit.
+-- ===========================================================================
+-- Remembers its answers, as it is asked for every tile of the map
+local m_listed = {};
+local function IsListed(tableName, key, typeName, eventType)
+	if GameInfo[tableName] == nil then return false; end
+	local list = m_listed[eventType];
+	if list == nil then
+		list = {};
+		for row in GameInfo[tableName]() do
+			if row.RandomEventType == eventType then list[row[key]] = true; end
+		end
+		m_listed[eventType] = list;
+	end
+	return list[typeName] == true;
+end
+
+local function StartsOnTerrain(kEvent, row, pPlot)
+	local kTerrain = GameInfo.Terrains[pPlot:GetTerrainType()];
+	return kTerrain ~= nil and IsListed("RandomEvent_Terrains", "TerrainType", kTerrain.TerrainType, row.RandomEventType);
+end
+
+local EventNeeds = {
+	STORM = StartsOnTerrain, DROUGHT = StartsOnTerrain, METEOR_SHOWER = StartsOnTerrain, COMET_STRIKE = StartsOnTerrain,
+	SOLAR_FLARE = function() return true; end,
+	FIRE = function(kEvent, row, pPlot)
+		local kFeature = GameInfo.Features[pPlot:GetFeatureType()];
+		return kFeature ~= nil and IsListed("RandomEvent_Features", "FeatureType", kFeature.FeatureType, row.RandomEventType);
+	end,
+	FEATURE = function(kEvent, row, pPlot)
+		local kFeature = GameInfo.Features[pPlot:GetFeatureType()];
+		kEvent.FeatureType = row.NaturalWonder;
+		return kFeature ~= nil and kFeature.FeatureType == row.NaturalWonder;
+	end,
+	VOLCANO = function(kEvent, row, pPlot)
+		local kFeature = GameInfo.Features[pPlot:GetFeatureType()];
+		if kFeature == nil or kFeature.FeatureType ~= "FEATURE_VOLCANO" then return false; end
+		kEvent.NamedVolcano = MapFeatureManager.GetVolcanoType(pPlot);
+		return GameInfo.NamedVolcanoes[kEvent.NamedVolcano] ~= nil;
+	end,
+	FLOODPLAIN = function(kEvent, row, pPlot)
+		local eRiver = RiverManager.GetRiverForFloodplain(pPlot:GetX(), pPlot:GetY());
+		if eRiver == nil or eRiver < 0 then return false; end
+		kEvent.NamedRiver = eRiver;
+		return true;
+	end,
+	-- Takes a click on the power plant or on its city
+	NUCLEAR_ACCIDENT = function(kEvent, row, pPlot)
+		local pFallout = Game.GetFalloutManager();
+		if pFallout == nil or pFallout.GetReactorCount == nil then return false; end
+		for i = 0, pFallout:GetReactorCount() - 1 do
+			local kReactor = pFallout:GetReactorByIndex(i);
+			local pCity = Players[kReactor.Owner]:GetCities():FindID(kReactor.CityID);
+			if kReactor.PlotIndex == pPlot:GetIndex()
+				or (pCity ~= nil and pCity:GetX() == pPlot:GetX() and pCity:GetY() == pPlot:GetY()) then
+				kEvent.Location = kReactor.PlotIndex;
+				return true;
+			end
+		end
+		return false;
+	end,
+};
+
+-- The events that share the name of this one, without the soothsayer's copies
+local function GetNamesakes(eventType)
+	local name, rows = Locale.Lookup(GameInfo.RandomEvents[eventType].Name), {};
+	for row in GameInfo.RandomEvents() do
+		if EventNeeds[row.EffectOperatorType or ""] ~= nil and Locale.Lookup(row.Name) == name
+			and string.find(row.RandomEventType, "TRIGGERED", 1, true) == nil then
+			table.insert(rows, row);
+		end
+	end
+	return rows, name;
+end
+
+local function MakeEvent(rows, pPlot)
+	for _, row in ipairs(rows) do
+		local kEvent = { EventType = row.Index, Location = pPlot:GetIndex() };
+		if EventNeeds[row.EffectOperatorType](kEvent, row, pPlot) then return kEvent, row; end
+	end
+	return nil;
+end
+
+-- nil when any tile will do
+local function GetDisasterTiles(eventType)
+	if GameInfo.RandomEvents[eventType].EffectOperatorType == "SOLAR_FLARE" then return nil; end
+	local rows, tiles = GetNamesakes(eventType), {};
+	for plotID = 0, Map.GetPlotCount() - 1 do
+		local pPlot = Map.GetPlotByIndex(plotID);
+		if pPlot ~= nil and MakeEvent(rows, pPlot) ~= nil then table.insert(tiles, plotID); end
+	end
+	return tiles;
+end
+
+function Handlers.Disaster(params)
+	local pPlot = Map.GetPlot(params.x, params.y);
+	if pPlot == nil then return nil, T("E_BAD_TILE"); end
+	if GameRandomEvents == nil or GameRandomEvents.ApplyEvent == nil then return nil, T("E_UNKNOWN"); end
+	local rows, name = GetNamesakes(params.eventType);
+	local kEvent, row = MakeEvent(rows, pPlot);
+	if kEvent == nil then
+		print("CheatStudio: " .. params.eventType .. " does not fit tile " .. pPlot:GetIndex() .. ", terrain "
+			.. pPlot:GetTerrainType() .. ", feature " .. pPlot:GetFeatureType());
+		return nil, T("E_DISASTER", name);
+	end
+	GameRandomEvents.ApplyEvent(kEvent);
+	print("CheatStudio: disaster " .. row.RandomEventType .. " at " .. kEvent.Location .. ", river " .. tostring(kEvent.NamedRiver)
+		.. ", volcano " .. tostring(kEvent.NamedVolcano) .. ". Listed by the game: "
+		.. tostring(GameRandomEvents.GetCurrentTurnEventAtPlot(kEvent.Location) ~= nil));
+	return T("M_DISASTER", name);
 end
 
 -- ===========================================================================
@@ -889,9 +1045,81 @@ function Handlers.SendDelegation(params)
 end
 
 -- ===========================================================================
+-- Switches: cheats that run by themselves at the start of a player's turn.
+-- Kept as properties of the player, so they are part of the saved game.
+-- ===========================================================================
+local GOLD_LEVEL = 10000;
+local Switches = {
+	Heal  = { Name = "AUTO_HEAL", Run = function(pPlayer) Handlers.HealAllUnits({ target = pPlayer:GetID() }); end },
+	Build = { Name = "AUTO_BUILD", Run = function(pPlayer)
+		for _, pCity in pPlayer:GetCities():Members() do pCity:GetBuildQueue():FinishProgress(); end
+	end },
+	Gold  = { Name = "AUTO_GOLD", Run = function(pPlayer)
+		local missing = GOLD_LEVEL - pPlayer:GetTreasury():GetGoldBalance();
+		if missing > 0 then pPlayer:GetTreasury():ChangeGoldBalance(missing); end
+	end },
+	-- The window asks for KeepMoves after every move. An AI with endless moves might never end its turn.
+	Moves = { Name = "AUTO_MOVES", IsOwnOnly = true, Start = function(pPlayer) Handlers.RestoreAllMoves({ target = pPlayer:GetID() }); end,
+		Stop = function(pPlayer)		-- the spare moves go
+			for _, pUnit in pPlayer:GetUnits():Members() do
+				local extra = pUnit:GetMovementMovesRemaining() - pUnit:GetMaxMoves();
+				if extra > 0 then UnitManager.ChangeMovesRemaining(pUnit, -extra); end
+			end
+			ExposedMembers.CheatStudio.MovesGiven = {};
+		end },
+};
+
+-- More moves than the unit has by nature, as the game deselects units that have used their last one.
+-- The empty message means there is nothing to report.
+local SPARE_MOVES = 10;
+function Handlers.KeepMoves(params)
+	local pUnit = GetUnitFromParams(params);
+	if pUnit == nil then return ""; end		-- lost in the fight that used up its moves
+	-- Restoring makes the game select the unit anew, which can be seen. So only when it is needed.
+	local isSpent = pUnit:GetMovementMovesRemaining() <= 0
+		or pUnit.GetAttacksRemaining == nil or pUnit:GetAttacksRemaining() <= 0
+		or (pUnit.HasMovedIntoZOC ~= nil and pUnit:HasMovedIntoZOC());
+	if isSpent then
+		UnitManager.RestoreMovement(pUnit);
+		UnitManager.RestoreUnitAttacks(pUnit);
+	end
+	local spare = GameInfo.Units[pUnit:GetType()].Domain ~= "DOMAIN_AIR" and SPARE_MOVES or 0;
+	local missing = pUnit:GetMaxMoves() + spare - pUnit:GetMovementMovesRemaining();
+	if missing > 0 then UnitManager.ChangeMovesRemaining(pUnit, missing); end
+	ExposedMembers.CheatStudio.MovesGiven[params.unitID] = pUnit:GetMovementMovesRemaining();
+	return "";
+end
+local function IsSwitchedOn(playerID, key)
+	local pPlayer = Players[playerID];
+	return pPlayer ~= nil and pPlayer:GetProperty("CheatStudio_Auto_" .. key) == 1;
+end
+
+function Handlers.SetSwitch(params)
+	local def = Switches[params.key];
+	if def == nil then return nil, T("E_UNKNOWN"); end
+	if def.IsOwnOnly and params.target ~= Game.GetLocalPlayer() then return nil, T("E_OWN_ONLY"); end
+	Players[params.target]:SetProperty("CheatStudio_Auto_" .. params.key, params.on);
+	if def.Start ~= nil and params.on == 1 then def.Start(Players[params.target]); end
+	if def.Stop ~= nil and params.on ~= 1 then def.Stop(Players[params.target]); end
+	local owner = params.target ~= Game.GetLocalPlayer() and CivName(params.target) .. ": " or "";
+	return owner .. T(params.on == 1 and "M_ON" or "M_OFF", T(def.Name));
+end
+
+local function OnTurnStarted(playerID)
+	if GameConfiguration.IsAnyMultiplayer() then return; end
+	for key, def in pairs(Switches) do
+		if def.Run ~= nil and IsSwitchedOn(playerID, key) then
+			print("CheatStudio: automatic: " .. key .. " for player " .. playerID);
+			def.Run(Players[playerID]);
+		end
+	end
+end
+
+-- ===========================================================================
 -- Dispatch
 -- ===========================================================================
 local function Report(isOk, message, command)
+	if isOk and message == "" then return; end
 	local kShared = ExposedMembers.CheatStudio;
 	kShared.Ok = isOk;
 	kShared.Message = message;
@@ -921,6 +1149,7 @@ function OnCheatStudioCommand(ePlayer, params)
 end
 
 if ExposedMembers.CheatStudio == nil then ExposedMembers.CheatStudio = {}; end
+ExposedMembers.CheatStudio.MovesGiven = {};		-- unit ID -> moves after the last KeepMoves
 
 -- The interface's own copy follows changes made by a script late, and for techs not at all
 -- within a turn, so the window asks here whether something is complete or built.
@@ -934,5 +1163,8 @@ ExposedMembers.CheatStudio.IsOwned = function(kind, playerID, index, cityID)
 	return pCity:GetBuildings():HasBuilding(index);
 end
 ExposedMembers.CheatStudio.GetRelation = GetRelation;
+ExposedMembers.CheatStudio.GetDisasterTiles = GetDisasterTiles;
+ExposedMembers.CheatStudio.IsSwitchedOn = IsSwitchedOn;
+GameEvents.PlayerTurnStarted.Add(OnTurnStarted);
 GameEvents.CheatStudio_Command.Add(OnCheatStudioCommand);
 print("CheatStudio: gameplay script loaded");

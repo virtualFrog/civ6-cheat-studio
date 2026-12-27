@@ -14,8 +14,9 @@ By nevi0.
 - **Resources:** add to your stockpile, or place resources on the map.
 - **Research:** complete or remove single techs and civics, with everything before them if you like.
 - **City:** add or remove buildings and districts, place wonders, make a free city or raze it.
-- **Map:** change features, improvements, roads and terrain by clicking tiles.
-- **Empire:** gold, faith, diplomatic favor, envoys, governor titles, era score and Great People points; heal all units, repair all cities, reveal the map.
+- **Map:** change features, improvements, roads and terrain, place tribal villages, or set off disasters by clicking tiles.
+- **Empire:** gold, faith, diplomatic favor, envoys, governor titles, era score and Great People points; heal all units, repair all cities, claim free tiles around them, reveal the map.
+- **Automatic:** heal units, finish builds and refill gold every turn, give your units unlimited moves and attacks, let the AI play for a while, and save before big cheats.
 - **Diplomacy:** meet anyone, declare war, make peace, send delegations, and form or end alliances, also between two other players.
 - **Eras:** units, resources, research and buildings are grouped by era. Past eras look faded, the current one stands out, and future ones are only outlined.
 - **Docked menu:** the most used cheats, above your research and civics. Turn it off in the window or in the World Tracker's list.

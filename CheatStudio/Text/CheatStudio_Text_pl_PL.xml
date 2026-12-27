@@ -137,6 +137,48 @@
     <Row Tag="LOC_CHEATSTUDIO_MOVES_ALL" Language="pl_PL"><Text>Odnów wszystkie ruchy</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_MOVES_ALL_TIP" Language="pl_PL"><Text>Wszystkie jednostki mogą znów się ruszać i atakować.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_REPAIR_ALL" Language="pl_PL"><Text>Napraw wszystkie miasta</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CLAIM" Language="pl_PL"><Text>Zajmij pola wokół miasta</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CLAIM_ALL" Language="pl_PL"><Text>Pola dla wszystkich miast</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CLAIM_TIP" Language="pl_PL"><Text>Zajmuje każde wolne pole do 5 pól od miasta. Pola innych graczy pozostają bez zmian. Obywatele pracują tylko w 3 pierwszych pierścieniach.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_CLAIMED" Language="pl_PL"><Text>Zajęte pola: {1_Count}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NO_TILES" Language="pl_PL"><Text>Brak wolnych pól w promieniu {1_Range}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CLAIM" Language="pl_PL"><Text>Gra nie przekazała pól.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTOMATIC" Language="pl_PL"><Text>Automatyczne</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_HEAL" Language="pl_PL"><Text>Lecz jednostki</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_HEAL_NOTE" Language="pl_PL"><Text>Leczy wszystkie jednostki na początku każdej tury.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_BUILD" Language="pl_PL"><Text>Kończ budowy</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_BUILD_NOTE" Language="pl_PL"><Text>Kończy produkcję we wszystkich miastach na początku każdej tury.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_GOLD" Language="pl_PL"><Text>Uzupełniaj złoto</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_GOLD_NOTE" Language="pl_PL"><Text>Uzupełnia złoto do 10000 na początku każdej tury.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DISASTERS" Language="pl_PL"><Text>Katastrofy</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STARTS_ON" Language="pl_PL"><Text>Zaczyna się na: {1_Places}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ANYWHERE" Language="pl_PL"><Text>Zaczyna się wszędzie.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_DISASTER" Language="pl_PL"><Text>Wywołano: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_DISASTER" Language="pl_PL"><Text>{1_Name}: nie może zacząć się na tym polu.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_MOVES" Language="pl_PL"><Text>Ruchy bez limitu</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_MOVES_NOTE" Language="pl_PL"><Text>Twoje jednostki odzyskują ruchy i ataki po każdej akcji.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_OWN_ONLY" Language="pl_PL"><Text>Działa tylko dla twojej cywilizacji.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PLACE_MARKED" Language="pl_PL"><Text>Kliknij podświetlone pole. PPM lub Esc anuluje.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NO_SUITABLE" Language="pl_PL"><Text>{1_Name}: nie odkryto jeszcze odpowiedniego pola.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_SAVE" Language="pl_PL"><Text>Najpierw zapisz</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_SAVE_NOTE" Language="pl_PL"><Text>Zapisuje grę przed dużymi kodami, np. przed zburzeniem miasta.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_PLAY" Language="pl_PL"><Text>Autogra</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_PLAY_NOTE" Language="pl_PL"><Text>SI gra za ciebie, a potem znów przejmujesz stery.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TURN_ON" Language="pl_PL"><Text>Włącz</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TURN_OFF" Language="pl_PL"><Text>Wyłącz</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PLAY_TURNS" Language="pl_PL"><Text>Rozegraj tury: {1_Count}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STOP" Language="pl_PL"><Text>Stop</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_ON" Language="pl_PL"><Text>Włączono: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_OFF" Language="pl_PL"><Text>Wyłączono: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SAVING" Language="pl_PL"><Text>Najpierw zapisuję grę...</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_SAVE" Language="pl_PL"><Text>Nie udało się zapisać, więc nic nie zmieniono. Wyłącz "Najpierw zapisz", aby mimo to kontynuować.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_AUTOPLAY" Language="pl_PL"><Text>Autogra jest niedostępna.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_AUTOPLAY_OVER" Language="pl_PL"><Text>Autogra zakończona. Twoja tura.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAVORITES" Language="pl_PL"><Text>Ulubione</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAV_ADD" Language="pl_PL"><Text>Dodaj do ulubionych</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAV_REMOVE" Language="pl_PL"><Text>Usuń z ulubionych</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_FAV_ADDED" Language="pl_PL"><Text>Dodano do ulubionych: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_FAV_REMOVED" Language="pl_PL"><Text>Usunięto z ulubionych: {1_Name}.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_REVEAL" Language="pl_PL"><Text>Odkryj mapę</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_REVEAL_TIP" Language="pl_PL"><Text>Odkrywa całą mapę. Nie można tego cofnąć.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_SELECT_UNIT" Language="pl_PL"><Text>Najpierw wybierz jednostkę.</Text></Row>

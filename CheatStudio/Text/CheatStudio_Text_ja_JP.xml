@@ -137,6 +137,48 @@
     <Row Tag="LOC_CHEATSTUDIO_MOVES_ALL" Language="ja_JP"><Text>全移動力を回復</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_MOVES_ALL_TIP" Language="ja_JP"><Text>全ユニットが再び移動・攻撃できます。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_REPAIR_ALL" Language="ja_JP"><Text>全都市を修復</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CLAIM" Language="ja_JP"><Text>周囲のタイルを獲得</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CLAIM_ALL" Language="ja_JP"><Text>全都市のタイルを獲得</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CLAIM_TIP" Language="ja_JP"><Text>都市から5タイル以内の空きタイルをすべて獲得します。他プレイヤーのタイルは変わりません。市民が働けるのは3タイル以内だけです。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_CLAIMED" Language="ja_JP"><Text>獲得したタイル: {1_Count}。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NO_TILES" Language="ja_JP"><Text>{1_Range}タイル以内に空きタイルがありません。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CLAIM" Language="ja_JP"><Text>タイルを獲得できませんでした。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTOMATIC" Language="ja_JP"><Text>自動</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_HEAL" Language="ja_JP"><Text>ユニット回復</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_HEAL_NOTE" Language="ja_JP"><Text>毎ターン開始時に全ユニットを回復します。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_BUILD" Language="ja_JP"><Text>生産完了</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_BUILD_NOTE" Language="ja_JP"><Text>毎ターン開始時に全都市の生産を完了します。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_GOLD" Language="ja_JP"><Text>ゴールド補充</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_GOLD_NOTE" Language="ja_JP"><Text>毎ターン開始時にゴールドを10000まで補充します。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DISASTERS" Language="ja_JP"><Text>災害</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STARTS_ON" Language="ja_JP"><Text>発生場所：{1_Places}。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ANYWHERE" Language="ja_JP"><Text>どこでも発生します。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_DISASTER" Language="ja_JP"><Text>発生：{1_Name}。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_DISASTER" Language="ja_JP"><Text>{1_Name}はこのタイルでは発生しません。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_MOVES" Language="ja_JP"><Text>無限 移動</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_MOVES_NOTE" Language="ja_JP"><Text>行動のたびに自分のユニットの移動力と攻撃が回復します。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_OWN_ONLY" Language="ja_JP"><Text>自分の文明でのみ使えます。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PLACE_MARKED" Language="ja_JP"><Text>強調されたタイルをクリックしてください。右クリックかEscでキャンセル。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NO_SUITABLE" Language="ja_JP"><Text>{1_Name}：適したタイルがまだ見つかっていません。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_SAVE" Language="ja_JP"><Text>先にセーブ</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_SAVE_NOTE" Language="ja_JP"><Text>都市の破壊など、大きなチートの前にセーブします。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_PLAY" Language="ja_JP"><Text>自動プレイ</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_PLAY_NOTE" Language="ja_JP"><Text>AIが代わりにプレイし、その後操作が戻ります。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TURN_ON" Language="ja_JP"><Text>オンにする</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TURN_OFF" Language="ja_JP"><Text>オフにする</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PLAY_TURNS" Language="ja_JP"><Text>{1_Count}ターン進める</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STOP" Language="ja_JP"><Text>停止</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_ON" Language="ja_JP"><Text>オン: {1_Name}。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_OFF" Language="ja_JP"><Text>オフ: {1_Name}。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SAVING" Language="ja_JP"><Text>先にゲームをセーブしています...</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_SAVE" Language="ja_JP"><Text>セーブできなかったため、何も変更していません。続けるには「先にセーブ」をオフにしてください。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_AUTOPLAY" Language="ja_JP"><Text>自動プレイは利用できません。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_AUTOPLAY_OVER" Language="ja_JP"><Text>自動プレイが終わりました。あなたの番です。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAVORITES" Language="ja_JP"><Text>お気に入り</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAV_ADD" Language="ja_JP"><Text>お気に入りに追加</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAV_REMOVE" Language="ja_JP"><Text>お気に入りから削除</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_FAV_ADDED" Language="ja_JP"><Text>お気に入りに追加しました: {1_Name}。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_FAV_REMOVED" Language="ja_JP"><Text>お気に入りから削除しました: {1_Name}。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_REVEAL" Language="ja_JP"><Text>マップを開示</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_REVEAL_TIP" Language="ja_JP"><Text>マップ全体を探索済みにします。元に戻せません。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_SELECT_UNIT" Language="ja_JP"><Text>先にユニットを選択してください。</Text></Row>

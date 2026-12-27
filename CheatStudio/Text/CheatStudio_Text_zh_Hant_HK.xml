@@ -137,6 +137,48 @@
     <Row Tag="LOC_CHEATSTUDIO_MOVES_ALL" Language="zh_Hant_HK"><Text>恢復所有移動力</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_MOVES_ALL_TIP" Language="zh_Hant_HK"><Text>所有單位可再次移動和攻擊。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_REPAIR_ALL" Language="zh_Hant_HK"><Text>修復所有城市</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CLAIM" Language="zh_Hant_HK"><Text>佔領周圍單元格</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CLAIM_ALL" Language="zh_Hant_HK"><Text>為所有城市佔領單元格</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CLAIM_TIP" Language="zh_Hant_HK"><Text>佔領距城市5格以內的所有無主單元格。其他玩家的單元格不變。市民只能在3格以內工作。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_CLAIMED" Language="zh_Hant_HK"><Text>已佔領單元格：{1_Count}。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NO_TILES" Language="zh_Hant_HK"><Text>{1_Range}格以內沒有無主單元格。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CLAIM" Language="zh_Hant_HK"><Text>遊戲未轉讓這些單元格。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTOMATIC" Language="zh_Hant_HK"><Text>自動</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_HEAL" Language="zh_Hant_HK"><Text>治療單位</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_HEAL_NOTE" Language="zh_Hant_HK"><Text>每回合開始時治療所有單位。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_BUILD" Language="zh_Hant_HK"><Text>完成生產</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_BUILD_NOTE" Language="zh_Hant_HK"><Text>每回合開始時完成所有城市的生產。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_GOLD" Language="zh_Hant_HK"><Text>補滿金幣</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_GOLD_NOTE" Language="zh_Hant_HK"><Text>每回合開始時將金幣補至10000。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DISASTERS" Language="zh_Hant_HK"><Text>災害</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STARTS_ON" Language="zh_Hant_HK"><Text>發生地點：{1_Places}。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ANYWHERE" Language="zh_Hant_HK"><Text>可在任何地方發生。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_DISASTER" Language="zh_Hant_HK"><Text>已觸發：{1_Name}。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_DISASTER" Language="zh_Hant_HK"><Text>{1_Name}無法在此單元格發生。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_MOVES" Language="zh_Hant_HK"><Text>無限 移動</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_MOVES_NOTE" Language="zh_Hant_HK"><Text>每次行動後，您的單位都會恢復移動力和攻擊。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_OWN_ONLY" Language="zh_Hant_HK"><Text>僅適用於您自己的文明。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PLACE_MARKED" Language="zh_Hant_HK"><Text>點擊一個醒目的單元格。右鍵或 Esc 取消。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NO_SUITABLE" Language="zh_Hant_HK"><Text>{1_Name}：尚未發現合適的單元格。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_SAVE" Language="zh_Hant_HK"><Text>先存檔</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_SAVE_NOTE" Language="zh_Hant_HK"><Text>在夷平城市等重大作弊前儲存遊戲。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_PLAY" Language="zh_Hant_HK"><Text>自動遊戲</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_PLAY_NOTE" Language="zh_Hant_HK"><Text>AI代您進行遊戲，之後由您繼續。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TURN_ON" Language="zh_Hant_HK"><Text>開啟</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TURN_OFF" Language="zh_Hant_HK"><Text>關閉</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PLAY_TURNS" Language="zh_Hant_HK"><Text>進行{1_Count}回合</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STOP" Language="zh_Hant_HK"><Text>停止</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_ON" Language="zh_Hant_HK"><Text>已開啟：{1_Name}。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_OFF" Language="zh_Hant_HK"><Text>已關閉：{1_Name}。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SAVING" Language="zh_Hant_HK"><Text>正在先儲存遊戲...</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_SAVE" Language="zh_Hant_HK"><Text>無法儲存，因此未作任何更改。如仍要繼續，請關閉「先存檔」。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_AUTOPLAY" Language="zh_Hant_HK"><Text>自動遊戲不可用。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_AUTOPLAY_OVER" Language="zh_Hant_HK"><Text>自動遊戲已結束。輪到您了。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAVORITES" Language="zh_Hant_HK"><Text>收藏</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAV_ADD" Language="zh_Hant_HK"><Text>加入收藏</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAV_REMOVE" Language="zh_Hant_HK"><Text>移出收藏</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_FAV_ADDED" Language="zh_Hant_HK"><Text>已加入收藏：{1_Name}。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_FAV_REMOVED" Language="zh_Hant_HK"><Text>已移出收藏：{1_Name}。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_REVEAL" Language="zh_Hant_HK"><Text>揭示地圖</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_REVEAL_TIP" Language="zh_Hant_HK"><Text>探索整個地圖。無法復原。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_SELECT_UNIT" Language="zh_Hant_HK"><Text>請先選擇一個單位。</Text></Row>

@@ -71,7 +71,7 @@ GameInfo={ Units_XP2={}, Governors={},
  Governments=Table({{GovernmentType="G2",Tier="Tier1",PrereqTech="TECH_FUTURE"},{GovernmentType="G1",Tier="Tier1",PrereqTech="TECH_CURRENCY"}},"GovernmentType"),
  DistrictReplaces=Table({{CivUniqueDistrictType="DISTRICT_SEOWON",ReplacesDistrictType="DISTRICT_CAMPUS"}},"CivUniqueDistrictType"),
  Buildings=Table({{Index=0,BuildingType="BUILDING_PALACE",Name="Palace"},{Index=1,BuildingType="BUILDING_LIBRARY",Name="Library",PrereqTech="TECH_CURRENCY",PrereqDistrict="DISTRICT_CAMPUS"},
-  {Index=2,BuildingType="BUILDING_MONUMENT",Name="Monument",PrereqDistrict="DISTRICT_CITY_CENTER"},{Index=3,BuildingType="BUILDING_ORACLE",Name="Oracle",IsWonder=true,PrereqTech="TECH_FUTURE"},{Index=5,BuildingType="BUILDING_WAT",Name="Wat",PurchaseYield="YIELD_FAITH",PrereqDistrict="DISTRICT_CAMPUS"},{Index=6,BuildingType="BUILDING_GOV",Name="Gov Hall",GovernmentTierRequirement="Tier1"},
+  {Index=2,BuildingType="BUILDING_MONUMENT",Name="Monument",PrereqDistrict="DISTRICT_CITY_CENTER"},{Index=3,BuildingType="BUILDING_ORACLE",Name="Oracle",IsWonder=true,PrereqTech="TECH_FUTURE"},{Index=5,BuildingType="BUILDING_WAT",Name="Wat",PurchaseYield="YIELD_FAITH",PrereqDistrict="DISTRICT_CAMPUS"},{Index=7,BuildingType="BUILDING_POWER_PLANT",Name="Nuclear Power Plant",PrereqDistrict="DISTRICT_CAMPUS"},{Index=6,BuildingType="BUILDING_GOV",Name="Gov Hall",GovernmentTierRequirement="Tier1"},
   {Index=4,BuildingType="BUILDING_LIGHTHOUSE",Name="Great Lighthouse",IsWonder=true}},"BuildingType"),
  Building_ValidTerrains=Table({{BuildingType="BUILDING_LIGHTHOUSE",TerrainType="TERRAIN_COAST"}},"BuildingType"),
  Terrains=Table({{Index=0,TerrainType="TERRAIN_GRASS",Name="Grassland",Water=false,Mountain=false},{Index=1,TerrainType="TERRAIN_DESERT",Name="Desert",Water=false,Mountain=false},
@@ -79,7 +79,7 @@ GameInfo={ Units_XP2={}, Governors={},
  Features=Table({{Index=0,FeatureType="FEATURE_FOREST",Name="Woods"},{Index=1,FeatureType="FEATURE_FLOODPLAINS",Name="Floodplains",RequiresRiver=true},
   {Index=2,FeatureType="FEATURE_VOLCANO",Name="Volcano"},{Index=3,FeatureType="FEATURE_EVEREST",Name="Everest",NaturalWonder=true}},"FeatureType"),
  Feature_ValidTerrains=Table({{FeatureType="FEATURE_FOREST",TerrainType="TERRAIN_GRASS"},{FeatureType="FEATURE_FLOODPLAINS",TerrainType="TERRAIN_DESERT"}},"FeatureType"),
- Improvements=Table({{Index=0,ImprovementType="IMPROVEMENT_FARM",Name="Farm",Icon="ICON_IMPROVEMENT_FARM"},{Index=2,ImprovementType="IMPROVEMENT_AIRSTRIP",Name="Airstrip",Icon="ICON_IMPROVEMENT_AIRSTRIP",PrereqTech="TECH_FUTURE"},{Index=1,ImprovementType="IMPROVEMENT_BARBARIAN_CAMP",Name="Camp",BarbarianCamp=true}},"ImprovementType"),
+ Improvements=Table({{Index=0,ImprovementType="IMPROVEMENT_FARM",Name="Farm",Icon="ICON_IMPROVEMENT_FARM"},{Index=2,ImprovementType="IMPROVEMENT_AIRSTRIP",Name="Airstrip",Icon="ICON_IMPROVEMENT_AIRSTRIP",PrereqTech="TECH_FUTURE"},{Index=1,ImprovementType="IMPROVEMENT_BARBARIAN_CAMP",Name="Camp",BarbarianCamp=true},{Index=3,ImprovementType="IMPROVEMENT_GOODY_HUT",Name="Tribal Village",Goody=true}},"ImprovementType"),
  Routes=Table({{Index=0,RouteType="ROUTE_ANCIENT_ROAD",Name="Ancient Road"},{Index=1,RouteType="ROUTE_CLASSICAL",Name="Classical Road",PrereqEra="B"},{Index=2,RouteType="ROUTE_RAILROAD",Name="Railroad"}},"RouteType"), Routes_XP2=Table({{RouteType="ROUTE_RAILROAD",PrereqTech="TECH_FUTURE"}},"RouteType") }
 -- TEXT holds the real English texts. A tag without a text is an error.
 Locale={Lookup=function(s,...) assert(type(s)=="string"); if s:sub(1,4)~="LOC_" then return s end
@@ -89,14 +89,14 @@ IconManager={FindIconAtlas=function(s,n,z) assert(type(n)=="string"); return 0,0
 
 -- World: plots by x. 1=city 2=land 3=water 4=mountain 5=land 6=foreign land 7=land far from the city
 local function Plot(x,o) local p={x=x,o=o,res=-1,feat=-1,imp=-1,route=-1,terr=o.water and 2 or (o.imp and 3 or 0),dist=o.city and 0 or -1,wonder=-1}
-  function p:GetX() return x end function p:GetY() return 0 end function p:GetIndex() return x end function p:GetOwner() return o.owner or 0 end
+  function p:GetX() return x end function p:GetY() return 0 end function p:GetIndex() return x end function p:GetOwner() return o.owner or 0 end function p:SetOwner(id,city) assert(city==5); if not REFUSE then o.owner=id end end
   function p:IsCity() return o.city or false end function p:IsWater() return o.water or false end function p:IsImpassable() return o.imp or false end
   function p:IsMountain() return o.imp or false end function p:IsCoastalLand() return o.coast or false end function p:IsNaturalWonder() return false end function p:IsRiver() return false end
   function p:GetDistrictType() return p.dist end function p:GetWonderType() return p.wonder end function p:GetImprovementType() return p.imp end
   function p:GetFeatureType() return p.feat end function p:GetResourceType() return p.res end function p:GetRouteType() return p.route end function p:GetTerrainType() return p.terr end return p end
 PLOTS={Plot(1,{city=true,coast=true}),Plot(2,{}),Plot(3,{water=true}),Plot(4,{imp=true}),Plot(5,{}),Plot(6,{owner=1}),Plot(7,{})}
 -- plot 3 sits next to the city, so distance 2 is fine there
-Map={GetNeighborPlots=function(x,y,r) assert(r==3); return PLOTS end,GetPlot=function(x) return PLOTS[x] end,GetPlotByIndex=function(i) return PLOTS[i] end,GetPlotDistance=function(a,b,c,d) assert(d); return math.abs(a-c) end}
+Map={GetNeighborPlots=function(x,y,r) assert(r>=1 and r<=5); local n={}; for _,p in ipairs(PLOTS) do if math.abs(p.x-x)<=r then n[#n+1]=p end end return n end,GetPlot=function(x) return PLOTS[x] end,GetPlotByIndex=function(i) return PLOTS[i] end,GetPlotDistance=function(a,b,c,d) assert(d); return math.abs(a-c) end}
 local function Members(list) return function() local i=0; return function() i=i+1; if list[i] then return i,list[i] end end end end
 local nextID=100
 local function NewUnit(owner,t,x) nextID=nextID+1; local u={id=nextID,t=t,x=x,dmg=40,form=0,owner=owner,rel=-1,xp=5}
@@ -104,7 +104,7 @@ local function NewUnit(owner,t,x) nextID=nextID+1; local u={id=nextID,t=t,x=x,dm
   function u:GetType() return GameInfo.Units[t].Index end u.GetUnitType=u.GetType function u:GetName() return t end
   function u:SetDamage(d) u.dmg=d end function u:GetDamage() return u.dmg end function u:GetMaxDamage() return 100 end
   function u:SetMilitaryFormation(f) assert(f); u.form=f end function u:GetMilitaryFormation() return u.form end
-  function u:GetMovementMovesRemaining() return 2 end function u:GetMaxMoves() return 2 end
+  u.moves=2 function u:GetMovementMovesRemaining() return u.moves end function u:GetMaxMoves() return 2 end
   function u:GetExperience() return {GetExperienceForNextLevel=function() return 15 end,GetExperiencePoints=function() return u.xp end,ChangeExperience=function(_,n) u.xp=u.xp+n end} end
   function u:GetReligion() return {SetReligionType=function(_,r) u.rel=r end,GetReligionType=function() return u.rel end} end return u end
 Players={}
@@ -119,7 +119,7 @@ local function MakePlayer(id) local p={units={},gold=50,faith=0,favor=0,env=0,go
     GetDistricts=function() return {GetDistrictAtLocation=function(_,x) if PLOTS[x].dist<0 then return nil end return {SetDamage=function(_,t,v) assert(t); if x==1 then p.garrison=v else p.outpost=v end end} end,
       HasDistrict=function(_,i) assert(i); return p.dists[i]==true end,RemoveDistrict=function(_,i) p.dists[i]=nil end} end}
   p.city=city
-  function p:GetID() return id end
+  function p:GetID() return id end p.props={} function p:SetProperty(k,v) assert(type(k)=="string" and v~=nil); p.props[k]=v end function p:GetProperty(k) return p.props[k] end
   function p:GetUnits() return {Members=function() return Members(p.units)() end} end
   function p:GetCities() return {FindID=function(_,i) return i==5 and not p.gone and city or nil end,GetCapitalCity=function() return p.capital or city end,Members=Members({city})} end
   function p:GetTreasury() return {ChangeGoldBalance=function(_,n) p.gold=p.gold+n end,GetGoldBalance=function() return p.gold end} end
@@ -138,26 +138,55 @@ local function MakePlayer(id) local p={units={},gold=50,faith=0,favor=0,env=0,go
   function p:GetTechs() return {HasTech=function(_,i) return p.techs[i]==true end,SetTech=function(_,i,v) assert(type(v)=="boolean"); p.techs[i]=v end,
     GetResearchingTech=function() return 7 end,GetResearchCost=function() return 25 end,GetResearchProgress=function() return p.tech end,ChangeCurrentResearchProgress=function(_,n) p.tech=p.tech+n end} end
   function p:GetCulture() return {HasCivic=function(_,i) return p.civics[i]==true end,SetCivic=function(_,i,v) assert(type(v)=="boolean"); p.civics[i]=v end,GetProgressingCivic=function() return -1 end} end
-end; MakePlayer(0); MakePlayer(1); MakePlayer(2); MakePlayer(3); WarTypes={FORMAL_WAR=7}; BEGAN=40; GlobalParameters={DIPLOMACY_WAR_MIN_TURNS=10}; GameInfo.DiplomaticStates={[2]={Name="Friendly"}}
+end; MakePlayer(0); MakePlayer(1); MakePlayer(2); MakePlayer(3); WarTypes={FORMAL_WAR=7}; BEGAN=40; GlobalParameters={DIPLOMACY_WAR_MIN_TURNS=10,PLOT_INFLUENCE_MAX_ACQUIRE_DISTANCE=5}; GameInfo.DiplomaticStates={[2]={Name="Friendly"}}
 Units={GetUnitsInPlot=function(pl) local r={}; for i=0,1 do for _,u in ipairs(Players[i].units) do if u.x==pl.x then r[#r+1]=u end end end return r end}
 UnitManager={GetUnit=function(o,id) for _,u in ipairs(Players[o].units) do if u.id==id then return u end end end,
  -- CLOSED: the game refuses the tile, FULL: its neighbours too. It then leaves the unit off the map, as seen in the real game.
  InitUnit=function(o,t,x) table.insert(Players[o].units,NewUnit(o,t,CLOSED and -9999 or x)) end, InitUnitValidAdjacentHex=function(o,t,x) table.insert(Players[o].units,NewUnit(o,t,FULL and -9999 or 9)) end,
- RestoreMovement=function(u) u.moved=true end,RestoreUnitAttacks=function() end,ChangeMovesRemaining=function(u,n) u.extra=(u.extra or 0)+n end,
+ RestoreMovement=function(u) u.moved=true; RESTORES=(RESTORES or 0)+1; assert(RESTORES<5000,"restoring never ends"); u.moves=GIVES or 2; Events.UnitMovementPointsChanged.fire(u.owner,u.id) end,RestoreUnitAttacks=function(u) u.attacks=1 end,ChangeMovesRemaining=function(u,n) u.extra=(u.extra or 0)+n; if not CLAMP then u.moves=u.moves+n end; Events.UnitMovementPointsChanged.fire(u.owner,u.id) end,
  Kill=function(u) for i,v in ipairs(Players[u.owner].units) do if v==u then table.remove(Players[u.owner].units,i) return end end end}
 ResourceBuilder={SetResourceType=function(p,r,n) p.res=r end}
 TerrainBuilder={SetFeatureType=function(p,i) p.feat=i end,SetTerrainType=function(p,i) p.terr=i end}
-ImprovementBuilder={CanHaveImprovement=function(p) return p.feat==-1 end,SetImprovementType=function(p,i,o) p.imp=i end,SetImprovementPillaged=function(p,v) p.pill=v end}
+ImprovementBuilder={CanHaveImprovement=function(p) return p.feat==-1 end,SetImprovementType=function(p,i,o) p.imp=i; p.impOwner=o end,SetImprovementPillaged=function(p,v) p.pill=v end}
 RouteBuilder={SetRouteType=function(p,i) assert(i); p.route=i end}
-PlayersVisibility={[0]={RevealAllPlots=function() REVEALED=true end}}
+PlayersVisibility={[0]={RevealAllPlots=function() REVEALED=true end,IsRevealed=function(_,i) assert(type(i)=="number"); return i~=HIDDEN end}}
 PlayerManager={GetAliveIDs=function() return {0,1} end,GetAliveMajorIDs=function() return {0,1} end,GetAliveMinorIDs=function() return {2,3} end}
 PlayerConfigurations={}; for i,n in pairs({[0]="Rome",[1]="Egypt",[2]="Geneva",[3]="FREE_CITIES"}) do PlayerConfigurations[i]={GetCivilizationShortDescription=function() return n end,GetLeaderTypeName=function() return "LEADER_"..n end,GetCivilizationTypeName=function() return "CIVILIZATION_"..n end} end
 PlayerTypes={OBSERVER=1000}; OBS=0; PlayerManager.SetLocalObserverTo=function(i) OBS=i end
 CityManager={TransferCityToFreeCities=function() Players[0].gone="free" end}; Cities={DestroyCity=function() Players[0].gone="razed" end}
-ERA=1; Game={GetCurrentGameTurn=function() return 60 end,GetLocalObserver=function() return OBS end,GetLocalPlayer=function() return 0 end,GetEras=function() return {GetCurrentEra=function() return ERA end,ChangePlayerEraScore=function(_,p,n) Players[p].era=Players[p].era+n end,GetPlayerCurrentScore=function(_,p) return Players[p].era end} end}
+ERA=1; Game={GetCurrentGameTurn=function() return 60 end,GetLocalObserver=function() return OBS end,GetLocalPlayer=function() return LOCAL end,GetEras=function() return {GetCurrentEra=function() return ERA end,ChangePlayerEraScore=function(_,p,n) Players[p].era=Players[p].era+n end,GetPlayerCurrentScore=function(_,p) return Players[p].era end} end}
 CONFIG={}; GameConfiguration={SetValue=function(k,v) CONFIG[k]=v end,GetValue=function(k) return CONFIG[k] end,IsAnyMultiplayer=function() return false end}
+-- SLOWSAVE: the save is not done yet, NOSAVE: saving fails
+LOCAL=0; SAVES={}; SaveLocations={LOCAL_STORAGE=1}; Network={GetGameConfigurationSaveType=function() return 1 end,SaveGame=function(s) assert(s.Name and s.Location and s.Type and not NOSAVE,"save"); SAVES[#SAVES+1]=s.Name; if not SLOWSAVE then Events.SaveComplete.fire() end end}
+AUTO={}; AutoplayManager={SetTurns=function(n) AUTO.turns=n end,SetReturnAsPlayer=function(p) AUTO.back=p end,SetObserveAsPlayer=function(p) AUTO.see=p end,SetActive=function(v) AUTO.on=v; LOCAL=v and -1 or 0 end}
 Input={GetActionId=function(n) return n end}
 local mode=1
 UI={GetColorValueFromHexLiteral=function(v) return v end,PlaySound=function() end,GetInterfaceMode=function() return mode end,SetInterfaceMode=function(m) local o=mode; mode=m; Events.InterfaceModeChanged.fire(o,m) end,
  DeselectAllUnits=function() SEL=nil end,DeselectAllCities=function() SELCITY=nil end,GetHeadSelectedUnit=function() return SEL end,GetHeadSelectedCity=function() return SELCITY end,
  RequestPlayerOperation=function(p,op,params) assert(op==99); GameEvents[params.OnStart].fire(p,params); Events.GameCoreEventPublishComplete.fire() end}
+
+-- Disasters. The game wants an index for the event, and the type of the river or volcano.
+local function E(i,t,n,op,x) local r={Index=i,RandomEventType="RANDOM_EVENT_"..t,Name=n,EffectOperatorType=op,IconSmall="ClimateEventStat_X"}; for k,v in pairs(x or {}) do r[k]=v end; return r end
+GameInfo.RandomEvents=Table({E(0,"FLOOD_MAJOR","Major Flood","FLOODPLAIN"),E(1,"VESUVIUS","Eruption","FEATURE",{NaturalWonder="FEATURE_EVEREST"}),E(2,"VOLCANO","Eruption","VOLCANO"),E(3,"TORNADO","Tornado","STORM"),
+ E(4,"NUCLEAR","Meltdown","NUCLEAR_ACCIDENT",{IconSmall="ICON_NOTIFICATION_NUCLEAR"}),E(5,"SEA_LEVEL_RISE1","Phase I","SEA_LEVEL"),E(6,"FOREST_FIRE_TRIGGERED","Forest Fire","FIRE"),E(7,"JUNGLE_FIRE","Forest Fire","FIRE"),E(8,"FOREST_FIRE","Forest Fire","FIRE"),E(9,"SOLAR_FLARE","Solar Flare","SOLAR_FLARE")},"RandomEventType")
+GameInfo.RandomEvent_Terrains=Table({{RandomEventType="RANDOM_EVENT_TORNADO",TerrainType="TERRAIN_GRASS"}},"RandomEventType")
+GameInfo.RandomEvent_Features=Table({{RandomEventType="RANDOM_EVENT_FOREST_FIRE",FeatureType="FEATURE_FOREST"}},"RandomEventType")
+GameInfo.NamedVolcanoes={[31]={}}; GameInfo.NamedRivers={[21]={},[22]={}}
+MapFeatureManager={GetVolcanoType=function(p) assert(p.feat==2); return 31 end}
+RiverManager={GetRiverForFloodplain=function(x,y) assert(y); return PLOTS[x].feat==1 and 22 or -1 end}
+Game.GetFalloutManager=function() return {GetReactorCount=function() return 1 end,GetReactorByIndex=function(_,i) assert(i==0); return {Owner=0,CityID=5,PlotIndex=2} end} end
+STRUCK={}; GameRandomEvents={ApplyEvent=function(e) assert(type(e.EventType)=="number" and type(e.Location)=="number"); STRUCK[#STRUCK+1]=e end,GetCurrentTurnEventAtPlot=function() return nil end}
+Map.GetPlotCount=function() return 8 end
+-- The highlight and the camera. MARKED is nil while nothing is highlighted.
+UILens={CreateLensLayerHash=function(n) assert(n=="Hex_Coloring_Placement"); return 77 end,ToggleLayerOn=function(l) assert(l==77) end,ToggleLayerOff=function(l) assert(l==77) end,ClearLayerHexes=function(l) assert(l==77); MARKED=nil end,SetLayerHexesArea=function(l,p,t) assert(l==77 and p==0); MARKED=table.concat(t,",") end}
+CAMERA=2; UI.GetMapLookAtWorldTarget=function() return CAMERA*10,0 end; UI.GetPlotCoordFromWorld=function(x,y) assert(y); return x/10,0 end; UI.LookAtPlot=function(x,y) assert(y); CAMERA=x end
+UI.SelectUnit=function(u) assert(SEL==nil,"two units selected"); SEL=u end
+NOW=100; os={clock=function() return NOW end,time=os and os.time}; ActivityTypes={ACTIVITY_AWAKE=1,ACTIVITY_SLEEP=2,ACTIVITY_HEAL=3,ACTIVITY_HOLD=4,ACTIVITY_SENTRY=5}; UnitManager.GetActivityType=function(u) return u.asleep and 2 or 1 end
+function SETTLE() if UPDATE then UPDATE(0.15) end end
+Map.IsPlot=function(i) return PLOTS[i]~=nil end
+UnitOperationTypes=UnitOperationTypes or {}; UnitOperationTypes.PARAM_X="x"; UnitOperationTypes.PARAM_Y="y"; UnitOperationTypes.PARAM_MODIFIERS="m"; UnitOperationTypes.MOVE_TO="move"
+UnitOperationMoveModifiers={MOVE_IGNORE_UNEXPLORED_DESTINATION=8,ATTACK=1}
+UnitManager.GetQueuedDestination=function(u) return u.queued end
+UnitManager.CanStartOperation=function(u,op,_,p) return false end
+-- Walks as far as the moves go, one tile costs LEG of them
+ORDERS=0; UnitManager.RequestOperation=function(u,op,p) assert(op=="move" and p.m==8 and p.x and p.y); ORDERS=ORDERS+1; local n=u.stuck and 0 or math.min(math.floor(u.moves/LEG),p.x-u.x); u.x=u.x+n; u.moves=u.moves-n*LEG; u.queued=u.x~=p.x and p.x or nil; Events.UnitMovementPointsChanged.fire(u.owner,u.id) end

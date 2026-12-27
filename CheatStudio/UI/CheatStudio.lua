@@ -5,6 +5,9 @@
 -- Every tab works the same way: it supplies a list of items (shown as hex
 -- tiles), the options for the slip, and the actions for the picked item.
 
+-- The game allows about 200 variables at the top level of a file and refuses to load it beyond that.
+-- What only one section needs goes in a "do -- Name" block. The tests count.
+
 include("InstanceManager");
 
 local ICON_SIZES	= { 50, 64, 42, 38 };
@@ -17,7 +20,7 @@ local TRAY_H		= 502;		-- visible height of the tray
 local FILTERS_W	= 456;		-- room for the filters next to the search box
 local STEP_X		= 102;
 local STEP_Y		= 89;		-- three quarters of a hex, so rows interlock
-local MAX_ACTIONS	= 6;
+local MAX_ACTIONS	= 7;
 
 -- Order of the paints in CheatStudio_Tiles.dds
 local CLAY, OCEAN, SLATE, PLAINS, VIOLET, GRASS, COAST = 0, 1, 2, 3, 4, 5, 6;
@@ -63,6 +66,9 @@ local m_windowX			= 0;
 local m_windowY			= 0;
 local m_drag			= nil;		-- window position minus mouse position while dragging
 local m_reopenAfter		= false;	-- the window made room for an animation
+local m_afterSave		= nil;		-- { Do, Turn }: a big cheat waiting for the game to be saved
+local m_saveCount		= 0;
+local m_isAutoplay		= false;
 
 -- ===========================================================================
 -- Helpers
@@ -103,11 +109,47 @@ local function SetStatus(message, isOk)
 end
 
 local function Send(command, params)
+	if Game.GetLocalPlayer() < 0 then return; end	-- the AI is playing
 	params = params or {};
 	params.command = command;
 	params.OnStart = "CheatStudio_Command";
 	print("sending " .. command);
 	UI.RequestPlayerOperation(Game.GetLocalPlayer(), PlayerOperations.EXECUTE_SCRIPT, params);
+end
+
+-- Saves the game, then does something big. Saving takes a moment, so the cheat waits for the
+-- game to report that it is done, or the save would already contain it.
+local function SaveThen(fn)
+	if not LoadSetting("SaveFirst", true) then fn(); return; end
+	m_saveCount = m_saveCount + 1;
+	local turn = Game.GetCurrentGameTurn();
+	m_afterSave = { Do = fn, Turn = turn };
+	SetStatus(T("SAVING"), true);
+	local isAsked = pcall(function()
+		Network.SaveGame({
+			Name = "Cheat Studio turn " .. turn .. " (" .. m_saveCount .. ")",
+			Location = SaveLocations.LOCAL_STORAGE,
+			Type = Network.GetGameConfigurationSaveType(),
+			IsAutosave = false,
+			IsQuicksave = false,
+		});
+	end);
+	if not isAsked then
+		m_afterSave = nil;
+		SetStatus(T("E_SAVE"), false);
+	end
+end
+
+-- Also comes for the game's own saves. A cheat left over from an earlier turn is dropped.
+local function OnSaveComplete()
+	local waiting = m_afterSave;
+	m_afterSave = nil;
+	if waiting ~= nil and waiting.Turn == Game.GetCurrentGameTurn() then waiting.Do(); end
+end
+
+local function AskIsSwitchedOn(key)
+	if key == "Save" then return LoadSetting("SaveFirst", true); end
+	return Try(function() return ExposedMembers.CheatStudio.IsSwitchedOn(m_target, key); end) or false;
 end
 
 -- Whether something is complete or built, straight from the gameplay script. Its answer is
@@ -155,7 +197,13 @@ local EMPIRE_ART		= { Gold = 0, Faith = 1, Favor = 2, Envoys = 3, Governors = 4,
 local EMPIRE_ART_SIZE	= 48;
 
 local function SetItemIcon(control, item)
-	local art = EMPIRE_ART[item.Kind or ""];
+	if item.Texture ~= nil then
+		control:SetSizeVal(64, 64);
+		control:SetTexture(0, 0, item.Texture);
+		control:SetHide(false);
+		return;
+	end
+	local art = EMPIRE_ART[item.Art or item.Kind or ""];
 	if art == nil then SetIcon(control, item.Icons); return; end
 	control:SetSizeVal(EMPIRE_ART_SIZE, EMPIRE_ART_SIZE);
 	control:SetTexture(EMPIRE_ART_SIZE * art, 0, "CheatStudio_Empire.dds");
@@ -251,7 +299,8 @@ local function SetChipText(inst, text, minWidth)
 	end
 end
 
--- The filters share one line with the search box, so long translations get smaller type
+-- The filters share one line with the search box, so long translations get smaller type,
+-- and lose their colour marks when that is not enough
 local function FitFilters(chips, entries)
 	local total = 4 * (#entries - 1);
 	for _, entry in ipairs(entries) do total = total + chips.Items[entry[1]].Button:GetSizeX(); end
@@ -260,6 +309,14 @@ local function FitFilters(chips, entries)
 		local inst = chips.Items[entry[1]];
 		inst.Text:SetFontSize(12);
 		inst.Button:SetSizeX(inst.Text:GetSizeX() + (entry[5] ~= nil and 25 or 12));
+	end
+	total = 4 * (#entries - 1);
+	for _, entry in ipairs(entries) do total = total + chips.Items[entry[1]].Button:GetSizeX(); end
+	if total <= FILTERS_W then return; end
+	for _, entry in ipairs(entries) do
+		local inst = chips.Items[entry[1]];
+		inst.Pip:SetHide(true);
+		inst.Button:SetSizeX(inst.Text:GetSizeX() + 10);
 	end
 end
 
@@ -318,7 +375,7 @@ local function RefreshSlip()
 	end
 
 	local wanted = {};
-	for _, key in ipairs(tab.Options) do wanted[key] = true; end
+	for _, key in ipairs(item ~= nil and item.Options or tab.Options) do wanted[key] = true; end
 	for key, option in pairs(m_options) do
 		option.Inst.Group:SetHide(not wanted[key]);
 		if wanted[key] then option.Refresh(item); end
@@ -489,15 +546,17 @@ function RefreshTiles(keepScroll)
 		return index == 0 and top or top + math.ceil(index / COLUMNS) * STEP_Y + 31;
 	end
 	for _, item in ipairs(tab.Items) do
-		if not item.IsHidden and (tab.Filter == "All" or item.Group == tab.Filter)
+		-- A favorite is listed twice, except while searching
+		if not item.IsHidden and not (item.Heading ~= nil and needle ~= "") and (tab.Filter == "All" or item.Group == tab.Filter)
 			and (needle == "" or string.find(item.Search, needle, 1, true) ~= nil) then
 			local look = GetLook(item, eraNow);
-			if item.Section ~= section then
+			if (item.Heading or item.Section) ~= section then
 				local y = EndOfSection();
-				section = item.Section;
+				section = item.Heading or item.Section;
 				headings = headings + 1;
-				ShowHeading(headings, section, look, y);
-				if look == PAST or look == NOW then nowY = y; end	-- the latest era that has come
+				local headingLook = item.Heading == nil and look or ANY_ERA;
+				ShowHeading(headings, section, headingLook, y);
+				if headingLook == PAST or headingLook == NOW then nowY = y; end	-- the latest era that has come
 				top, index = y + HEADING_H, 0;
 			end
 			shown = shown + 1;
@@ -510,7 +569,7 @@ function RefreshTiles(keepScroll)
 				inst.Icon:SetAlpha(look.Icon);
 				inst.Name:SetText(item.Name);
 				inst.Name:SetColor(look.Text);
-				inst.Button:SetToolTipString(item.Name .. (section ~= nil and "[NEWLINE]" .. section.Name or ""));
+				inst.Button:SetToolTipString(item.Name .. (item.Section ~= nil and "[NEWLINE]" .. item.Section.Name or ""));
 			end
 			local row = math.floor(index / COLUMNS);
 			inst.Tile:SetOffsetVal((index % COLUMNS) * STEP_X + (row % 2) * STEP_X / 2, top + row * STEP_Y);
@@ -547,9 +606,6 @@ local function DropFocus()
 end
 
 -- Moving the window by its title strip. Offsets count from the middle of the screen.
-local WINDOW_W, WINDOW_H	= 980, 690;
-local KEEP_W, KEEP_H		= 200, 50;		-- this much of the title strip stays on screen
-
 local function StopDragging()
 	if m_drag == nil then return; end
 	m_drag = nil;
@@ -557,6 +613,8 @@ local function StopDragging()
 end
 
 local function OnDragWindow()
+	local WINDOW_W, WINDOW_H	= 980, 690;
+	local KEEP_W, KEEP_H		= 200, 50;		-- this much of the title strip stays on screen
 	local mouseX, mouseY = UIManager:GetMousePos();
 	if m_drag == nil then
 		m_drag = { X = m_windowX - mouseX, Y = m_windowY - mouseY };
@@ -577,10 +635,38 @@ local function CloseWindow()
 	Controls.Window:SetHide(true);
 end
 
+-- Marks tiles the way the game does for airlifts. nil or an empty list takes the marks away.
+local function MarkTiles(plots)
+	Try(function()
+		local layer = UILens.CreateLensLayerHash("Hex_Coloring_Placement");
+		UILens.ToggleLayerOff(layer);
+		UILens.ClearLayerHexes(layer);
+		if plots == nil or #plots == 0 then return; end
+		UILens.ToggleLayerOn(layer);
+		UILens.SetLayerHexesArea(layer, Game.GetLocalPlayer(), plots);
+	end);
+end
+
+-- Moves the camera to the nearest of these tiles, unless one is already in view
+local function ShowNearest(plots)
+	local IN_VIEW = 7;
+	Try(function()
+		local x, y = UI.GetPlotCoordFromWorld(UI.GetMapLookAtWorldTarget());
+		local nearest, best = nil, nil;
+		for _, plotID in ipairs(plots) do
+			local pPlot = Map.GetPlotByIndex(plotID);
+			local distance = Map.GetPlotDistance(x, y, pPlot:GetX(), pPlot:GetY());
+			if best == nil or distance < best then nearest, best = pPlot, distance; end
+		end
+		if best > IN_VIEW then UI.LookAtPlot(nearest:GetX(), nearest:GetY()); end
+	end);
+end
+
 local function StopPlacing(reopen)
 	if not m_isPlacing then return; end
 	m_isPlacing = false;
 	m_placeCommand = nil;
+	MarkTiles(nil);
 	Controls.PlacingBanner:SetHide(true);
 	if UI.GetInterfaceMode() == InterfaceModeTypes.WB_SELECT_PLOT then
 		UI.SetInterfaceMode(InterfaceModeTypes.SELECTION);
@@ -588,11 +674,12 @@ local function StopPlacing(reopen)
 	if reopen then OpenWindow(); end
 end
 
-local function StartPlacing(label, command, isOnce)
+-- plots: the tiles to mark, when only some of them will do
+local function StartPlacing(label, command, isOnce, plots)
 	CloseWindow();
 	UI.DeselectAllUnits();
 	UI.DeselectAllCities();
-	SetStatus(T(isOnce and "PLACE_ONE" or "PLACE_MANY"), true);
+	SetStatus(T(plots ~= nil and "PLACE_MARKED" or isOnce and "PLACE_ONE" or "PLACE_MANY"), true);
 	SetFitted(Controls.PlacingLabel, label, 500, 18);
 	Controls.PlacingBanner:SetHide(false);
 	UI.SetInterfaceMode(InterfaceModeTypes.WB_SELECT_PLOT);
@@ -600,6 +687,46 @@ local function StartPlacing(label, command, isOnce)
 	m_placeCommand = command;
 	m_placeOnce = isOnce or false;
 	m_isPlacing = true;
+	if plots ~= nil then
+		MarkTiles(plots);
+		ShowNearest(plots);
+	end
+end
+
+-- Autoplay: the AI takes over the player for some turns. Uses the banner for its stop button.
+local MAX_AUTOPLAY = 200;
+
+local function OnAutoplayEnd()
+	if not m_isAutoplay then return; end
+	m_isAutoplay = false;
+	Controls.PlacingBanner:SetHide(true);
+	SetFitted(Controls.PlacingDoneText, T("DONE"), 76, 14);
+	SetStatus(T("M_AUTOPLAY_OVER"), true);
+	print("autoplay over");
+	OpenWindow();
+end
+
+local function StopAutoplay()
+	AutoplayManager.SetActive(false);
+	OnAutoplayEnd();
+end
+
+local function StartAutoplay(turns)
+	if AutoplayManager == nil then SetStatus(T("E_AUTOPLAY"), false); return; end
+	local me = Game.GetLocalPlayer();
+	CloseWindow();
+	UI.DeselectAllUnits();
+	UI.DeselectAllCities();
+	SetStatus(T("AUTO_PLAY_NOTE"), true);
+	SetFitted(Controls.PlacingLabel, T("AUTO_PLAY") .. ": " .. T("PLAY_TURNS", turns), 500, 18);
+	SetFitted(Controls.PlacingDoneText, T("STOP"), 76, 14);
+	Controls.PlacingBanner:SetHide(false);
+	m_isAutoplay = true;
+	print("autoplay for " .. turns .. " turns");
+	AutoplayManager.SetTurns(turns);
+	AutoplayManager.SetReturnAsPlayer(me);
+	AutoplayManager.SetObserveAsPlayer(me);
+	AutoplayManager.SetActive(true);
 end
 
 local function OnMapPlotSelected(plotID, edge, isDown, isRightButton)
@@ -637,6 +764,7 @@ local ANIMATIONS = {
 	{ "WonderBuiltPopup_Shown", "WonderBuiltPopup_Closed" },
 	{ "NaturalWonderPopup_Shown", "NaturalWonderPopup_Closed" },
 	{ "ProjectBuiltPopup_Shown", "ProjectBuiltPopup_Closed" },
+	{ "NaturalDisasterPopup_Shown", "NaturalDisasterPopup_Closed" },
 	{ "DiplomacyActionView_HideIngameUI", "DiplomacyActionView_ShowIngameUI" },
 };
 
@@ -720,6 +848,41 @@ local function MakeRouteDater()
 	end
 end
 
+-- Favorites are listed once more at the top of the tray. Kept with the saved game.
+local FAVORITES = { Order = 0, Name = T("FAVORITES") };
+
+local function IsFavorite(item)
+	return LoadSetting("Fav_" .. item.Row.UnitType, false);
+end
+
+local function ListFavorites(tab)
+	tab.AllUnits = tab.AllUnits or tab.Items;
+	local items = {};
+	for _, item in ipairs(tab.AllUnits) do
+		if IsFavorite(item) then
+			if item.Copy == nil then
+				item.Copy = { Heading = FAVORITES, Original = item };
+				for key, value in pairs(item) do
+					if key ~= "Copy" then item.Copy[key] = value; end
+				end
+			end
+			table.insert(items, item.Copy);
+		end
+	end
+	tab.StartsAtTop = #items > 0;
+	for _, item in ipairs(tab.AllUnits) do table.insert(items, item); end
+	tab.Items = items;
+end
+
+local function ToggleFavorite(item)
+	local isFavorite = not IsFavorite(item);
+	SaveSetting("Fav_" .. item.Row.UnitType, isFavorite);
+	Tabs.Units.Pick = item.Original or item;
+	RefreshTiles(true);
+	RefreshSlip();
+	SetStatus(T(isFavorite and "M_FAV_ADDED" or "M_FAV_REMOVED", item.Name), true);
+end
+
 local function UnitParams(item, x, y)
 	return { target = m_target, unitType = item.Row.UnitType, count = m_count, formation = m_formation, x = x, y = y };
 end
@@ -746,6 +909,7 @@ Tabs.Units = {
 		end
 		return SortByEra(items);
 	end,
+	Update = function() ListFavorites(Tabs.Units); end,
 	Title = function(item) return WithFormation(item.Name, item.Row, m_formation); end,
 	Info = function(item)
 		local row = item.Row;
@@ -763,6 +927,8 @@ Tabs.Units = {
 					function(x, y) Send("SpawnUnit", UnitParams(item, x, y)); end);
 			end },
 			{ Label = T("SPAWN_CAPITAL"), Enabled = item ~= nil, Do = function() Send("SpawnUnit", UnitParams(item)); end },
+			{ Label = T(item ~= nil and IsFavorite(item) and "FAV_REMOVE" or "FAV_ADD"), Enabled = item ~= nil,
+				Do = function() ToggleFavorite(item); end },
 		};
 	end,
 };
@@ -770,6 +936,7 @@ Tabs.Units = {
 -- ===========================================================================
 -- Resources tab
 -- ===========================================================================
+do -- Resources tab
 local RESOURCE_PAINT = { RESOURCECLASS_STRATEGIC = CLAY, RESOURCECLASS_LUXURY = VIOLET, RESOURCECLASS_BONUS = GRASS };
 local RESOURCE_NOTE = {
 	RESOURCECLASS_STRATEGIC = T("STRATEGIC_NOTE"),
@@ -817,12 +984,14 @@ Tabs.Resources = {
 		};
 	end,
 };
+end -- Resources tab
 
 -- ===========================================================================
 -- Research tab
 -- ===========================================================================
 -- What is in progress, and how much is missing, can only be read on the UI side
 local function FinishCurrent(kind, playerID)
+	if m_isAutoplay then return; end
 	local pPlayer = Players[playerID];
 	if kind == "Tech" then
 		local pTechs = pPlayer:GetTechs();
@@ -885,7 +1054,7 @@ Tabs.Research = {
 				FinishCurrent(kind, m_target);
 			end },
 			{ Label = T(kind == "Tech" and "ALL_TECHS" or "ALL_CIVICS"), Do = function()
-				Send("LearnAll", { target = m_target, kind = kind });
+				SaveThen(function() Send("LearnAll", { target = m_target, kind = kind }); end);
 			end },
 		};
 	end,
@@ -894,6 +1063,7 @@ Tabs.Research = {
 -- ===========================================================================
 -- City tab
 -- ===========================================================================
+do -- City tab
 local DISTRICT_PAINT = {
 	DISTRICT_CAMPUS = OCEAN, DISTRICT_THEATER = VIOLET, DISTRICT_HOLY_SITE = SLATE, DISTRICT_ENCAMPMENT = CLAY,
 	DISTRICT_COMMERCIAL_HUB = PLAINS, DISTRICT_INDUSTRIAL_ZONE = PLAINS, DISTRICT_HARBOR = COAST,
@@ -909,14 +1079,21 @@ end
 local function LoseCity(command)
 	return function()
 		local params = CityParams({});
-		UI.DeselectAllCities();
-		UseCity(nil);
-		Send(command, params);
+		SaveThen(function()
+			UI.DeselectAllCities();
+			UseCity(nil);
+			Send(command, params);
+		end);
 	end
 end
 
 local function WithCityFate(actions)
 	local hasCity = FindCity() ~= nil;
+	table.insert(actions, { Label = T("CLAIM"), Enabled = hasCity, Tip = T("CLAIM_TIP"),
+		Do = function()
+			local params = CityParams({});
+			SaveThen(function() Send("ClaimTiles", params); end);
+		end });
 	table.insert(actions, { Label = T("FREE_CITY"), Confirm = T("FREE_CITY_ASK"), Enabled = hasCity,
 		Tip = T("FREE_CITY_TIP"), Do = LoseCity("FreeCity") });
 	table.insert(actions, { Label = T("RAZE"), Confirm = T("RAZE_ASK"), Enabled = hasCity,
@@ -995,10 +1172,12 @@ Tabs.City = {
 		return WithCityFate(actions);
 	end,
 };
+end -- City tab
 
 -- ===========================================================================
 -- Map tab
 -- ===========================================================================
+do -- Map tab
 local ERASERS = {
 	{ "EraseFeature", T("ERASE_FEATURE"), "ICON_UNITOPERATION_REMOVE_FEATURE", T("ERASE_FEATURE_TIP") },
 	{ "EraseImprovement", T("ERASE_IMPROVEMENT"), "ICON_UNITOPERATION_REMOVE_IMPROVEMENT", T("ERASE_IMPROVEMENT_TIP") },
@@ -1008,12 +1187,86 @@ local ERASERS = {
 	{ "Repair", T("REPAIR"), "ICON_UNITOPERATION_REPAIR", T("REPAIR_TIP") },
 };
 
+-- The disasters of Gathering Storm. Several can share a name, such as the eruption of a volcano and
+-- that of Vesuvius. They get one tile, and the gameplay script picks the one that fits the map tile.
+local function MakeDisasters()
+	local items, byName = {}, {};
+	if GameInfo.RandomEvents == nil then return items; end
+	local function AddPlaces(item, tableName, key, source)
+		if GameInfo[tableName] == nil then return; end
+		for row in GameInfo[tableName]() do
+			local kPlace = row.RandomEventType == item.Row.RandomEventType and source[row[key]] or nil;
+			if kPlace ~= nil and not kPlace.Hills then table.insert(item.Places, Locale.Lookup(kPlace.Name)); end
+		end
+	end
+	for row in GameInfo.RandomEvents() do
+		local name = Locale.Lookup(row.Name);
+		local effect = row.EffectOperatorType;
+		-- Climate phases have no place on the map, and the soothsayer has copies of his own
+		local isHidden = effect == nil or effect == "SEA_LEVEL" or string.find(row.RandomEventType, "TRIGGERED", 1, true) ~= nil;
+		if not isHidden and byName[name] == nil then
+			local icon = row.IconSmall or "";
+			local isIcon = string.sub(icon, 1, 5) == "ICON_";
+			local item = MakeItem(name, "Disaster", VIOLET, isIcon and { icon } or {}, row);
+			if icon ~= "" and not isIcon then item.Texture = icon; end
+			item.Places = {};
+			if effect == "FLOODPLAIN" then
+				table.insert(item.Places, Locale.Lookup(GameInfo.Features.FEATURE_FLOODPLAINS.Name));
+			elseif effect == "VOLCANO" or effect == "FEATURE" then
+				table.insert(item.Places, Locale.Lookup(GameInfo.Features.FEATURE_VOLCANO.Name));
+			elseif effect == "NUCLEAR_ACCIDENT" then
+				table.insert(item.Places, Locale.Lookup(GameInfo.Buildings.BUILDING_POWER_PLANT.Name));
+			end
+			AddPlaces(item, "RandomEvent_Terrains", "TerrainType", GameInfo.Terrains);
+			byName[name] = item;
+			table.insert(items, item);
+		end
+		if byName[name] ~= nil and not isHidden and effect == "FIRE" then
+			byName[name].Row = row;
+			AddPlaces(byName[name], "RandomEvent_Features", "FeatureType", GameInfo.Features);
+		end
+	end
+	for _, item in ipairs(items) do
+		item.Note = #item.Places > 0 and T("STARTS_ON", table.concat(item.Places, ", ")) or T("ANYWHERE");
+	end
+	return items;
+end
+
+-- The tiles a disaster can start on, as far as the player has discovered them. nil when any tile will do.
+local function GetDisasterTiles(eventType)
+	local tiles = Try(function() return ExposedMembers.CheatStudio.GetDisasterTiles(eventType); end);
+	if tiles == nil then return nil; end
+	local pVisibility = PlayersVisibility[Game.GetLocalPlayer()];
+	local isAllShown = Game.GetLocalObserver() == PlayerTypes.OBSERVER;
+	local known = {};
+	for _, plotID in ipairs(tiles) do
+		if isAllShown or pVisibility:IsRevealed(plotID) then table.insert(known, plotID); end
+	end
+	print("tiles for " .. eventType .. ": " .. #tiles .. ", discovered: " .. #known);
+	return known;
+end
+
+local function StartDisaster(item)
+	local eventType = item.Row.RandomEventType;
+	local tiles = GetDisasterTiles(eventType);
+	if tiles ~= nil and #tiles == 0 then SetStatus(T("E_NO_SUITABLE", item.Name), false); return; end
+	SaveThen(function()
+		StartPlacing(item.Name, function(x, y) Send("Disaster", { eventType = eventType, x = x, y = y }); end, true, tiles);
+	end);
+end
+
+local MAP_FILTERS = {
+	{ "Feature", Locale.Lookup("LOC_WORLDBUILDER_PLACEMENT_MODE_FEATURES"), 86, nil, GRASS },
+	{ "Improvement", Locale.Lookup("LOC_TECH_FILTER_IMPROVEMENTS"), 110, nil, PLAINS },
+	{ "Route", Locale.Lookup("LOC_PEDIA_CONCEPTS_PAGE_MOVEMENT_2_CHAPTER_CONTENT_TITLE"), 70, nil, SLATE },
+	{ "Terrain", Locale.Lookup("LOC_OPTIONS_TERRAIN"), 78, nil, COAST },
+	{ "Erase", T("ERASE"), 68, nil, CLAY },
+};
+if GameInfo.RandomEvents ~= nil then table.insert(MAP_FILTERS, { "Disaster", T("DISASTERS"), 78, nil, VIOLET }); end
+
 Tabs.Map = {
 	Label = T("MAP"), Hint = T("SEARCH_MAP"), Prompt = T("PICK_MAP"), Filter = "Feature",
-	Filters = { { "Feature", Locale.Lookup("LOC_WORLDBUILDER_PLACEMENT_MODE_FEATURES"), 86, nil, GRASS },
-		{ "Improvement", Locale.Lookup("LOC_TECH_FILTER_IMPROVEMENTS"), 110, nil, PLAINS },
-		{ "Route", Locale.Lookup("LOC_PEDIA_CONCEPTS_PAGE_MOVEMENT_2_CHAPTER_CONTENT_TITLE"), 70, nil, SLATE },
-		{ "Terrain", Locale.Lookup("LOC_OPTIONS_TERRAIN"), 78, nil, COAST }, { "Erase", T("ERASE"), 68, nil, CLAY } },
+	Filters = MAP_FILTERS,
 	Options = {},
 	HidesPlayer = true,
 	-- Only improvements and roads have an era
@@ -1052,17 +1305,21 @@ Tabs.Map = {
 			item.Edit, item.Note = def[1], def[4];
 			table.insert(items, item);
 		end
+		for _, item in ipairs(MakeDisasters()) do table.insert(items, item); end
 		return items;
 	end,
 	Info = function(item)
 		if item.Note ~= nil then return item.Note; end
 		if item.Group == "Terrain" then return T("TERRAIN_NOTE"); end
-		if item.Group == "Improvement" then return item.Section.Name .. "[NEWLINE]" .. T("IMPROVEMENT_NOTE"); end
+		if item.Group == "Improvement" then
+			return item.Section.Name .. (item.Row.Goody and "" or "[NEWLINE]" .. T("IMPROVEMENT_NOTE"));
+		end
 		if item.Section ~= nil then return item.Section.Name; end
 		return "";
 	end,
 	Actions = function(item)
 		return { { Label = T("USE_ON_MAP"), Enabled = item ~= nil, Do = function()
+			if item.Group == "Disaster" then StartDisaster(item); return; end
 			StartPlacing(item.Name, function(x, y)
 				Send("EditTile", { edit = item.Edit, typeName = item.TypeName, x = x, y = y });
 			end);
@@ -1072,6 +1329,7 @@ Tabs.Map = {
 			Do = function() Send("ToggleObserver", { owner = Game.GetLocalPlayer() }); end } };
 	end,
 };
+end -- Map tab
 
 -- ===========================================================================
 -- Empire tab
@@ -1088,9 +1346,32 @@ local EMPIRE_ITEMS = {
 };
 local CAN_TAKE = { Gold = true, Faith = true, Favor = true, EraScore = true };
 
+do -- Empire tab
+-- Art borrows a picture from the first items. All but Save belong to the chosen player.
+local SWITCHES = {
+	{ Key = "Heal", Name = T("AUTO_HEAL"), Note = T("AUTO_HEAL_NOTE"), Icon = "ICON_UNITOPERATION_HEAL", Paint = GRASS },
+	{ Key = "Build", Name = T("AUTO_BUILD"), Note = T("AUTO_BUILD_NOTE"), Icon = "ICON_DISTRICT_INDUSTRIAL_ZONE", Paint = CLAY },
+	{ Key = "Gold", Name = T("AUTO_GOLD"), Note = T("AUTO_GOLD_NOTE"), Art = "Gold", Paint = PLAINS },
+	{ Key = "Moves", Name = T("AUTO_MOVES"), Note = T("AUTO_MOVES_NOTE"), Icon = "ICON_UNITOPERATION_MOVE_TO", Paint = VIOLET },
+	{ Key = "Save", Name = T("AUTO_SAVE"), Note = T("AUTO_SAVE_NOTE"), Icon = "ICON_UNITOPERATION_FORTIFY", Paint = SLATE },
+};
+
+local function ToggleSwitch(item)
+	local isOn = not AskIsSwitchedOn(item.Key);
+	if item.Key ~= "Save" then
+		Send("SetSwitch", { target = m_target, key = item.Key, on = isOn and 1 or 0 });
+		return;
+	end
+	SaveSetting("SaveFirst", isOn);
+	SetStatus(T(isOn and "M_ON" or "M_OFF", item.Name), true);
+	RefreshTiles(true);
+	RefreshSlip();
+end
+
 Tabs.Empire = {
 	Label = Locale.Lookup("LOC_HUD_EMPIRE_LENS"), Hint = T("SEARCH"), Prompt = T("PICK_EMPIRE"), Filter = "All",
-	Filters = { { "All", T("ALL"), 50 }, { "Treasury", T("TREASURY"), 80 }, { "GreatPeople", Locale.Lookup("LOC_PEDIA_GREATPEOPLE_TITLE"), 104 } },
+	Filters = { { "All", T("ALL"), 50 }, { "Treasury", T("TREASURY"), 80 }, { "GreatPeople", Locale.Lookup("LOC_PEDIA_GREATPEOPLE_TITLE"), 104 },
+		{ "Auto", T("AUTOMATIC"), 80 } },
 	Options = { "Amount" },
 	Build = function()
 		local isAvailable = {
@@ -1112,13 +1393,31 @@ Tabs.Empire = {
 			item.Get = function(p) return p:GetGreatPeoplePoints():GetPointsTotal(row.Index); end;
 			table.insert(items, item);
 		end
+		for _, def in ipairs(SWITCHES) do
+			local item = MakeItem(def.Name, "Auto", def.Paint, { def.Icon }, nil, "Switch");
+			item.Key, item.Note, item.Art, item.Options = def.Key, def.Note, def.Art, {};
+			table.insert(items, item);
+		end
+		local item = MakeItem(T("AUTO_PLAY"), "Auto", OCEAN, { "ICON_UNITOPERATION_SKIP_TURN" }, nil, "Autoplay");
+		item.Note, item.Amount = T("AUTO_PLAY_NOTE"), 10;
+		table.insert(items, item);
 		return items;
 	end,
+	IsOwned = function(item) return item.Kind == "Switch" and AskIsSwitchedOn(item.Key); end,
 	Info = function(item)
+		if item.Note ~= nil then return item.Note; end
 		local value = Try(function() return item.Get(Players[m_target]); end);
 		return value ~= nil and T("NOW_VALUE", math.floor(value)) or "";
 	end,
 	Actions = function(item)
+		if item ~= nil and item.Kind == "Switch" then
+			return { { Label = T(AskIsSwitchedOn(item.Key) and "TURN_OFF" or "TURN_ON"), Do = function() ToggleSwitch(item); end } };
+		elseif item ~= nil and item.Kind == "Autoplay" then
+			local turns = math.min(m_amount, MAX_AUTOPLAY);
+			return { { Label = T("PLAY_TURNS", turns), Do = function()
+				SaveThen(function() StartAutoplay(turns); end);
+			end } };
+		end
 		local function Change(sign)
 			if item.Kind == "GreatPeople" then
 				Send("GreatPeople", { target = m_target, classType = item.Row.GreatPersonClassType, amount = m_amount });
@@ -1133,14 +1432,18 @@ Tabs.Empire = {
 			{ Label = T("HEAL_ALL"), Do = ForAll("HealAllUnits") },
 			{ Label = T("MOVES_ALL"), Do = ForAll("RestoreAllMoves"), Tip = T("MOVES_ALL_TIP") },
 			{ Label = T("REPAIR_ALL"), Do = ForAll("HealAllCities") },
+			{ Label = T("CLAIM_ALL"), Do = function() SaveThen(ForAll("ClaimAllTiles")); end, Tip = T("CLAIM_TIP") },
 			{ Label = T("REVEAL"), Do = ForAll("RevealMap"), Tip = T("REVEAL_TIP") },
 		};
 	end,
 };
+end -- Empire tab
 
 -- ===========================================================================
 -- Diplomacy tab: what the chosen player is to everyone else
 -- ===========================================================================
+local GetTurnsToPeace;	-- also needed by the events
+do -- Diplomacy tab
 local RELATION_PAINT	= { War = CLAY, Peace = GRASS, Allied = OCEAN, Unmet = SLATE };
 local RELATION_NAME		= {
 	War = Locale.Lookup("LOC_DIPLO_STATE_WAR_NAME"), Peace = Locale.Lookup("LOC_DIPLOPANEL_AT_PEACE"),
@@ -1158,7 +1461,7 @@ local function AskRelation(playerID, otherID)
 end
 
 -- The game's rules keep a war going for a number of turns
-local function GetTurnsToPeace(playerID, otherID)
+function GetTurnsToPeace(playerID, otherID)
 	return Try(function()
 		local began = Players[playerID]:GetDiplomacy():GetAtWarChangeTurn(otherID);
 		return GlobalParameters.DIPLOMACY_WAR_MIN_TURNS + began - Game.GetCurrentGameTurn();
@@ -1257,6 +1560,7 @@ Tabs.Diplomacy = {
 		return actions;
 	end,
 };
+end -- Diplomacy tab
 
 -- ===========================================================================
 -- Window
@@ -1306,6 +1610,7 @@ local function ShowTab(key)
 end
 
 function OpenWindow()
+	if m_isAutoplay or Game.GetLocalPlayer() < 0 then return; end
 	BuildPlayerPullDown();
 	if FindCity() == nil then UseCity(Players[m_target]:GetCities():GetCapitalCity()); end
 	Controls.Window:SetHide(false);
@@ -1487,14 +1792,11 @@ end
 -- ===========================================================================
 -- Docked menu in the World Tracker, above research. Always acts on the player.
 -- ===========================================================================
-local DOCK_HEIGHT, DOCK_FOLDED = 270, 30;
-local DOCK_STEP_X, DOCK_STEP_Y = 47, 41;
-
 local function GetEmpireActions()
 	local me = Game.GetLocalPlayer();
 	local actions = {};
 	for _, item in ipairs(Tabs.Empire.Items) do
-		if item.Kind ~= "GreatPeople" then
+		if item.Group == "Treasury" then
 			local function Change(sign)
 				return function() Send("Empire", { target = me, kind = item.Kind, amount = sign * item.Amount }); end;
 			end
@@ -1520,6 +1822,7 @@ end
 
 -- Rows interlock like the big tiles. isShort leaves one tile out of every second row.
 local function BuildDockTiles(parent, actions, columns, isShort, paint)
+	local DOCK_STEP_X, DOCK_STEP_Y = 47, 41;
 	local column, row = 0, 0;
 	for _, action in ipairs(actions) do
 		local inst = {};
@@ -1557,6 +1860,7 @@ local function BuildDockTiles(parent, actions, columns, isShort, paint)
 end
 
 local function RefreshDock()
+	local DOCK_HEIGHT, DOCK_FOLDED = 270, 30;
 	local isShown = m_isDocked and m_tracker ~= nil;
 	Controls.DockPanel:SetHide(not isShown);
 	Controls.DockBody:SetHide(m_isFolded);
@@ -1614,22 +1918,40 @@ end
 -- ===========================================================================
 -- Events
 -- ===========================================================================
+local OnMovesChanged;		-- see Unlimited moves below
+local Stay = {};			-- keeps the unit selected, same place
+
 -- What the game tells the interface about techs, buildings and districts can lag behind
 -- the result of a command, so ticks and states are read again a moment later.
-local REFRESH_DELAY = 0.4;
+-- There is one update function for the whole window, so both waits share it.
+function Stay.OnUpdate(seconds)
+	if Stay.Wait ~= nil then
+		Stay.Wait = Stay.Wait - seconds;
+		if Stay.Wait <= 0 then Stay.Wait = nil; Stay.OnSettled(); end
+	end
+	if Stay.RefreshWait ~= nil then
+		Stay.RefreshWait = Stay.RefreshWait - seconds;
+		if Stay.RefreshWait <= 0 then
+			Stay.RefreshWait = nil;
+			Stay.OnSettled();
+			RefreshQuickBar();
+			if IsWindowOpen() then
+				RefreshTiles(true);
+				RefreshSlip();
+			end
+		end
+	end
+	if Stay.Wait == nil and Stay.RefreshWait == nil then ContextPtr:ClearUpdate(); end
+end
 
 local function RefreshSoon()
-	local left = REFRESH_DELAY;
-	ContextPtr:SetUpdate(function(seconds)
-		left = left - seconds;
-		if left > 0 then return; end
-		ContextPtr:ClearUpdate();
-		RefreshQuickBar();
-		if IsWindowOpen() then
-			RefreshTiles(true);
-			RefreshSlip();
-		end
-	end);
+	Stay.RefreshWait = 0.4;
+	ContextPtr:SetUpdate(Stay.OnUpdate);
+end
+
+function Stay.CheckSoon(delay)
+	Stay.Wait = delay;
+	ContextPtr:SetUpdate(Stay.OnUpdate);
 end
 
 local function CheckForResult()
@@ -1668,7 +1990,174 @@ local function OnUnitChanged(playerID, unitID)
 	if pUnit ~= nil and pUnit:GetOwner() == playerID and pUnit:GetID() == unitID then RefreshQuickBar(); end
 end
 
+-- Unlimited moves: whenever one of the player's units has used some, it gets them back. Restoring
+-- raises the same events, the first of them still with the old number of moves. So the units are only
+-- noted down, and looked at when things have settled.
+do -- Unlimited moves
+-- The game drops a unit that has used its last move. That is why KeepMoves gives a few more than the
+-- unit has by nature: most moves then never use them up. A fight or an enemy's zone of control still
+-- does, so a unit dropped by the game rather than by the player is selected again.
+local MAX_RESTORES	= 200;		-- for one unit in one turn, in case something keeps it moving by itself
+local MAX_RESELECTS	= 5;		-- for one time without moves
+local JUST_NOW		= 0.5;		-- seconds
+local COSTLY_TILE	= 4;		-- with fewer moves than this the next tile may be out of reach
+local SETTLE_TIME	= 0.1;		-- seconds
+local STAY_TIME		= { First = 30, Later = 6, Travelling = 90 };	-- seconds. A long way takes a while to be shown.
+local m_restores	= { Turn = -1 };
+local m_changed		= {};		-- unit ID -> true, to be looked at
+local m_stay		= nil;		-- { ID, Count: times selected again, Time } of the unit that ran out of moves
+local m_dropped		= { Time = -10 };	-- the unit deselected last
+local m_inputTime	= -10;		-- when the player last clicked or pressed a key
+
+function Stay.IsSelected(unitID)
+	local pSelected = UI.GetHeadSelectedUnit();
+	return pSelected ~= nil and pSelected:GetID() == unitID;
+end
+
+function Stay.IsResting(pUnit)
+	local activity = UnitManager.GetActivityType(pUnit);
+	return activity == ActivityTypes.ACTIVITY_SLEEP or activity == ActivityTypes.ACTIVITY_HEAL
+		or activity == ActivityTypes.ACTIVITY_HOLD or activity == ActivityTypes.ACTIVITY_SENTRY;
+end
+
+-- isCycling: the game has just gone on to the next unit by itself
+function Stay.SelectAgain(isCycling)
+	if m_stay == nil or Stay.IsSelected(m_stay.ID) then return; end
+	local pUnit = Stay.GetTireless(m_stay.ID);
+	local reason = nil;
+	if pUnit == nil then reason = "unit is gone or the cheat is off";
+	elseif m_isPlacing or m_isAutoplay then reason = "busy";
+	elseif m_inputTime > m_stay.Time and os.clock() - m_inputTime < JUST_NOW then reason = "player's doing";
+	elseif os.clock() - m_stay.Time > (m_stay.IsTravelling and STAY_TIME.Travelling or m_stay.Count == 0 and STAY_TIME.First or STAY_TIME.Later) then reason = "too late";
+	elseif UI.GetHeadSelectedCity() ~= nil then reason = "city selected";
+	elseif UI.GetHeadSelectedUnit() ~= nil and m_stay.Count > 0 and not m_stay.IsTravelling and not isCycling then reason = "other unit selected";
+	elseif Stay.IsResting(pUnit) then reason = "resting";
+	elseif m_stay.Count >= MAX_RESELECTS then reason = "too often"; end
+	if reason ~= nil then
+		print("unit " .. m_stay.ID .. " let go: " .. reason);
+		m_stay = nil;
+		return;
+	end
+	if UI.GetInterfaceMode() == InterfaceModeTypes.CINEMATIC then Stay.CheckSoon(0.5); return; end
+	m_stay.Count = m_stay.Count + 1;
+	m_stay.Time = os.clock();
+	print("unit " .. m_stay.ID .. " selected again, time " .. m_stay.Count);
+	UI.DeselectAllUnits();
+	UI.SelectUnit(pUnit);
+end
+
+function Stay.OnSelection(playerID, unitID, x, y, z, isSelected)
+	if playerID ~= Game.GetLocalPlayer() then return; end
+	if isSelected then
+		OnMovesChanged(playerID, unitID);		-- gets its spare moves before the first step
+	else
+		m_dropped = { ID = unitID, Time = os.clock() };
+		if m_stay ~= nil and unitID == m_stay.ID then Stay.SelectAgain(); end
+	end
+end
+
+function Stay.OnCycle() Stay.SelectAgain(true); end
+function Stay.OnPlayerInput() m_inputTime = os.clock(); end
+function Stay.Stop() m_stay = nil; Stay.Trips = {}; end
+
+-- The unit, if it is one that gets its moves back
+function Stay.GetTireless(unitID)
+	local playerID = Game.GetLocalPlayer();
+	if m_isAutoplay or playerID < 0 then return nil; end
+	if not Try(function() return ExposedMembers.CheatStudio.IsSwitchedOn(playerID, "Moves"); end) then return nil; end
+	local pUnit = UnitManager.GetUnit(playerID, unitID);
+	if pUnit == nil then return nil; end
+	-- Traders and spies travel by themselves
+	local kUnit = GameInfo.Units[pUnit:GetUnitType()];
+	if kUnit == nil or kUnit.MakeTradeRoute or kUnit.Spy then return nil; end
+	return pUnit;
+end
+
+function OnMovesChanged(playerID, unitID)
+	if playerID ~= Game.GetLocalPlayer() then return; end
+	local pUnit = Stay.GetTireless(unitID);
+	if pUnit == nil then return; end
+	-- Units that travel on their own are not picked up
+	local now = os.clock();
+	local wasSelected = Stay.IsSelected(unitID) or (m_dropped.ID == unitID and now - m_dropped.Time < JUST_NOW);
+	if pUnit:GetMovementMovesRemaining() <= 0 and wasSelected and (m_stay == nil or m_stay.ID ~= unitID or now - m_stay.Time > 2) then
+		m_stay = { ID = unitID, Count = 0, Time = now };
+	end
+	m_changed[unitID] = true;
+	Stay.CheckSoon(SETTLE_TIME);
+end
+
+-- A way longer than the moves ends halfway. With the moves back, the unit is sent on to where it was going.
+Stay.Trips = {};		-- unit ID -> { To = plot ID, From = plot ID where it was last sent on }
+function Stay.NoteTrip(pUnit)
+	local unitID = pUnit:GetID();
+	local plotID = UnitManager.GetQueuedDestination(pUnit);
+	-- After a fight the order to attack is still there, but it has been carried out
+	if plotID == nil or not Map.IsPlot(plotID) or pUnit:GetAttacksRemaining() <= 0 then Stay.Trips[unitID] = nil; return; end
+	local kTrip = Stay.Trips[unitID];
+	if kTrip == nil or kTrip.To ~= plotID then kTrip = { To = plotID }; Stay.Trips[unitID] = kTrip; end
+	kTrip.IsWaiting = true;
+end
+
+function Stay.GoOn(pUnit)
+	local kTrip = Stay.Trips[pUnit:GetID()];
+	if kTrip == nil or not kTrip.IsWaiting then return; end
+	kTrip.IsWaiting = false;
+	local queued = UnitManager.GetQueuedDestination(pUnit);
+	local here = Map.GetPlot(pUnit:GetX(), pUnit:GetY()):GetIndex();
+	-- Another order since, there already, or no step further than the last time
+	if (queued ~= nil and queued ~= kTrip.To) or here == kTrip.To or here == kTrip.From then
+		print("unit " .. pUnit:GetID() .. " stays at " .. here .. ", was going to " .. kTrip.To .. ", queued " .. tostring(queued) .. ", last sent on from " .. tostring(kTrip.From));
+		return;
+	end
+	kTrip.From = here;
+	local pPlot = Map.GetPlotByIndex(kTrip.To);
+	-- Without the ATTACK modifier: it only walks
+	local params = {
+		[UnitOperationTypes.PARAM_X] = pPlot:GetX(),
+		[UnitOperationTypes.PARAM_Y] = pPlot:GetY(),
+		[UnitOperationTypes.PARAM_MODIFIERS] = UnitOperationMoveModifiers.MOVE_IGNORE_UNEXPLORED_DESTINATION,
+	};
+	-- CanStartOperation says no while the same order is still queued, so it is not asked. Neither does the game.
+	print("unit " .. pUnit:GetID() .. " goes on from " .. here .. " to " .. kTrip.To);
+	-- Every leg starts afresh. The game may drop the unit at the end of each, long after it was worked out.
+	if Stay.IsSelected(pUnit:GetID()) or (m_stay ~= nil and m_stay.ID == pUnit:GetID()) then
+		m_stay = { ID = pUnit:GetID(), Count = 0, Time = os.clock(), IsTravelling = true };
+	end
+	UnitManager.RequestOperation(pUnit, UnitOperationTypes.MOVE_TO, params);
+end
+
+function Stay.Restore(unitID)
+	local pUnit = Stay.GetTireless(unitID);
+	if pUnit == nil then return; end
+	local left = pUnit:GetMovementMovesRemaining();
+	if left == ExposedMembers.CheatStudio.MovesGiven[unitID] then Stay.GoOn(pUnit); return; end
+	if left >= pUnit:GetMaxMoves() and not Stay.IsSelected(unitID) then return; end
+	if left < COSTLY_TILE then Stay.NoteTrip(pUnit); end
+	-- Moved on by the player. One that was sent on is still being shown on its way.
+	if left > 0 and m_stay ~= nil and m_stay.ID == unitID and not m_stay.IsTravelling then m_stay = nil; end
+	local turn = Game.GetCurrentGameTurn();
+	if m_restores.Turn ~= turn then m_restores = { Turn = turn }; end
+	m_restores[unitID] = (m_restores[unitID] or 0) + 1;
+	if m_restores[unitID] > MAX_RESTORES then
+		if m_restores[unitID] == MAX_RESTORES + 1 then print("unit " .. unitID .. " gets no more moves this turn"); end
+		return;
+	end
+	Send("KeepMoves", { owner = Game.GetLocalPlayer(), unitID = unitID });
+end
+
+function Stay.OnSettled()
+	if UI.GetHeadSelectedUnit() == nil then Stay.SelectAgain(); end
+	local changed = m_changed;
+	m_changed = {};
+	local pSelected = UI.GetHeadSelectedUnit();
+	if pSelected ~= nil and pSelected:GetOwner() == Game.GetLocalPlayer() then changed[pSelected:GetID()] = true; end
+	for unitID in pairs(changed) do Stay.Restore(unitID); end
+end
+end -- Unlimited moves
+
 local function OnInputAction(actionId)
+	if m_isAutoplay then return; end
 	if actionId == Input.GetActionId("CheatStudio_Toggle") then
 		ToggleWindow();
 	elseif actionId == Input.GetActionId("CheatStudio_Heal") then
@@ -1689,6 +2178,7 @@ local function OnInputAction(actionId)
 end
 
 local function OnInput(pInputStruct)
+	if pInputStruct:GetMessageType() == MouseEvents.LButtonUp or pInputStruct:GetMessageType() == KeyEvents.KeyUp then Stay.OnPlayerInput(); end
 	if pInputStruct:GetMessageType() == MouseEvents.LButtonUp then StopDragging(); end
 	if pInputStruct:GetMessageType() == KeyEvents.KeyUp and pInputStruct:GetKey() == Keys.VK_ESCAPE then
 		if m_isPlacing then StopPlacing(true); return true; end
@@ -1736,13 +2226,21 @@ local EVENT_HANDLERS = {
 	{ "CitySelectionChanged", OnSelectionChanged },
 	{ "UnitDamageChanged", OnUnitChanged },
 	{ "UnitMovementPointsChanged", OnUnitChanged },
+	{ "UnitMovementPointsChanged", OnMovesChanged },
+	{ "UnitMovementPointsCleared", OnMovesChanged },
 	{ "GameCoreEventPublishComplete", CheckForResult },
+	{ "SaveComplete", OnSaveComplete },
+	{ "UnitSelectionChanged", Stay.OnSelection },
+	{ "CycleUnitSelectionRequest", Stay.OnCycle },
+	{ "LocalPlayerTurnEnd", Stay.Stop },
 	{ "LoadGameViewStateDone", AttachToHud },
 };
 
 local function OnShutdown()
+	MarkTiles(nil);
 	StopDragging();
 	LuaEvents.WorldInput_WBSelectPlot.Remove(OnMapPlotSelected);
+	LuaEvents.AutoPlayEnd.Remove(OnAutoplayEnd);
 	for _, pair in ipairs(ANIMATIONS) do
 		LuaEvents[pair[1]].Remove(OnAnimationShown);
 		LuaEvents[pair[2]].Remove(OnAnimationClosed);
@@ -1790,7 +2288,9 @@ local function Initialize()
 	OnClick(Controls.QuickClose, function() SetBarOff(true); end);
 	SetBarOff(LoadSetting("BarOff", false));
 	OnClick(Controls.CloseButton, CloseWindow);
-	OnClick(Controls.PlacingDone, function() StopPlacing(true); end);
+	OnClick(Controls.PlacingDone, function()
+		if m_isAutoplay then StopAutoplay(); else StopPlacing(true); end
+	end);
 
 	ContextPtr:SetInputHandler(OnInput, true);
 	ContextPtr:SetShutdown(OnShutdown);
@@ -1799,6 +2299,7 @@ local function Initialize()
 		if isReload then AttachToHud(); end
 	end);
 	LuaEvents.WorldInput_WBSelectPlot.Add(OnMapPlotSelected);
+	LuaEvents.AutoPlayEnd.Add(OnAutoplayEnd);
 	for _, pair in ipairs(ANIMATIONS) do
 		LuaEvents[pair[1]].Add(OnAnimationShown);
 		LuaEvents[pair[2]].Add(OnAnimationClosed);

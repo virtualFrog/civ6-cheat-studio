@@ -14,6 +14,28 @@ if (-not (Test-Path -LiteralPath $dll)) {
 }
 Add-Type -Path $dll
 
+# The game refuses a file with too many top-level locals (about 200 registers), MoonSharp does not mind.
+# A local inside a "do -- Name" block must not be used outside of it: it would silently be nil there.
+foreach ($file in Get-ChildItem $mod -Recurse -Filter *.lua) {
+  $active = 0; $most = 0; $block = $null; $before = 0; $blocks = @{}; $lines = [IO.File]::ReadAllLines($file.FullName)
+  for ($i = 0; $i -lt $lines.Count; $i++) {
+    if ($lines[$i] -match "^do -- (.+)$") { $block = @{ Name = $Matches[1]; From = $i; Locals = @() }; $before = $active }
+    elseif ($lines[$i] -match "^end -- ") { $block.To = $i; $blocks[$block.Name] = $block; $active = $before; $block = $null }
+    elseif ($lines[$i] -match "^local function (\w+)" -or $lines[$i] -match "^local ([\w, \t]+?)\s*(=|;|$)") {
+      $found = $Matches[1] -split "," | ForEach-Object { $_.Trim() }
+      $active += @($found).Count; $most = [Math]::Max($most, $active)
+      if ($block) { $block.Locals += $found } } }
+  foreach ($b in $blocks.Values) { for ($i = 0; $i -lt $lines.Count; $i++) { if ($i -lt $b.From -or $i -gt $b.To) {
+    $line = $lines[$i] -replace "--.*$" -replace "`"[^`"]*`""
+    foreach ($n in $b.Locals) { if ($line -cmatch "(?<![\w.:])$n\b") { "FAIL: $($file.Name):$($i + 1) uses $n, which exists only in the block $($b.Name)"; exit 1 } } } } }
+  if ($most -gt 175) { "FAIL: $($file.Name) has $most locals at its top level, the game may refuse it (limit 175)"; exit 1 }
+  "$($file.Name): at most $most top-level locals"
+}
+
+# Units answer to GetUnitType in the interface but only to GetType in gameplay scripts; the mock knows both
+$wrong = Select-String "$mod\Scripts\*.lua" -Pattern "GetUnitType|\bUI\.|\bControls\."
+if ($wrong) { "FAIL: only exists in the interface: $($wrong[0].Filename):$($wrong[0].LineNumber) $($wrong[0].Line.Trim())"; exit 1 }
+
 $lua = [MoonSharp.Interpreter.Script]::new()
 
 # Method names that occur in the game's own Lua

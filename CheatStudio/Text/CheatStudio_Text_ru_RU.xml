@@ -137,6 +137,48 @@
     <Row Tag="LOC_CHEATSTUDIO_MOVES_ALL" Language="ru_RU"><Text>Восстановить все ходы</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_MOVES_ALL_TIP" Language="ru_RU"><Text>Все юниты снова могут ходить и атаковать.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_REPAIR_ALL" Language="ru_RU"><Text>Починить все города</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CLAIM" Language="ru_RU"><Text>Занять клетки</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CLAIM_ALL" Language="ru_RU"><Text>Клетки для всех городов</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CLAIM_TIP" Language="ru_RU"><Text>Занимает все свободные клетки в пределах 5 клеток от города. Клетки других игроков не меняются. Жители работают только в первых 3 кольцах.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_CLAIMED" Language="ru_RU"><Text>Занято клеток: {1_Count}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NO_TILES" Language="ru_RU"><Text>Свободных клеток в радиусе {1_Range} не осталось.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CLAIM" Language="ru_RU"><Text>Игра не передала клетки.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTOMATIC" Language="ru_RU"><Text>Авто</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_HEAL" Language="ru_RU"><Text>Лечить юнитов</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_HEAL_NOTE" Language="ru_RU"><Text>Лечит всех юнитов в начале каждого хода.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_BUILD" Language="ru_RU"><Text>Завершать стройку</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_BUILD_NOTE" Language="ru_RU"><Text>Завершает производство во всех городах в начале каждого хода.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_GOLD" Language="ru_RU"><Text>Пополнять золото</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_GOLD_NOTE" Language="ru_RU"><Text>Пополняет золото до 10000 в начале каждого хода.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DISASTERS" Language="ru_RU"><Text>Бедствия</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STARTS_ON" Language="ru_RU"><Text>Начинается здесь: {1_Places}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ANYWHERE" Language="ru_RU"><Text>Начинается где угодно.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_DISASTER" Language="ru_RU"><Text>Вызвано: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_DISASTER" Language="ru_RU"><Text>{1_Name}: не может начаться на этой клетке.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_MOVES" Language="ru_RU"><Text>Ходы без границ</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_MOVES_NOTE" Language="ru_RU"><Text>Ваши юниты получают ходы и атаки назад после каждого действия.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_OWN_ONLY" Language="ru_RU"><Text>Работает только для вашей цивилизации.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PLACE_MARKED" Language="ru_RU"><Text>Щелкните по выделенной клетке. ПКМ или Esc – отмена.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NO_SUITABLE" Language="ru_RU"><Text>{1_Name}: подходящая клетка еще не открыта.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_SAVE" Language="ru_RU"><Text>Сначала сохранить</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_SAVE_NOTE" Language="ru_RU"><Text>Сохраняет игру перед крупными читами, например разрушением города.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_PLAY" Language="ru_RU"><Text>Автоигра</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_PLAY_NOTE" Language="ru_RU"><Text>ИИ играет за вас, затем управление вернется к вам.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TURN_ON" Language="ru_RU"><Text>Включить</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TURN_OFF" Language="ru_RU"><Text>Выключить</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PLAY_TURNS" Language="ru_RU"><Text>Сыграть ходов: {1_Count}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STOP" Language="ru_RU"><Text>Стоп</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_ON" Language="ru_RU"><Text>Включено: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_OFF" Language="ru_RU"><Text>Выключено: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SAVING" Language="ru_RU"><Text>Сначала сохраняю игру...</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_SAVE" Language="ru_RU"><Text>Не удалось сохранить, поэтому ничего не изменено. Выключите "Сначала сохранить", чтобы все равно продолжить.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_AUTOPLAY" Language="ru_RU"><Text>Автоигра недоступна.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_AUTOPLAY_OVER" Language="ru_RU"><Text>Автоигра окончена. Ваш ход.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAVORITES" Language="ru_RU"><Text>Избранное</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAV_ADD" Language="ru_RU"><Text>В избранное</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAV_REMOVE" Language="ru_RU"><Text>Убрать из избранного</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_FAV_ADDED" Language="ru_RU"><Text>Добавлено в избранное: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_FAV_REMOVED" Language="ru_RU"><Text>Убрано из избранного: {1_Name}.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_REVEAL" Language="ru_RU"><Text>Открыть карту</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_REVEAL_TIP" Language="ru_RU"><Text>Открывает всю карту. Отменить нельзя.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_SELECT_UNIT" Language="ru_RU"><Text>Сначала выберите юнит.</Text></Row>

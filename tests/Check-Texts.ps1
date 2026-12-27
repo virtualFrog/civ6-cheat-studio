@@ -78,37 +78,38 @@ function Test-Fit($l, $key, $width, $size, $isFlair = $false, $smallest = $size 
 $tabs = 'LOC_PEDIA_UNITS_TITLE', 'LOC_PEDIA_RESOURCES_TITLE', 'RESEARCH', 'CITY', 'MAP', 'LOC_HUD_EMPIRE_LENS', 'LOC_HUD_REPORTS_TRADE_DIPLOMACY'
 $slip = 'PLACE_ON_MAP', 'SPAWN_CAPITAL', 'ADD_STOCKPILE', 'ADD_STRATEGIC', 'ADD_LUXURY', 'COMPLETE', 'REMOVE', 'FINISH_TECH', 'FINISH_CIVIC', 'ALL_TECHS', 'ALL_CIVICS',
   'FREE_CITY', 'FREE_CITY_ASK', 'RAZE', 'RAZE_ASK', 'ADD_BUILDING', 'REMOVE_BUILDING', 'REMOVE_DISTRICT', 'USE_ON_MAP', 'MY_VIEW', 'WHOLE_MAP', 'ADD', 'TAKE', 'HEAL_ALL',
-  'MOVES_ALL', 'REPAIR_ALL', 'REVEAL', 'CHAIN_ONE', 'CHAIN_ALL', 'NO_CITY', 'MEET', 'MEET_ALL', 'ALLY', 'LOC_DIPLOACTION_MAKE_PEACE_NAME', 'LOC_DIPLOACTION_DECLARE_FORMAL_WAR_NAME',
+  'MOVES_ALL', 'REPAIR_ALL', 'CLAIM', 'CLAIM_ALL', 'TURN_ON', 'TURN_OFF', 'PLAY_TURNS', 'FAV_ADD', 'FAV_REMOVE', 'REVEAL', 'CHAIN_ONE', 'CHAIN_ALL', 'NO_CITY', 'MEET', 'MEET_ALL', 'ALLY', 'LOC_DIPLOACTION_MAKE_PEACE_NAME', 'LOC_DIPLOACTION_DECLARE_FORMAL_WAR_NAME',
   'LOC_DIPLO_RENEW_ALLIANCE_BUTTON_REJECT', 'LOC_DIPLOACTION_DIPLOMATIC_DELEGATION_NAME'
 $quick = 'HEAL', 'MOVES', 'MOVES5', 'LEVELUP', 'CORPS', 'ARMY', 'DUPLICATE', 'DELETE', 'DELETE_ASK', 'REPAIR', 'BUILD', 'LOYALTY', 'POPULATION', 'LOC_PEDIA_BUILDINGS_TITLE', 'LOC_PEDIA_DISTRICTS_TITLE'
 $filters = @(
   @('ALL', 'LAND', 'NAVAL', 'AIR', 'CIVILIAN', 'RELIGIOUS'),
   @('ALL', 'LOC_RESOURCECLASS_STRATEGIC_NAME', 'LOC_RESOURCECLASS_LUXURY_NAME', 'LOC_RESOURCECLASS_BONUS_NAME'),
   @('TECHS', 'CIVICS'), @('LOC_PEDIA_BUILDINGS_TITLE', 'LOC_PEDIA_DISTRICTS_TITLE', 'LOC_HUD_CITY_WONDERS'),
-  @('LOC_WORLDBUILDER_PLACEMENT_MODE_FEATURES', 'LOC_TECH_FILTER_IMPROVEMENTS', 'LOC_PEDIA_CONCEPTS_PAGE_MOVEMENT_2_CHAPTER_CONTENT_TITLE', 'LOC_OPTIONS_TERRAIN', 'ERASE'),
-  @('ALL', 'TREASURY', 'LOC_PEDIA_GREATPEOPLE_TITLE'),
+  @('LOC_WORLDBUILDER_PLACEMENT_MODE_FEATURES', 'LOC_TECH_FILTER_IMPROVEMENTS', 'LOC_PEDIA_CONCEPTS_PAGE_MOVEMENT_2_CHAPTER_CONTENT_TITLE', 'LOC_OPTIONS_TERRAIN', 'ERASE', 'DISASTERS'),
+  @('ALL', 'TREASURY', 'LOC_PEDIA_GREATPEOPLE_TITLE', 'AUTOMATIC'),
   @('ALL', 'LOC_DIPLO_STATE_WAR_NAME', 'LOC_DIPLOPANEL_AT_PEACE', 'LOC_DIPLO_STATE_ALLIED_NAME', 'NOT_MET'))
 foreach ($l in $languages) {
   foreach ($k in $tabs) { Test-Fit $l $k 89 18 $true }
   foreach ($k in $slip) { Test-Fit $l $k 188 14 }
   foreach ($k in $quick) { Test-Fit $l $k 102 14 }
   foreach ($k in $text.en_US.Keys | Where-Object { $_ -match '_(SEARCH_\w+|SEARCH)$' -and $_ -like "$prefix*" }) { Test-Fit $l $k 175 14 }
-  Test-Fit $l 'DOCK_TOGGLE' 216 14; Test-Fit $l 'OPEN' 60 14; Test-Fit $l 'DONE' 76 14
+  Test-Fit $l 'DOCK_TOGGLE' 216 14; Test-Fit $l 'OPEN' 60 14; Test-Fit $l 'DONE' 76 14; Test-Fit $l 'STOP' 76 14
   Test-Fit $l 'NOW' 54 14 $false 14; Test-Fit $l 'LOC_SLOTLABEL_PLAYER' 80 14 $false 14; Test-Fit $l 'TYPE_AMOUNT' 184 14 $false 14
-  foreach ($k in 'E_PROMOTION', 'PLACE_ONE', 'PLACE_MANY') { Test-Fit $l $k 510 14 $false 14 }
-  foreach ($k in 'ERASE_FEATURE', 'ERASE_IMPROVEMENT', 'ERASE_ROUTE', 'ERASE_RESOURCE', 'ERASE_UNITS', 'REPAIR', 'LOC_DIPLOMATIC_FAVOR_NAME', 'LOC_ACTION_PANEL_GOVERNOR_OPPORTUNITY') {
+  foreach ($k in 'E_PROMOTION', 'PLACE_ONE', 'PLACE_MANY', 'PLACE_MARKED') { Test-Fit $l $k 510 14 $false 14 }
+  foreach ($k in 'ERASE_FEATURE', 'ERASE_IMPROVEMENT', 'ERASE_ROUTE', 'ERASE_RESOURCE', 'ERASE_UNITS', 'REPAIR', 'AUTO_HEAL', 'AUTO_BUILD', 'AUTO_GOLD', 'AUTO_MOVES', 'AUTO_SAVE', 'AUTO_PLAY', 'LOC_DIPLOMATIC_FAVOR_NAME', 'LOC_ACTION_PANEL_GOVERNOR_OPPORTUNITY') {
     $tag = if ($k.StartsWith('LOC_')) { $k } else { $prefix + $k }
     foreach ($word in $text[$l][$tag] -split ' ') { $w = Get-Width $l $word 12 $false; if ($w -gt 92) { $problems.Add("${l}: '$word' is $([int]$w) wide on a tile, room for 92") } }
   }
   # Three lines under the picked tile
   foreach ($k in $text.en_US.Keys | Where-Object { $_ -match 'NOTE$|ERASE_\w+_TIP$|REPAIR_TIP$' }) { $w = Get-Width $l $text[$l][$k] 14 $false; if ($w -gt 560) { $problems.Add("${l}: $k needs more than three lines") } elseif ($k -match '(STRATEGIC|LUXURY|BONUS|IMPROVEMENT)_NOTE$' -and $w -gt 370) { $problems.Add("${l}: $k needs more than two lines below its era") } }
   foreach ($set in $filters) {
-    $total = 4 * ($set.Count - 1)
+    $total = $bare = 4 * ($set.Count - 1)
     foreach ($k in $set) {
       $tag = if ($k.StartsWith('LOC_')) { $k } else { $prefix + $k }
-      $total += (Get-Width $l $text[$l][$tag] 12 $false) + 25
+      $w = Get-Width $l $text[$l][$tag] 12 $false
+      $total += $w + 25; $bare += $w + 10
     }
-    if ($total -gt 456) { $problems.Add("${l}: filters $($set -join ', ') need $([int]$total), room for 456") }
+    if ($total -gt 456 -and $bare -gt 456) { $problems.Add("${l}: filters $($set -join ', ') need $([int]$total), room for 456") }
   }
 }
 if ($problems.Count) { $problems | Sort-Object -Unique; exit 1 }

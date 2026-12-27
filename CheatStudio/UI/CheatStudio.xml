@@ -130,7 +130,7 @@
       <Label ID="PickName" Style="FontFlair20" Anchor="C,T" Offset="0,136" WrapWidth="200" Align="Center" Color="58,32,14,255" String=""/>
       <Label ID="PickInfo" Style="FontNormal14" Anchor="C,T" Offset="0,188" WrapWidth="200" Align="Center" Color="92,62,36,255" String=""/>
       <Stack ID="OptionStack" Anchor="C,T" Offset="0,246" StackGrowth="Down" Padding="8"/>
-      <Stack ID="ActionStack" Anchor="C,B" Offset="0,16" StackGrowth="Down" Padding="4"/>
+      <Stack ID="ActionStack" Anchor="C,B" Offset="0,8" StackGrowth="Down" Padding="4"/>
     </Container>
   </Container>
 
@@ -178,7 +178,7 @@
   </Instance>
 
   <Instance Name="SecondaryInstance">
-    <GridButton ID="Button" Size="200,28" Texture="CheatStudio_ButtonWood.dds" SliceCorner="8,8" SliceSize="16,16" SliceTextureSize="32,32" StateOffsetIncrement="0,32">
+    <GridButton ID="Button" Size="200,26" Texture="CheatStudio_ButtonWood.dds" SliceCorner="8,8" SliceSize="16,16" SliceTextureSize="32,32" StateOffsetIncrement="0,32">
       <Label ID="Text" Style="FontNormal14" Anchor="C,C" Color="240,220,178,255" String=""/>
     </GridButton>
   </Instance>

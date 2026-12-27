@@ -137,6 +137,48 @@
     <Row Tag="LOC_CHEATSTUDIO_MOVES_ALL" Language="ko_KR"><Text>모든 이동력 복원</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_MOVES_ALL_TIP" Language="ko_KR"><Text>모든 유닛이 다시 이동하고 공격할 수 있습니다.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_REPAIR_ALL" Language="ko_KR"><Text>모든 도시 수리</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CLAIM" Language="ko_KR"><Text>주변 타일 획득</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CLAIM_ALL" Language="ko_KR"><Text>모든 도시의 타일 획득</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CLAIM_TIP" Language="ko_KR"><Text>도시에서 5타일 이내의 빈 타일을 모두 획득합니다. 다른 플레이어의 타일은 그대로입니다. 시민은 3타일 이내에서만 일합니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_CLAIMED" Language="ko_KR"><Text>획득한 타일: {1_Count}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NO_TILES" Language="ko_KR"><Text>{1_Range}타일 이내에 빈 타일이 없습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CLAIM" Language="ko_KR"><Text>타일을 획득하지 못했습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTOMATIC" Language="ko_KR"><Text>자동</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_HEAL" Language="ko_KR"><Text>유닛 치료</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_HEAL_NOTE" Language="ko_KR"><Text>매 턴 시작 시 모든 유닛을 치료합니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_BUILD" Language="ko_KR"><Text>생산 완료</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_BUILD_NOTE" Language="ko_KR"><Text>매 턴 시작 시 모든 도시의 생산을 완료합니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_GOLD" Language="ko_KR"><Text>금 채우기</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_GOLD_NOTE" Language="ko_KR"><Text>매 턴 시작 시 금을 10000까지 채웁니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DISASTERS" Language="ko_KR"><Text>재해</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STARTS_ON" Language="ko_KR"><Text>발생 장소: {1_Places}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ANYWHERE" Language="ko_KR"><Text>어디서나 발생합니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_DISASTER" Language="ko_KR"><Text>발생: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_DISASTER" Language="ko_KR"><Text>{1_Name}: 이 타일에서는 발생할 수 없습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_MOVES" Language="ko_KR"><Text>무한 이동</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_MOVES_NOTE" Language="ko_KR"><Text>행동할 때마다 내 유닛의 이동력과 공격이 회복됩니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_OWN_ONLY" Language="ko_KR"><Text>자신의 문명에만 사용할 수 있습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PLACE_MARKED" Language="ko_KR"><Text>강조된 타일을 클릭하세요. 오른쪽 클릭 또는 Esc로 취소합니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NO_SUITABLE" Language="ko_KR"><Text>{1_Name}: 아직 발견한 적합한 타일이 없습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_SAVE" Language="ko_KR"><Text>먼저 저장</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_SAVE_NOTE" Language="ko_KR"><Text>도시 파괴 같은 큰 치트 전에 게임을 저장합니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_PLAY" Language="ko_KR"><Text>자동 플레이</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_PLAY_NOTE" Language="ko_KR"><Text>AI가 대신 플레이한 뒤 다시 직접 조작합니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TURN_ON" Language="ko_KR"><Text>켜기</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TURN_OFF" Language="ko_KR"><Text>끄기</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PLAY_TURNS" Language="ko_KR"><Text>{1_Count}턴 진행</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STOP" Language="ko_KR"><Text>중지</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_ON" Language="ko_KR"><Text>켜짐: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_OFF" Language="ko_KR"><Text>꺼짐: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SAVING" Language="ko_KR"><Text>먼저 게임을 저장하는 중...</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_SAVE" Language="ko_KR"><Text>저장하지 못해 아무것도 변경하지 않았습니다. 그래도 계속하려면 "먼저 저장"을 끄십시오.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_AUTOPLAY" Language="ko_KR"><Text>자동 플레이를 사용할 수 없습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_AUTOPLAY_OVER" Language="ko_KR"><Text>자동 플레이가 끝났습니다. 당신의 차례입니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAVORITES" Language="ko_KR"><Text>즐겨찾기</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAV_ADD" Language="ko_KR"><Text>즐겨찾기에 추가</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAV_REMOVE" Language="ko_KR"><Text>즐겨찾기에서 제거</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_FAV_ADDED" Language="ko_KR"><Text>즐겨찾기에 추가함: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_FAV_REMOVED" Language="ko_KR"><Text>즐겨찾기에서 제거함: {1_Name}.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_REVEAL" Language="ko_KR"><Text>지도 공개</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_REVEAL_TIP" Language="ko_KR"><Text>전체 지도를 탐험합니다. 되돌릴 수 없습니다.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_SELECT_UNIT" Language="ko_KR"><Text>먼저 유닛을 선택하세요.</Text></Row>
