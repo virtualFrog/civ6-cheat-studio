@@ -11,16 +11,24 @@ local Handlers = {};
 -- ===========================================================================
 -- Helpers
 -- ===========================================================================
+-- Texts are in Text\CheatStudio_Text_*.xml. Numbers go in as text so that they always look the same.
+local function T(key, a, b)
+	local tag = "LOC_CHEATSTUDIO_" .. key;
+	if b ~= nil then return Locale.Lookup(tag, tostring(a), tostring(b)); end
+	if a ~= nil then return Locale.Lookup(tag, tostring(a)); end
+	return Locale.Lookup(tag);
+end
+
 local function GetUnitFromParams(params)
 	local pUnit = UnitManager.GetUnit(params.owner, params.unitID);
-	if pUnit == nil then return nil, "Select one of your units first."; end
+	if pUnit == nil then return nil, T("SELECT_UNIT"); end
 	return pUnit;
 end
 
 local function GetCityFromParams(params)
 	local pPlayer = Players[params.owner];
 	local pCity = pPlayer and pPlayer:GetCities():FindID(params.cityID) or nil;
-	if pCity == nil then return nil, "Select one of your cities first."; end
+	if pCity == nil then return nil, T("SELECT_CITY"); end
 	return pCity;
 end
 
@@ -53,20 +61,20 @@ end
 local function GetSpawnProblem(kUnitDef, pPlot)
 	local isBase = pPlot:IsCity();
 	if kUnitDef.Domain == "DOMAIN_AIR" then
-		if not isBase then return "Aircraft can only be placed on a city center."; end
+		if not isBase then return T("E_CITY_CENTER", UnitName(kUnitDef)); end
 		return nil;
 	end
 	if kUnitDef.MakeTradeRoute or kUnitDef.Spy then
-		if not isBase then return UnitName(kUnitDef) .. " can only be placed on a city center."; end
+		if not isBase then return T("E_CITY_CENTER", UnitName(kUnitDef)); end
 		return nil;
 	end
-	if pPlot:IsImpassable() then return "That tile is impassable."; end
+	if pPlot:IsImpassable() then return T("E_IMPASSABLE"); end
 	if kUnitDef.Domain == "DOMAIN_SEA" then
 		if not pPlot:IsWater() and not (isBase and pPlot:IsCoastalLand()) then
-			return "Ships need a water tile or a coastal city.";
+			return T("E_SHIP");
 		end
 	elseif pPlot:IsWater() then
-		return "Land units need a land tile.";
+		return T("E_LAND_UNIT");
 	end
 	return nil;
 end
@@ -119,16 +127,16 @@ end
 function Handlers.SpawnUnit(params)
 	local kUnitDef = GameInfo.Units[params.unitType];
 	local pPlayer = Players[params.target];
-	if kUnitDef == nil or pPlayer == nil then return nil, "Unknown unit or player."; end
+	if kUnitDef == nil or pPlayer == nil then return nil, T("E_UNKNOWN"); end
 
 	local iX, iY = params.x, params.y;
 	if iX == nil then
 		local pCapital = pPlayer:GetCities():GetCapitalCity();
-		if pCapital == nil then return nil, "That player has no capital. Use Place on map instead."; end
+		if pCapital == nil then return nil, T("E_NO_CAPITAL"); end
 		iX, iY = pCapital:GetX(), pCapital:GetY();
 	end
 	local pPlot = Map.GetPlot(iX, iY);
-	if pPlot == nil then return nil, "That is not a valid tile."; end
+	if pPlot == nil then return nil, T("E_BAD_TILE"); end
 
 	local problem = GetSpawnProblem(kUnitDef, pPlot);
 	if problem ~= nil then return nil, problem; end
@@ -137,7 +145,7 @@ function Handlers.SpawnUnit(params)
 	if NeedsReligion(kUnitDef) then
 		eReligion = params.religion or FindReligionForPlayer(pPlayer);
 		if eReligion == nil then
-			return nil, UnitName(kUnitDef) .. " needs a religion, and that player has none.";
+			return nil, T("E_RELIGION", UnitName(kUnitDef));
 		end
 	end
 
@@ -157,15 +165,15 @@ function Handlers.SpawnUnit(params)
 			pUnit:GetReligion():SetReligionType(eReligion);
 		end
 	end
-	if created == 0 then return nil, "No room for " .. UnitName(kUnitDef) .. " there."; end
-	return "Spawned " .. created .. " x " .. UnitName(kUnitDef) .. ".";
+	if created == 0 then return nil, T("E_NO_ROOM", UnitName(kUnitDef)); end
+	return T("M_SPAWNED", created, UnitName(kUnitDef));
 end
 
 function Handlers.HealUnit(params)
 	local pUnit, err = GetUnitFromParams(params);
 	if pUnit == nil then return nil, err; end
 	pUnit:SetDamage(0);
-	return "Unit healed.";
+	return T("M_HEALED");
 end
 
 function Handlers.RestoreMoves(params)
@@ -173,14 +181,14 @@ function Handlers.RestoreMoves(params)
 	if pUnit == nil then return nil, err; end
 	UnitManager.RestoreMovement(pUnit);
 	UnitManager.RestoreUnitAttacks(pUnit);
-	return "Moves and attacks restored.";
+	return T("M_MOVES");
 end
 
 function Handlers.AddMoves(params)
 	local pUnit, err = GetUnitFromParams(params);
 	if pUnit == nil then return nil, err; end
 	UnitManager.ChangeMovesRemaining(pUnit, params.amount);
-	return "Added " .. params.amount .. " moves for this turn.";
+	return T("M_ADDED_MOVES", params.amount);
 end
 
 function Handlers.LevelUp(params)
@@ -188,20 +196,20 @@ function Handlers.LevelUp(params)
 	if pUnit == nil then return nil, err; end
 	local pExperience = pUnit:GetExperience();
 	local needed = pExperience:GetExperienceForNextLevel() - pExperience:GetExperiencePoints();
-	if needed <= 0 then return nil, "This unit already has a promotion waiting, or cannot earn one."; end
+	if needed <= 0 then return nil, T("E_PROMOTION"); end
 	pExperience:ChangeExperience(needed);
 	UnitManager.ChangeMovesRemaining(pUnit, 1);	-- a unit without moves cannot take its promotion
-	return "Unit can now be promoted.";
+	return T("M_PROMOTION");
 end
 
 function Handlers.SetFormation(params)
 	local pUnit, err = GetUnitFromParams(params);
 	if pUnit == nil then return nil, err; end
 	if not CanFormUp(GameInfo.Units[pUnit:GetType()]) then
-		return nil, "Only land and naval combat units can form up.";
+		return nil, T("E_FORMATION");
 	end
 	pUnit:SetMilitaryFormation(params.formation == 2 and FORMATION_ARMY or FORMATION_CORPS);
-	return "Formation changed.";
+	return T("M_FORMATION");
 end
 
 function Handlers.DuplicateUnit(params)
@@ -209,7 +217,7 @@ function Handlers.DuplicateUnit(params)
 	if pUnit == nil then return nil, err; end
 	local kUnitDef = GameInfo.Units[pUnit:GetType()];
 	for row in GameInfo.GreatPersonClasses() do
-		if row.UnitType == kUnitDef.UnitType then return nil, "Great People cannot be duplicated."; end
+		if row.UnitType == kUnitDef.UnitType then return nil, T("E_GREAT_PERSON"); end
 	end
 	local eReligion = nil;
 	if NeedsReligion(kUnitDef) then
@@ -226,7 +234,7 @@ function Handlers.DeleteUnit(params)
 	local pUnit, err = GetUnitFromParams(params);
 	if pUnit == nil then return nil, err; end
 	UnitManager.Kill(pUnit, false);
-	return "Unit removed.";
+	return T("M_UNIT_REMOVED");
 end
 
 function Handlers.HealAllUnits(params)
@@ -237,7 +245,7 @@ function Handlers.HealAllUnits(params)
 			n = n + 1;
 		end
 	end
-	return "Healed " .. n .. " damaged units.";
+	return T("M_HEALED_ALL", n);
 end
 
 function Handlers.RestoreAllMoves(params)
@@ -247,7 +255,7 @@ function Handlers.RestoreAllMoves(params)
 		UnitManager.RestoreUnitAttacks(pUnit);
 		n = n + 1;
 	end
-	return "Restored moves for " .. n .. " units.";
+	return T("M_MOVES_ALL", n);
 end
 
 -- ===========================================================================
@@ -255,9 +263,9 @@ end
 -- ===========================================================================
 function Handlers.AddResource(params)
 	local kResource = GameInfo.Resources[params.resourceType];
-	if kResource == nil then return nil, "Unknown resource."; end
+	if kResource == nil then return nil, T("E_UNKNOWN"); end
 	Players[params.target]:GetResources():ChangeResourceAmount(kResource.Index, params.amount);
-	return "Added " .. params.amount .. " " .. Locale.Lookup(kResource.Name) .. " (up to the stockpile limit).";
+	return T("M_ADDED_STOCK", params.amount, Locale.Lookup(kResource.Name));
 end
 
 function Handlers.AddResourceClass(params)
@@ -269,35 +277,39 @@ function Handlers.AddResourceClass(params)
 			n = n + 1;
 		end
 	end
-	return "Added " .. params.amount .. " each of " .. n .. " resources (up to the stockpile limit).";
+	return T("M_ADDED_EACH", params.amount, n);
 end
 
 function Handlers.PlaceResource(params)
 	local kResource = GameInfo.Resources[params.resourceType];
 	local pPlot = Map.GetPlot(params.x, params.y);
-	if kResource == nil or pPlot == nil then return nil, "Unknown resource or tile."; end
+	if kResource == nil or pPlot == nil then return nil, T("E_UNKNOWN"); end
 	if pPlot:IsCity() or pPlot:GetDistrictType() ~= -1 or pPlot:GetWonderType() ~= -1 then
-		return nil, "Resources cannot be placed under a city, district or wonder.";
+		return nil, T("E_RESOURCE_CITY");
 	end
 	if pPlot:IsNaturalWonder() or pPlot:IsImpassable() then
-		return nil, "Resources cannot be placed on that tile.";
+		return nil, T("E_RESOURCE_TILE");
 	end
 	if pPlot:GetImprovementType() ~= -1 then
-		return nil, "That tile already has an improvement.";
+		return nil, T("E_ERASE_IMPROVEMENT");
 	end
 	if pPlot:IsWater() and kResource.SeaFrequency == 0 then
-		return nil, Locale.Lookup(kResource.Name) .. " needs a land tile.";
+		return nil, T("E_NEEDS_LAND", Locale.Lookup(kResource.Name));
 	end
 	if not pPlot:IsWater() and kResource.SeaFrequency > 0 and kResource.Frequency == 0 then
-		return nil, Locale.Lookup(kResource.Name) .. " needs a water tile.";
+		return nil, T("E_NEEDS_WATER", Locale.Lookup(kResource.Name));
 	end
 	ResourceBuilder.SetResourceType(pPlot, kResource.Index, 1);
-	return "Placed " .. Locale.Lookup(kResource.Name) .. ".";
+	return T("M_PLACED", Locale.Lookup(kResource.Name));
 end
 
 -- ===========================================================================
 -- Empire
 -- ===========================================================================
+local EMPIRE_NAMES = {
+	Gold = "LOC_YIELD_GOLD_NAME", Faith = "LOC_YIELD_FAITH_NAME", Favor = "LOC_DIPLOMATIC_FAVOR_NAME",
+	Envoys = "LOC_CITY_STATES_ENVOYS", Governors = "LOC_ACTION_PANEL_GOVERNOR_OPPORTUNITY", EraScore = "LOC_CATEGORY_ERA_SCORE_NAME",
+};
 local EmpireChange = {
 	Gold      = function(pPlayer, n) pPlayer:GetTreasury():ChangeGoldBalance(n); end,
 	Faith     = function(pPlayer, n) pPlayer:GetReligion():ChangeFaithBalance(n); end,
@@ -309,47 +321,47 @@ local EmpireChange = {
 
 function Handlers.Empire(params)
 	EmpireChange[params.kind](Players[params.target], params.amount);
-	if params.amount < 0 then return "Took away " .. -params.amount .. " " .. params.label .. "."; end
-	return "Added " .. params.amount .. " " .. params.label .. ".";
+	if params.amount < 0 then return T("M_TAKEN", -params.amount, Locale.Lookup(EMPIRE_NAMES[params.kind])); end
+	return T("M_ADDED", params.amount, Locale.Lookup(EMPIRE_NAMES[params.kind]));
 end
 
 function Handlers.GreatPeople(params)
 	local kClass = GameInfo.GreatPersonClasses[params.classType];
-	if kClass == nil then return nil, "Unknown Great Person type."; end
+	if kClass == nil then return nil, T("E_UNKNOWN"); end
 	Players[params.target]:GetGreatPeoplePoints():ChangePointsTotal(kClass.Index, params.amount);
-	return "Added " .. params.amount .. " " .. Locale.Lookup(kClass.Name) .. " points.";
+	return T("M_ADDED_POINTS", params.amount, Locale.Lookup(kClass.Name));
 end
 
 function Handlers.FinishTech(params)
 	Players[params.target]:GetTechs():ChangeCurrentResearchProgress(params.amount);
-	return "Finished " .. Locale.Lookup(GameInfo.Technologies[params.index].Name) .. ".";
+	return T("M_COMPLETED", Locale.Lookup(GameInfo.Technologies[params.index].Name));
 end
 
 function Handlers.FinishCivic(params)
 	Players[params.target]:GetCulture():ChangeCurrentCulturalProgress(params.amount);
-	return "Finished " .. Locale.Lookup(GameInfo.Civics[params.index].Name) .. ".";
+	return T("M_COMPLETED", Locale.Lookup(GameInfo.Civics[params.index].Name));
 end
 
 function Handlers.RevealMap(params)
 	PlayersVisibility[params.target]:RevealAllPlots();
-	return "Map revealed.";
+	return T("M_REVEALED");
 end
 
 -- Switches between the player's own view and the observer's, which has no fog
 function Handlers.ToggleObserver(params)
 	if Game.GetLocalObserver() == PlayerTypes.OBSERVER then
 		PlayerManager.SetLocalObserverTo(params.owner);
-		return "Back to your own view.";
+		return T("M_MY_VIEW");
 	end
 	PlayerManager.SetLocalObserverTo(PlayerTypes.OBSERVER);
-	return "Showing the whole map.";
+	return T("M_WHOLE_MAP");
 end
 
 function Handlers.HealAllCities(params)
 	for _, pCity in Players[params.target]:GetCities():Members() do
 		HealCity(pCity);
 	end
-	return "All cities and walls repaired.";
+	return T("M_REPAIRED_ALL");
 end
 
 -- ===========================================================================
@@ -359,30 +371,30 @@ function Handlers.HealCity(params)
 	local pCity, err = GetCityFromParams(params);
 	if pCity == nil then return nil, err; end
 	HealCity(pCity);
-	return "City and walls repaired.";
+	return T("M_REPAIRED_CITY");
 end
 
 function Handlers.FinishProduction(params)
 	local pCity, err = GetCityFromParams(params);
 	if pCity == nil then return nil, err; end
 	pCity:GetBuildQueue():FinishProgress();
-	return "Production finished.";
+	return T("M_BUILD");
 end
 
 function Handlers.AddPopulation(params)
 	local pCity, err = GetCityFromParams(params);
 	if pCity == nil then return nil, err; end
-	if pCity:GetPopulation() + params.amount < 1 then return nil, "A city needs at least 1 population."; end
+	if pCity:GetPopulation() + params.amount < 1 then return nil, T("E_LAST_CITIZEN"); end
 	pCity:ChangePopulation(params.amount);
-	return "Population is now " .. pCity:GetPopulation() .. ".";
+	return T("M_POPULATION", pCity:GetPopulation());
 end
 
 function Handlers.FullLoyalty(params)
 	local pCity, err = GetCityFromParams(params);
 	if pCity == nil then return nil, err; end
-	if pCity.ChangeLoyalty == nil then return nil, "Loyalty needs Rise and Fall or Gathering Storm."; end
+	if pCity.ChangeLoyalty == nil then return nil, T("E_EXPANSION"); end
 	pCity:ChangeLoyalty(100);
-	return "Loyalty restored.";
+	return T("M_LOYALTY");
 end
 
 local function IsCapital(pCity)
@@ -393,21 +405,21 @@ end
 function Handlers.FreeCity(params)
 	local pCity, err = GetCityFromParams(params);
 	if pCity == nil then return nil, err; end
-	if IsCapital(pCity) then return nil, "A capital cannot become a free city."; end
-	if CityManager.TransferCityToFreeCities == nil then return nil, "Free cities need Rise and Fall or Gathering Storm."; end
+	if IsCapital(pCity) then return nil, T("E_CAPITAL_FREE"); end
+	if CityManager.TransferCityToFreeCities == nil then return nil, T("E_EXPANSION"); end
 	local name = Locale.Lookup(pCity:GetName());
 	CityManager.TransferCityToFreeCities(pCity);
-	return name .. " is now a free city.";
+	return T("M_FREE", name);
 end
 
 function Handlers.RazeCity(params)
 	local pCity, err = GetCityFromParams(params);
 	if pCity == nil then return nil, err; end
-	if IsCapital(pCity) then return nil, "A capital cannot be razed."; end
+	if IsCapital(pCity) then return nil, T("E_CAPITAL_RAZE"); end
 	local name = Locale.Lookup(pCity:GetName());
 	Cities.DestroyCity(pCity);
-	if GetCityFromParams(params) ~= nil then return nil, "The game did not raze " .. name .. "."; end
-	return "Razed " .. name .. ".";
+	if GetCityFromParams(params) ~= nil then return nil, T("E_REFUSED", name); end
+	return T("M_RAZED", name);
 end
 
 -- ===========================================================================
@@ -453,7 +465,7 @@ end
 function Handlers.LearnResearch(params)
 	local def = Research[params.kind];
 	local row = GameInfo[def.Table][params.typeName];
-	if row == nil then return nil, "Unknown tech or civic."; end
+	if row == nil then return nil, T("E_UNKNOWN"); end
 	local list = {};
 	if params.chain == 1 then
 		CollectChain(def, params.typeName, list, {});
@@ -462,20 +474,20 @@ function Handlers.LearnResearch(params)
 	end
 	local n = Learn(def, Players[params.target], list);
 	local name = Locale.Lookup(row.Name);
-	if n == 0 then return nil, name .. " is already complete."; end
-	if n == 1 then return "Completed " .. name .. "."; end
-	return "Completed " .. name .. " and " .. (n - 1) .. " before it.";
+	if n == 0 then return nil, T("E_ALREADY_COMPLETE", name); end
+	if n == 1 then return T("M_COMPLETED", name); end
+	return T("M_COMPLETED_CHAIN", name, n - 1);
 end
 
 function Handlers.ForgetResearch(params)
 	local def = Research[params.kind];
 	local row = GameInfo[def.Table][params.typeName];
-	if row == nil then return nil, "Unknown tech or civic."; end
+	if row == nil then return nil, T("E_UNKNOWN"); end
 	local pPlayer = Players[params.target];
 	local name = Locale.Lookup(row.Name);
-	if not def.Has(pPlayer, row.Index) then return nil, name .. " is not complete yet."; end
+	if not def.Has(pPlayer, row.Index) then return nil, T("E_NOT_COMPLETE", name); end
 	def.Set(pPlayer, row.Index, false);
-	return "Removed " .. name .. ".";
+	return T("M_REMOVED", name);
 end
 
 function Handlers.LearnAll(params)
@@ -485,7 +497,7 @@ function Handlers.LearnAll(params)
 		if not row.Repeatable then table.insert(list, row[def.Type]); end
 	end
 	local n = Learn(def, Players[params.target], list);
-	return "Completed " .. n .. (params.kind == "Tech" and " techs." or " civics.");
+	return T(params.kind == "Tech" and "M_ALL_TECHS" or "M_ALL_CIVICS", n);
 end
 
 -- ===========================================================================
@@ -518,12 +530,12 @@ end
 
 -- Tiles the map editor must leave alone. Changing these can crash the game.
 local function GetProtectedReason(pPlot)
-	if pPlot:IsCity() then return "That tile is a city center."; end
-	if pPlot:GetWonderType() ~= -1 then return "That tile has a wonder."; end
-	if pPlot:GetDistrictType() ~= -1 then return "That tile has a district."; end
-	if pPlot:IsNaturalWonder() then return "Natural wonders cannot be changed."; end
+	if pPlot:IsCity() then return T("E_TILE_CITY"); end
+	if pPlot:GetWonderType() ~= -1 then return T("E_TILE_WONDER"); end
+	if pPlot:GetDistrictType() ~= -1 then return T("E_TILE_DISTRICT"); end
+	if pPlot:IsNaturalWonder() then return T("E_NATURAL_WONDER"); end
 	local kFeature = GameInfo.Features[pPlot:GetFeatureType()];
-	if kFeature ~= nil and kFeature.FeatureType == "FEATURE_VOLCANO" then return "Volcanoes cannot be changed."; end
+	if kFeature ~= nil and kFeature.FeatureType == "FEATURE_VOLCANO" then return T("E_VOLCANO"); end
 	return nil;
 end
 
@@ -531,11 +543,11 @@ end
 local function GetBuildSiteProblem(pCity, pPlot)
 	local reason = GetProtectedReason(pPlot);
 	if reason ~= nil then return reason; end
-	if pPlot:GetOwner() ~= pCity:GetOwner() then return "Pick a tile inside your borders."; end
+	if pPlot:GetOwner() ~= pCity:GetOwner() then return T("E_BORDERS"); end
 	if Map.GetPlotDistance(pCity:GetX(), pCity:GetY(), pPlot:GetX(), pPlot:GetY()) > 3 then
-		return "Pick a tile within 3 tiles of " .. Locale.Lookup(pCity:GetName()) .. ".";
+		return T("E_DISTANCE", Locale.Lookup(pCity:GetName()));
 	end
-	if pPlot:IsImpassable() then return "That tile is impassable."; end
+	if pPlot:IsImpassable() then return T("E_IMPASSABLE"); end
 	return nil;
 end
 
@@ -543,30 +555,30 @@ function Handlers.AddBuilding(params)
 	local pCity, err = GetCityFromParams(params);
 	if pCity == nil then return nil, err; end
 	local kBuilding = GameInfo.Buildings[params.buildingType];
-	if kBuilding == nil then return nil, "Unknown building."; end
+	if kBuilding == nil then return nil, T("E_UNKNOWN"); end
 	local name = Locale.Lookup(kBuilding.Name);
-	if pCity:GetBuildings():HasBuilding(kBuilding.Index) then return nil, "The city already has " .. name .. "."; end
+	if pCity:GetBuildings():HasBuilding(kBuilding.Index) then return nil, T("E_CITY_HAS", name); end
 	if kBuilding.PrereqDistrict ~= nil and FindDistrict(pCity, kBuilding.PrereqDistrict) == nil then
-		return nil, name .. " needs this district first: " .. Locale.Lookup(GameInfo.Districts[kBuilding.PrereqDistrict].Name) .. ".";
+		return nil, T("E_NEEDS_DISTRICT", name, Locale.Lookup(GameInfo.Districts[kBuilding.PrereqDistrict].Name));
 	end
 	pCity:GetBuildQueue():CreateIncompleteBuilding(kBuilding.Index, 100);
 	if not pCity:GetBuildings():HasBuilding(kBuilding.Index) then
-		return nil, "The game did not accept " .. name .. " in this city.";
+		return nil, T("E_REFUSED", name);
 	end
-	return "Added " .. name .. ".";
+	return T("M_BUILT", name);
 end
 
 function Handlers.RemoveBuilding(params)
 	local pCity, err = GetCityFromParams(params);
 	if pCity == nil then return nil, err; end
 	local kBuilding = GameInfo.Buildings[params.buildingType];
-	if kBuilding == nil then return nil, "Unknown building."; end
-	if kBuilding.IsWonder then return nil, "Wonders cannot be removed."; end
+	if kBuilding == nil then return nil, T("E_UNKNOWN"); end
+	if kBuilding.IsWonder then return nil, T("E_WONDER_REMOVE"); end
 	local name = Locale.Lookup(kBuilding.Name);
-	if not pCity:GetBuildings():HasBuilding(kBuilding.Index) then return nil, "The city does not have " .. name .. "."; end
+	if not pCity:GetBuildings():HasBuilding(kBuilding.Index) then return nil, T("E_CITY_LACKS", name); end
 	pCity:GetBuildings():RemoveBuilding(kBuilding.Index);
 	pCity:GetBuildQueue():RemoveBuilding(kBuilding.Index);
-	return "Removed " .. name .. ".";
+	return T("M_REMOVED", name);
 end
 
 function Handlers.PlaceWonder(params)
@@ -574,11 +586,11 @@ function Handlers.PlaceWonder(params)
 	if pCity == nil then return nil, err; end
 	local kBuilding = GameInfo.Buildings[params.buildingType];
 	local pPlot = Map.GetPlot(params.x, params.y);
-	if kBuilding == nil or pPlot == nil then return nil, "Unknown wonder or tile."; end
+	if kBuilding == nil or pPlot == nil then return nil, T("E_UNKNOWN"); end
 	local name = Locale.Lookup(kBuilding.Name);
 	for _, iPlayer in ipairs(PlayerManager.GetAliveIDs()) do
 		for _, pOther in Players[iPlayer]:GetCities():Members() do
-			if pOther:GetBuildings():HasBuilding(kBuilding.Index) then return nil, name .. " already exists."; end
+			if pOther:GetBuildings():HasBuilding(kBuilding.Index) then return nil, T("E_WONDER_EXISTS", name); end
 		end
 	end
 	local problem = GetBuildSiteProblem(pCity, pPlot);
@@ -592,13 +604,13 @@ function Handlers.PlaceWonder(params)
 			end
 		end
 	end
-	if needsWater and not pPlot:IsWater() then return nil, name .. " needs a water tile."; end
-	if needsLand and pPlot:IsWater() then return nil, name .. " needs a land tile."; end
+	if needsWater and not pPlot:IsWater() then return nil, T("E_NEEDS_WATER", name); end
+	if needsLand and pPlot:IsWater() then return nil, T("E_NEEDS_LAND", name); end
 	pCity:GetBuildQueue():CreateIncompleteBuilding(kBuilding.Index, pPlot:GetIndex(), 100);
 	if not pCity:GetBuildings():HasBuilding(kBuilding.Index) then
-		return nil, "The game did not accept " .. name .. " there.";
+		return nil, T("E_REFUSED", name);
 	end
-	return "Built " .. name .. ".";
+	return T("M_BUILT", name);
 end
 
 function Handlers.PlaceDistrict(params)
@@ -606,38 +618,38 @@ function Handlers.PlaceDistrict(params)
 	if pCity == nil then return nil, err; end
 	local kDistrict = GameInfo.Districts[params.districtType];
 	local pPlot = Map.GetPlot(params.x, params.y);
-	if kDistrict == nil or pPlot == nil then return nil, "Unknown district or tile."; end
+	if kDistrict == nil or pPlot == nil then return nil, T("E_UNKNOWN"); end
 	local name = Locale.Lookup(kDistrict.Name);
 	if kDistrict.OnePerCity and FindDistrict(pCity, kDistrict.DistrictType) ~= nil then
-		return nil, "The city already has this district: " .. name .. ".";
+		return nil, T("E_CITY_HAS", name);
 	end
 	local problem = GetBuildSiteProblem(pCity, pPlot);
 	if problem ~= nil then return nil, problem; end
-	if kDistrict.Coast and not pPlot:IsWater() then return nil, name .. " needs a coast tile."; end
-	if not kDistrict.Coast and pPlot:IsWater() then return nil, name .. " needs a land tile."; end
+	if kDistrict.Coast and not pPlot:IsWater() then return nil, T("E_COAST", name); end
+	if not kDistrict.Coast and pPlot:IsWater() then return nil, T("E_NEEDS_LAND", name); end
 	if kDistrict.Aqueduct and Map.GetPlotDistance(pCity:GetX(), pCity:GetY(), pPlot:GetX(), pPlot:GetY()) > 1 then
-		return nil, name .. " must touch the city center.";
+		return nil, T("E_CENTER", name);
 	end
 	if kDistrict.DistrictType == "DISTRICT_DAM" then
 		local kFeature = GameInfo.Features[pPlot:GetFeatureType()];
 		if kFeature == nil or string.find(kFeature.FeatureType, "FLOODPLAINS", 1, true) == nil then
-			return nil, name .. " needs a floodplains tile.";
+			return nil, T("E_FLOODPLAINS", name);
 		end
 	end
 	pCity:GetBuildQueue():CreateIncompleteDistrict(kDistrict.Index, pPlot:GetIndex(), 100);
 	if pPlot:GetDistrictType() ~= kDistrict.Index then
-		return nil, "The game did not accept " .. name .. " there.";
+		return nil, T("E_REFUSED", name);
 	end
-	return "Built " .. name .. ".";
+	return T("M_BUILT", name);
 end
 
 function Handlers.RemoveDistrict(params)
 	local pCity, err = GetCityFromParams(params);
 	if pCity == nil then return nil, err; end
 	local kDistrict = GameInfo.Districts[params.districtType];
-	if kDistrict == nil then return nil, "Unknown district."; end
+	if kDistrict == nil then return nil, T("E_UNKNOWN"); end
 	local name = Locale.Lookup(kDistrict.Name);
-	if not pCity:GetDistricts():HasDistrict(kDistrict.Index) then return nil, "The city does not have this district: " .. name .. "."; end
+	if not pCity:GetDistricts():HasDistrict(kDistrict.Index) then return nil, T("E_CITY_LACKS", name); end
 
 	-- Its buildings go first so none are left without a home
 	local baseType = kDistrict.DistrictType;
@@ -652,7 +664,7 @@ function Handlers.RemoveDistrict(params)
 	end
 	pCity:GetBuildQueue():RemoveDistrict(kDistrict.Index);
 	pCity:GetDistricts():RemoveDistrict(kDistrict.Index);
-	return "Removed " .. name .. " and its buildings.";
+	return T("M_DISTRICT_REMOVED", name);
 end
 
 -- ===========================================================================
@@ -663,78 +675,78 @@ local Edits = {};
 function Edits.Feature(pPlot, typeName)
 	local row = GameInfo.Features[typeName];
 	local name = Locale.Lookup(row.Name);
-	if pPlot:GetImprovementType() ~= -1 then return nil, "Erase the improvement first."; end
-	if pPlot:GetFeatureType() == row.Index then return nil, "That tile already has " .. name .. "."; end
+	if pPlot:GetImprovementType() ~= -1 then return nil, T("E_ERASE_IMPROVEMENT"); end
+	if pPlot:GetFeatureType() == row.Index then return nil, T("E_TILE_HAS", name); end
 	local isValid, hasRows = IsTerrainIn("Feature_ValidTerrains", "FeatureType", typeName, pPlot);
-	if hasRows and not isValid then return nil, name .. " cannot grow on this terrain."; end
-	if not hasRows and (pPlot:IsWater() or pPlot:IsImpassable()) then return nil, name .. " needs an open land tile."; end
-	if row.RequiresRiver and not pPlot:IsRiver() then return nil, name .. " needs a tile next to a river."; end
+	if hasRows and not isValid then return nil, T("E_GROW", name); end
+	if not hasRows and (pPlot:IsWater() or pPlot:IsImpassable()) then return nil, T("E_NEEDS_LAND", name); end
+	if row.RequiresRiver and not pPlot:IsRiver() then return nil, T("E_RIVER", name); end
 	if row.Impassable then
 		local kUnits = Units.GetUnitsInPlot(pPlot);
-		if kUnits ~= nil and #kUnits > 0 then return nil, "Move the units off that tile first."; end
+		if kUnits ~= nil and #kUnits > 0 then return nil, T("E_UNITS"); end
 	end
 	TerrainBuilder.SetFeatureType(pPlot, row.Index);
-	return "Placed " .. name .. ".";
+	return T("M_PLACED", name);
 end
 
 function Edits.Terrain(pPlot, typeName)
 	local row = GameInfo.Terrains[typeName];
 	-- Turning mountains or water into land breaks the AI's map data
-	if pPlot:IsWater() or pPlot:IsMountain() then return nil, "Only flat land and hills can be changed."; end
-	if pPlot:GetTerrainType() == row.Index then return nil, "That tile is already " .. Locale.Lookup(row.Name) .. "."; end
-	if pPlot:GetImprovementType() ~= -1 then return nil, "Erase the improvement first."; end
-	if pPlot:GetFeatureType() ~= -1 then return nil, "Erase the feature first."; end
-	if pPlot:GetResourceType() ~= -1 then return nil, "Erase the resource first."; end
+	if pPlot:IsWater() or pPlot:IsMountain() then return nil, T("E_TERRAIN"); end
+	if pPlot:GetTerrainType() == row.Index then return nil, T("E_TILE_HAS", Locale.Lookup(row.Name)); end
+	if pPlot:GetImprovementType() ~= -1 then return nil, T("E_ERASE_IMPROVEMENT"); end
+	if pPlot:GetFeatureType() ~= -1 then return nil, T("E_ERASE_FEATURE"); end
+	if pPlot:GetResourceType() ~= -1 then return nil, T("E_ERASE_RESOURCE"); end
 	TerrainBuilder.SetTerrainType(pPlot, row.Index);
-	return "Changed to " .. Locale.Lookup(row.Name) .. ".";
+	return T("M_CHANGED", Locale.Lookup(row.Name));
 end
 
 function Edits.Improvement(pPlot, typeName)
 	local row = GameInfo.Improvements[typeName];
 	local name = Locale.Lookup(row.Name);
-	if pPlot:GetImprovementType() ~= -1 then return nil, "Erase the old improvement first."; end
+	if pPlot:GetImprovementType() ~= -1 then return nil, T("E_ERASE_IMPROVEMENT"); end
 	if not ImprovementBuilder.CanHaveImprovement(pPlot, row.Index, -1) then
-		return nil, name .. " does not fit this tile's terrain, feature or resource.";
+		return nil, T("E_NO_FIT", name);
 	end
 	ImprovementBuilder.SetImprovementType(pPlot, row.Index, pPlot:GetOwner());
-	return "Built " .. name .. ".";
+	return T("M_BUILT", name);
 end
 
 function Edits.Route(pPlot, typeName)
-	if pPlot:IsWater() or pPlot:IsImpassable() then return nil, "Roads need an open land tile."; end
+	if pPlot:IsWater() or pPlot:IsImpassable() then return nil, T("E_ROAD"); end
 	RouteBuilder.SetRouteType(pPlot, GameInfo.Routes[typeName].Index);
-	return "Built " .. Locale.Lookup(GameInfo.Routes[typeName].Name) .. ".";
+	return T("M_BUILT", Locale.Lookup(GameInfo.Routes[typeName].Name));
 end
 
 function Edits.EraseFeature(pPlot)
-	if pPlot:GetFeatureType() == -1 then return nil, "There is no feature on that tile."; end
+	if pPlot:GetFeatureType() == -1 then return nil, T("E_NOTHING"); end
 	TerrainBuilder.SetFeatureType(pPlot, -1);
-	return "Feature erased.";
+	return T("M_ERASED");
 end
 
 function Edits.EraseImprovement(pPlot)
-	if pPlot:GetImprovementType() == -1 then return nil, "There is no improvement on that tile."; end
+	if pPlot:GetImprovementType() == -1 then return nil, T("E_NOTHING"); end
 	ImprovementBuilder.SetImprovementType(pPlot, -1);
-	return "Improvement erased.";
+	return T("M_ERASED");
 end
 
 function Edits.EraseResource(pPlot)
-	if pPlot:GetResourceType() == -1 then return nil, "There is no resource on that tile."; end
-	if pPlot:GetImprovementType() ~= -1 then return nil, "Erase the improvement first."; end
+	if pPlot:GetResourceType() == -1 then return nil, T("E_NOTHING"); end
+	if pPlot:GetImprovementType() ~= -1 then return nil, T("E_ERASE_IMPROVEMENT"); end
 	ResourceBuilder.SetResourceType(pPlot, -1, 0);
-	return "Resource erased.";
+	return T("M_ERASED");
 end
 
 function Edits.EraseRoute(pPlot)
-	if pPlot.GetRouteType ~= nil and pPlot:GetRouteType() == -1 then return nil, "There is no road on that tile."; end
+	if pPlot.GetRouteType ~= nil and pPlot:GetRouteType() == -1 then return nil, T("E_NOTHING"); end
 	RouteBuilder.SetRouteType(pPlot, RouteTypes.NONE);
-	return "Road erased.";
+	return T("M_ERASED");
 end
 
 function Edits.Repair(pPlot)
-	if pPlot:GetImprovementType() == -1 then return nil, "There is no improvement on that tile."; end
+	if pPlot:GetImprovementType() == -1 then return nil, T("E_NOTHING"); end
 	ImprovementBuilder.SetImprovementPillaged(pPlot, false);
-	return "Improvement repaired.";
+	return T("M_REPAIRED");
 end
 
 -- Units may stand anywhere, so these skip the protected tile check
@@ -743,14 +755,14 @@ local ANY_TILE = { EraseUnits = true };
 function Edits.EraseUnits(pPlot)
 	local doomed = {};
 	for _, pUnit in ipairs(Units.GetUnitsInPlot(pPlot) or {}) do table.insert(doomed, pUnit); end
-	if #doomed == 0 then return nil, "There are no units on that tile."; end
+	if #doomed == 0 then return nil, T("E_NOTHING"); end
 	for _, pUnit in ipairs(doomed) do UnitManager.Kill(pUnit, false); end
-	return "Removed " .. #doomed .. (#doomed == 1 and " unit." or " units.");
+	return T("M_UNITS_REMOVED", #doomed);
 end
 
 function Handlers.EditTile(params)
 	local pPlot = Map.GetPlot(params.x, params.y);
-	if pPlot == nil then return nil, "That is not a valid tile."; end
+	if pPlot == nil then return nil, T("E_BAD_TILE"); end
 	if not ANY_TILE[params.edit] then
 		local reason = GetProtectedReason(pPlot);
 		if reason ~= nil then return nil, reason; end
@@ -761,30 +773,32 @@ end
 -- ===========================================================================
 -- Dispatch
 -- ===========================================================================
-local function Report(isOk, message)
+local function Report(isOk, message, command)
 	local kShared = ExposedMembers.CheatStudio;
 	kShared.Ok = isOk;
 	kShared.Message = message;
 	kShared.Seq = (kShared.Seq or 0) + 1;
-	print("CheatStudio: " .. (isOk and "OK: " or "FAILED: ") .. tostring(message));
+	print("CheatStudio: " .. (isOk and "OK: " or "FAILED: ") .. tostring(command) .. ": " .. tostring(message));
 end
 
 function OnCheatStudioCommand(ePlayer, params)
 	local handler = Handlers[params.command];
 	if handler == nil then
-		Report(false, "Unknown command: " .. tostring(params.command));
+		print("CheatStudio: Error, unknown command " .. tostring(params.command));
+		Report(false, T("E_ERROR"), params.command);
 		return;
 	end
 	if pcall == nil then
 		local message, reason = handler(params);
-		Report(message ~= nil, message or reason);
+		Report(message ~= nil, message or reason, params.command);
 		return;
 	end
 	local ran, message, reason = pcall(handler, params);
 	if not ran then
-		Report(false, "Error in " .. params.command .. ": " .. tostring(message));
+		print("CheatStudio: Error in " .. params.command .. ": " .. tostring(message));
+		Report(false, T("E_ERROR"), params.command);
 	else
-		Report(message ~= nil, message or reason);
+		Report(message ~= nil, message or reason, params.command);
 	end
 end
 

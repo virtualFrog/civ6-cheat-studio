@@ -23,7 +23,7 @@ function NewControl(id, hidden)
     RegisterCallback=function(s,e,f) assert(e~=nil and type(f)=="function"); s._cb[e]=f end,
     RegisterStringChangedCallback=function(s,f) assert(type(f)=="function"); s._changed=f end,
     ClearString=function(s) s._text=""; if s._changed then s._changed(s) end end,
-    GetSizeX=function() return 500 end, GetParent=function() return NewControl("parent") end, SetCheck=function(s,v) assert(type(v)=="boolean"); s._check=v end, RegisterCheckHandler=function(s,f) assert(type(f)=="function"); s._onCheck=f end, SetSizeY=function(s,v) s._h=v end, AddChildAtIndex=function(s,c,i) assert(c and i); s._kids=(s._kids or 0)+1 end, GetButton=function(s) s._btn=s._btn or NewControl(id..".btn"); return s._btn end,
+    GetSizeX=function(s) return s._w or #s._text*6 end, SetSizeX=function(s,v) assert(type(v)=="number"); s._w=v end, GetParent=function() return NewControl("parent") end, SetCheck=function(s,v) assert(type(v)=="boolean"); s._check=v end, RegisterCheckHandler=function(s,f) assert(type(f)=="function"); s._onCheck=f end, SetSizeY=function(s,v) s._h=v end, AddChildAtIndex=function(s,c,i) assert(c and i); s._kids=(s._kids or 0)+1 end, GetButton=function(s) s._btn=s._btn or NewControl(id..".btn"); return s._btn end,
     BuildEntry=function(s,n,inst) assert(n=="InstanceOne"); inst.Button=NewControl("entry"); s._entries=s._entries or {}; table.insert(s._entries,inst) end,
     ClearEntries=function(s) s._entries={} end,
   }
@@ -80,7 +80,10 @@ GameInfo={ Units_XP2={}, Governors={},
  Feature_ValidTerrains=Table({{FeatureType="FEATURE_FOREST",TerrainType="TERRAIN_GRASS"},{FeatureType="FEATURE_FLOODPLAINS",TerrainType="TERRAIN_DESERT"}},"FeatureType"),
  Improvements=Table({{Index=0,ImprovementType="IMPROVEMENT_FARM",Name="Farm",Icon="ICON_IMPROVEMENT_FARM"},{Index=1,ImprovementType="IMPROVEMENT_BARBARIAN_CAMP",Name="Camp",BarbarianCamp=true}},"ImprovementType"),
  Routes=Table({{Index=0,RouteType="ROUTE_ANCIENT_ROAD",Name="Ancient Road"}},"RouteType") }
-Locale={Lookup=function(s) assert(type(s)=="string"); return s end,ToLower=string.lower,Compare=function(a,b) if a<b then return -1 elseif a>b then return 1 end return 0 end}
+-- TEXT holds the real English texts. A tag without a text is an error.
+Locale={Lookup=function(s,...) assert(type(s)=="string"); if s:sub(1,4)~="LOC_" then return s end
+  local t=TEXT[s]; assert(t,"no text for "..s); local args={...}
+  return (t:gsub("{(%d)_%w+}",function(n) local v=args[tonumber(n)]; assert(type(v)=="string",s.." needs argument "..n); return v end)) end,ToLower=string.lower,Compare=function(a,b) if a<b then return -1 elseif a>b then return 1 end return 0 end}
 IconManager={FindIconAtlas=function(s,n,z) assert(type(n)=="string"); return 0,0,"sheet" end}
 
 -- World: plots by x. 1=city 2=land 3=water 4=mountain 5=land 6=foreign land 7=land far from the city

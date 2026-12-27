@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+  <LocalizedText>
+    <Row Tag="LOC_CHEATSTUDIO_NAME" Language="de_DE"><Text>Cheat Studio</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_KEY_TOGGLE" Language="de_DE"><Text>Cheat Studio öffnen oder schließen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_KEY_HEAL" Language="de_DE"><Text>Gewählte Einheit oder Stadt heilen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_KEY_MOVES" Language="de_DE"><Text>Bewegung und Angriffe der gewählten Einheit auffüllen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_KEY_LEVELUP" Language="de_DE"><Text>Gewählte Einheit befördern</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_KEY_BUILD" Language="de_DE"><Text>Produktion der gewählten Stadt abschließen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_KEY_TECH" Language="de_DE"><Text>Aktuelle Technologie abschließen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_KEY_CIVIC" Language="de_DE"><Text>Aktuelle Ausrichtung abschließen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_KEY_BAR" Language="de_DE"><Text>Leiste für Einheiten und Städte ein- oder ausblenden</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LAUNCH_HIDE" Language="de_DE"><Text>Cheat Studio (Strg+K)[NEWLINE]Rechtsklick blendet die Leiste für die gewählte Einheit oder Stadt aus.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LAUNCH_SHOW" Language="de_DE"><Text>Cheat Studio (Strg+K)[NEWLINE]Rechtsklick blendet die Leiste für die gewählte Einheit oder Stadt ein.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_BAR_CLOSE_TIP" Language="de_DE"><Text>Leiste ausblenden. Ein Rechtsklick auf das Symbol von Cheat Studio holt sie zurück.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DOCK_FOLD_TIP" Language="de_DE"><Text>Menü ein- oder ausklappen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DOCK_OPEN_TIP" Language="de_DE"><Text>Ganzes Fenster öffnen (Strg+K)</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_OPEN" Language="de_DE"><Text>Öffnen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DOCK_HINT" Language="de_DE"><Text>Wählt eine Einheit oder Stadt, um sie hier zu ändern.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DONE" Language="de_DE"><Text>Fertig</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DOCK_TOGGLE" Language="de_DE"><Text>Menü bei der Forschung zeigen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DOCK_TOGGLE_TIP" Language="de_DE"><Text>Zeigt die wichtigsten Cheats direkt bei Forschung und Ausrichtungen.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CLEAR_TIP" Language="de_DE"><Text>Suche leeren</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TYPE_AMOUNT" Language="de_DE"><Text>Oder Menge eingeben</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NOW" Language="de_DE"><Text>Jetzt</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SINGLE" Language="de_DE"><Text>Einzeln</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CORPS" Language="de_DE"><Text>Korps</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ARMY" Language="de_DE"><Text>Armee</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FLEET" Language="de_DE"><Text>Flotte</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ARMADA" Language="de_DE"><Text>Armada</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PLAYER_YOU" Language="de_DE"><Text>{1_Name} (Ihr)</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SIZE" Language="de_DE"><Text>Größe</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SIZE_CORPS_TIP" Language="de_DE"><Text>Zwei Einheiten in einer. Schiffe bilden eine Flotte.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SIZE_ARMY_TIP" Language="de_DE"><Text>Drei Einheiten in einer. Schiffe bilden eine Armada.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_HOW_MANY" Language="de_DE"><Text>Anzahl</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AMOUNT" Language="de_DE"><Text>Menge</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CHAIN" Language="de_DE"><Text>Abschließen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CHAIN_ONE" Language="de_DE"><Text>Nur das hier</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CHAIN_ALL" Language="de_DE"><Text>Das und alles davor</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CHAIN_ALL_TIP" Language="de_DE"><Text>Schließt auch alles ab, was dafür nötig ist.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CITY" Language="de_DE"><Text>Stadt</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CITY_NEXT_TIP" Language="de_DE"><Text>Klicken für die nächste Stadt oder eine Stadt auf der Karte wählen.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NO_CITY" Language="de_DE"><Text>Noch keine Stadt</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NO_MATCH" Language="de_DE"><Text>Keine Treffer für „{1_Text}“.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PLACE_ONE" Language="de_DE"><Text>Ein Feld anklicken. Rechtsklick oder Esc bricht ab.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PLACE_MANY" Language="de_DE"><Text>Beliebig viele Felder anklicken. Rechtsklick oder Esc zum Beenden.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ALL" Language="de_DE"><Text>Alle</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LAND" Language="de_DE"><Text>Land</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NAVAL" Language="de_DE"><Text>See</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AIR" Language="de_DE"><Text>Luft</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CIVILIAN" Language="de_DE"><Text>Zivil</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RELIGIOUS" Language="de_DE"><Text>Religiös</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ANY_ERA" Language="de_DE"><Text>Jedes Zeitalter</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SEARCH_UNITS" Language="de_DE"><Text>Einheiten suchen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PICK_UNIT" Language="de_DE"><Text>Einheit wählen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STAT_COMBAT" Language="de_DE"><Text>Kampf {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STAT_RANGED" Language="de_DE"><Text>Fernkampf {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STAT_BOMBARD" Language="de_DE"><Text>Bombardierung {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STAT_MOVES" Language="de_DE"><Text>Bewegung {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STAT_HEALTH" Language="de_DE"><Text>Gesundheit {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STAT_POPULATION" Language="de_DE"><Text>Bevölkerung {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PLACE_ON_MAP" Language="de_DE"><Text>Auf Karte platzieren</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPAWN_CAPITAL" Language="de_DE"><Text>In Hauptstadt erzeugen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PLACING_UNITS" Language="de_DE"><Text>Platzieren: {1_Count} x {2_Unit}, {3_Player}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PLACING" Language="de_DE"><Text>Platzieren: {1_Name}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PLACING_FOR" Language="de_DE"><Text>Platzieren: {1_Name}, {2_City}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SEARCH_RESOURCES" Language="de_DE"><Text>Ressourcen suchen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PICK_RESOURCE" Language="de_DE"><Text>Ressource wählen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STRATEGIC_NOTE" Language="de_DE"><Text>Strategische Ressource. Der Lagerbestand ist begrenzt.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LUXURY_NOTE" Language="de_DE"><Text>Luxusressource</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_BONUS_NOTE" Language="de_DE"><Text>Bonusressource. Wirkt nur auf der Karte.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ADD_STOCKPILE" Language="de_DE"><Text>Ins Lager legen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ADD_STRATEGIC" Language="de_DE"><Text>Alle strategischen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ADD_LUXURY" Language="de_DE"><Text>Alle Luxusgüter</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ADD_STRATEGIC_TIP" Language="de_DE"><Text>Fügt von jeder strategischen Ressource die Menge oben hinzu.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ADD_LUXURY_TIP" Language="de_DE"><Text>Fügt von jedem Luxusgut die Menge oben hinzu.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RESEARCH" Language="de_DE"><Text>Forschung</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SEARCH_RESEARCH" Language="de_DE"><Text>Forschung durchsuchen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PICK_RESEARCH" Language="de_DE"><Text>Technologie oder Ausrichtung wählen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TECHS" Language="de_DE"><Text>Technologien</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CIVICS" Language="de_DE"><Text>Ausrichtungen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NO_TECH" Language="de_DE"><Text>Dieser Spieler erforscht gerade nichts.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NO_CIVIC" Language="de_DE"><Text>Dieser Spieler arbeitet an keiner Ausrichtung.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STATE_COMPLETE" Language="de_DE"><Text>Abgeschlossen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STATE_INCOMPLETE" Language="de_DE"><Text>Noch nicht abgeschlossen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_COMPLETE" Language="de_DE"><Text>Abschließen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REMOVE" Language="de_DE"><Text>Entfernen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FINISH_TECH" Language="de_DE"><Text>Aktuelle Technologie fertig</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FINISH_CIVIC" Language="de_DE"><Text>Aktuelle Ausrichtung fertig</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ALL_TECHS" Language="de_DE"><Text>Alle Technologien</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ALL_CIVICS" Language="de_DE"><Text>Alle Ausrichtungen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FREE_CITY" Language="de_DE"><Text>Zur Freien Stadt machen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FREE_CITY_ASK" Language="de_DE"><Text>Wirklich aufgeben?</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FREE_CITY_TIP" Language="de_DE"><Text>Die Stadt verlässt ihr Reich. Erfordert einen zweiten Klick.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RAZE" Language="de_DE"><Text>Stadt vernichten</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RAZE_ASK" Language="de_DE"><Text>Wirklich vernichten?</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RAZE_TIP" Language="de_DE"><Text>Zerstört die ganze Stadt. Erfordert einen zweiten Klick.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SEARCH_CITY" Language="de_DE"><Text>Gebäude suchen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PICK_CITY" Language="de_DE"><Text>Gebäude, Bezirk oder Wunder wählen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_WONDER_NOTE" Language="de_DE"><Text>Wunder. Das Feld ist frei wählbar.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_BUILDING" Language="de_DE"><Text>Gebäude</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_GOES_IN" Language="de_DE"><Text>Gehört in: {1_District}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ADD_BUILDING" Language="de_DE"><Text>Gebäude hinzufügen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REMOVE_BUILDING" Language="de_DE"><Text>Gebäude entfernen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REMOVE_DISTRICT" Language="de_DE"><Text>Bezirk entfernen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REMOVE_DISTRICT_TIP" Language="de_DE"><Text>Entfernt auch die Gebäude darin.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_FEATURE" Language="de_DE"><Text>Geländeart löschen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_FEATURE_TIP" Language="de_DE"><Text>Entfernt Wald, Sumpf und Ähnliches.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_IMPROVEMENT" Language="de_DE"><Text>Modernisierung löschen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_IMPROVEMENT_TIP" Language="de_DE"><Text>Entfernt Bauernhöfe, Minen und Ähnliches.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_ROUTE" Language="de_DE"><Text>Straße löschen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_ROUTE_TIP" Language="de_DE"><Text>Entfernt Straßen und Eisenbahnen.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_RESOURCE" Language="de_DE"><Text>Ressource löschen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_RESOURCE_TIP" Language="de_DE"><Text>Entfernt die Ressource.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_UNITS" Language="de_DE"><Text>Einheiten entfernen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_UNITS_TIP" Language="de_DE"><Text>Entfernt alle Einheiten auf dem Feld, auch fremde.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REPAIR" Language="de_DE"><Text>Reparieren</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REPAIR_TIP" Language="de_DE"><Text>Repariert eine geplünderte Modernisierung.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MAP" Language="de_DE"><Text>Karte</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SEARCH_MAP" Language="de_DE"><Text>Karte durchsuchen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PICK_MAP" Language="de_DE"><Text>Wählen, was auf die Karte soll</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE" Language="de_DE"><Text>Löschen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TERRAIN_NOTE" Language="de_DE"><Text>Die Karte ändert sich eventuell erst nach Speichern und Laden.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_IMPROVEMENT_NOTE" Language="de_DE"><Text>Gehört dem Besitzer des Feldes.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_USE_ON_MAP" Language="de_DE"><Text>Auf Karte anwenden</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MY_VIEW" Language="de_DE"><Text>Eigene Sicht</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_WHOLE_MAP" Language="de_DE"><Text>Ganze Karte zeigen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_WHOLE_MAP_TOGGLE" Language="de_DE"><Text>Ganze Karte ein- oder ausblenden</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_WHOLE_MAP_TIP" Language="de_DE"><Text>Hebt den Nebel auf, ohne etwas zu erkunden. Erneut klicken, um zurückzukehren.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SEARCH" Language="de_DE"><Text>Suchen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PICK_EMPIRE" Language="de_DE"><Text>Wählen, was dazukommt</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TREASURY" Language="de_DE"><Text>Vorräte</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NOW_VALUE" Language="de_DE"><Text>Jetzt: {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ADD" Language="de_DE"><Text>Hinzufügen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TAKE" Language="de_DE"><Text>Wegnehmen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_HEAL_ALL" Language="de_DE"><Text>Alle Einheiten heilen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MOVES_ALL" Language="de_DE"><Text>Alle Bewegungen auffüllen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MOVES_ALL_TIP" Language="de_DE"><Text>Alle Einheiten können erneut ziehen und angreifen.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REPAIR_ALL" Language="de_DE"><Text>Alle Städte reparieren</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REVEAL" Language="de_DE"><Text>Karte aufdecken</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REVEAL_TIP" Language="de_DE"><Text>Erkundet die ganze Karte. Lässt sich nicht rückgängig machen.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SELECT_UNIT" Language="de_DE"><Text>Zuerst eine Einheit wählen.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SELECT_CITY" Language="de_DE"><Text>Zuerst eine Stadt wählen.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_HEAL" Language="de_DE"><Text>Heilen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_HEAL_TIP" Language="de_DE"><Text>Wieder volle Gesundheit.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MOVES" Language="de_DE"><Text>Neu bewegen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MOVES_TIP" Language="de_DE"><Text>In dieser Runde erneut ziehen und angreifen.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MOVES5" Language="de_DE"><Text>+5 Bewegung</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MOVES5_TIP" Language="de_DE"><Text>Fünf zusätzliche Bewegungspunkte in dieser Runde.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LEVELUP" Language="de_DE"><Text>Befördern</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LEVELUP_TIP" Language="de_DE"><Text>Genug Erfahrung für die nächste Beförderung.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CORPS_TIP" Language="de_DE"><Text>Macht daraus ein Korps, bei Schiffen eine Flotte.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ARMY_TIP" Language="de_DE"><Text>Macht daraus eine Armee, bei Schiffen eine Armada.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DUPLICATE" Language="de_DE"><Text>Verdoppeln</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DUPLICATE_TIP" Language="de_DE"><Text>Erzeugt daneben die gleiche Einheit noch einmal.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DELETE" Language="de_DE"><Text>Löschen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DELETE_TIP" Language="de_DE"><Text>Entfernt die Einheit. Erfordert einen zweiten Klick.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DELETE_ASK" Language="de_DE"><Text>Wirklich?</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DELETE_STATUS" Language="de_DE"><Text>Erneut klicken, um die Einheit zu löschen.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REPAIR_CITY_TIP" Language="de_DE"><Text>Volle Gesundheit für Stadt, Mauern und Lager.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_BUILD" Language="de_DE"><Text>Fertigstellen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_BUILD_TIP" Language="de_DE"><Text>Schließt die laufende Produktion ab.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LOYALTY" Language="de_DE"><Text>Volle Loyalität</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LOYALTY_TIP" Language="de_DE"><Text>Stellt die Loyalität der Stadt wieder her.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_BUILDINGS_TIP" Language="de_DE"><Text>Gebäude in dieser Stadt hinzufügen oder entfernen.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DISTRICTS_TIP" Language="de_DE"><Text>Bezirke in dieser Stadt hinzufügen oder entfernen.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_POPULATION" Language="de_DE"><Text>{1_Amount} Bevölkerung</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TAKE_TIP" Language="de_DE"><Text>Rechtsklick nimmt es wieder weg.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STRATEGIC10" Language="de_DE"><Text>+10 aller strategischen Ressourcen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STOCK_TIP" Language="de_DE"><Text>Bis zur Lagergrenze.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CITY_CENTER" Language="de_DE"><Text>{1_Unit}: Nur auf einem Stadtzentrum möglich.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_IMPASSABLE" Language="de_DE"><Text>Dieses Feld ist unpassierbar.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_SHIP" Language="de_DE"><Text>Schiffe brauchen ein Wasserfeld oder eine Küstenstadt.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_LAND_UNIT" Language="de_DE"><Text>Landeinheiten brauchen ein Landfeld.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_UNKNOWN" Language="de_DE"><Text>Das Spiel kennt diesen Eintrag nicht.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NO_CAPITAL" Language="de_DE"><Text>Dieser Spieler hat keine Hauptstadt. Bitte auf der Karte platzieren.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_BAD_TILE" Language="de_DE"><Text>Das ist kein gültiges Feld.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_RELIGION" Language="de_DE"><Text>{1_Unit}: Braucht eine Religion, und dieser Spieler hat keine.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NO_ROOM" Language="de_DE"><Text>Dort ist kein Platz: {1_Unit}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_SPAWNED" Language="de_DE"><Text>Erzeugt: {1_Count} x {2_Unit}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_HEALED" Language="de_DE"><Text>Einheit geheilt.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_MOVES" Language="de_DE"><Text>Bewegung und Angriffe aufgefüllt.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_ADDED_MOVES" Language="de_DE"><Text>Bewegung in dieser Runde: +{1_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_PROMOTION" Language="de_DE"><Text>Beförderung steht schon bereit oder ist nicht möglich.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_PROMOTION" Language="de_DE"><Text>Einheit kann jetzt befördert werden.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_FORMATION" Language="de_DE"><Text>Nur Kampfeinheiten zu Land und zur See möglich.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_FORMATION" Language="de_DE"><Text>Verband geändert.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_GREAT_PERSON" Language="de_DE"><Text>Große Persönlichkeiten lassen sich nicht verdoppeln.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_UNIT_REMOVED" Language="de_DE"><Text>Einheit entfernt.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_HEALED_ALL" Language="de_DE"><Text>Geheilte Einheiten: {1_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_MOVES_ALL" Language="de_DE"><Text>Wieder einsatzbereite Einheiten: {1_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_ADDED" Language="de_DE"><Text>{2_Name}: +{1_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_ADDED_STOCK" Language="de_DE"><Text>{2_Name}: +{1_Num} (bis zur Lagergrenze).</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_ADDED_EACH" Language="de_DE"><Text>{2_Count} Ressourcen: je +{1_Num} (bis zur Lagergrenze).</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_RESOURCE_CITY" Language="de_DE"><Text>Unter Städten, Bezirken und Wundern sind keine Ressourcen möglich.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_RESOURCE_TILE" Language="de_DE"><Text>Auf diesem Feld sind keine Ressourcen möglich.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NEEDS_LAND" Language="de_DE"><Text>{1_Name}: Braucht ein Landfeld.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NEEDS_WATER" Language="de_DE"><Text>{1_Name}: Braucht ein Wasserfeld.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_PLACED" Language="de_DE"><Text>Platziert: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_TAKEN" Language="de_DE"><Text>{2_Name}: -{1_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_ADDED_POINTS" Language="de_DE"><Text>Punkte für {2_Name}: +{1_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_COMPLETED" Language="de_DE"><Text>Abgeschlossen: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_COMPLETED_CHAIN" Language="de_DE"><Text>Abgeschlossen: {1_Name} und {2_Num} davor.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_ALREADY_COMPLETE" Language="de_DE"><Text>{1_Name}: Bereits abgeschlossen.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NOT_COMPLETE" Language="de_DE"><Text>{1_Name}: Noch nicht abgeschlossen.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_ALL_TECHS" Language="de_DE"><Text>Abgeschlossene Technologien: {1_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_ALL_CIVICS" Language="de_DE"><Text>Abgeschlossene Ausrichtungen: {1_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_REVEALED" Language="de_DE"><Text>Karte aufgedeckt.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_MY_VIEW" Language="de_DE"><Text>Wieder die eigene Sicht.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_WHOLE_MAP" Language="de_DE"><Text>Die ganze Karte ist sichtbar.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_REPAIRED_ALL" Language="de_DE"><Text>Alle Städte und Mauern repariert.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_REPAIRED_CITY" Language="de_DE"><Text>Stadt und Mauern repariert.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_BUILD" Language="de_DE"><Text>Produktion abgeschlossen.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_LAST_CITIZEN" Language="de_DE"><Text>Eine Stadt braucht mindestens 1 Bevölkerung.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_POPULATION" Language="de_DE"><Text>Bevölkerung jetzt: {1_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_EXPANSION" Language="de_DE"><Text>Braucht die Regeln von Rise and Fall oder Gathering Storm.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_LOYALTY" Language="de_DE"><Text>Loyalität wiederhergestellt.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CAPITAL_FREE" Language="de_DE"><Text>Eine Hauptstadt kann keine Freie Stadt werden.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_FREE" Language="de_DE"><Text>{1_City} ist jetzt eine Freie Stadt.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CAPITAL_RAZE" Language="de_DE"><Text>Eine Hauptstadt lässt sich nicht vernichten.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_REFUSED" Language="de_DE"><Text>Vom Spiel nicht angenommen: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_RAZED" Language="de_DE"><Text>Vernichtet: {1_City}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_REMOVED" Language="de_DE"><Text>Entfernt: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_TILE_CITY" Language="de_DE"><Text>Auf diesem Feld liegt ein Stadtzentrum.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_TILE_WONDER" Language="de_DE"><Text>Auf diesem Feld steht ein Wunder.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_TILE_DISTRICT" Language="de_DE"><Text>Auf diesem Feld liegt ein Bezirk.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NATURAL_WONDER" Language="de_DE"><Text>Naturwunder lassen sich nicht ändern.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_VOLCANO" Language="de_DE"><Text>Vulkane lassen sich nicht ändern.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_BORDERS" Language="de_DE"><Text>Ein Feld innerhalb der eigenen Grenzen wählen.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_DISTANCE" Language="de_DE"><Text>Höchstens 3 Felder entfernt von: {1_City}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CITY_HAS" Language="de_DE"><Text>In der Stadt schon vorhanden: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CITY_LACKS" Language="de_DE"><Text>In der Stadt nicht vorhanden: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NEEDS_DISTRICT" Language="de_DE"><Text>{1_Name}: Braucht zuerst diesen Bezirk: {2_District}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_WONDER_REMOVE" Language="de_DE"><Text>Wunder lassen sich nicht entfernen.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_WONDER_EXISTS" Language="de_DE"><Text>{1_Name}: Bereits errichtet.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_BUILT" Language="de_DE"><Text>Gebaut: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_COAST" Language="de_DE"><Text>{1_Name}: Braucht ein Küstenfeld.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CENTER" Language="de_DE"><Text>{1_Name}: Muss ans Stadtzentrum grenzen.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_FLOODPLAINS" Language="de_DE"><Text>{1_Name}: Braucht Schwemmland.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_DISTRICT_REMOVED" Language="de_DE"><Text>Samt Gebäuden entfernt: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_ERASE_IMPROVEMENT" Language="de_DE"><Text>Zuerst die Modernisierung auf dem Feld löschen.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_ERASE_FEATURE" Language="de_DE"><Text>Zuerst die Geländeart auf dem Feld löschen.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_ERASE_RESOURCE" Language="de_DE"><Text>Zuerst die Ressource auf dem Feld löschen.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_TILE_HAS" Language="de_DE"><Text>Auf dem Feld schon vorhanden: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_GROW" Language="de_DE"><Text>{1_Name}: Passt nicht zu diesem Gelände.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_RIVER" Language="de_DE"><Text>{1_Name}: Braucht ein Feld an einem Fluss.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_UNITS" Language="de_DE"><Text>Zuerst die Einheiten vom Feld ziehen.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_TERRAIN" Language="de_DE"><Text>Nur flaches Land und Hügel lassen sich ändern.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_CHANGED" Language="de_DE"><Text>Geändert: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NO_FIT" Language="de_DE"><Text>{1_Name}: Passt nicht zu Gelände oder Ressource des Feldes.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_ROAD" Language="de_DE"><Text>Straßen brauchen ein freies Landfeld.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NOTHING" Language="de_DE"><Text>Auf diesem Feld gibt es das nicht.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_ERASED" Language="de_DE"><Text>Gelöscht.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_REPAIRED" Language="de_DE"><Text>Modernisierung repariert.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_UNITS_REMOVED" Language="de_DE"><Text>Entfernte Einheiten: {1_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_ERROR" Language="de_DE"><Text>Das hat nicht geklappt. Details stehen in Lua.log.</Text></Row>
+  </LocalizedText>
+</GameData>

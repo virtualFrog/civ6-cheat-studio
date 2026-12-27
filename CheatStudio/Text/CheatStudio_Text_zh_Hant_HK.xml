@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+  <LocalizedText>
+    <Row Tag="LOC_CHEATSTUDIO_NAME" Language="zh_Hant_HK"><Text>Cheat Studio</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_KEY_TOGGLE" Language="zh_Hant_HK"><Text>開啟或關閉 Cheat Studio</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_KEY_HEAL" Language="zh_Hant_HK"><Text>治療所選單位或城市</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_KEY_MOVES" Language="zh_Hant_HK"><Text>恢復所選單位的移動和攻擊</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_KEY_LEVELUP" Language="zh_Hant_HK"><Text>提升所選單位的等級</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_KEY_BUILD" Language="zh_Hant_HK"><Text>完成所選城市的生產</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_KEY_TECH" Language="zh_Hant_HK"><Text>完成目前科技</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_KEY_CIVIC" Language="zh_Hant_HK"><Text>完成目前市政</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_KEY_BAR" Language="zh_Hant_HK"><Text>顯示或隱藏單位和城市列</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LAUNCH_HIDE" Language="zh_Hant_HK"><Text>Cheat Studio (Ctrl+K)[NEWLINE]按右鍵隱藏所選單位或城市的操作列。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LAUNCH_SHOW" Language="zh_Hant_HK"><Text>Cheat Studio (Ctrl+K)[NEWLINE]按右鍵顯示所選單位或城市的操作列。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_BAR_CLOSE_TIP" Language="zh_Hant_HK"><Text>隱藏此列。在 Cheat Studio 圖示上按右鍵可恢復顯示。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DOCK_FOLD_TIP" Language="zh_Hant_HK"><Text>摺疊或展開此選單</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DOCK_OPEN_TIP" Language="zh_Hant_HK"><Text>開啟完整視窗 (Ctrl+K)</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_OPEN" Language="zh_Hant_HK"><Text>開啟</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DOCK_HINT" Language="zh_Hant_HK"><Text>選擇一個單位或城市即可在此修改。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DONE" Language="zh_Hant_HK"><Text>完成</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DOCK_TOGGLE" Language="zh_Hant_HK"><Text>在研究旁顯示選單</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DOCK_TOGGLE_TIP" Language="zh_Hant_HK"><Text>將最常用的作弊功能放在研究和市政旁邊。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CLEAR_TIP" Language="zh_Hant_HK"><Text>清除搜尋</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TYPE_AMOUNT" Language="zh_Hant_HK"><Text>或輸入數量</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NOW" Language="zh_Hant_HK"><Text>目前</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SINGLE" Language="zh_Hant_HK"><Text>單一</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CORPS" Language="zh_Hant_HK"><Text>兵團</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ARMY" Language="zh_Hant_HK"><Text>軍團</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FLEET" Language="zh_Hant_HK"><Text>艦隊</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ARMADA" Language="zh_Hant_HK"><Text>無敵艦隊</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PLAYER_YOU" Language="zh_Hant_HK"><Text>{1_Name}（你）</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SIZE" Language="zh_Hant_HK"><Text>規模</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SIZE_CORPS_TIP" Language="zh_Hant_HK"><Text>兩個單位合為一個。船艦組成艦隊。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SIZE_ARMY_TIP" Language="zh_Hant_HK"><Text>三個單位合為一個。船艦組成無敵艦隊。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_HOW_MANY" Language="zh_Hant_HK"><Text>數量</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AMOUNT" Language="zh_Hant_HK"><Text>數量</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CHAIN" Language="zh_Hant_HK"><Text>完成範圍</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CHAIN_ONE" Language="zh_Hant_HK"><Text>僅此一項</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CHAIN_ALL" Language="zh_Hant_HK"><Text>此項及所有前置</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CHAIN_ALL_TIP" Language="zh_Hant_HK"><Text>同時完成其依賴的所有項目。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CITY" Language="zh_Hant_HK"><Text>城市</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CITY_NEXT_TIP" Language="zh_Hant_HK"><Text>點擊切換到下一座城市，或在地圖上選擇城市。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NO_CITY" Language="zh_Hant_HK"><Text>尚無城市</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NO_MATCH" Language="zh_Hant_HK"><Text>沒有與「{1_Text}」相符的內容。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PLACE_ONE" Language="zh_Hant_HK"><Text>點擊一個單元格。右鍵或 Esc 取消。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PLACE_MANY" Language="zh_Hant_HK"><Text>可點擊任意多個單元格。右鍵或 Esc 結束。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ALL" Language="zh_Hant_HK"><Text>全部</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LAND" Language="zh_Hant_HK"><Text>陸地</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NAVAL" Language="zh_Hant_HK"><Text>海上</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AIR" Language="zh_Hant_HK"><Text>空中</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CIVILIAN" Language="zh_Hant_HK"><Text>平民</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RELIGIOUS" Language="zh_Hant_HK"><Text>宗教</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ANY_ERA" Language="zh_Hant_HK"><Text>任何時代</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SEARCH_UNITS" Language="zh_Hant_HK"><Text>搜尋單位</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PICK_UNIT" Language="zh_Hant_HK"><Text>選擇一個單位</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STAT_COMBAT" Language="zh_Hant_HK"><Text>戰鬥力 {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STAT_RANGED" Language="zh_Hant_HK"><Text>遠程 {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STAT_BOMBARD" Language="zh_Hant_HK"><Text>轟炸 {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STAT_MOVES" Language="zh_Hant_HK"><Text>移動力 {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STAT_HEALTH" Language="zh_Hant_HK"><Text>生命值 {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STAT_POPULATION" Language="zh_Hant_HK"><Text>人口 {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PLACE_ON_MAP" Language="zh_Hant_HK"><Text>放置到地圖</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPAWN_CAPITAL" Language="zh_Hant_HK"><Text>在首都產生</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PLACING_UNITS" Language="zh_Hant_HK"><Text>放置：{2_Unit} x {1_Count}，{3_Player}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PLACING" Language="zh_Hant_HK"><Text>放置：{1_Name}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PLACING_FOR" Language="zh_Hant_HK"><Text>放置：{1_Name}，{2_City}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SEARCH_RESOURCES" Language="zh_Hant_HK"><Text>搜尋資源</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PICK_RESOURCE" Language="zh_Hant_HK"><Text>選擇一種資源</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STRATEGIC_NOTE" Language="zh_Hant_HK"><Text>戰略資源。儲量有上限。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LUXURY_NOTE" Language="zh_Hant_HK"><Text>奢侈品資源</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_BONUS_NOTE" Language="zh_Hant_HK"><Text>加成資源。僅在地圖上有效。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ADD_STOCKPILE" Language="zh_Hant_HK"><Text>加入儲備</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ADD_STRATEGIC" Language="zh_Hant_HK"><Text>加入所有戰略資源</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ADD_LUXURY" Language="zh_Hant_HK"><Text>加入所有奢侈品</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ADD_STRATEGIC_TIP" Language="zh_Hant_HK"><Text>每種戰略資源各加入上方所選數量。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ADD_LUXURY_TIP" Language="zh_Hant_HK"><Text>每種奢侈品各加入上方所選數量。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RESEARCH" Language="zh_Hant_HK"><Text>研究</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SEARCH_RESEARCH" Language="zh_Hant_HK"><Text>搜尋科技和市政</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PICK_RESEARCH" Language="zh_Hant_HK"><Text>選擇一項科技或市政</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TECHS" Language="zh_Hant_HK"><Text>科技</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CIVICS" Language="zh_Hant_HK"><Text>市政</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NO_TECH" Language="zh_Hant_HK"><Text>該玩家沒有正在研究的科技。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NO_CIVIC" Language="zh_Hant_HK"><Text>該玩家沒有正在推進的市政。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STATE_COMPLETE" Language="zh_Hant_HK"><Text>已完成</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STATE_INCOMPLETE" Language="zh_Hant_HK"><Text>尚未完成</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_COMPLETE" Language="zh_Hant_HK"><Text>完成</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REMOVE" Language="zh_Hant_HK"><Text>移除</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FINISH_TECH" Language="zh_Hant_HK"><Text>完成目前科技</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FINISH_CIVIC" Language="zh_Hant_HK"><Text>完成目前市政</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ALL_TECHS" Language="zh_Hant_HK"><Text>完成所有科技</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ALL_CIVICS" Language="zh_Hant_HK"><Text>完成所有市政</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FREE_CITY" Language="zh_Hant_HK"><Text>變為自由城市</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FREE_CITY_ASK" Language="zh_Hant_HK"><Text>確定放棄？</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FREE_CITY_TIP" Language="zh_Hant_HK"><Text>該城市將脫離帝國。需要再次點擊確認。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RAZE" Language="zh_Hant_HK"><Text>夷平城市</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RAZE_ASK" Language="zh_Hant_HK"><Text>確定夷平？</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RAZE_TIP" Language="zh_Hant_HK"><Text>摧毀整座城市。需要再次點擊確認。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SEARCH_CITY" Language="zh_Hant_HK"><Text>搜尋建築</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PICK_CITY" Language="zh_Hant_HK"><Text>選擇建築、區域或奇觀</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_WONDER_NOTE" Language="zh_Hant_HK"><Text>奇觀。由你選擇單元格。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_BUILDING" Language="zh_Hant_HK"><Text>建築</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_GOES_IN" Language="zh_Hant_HK"><Text>所在區域：{1_District}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ADD_BUILDING" Language="zh_Hant_HK"><Text>加入建築</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REMOVE_BUILDING" Language="zh_Hant_HK"><Text>移除建築</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REMOVE_DISTRICT" Language="zh_Hant_HK"><Text>移除區域</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REMOVE_DISTRICT_TIP" Language="zh_Hant_HK"><Text>同時移除其中的建築。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_FEATURE" Language="zh_Hant_HK"><Text>清除地貌</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_FEATURE_TIP" Language="zh_Hant_HK"><Text>清除樹林、沼澤等。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_IMPROVEMENT" Language="zh_Hant_HK"><Text>清除改良設施</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_IMPROVEMENT_TIP" Language="zh_Hant_HK"><Text>清除農場、礦山等。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_ROUTE" Language="zh_Hant_HK"><Text>清除道路</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_ROUTE_TIP" Language="zh_Hant_HK"><Text>清除道路和鐵路。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_RESOURCE" Language="zh_Hant_HK"><Text>清除資源</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_RESOURCE_TIP" Language="zh_Hant_HK"><Text>清除該資源。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_UNITS" Language="zh_Hant_HK"><Text>移除單位</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_UNITS_TIP" Language="zh_Hant_HK"><Text>移除該單元格上的所有單位，無論歸屬。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REPAIR" Language="zh_Hant_HK"><Text>修理</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REPAIR_TIP" Language="zh_Hant_HK"><Text>修理被掠奪的改良設施。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MAP" Language="zh_Hant_HK"><Text>地圖</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SEARCH_MAP" Language="zh_Hant_HK"><Text>搜尋編輯項目</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PICK_MAP" Language="zh_Hant_HK"><Text>選擇要放到地圖上的內容</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE" Language="zh_Hant_HK"><Text>清除</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TERRAIN_NOTE" Language="zh_Hant_HK"><Text>地圖可能要在存檔並重新載入後才會更新。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_IMPROVEMENT_NOTE" Language="zh_Hant_HK"><Text>歸單元格的擁有者。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_USE_ON_MAP" Language="zh_Hant_HK"><Text>在地圖上使用</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MY_VIEW" Language="zh_Hant_HK"><Text>返回我的視野</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_WHOLE_MAP" Language="zh_Hant_HK"><Text>顯示整個地圖</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_WHOLE_MAP_TOGGLE" Language="zh_Hant_HK"><Text>顯示或隱藏整個地圖</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_WHOLE_MAP_TIP" Language="zh_Hant_HK"><Text>驅散迷霧但不探索地圖。再次點擊可返回。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SEARCH" Language="zh_Hant_HK"><Text>搜尋</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PICK_EMPIRE" Language="zh_Hant_HK"><Text>選擇要加入的內容</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TREASURY" Language="zh_Hant_HK"><Text>國庫</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NOW_VALUE" Language="zh_Hant_HK"><Text>目前：{1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ADD" Language="zh_Hant_HK"><Text>加入</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TAKE" Language="zh_Hant_HK"><Text>減少</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_HEAL_ALL" Language="zh_Hant_HK"><Text>治療所有單位</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MOVES_ALL" Language="zh_Hant_HK"><Text>恢復所有移動力</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MOVES_ALL_TIP" Language="zh_Hant_HK"><Text>所有單位可再次移動和攻擊。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REPAIR_ALL" Language="zh_Hant_HK"><Text>修復所有城市</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REVEAL" Language="zh_Hant_HK"><Text>揭示地圖</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REVEAL_TIP" Language="zh_Hant_HK"><Text>探索整個地圖。無法復原。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SELECT_UNIT" Language="zh_Hant_HK"><Text>請先選擇一個單位。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SELECT_CITY" Language="zh_Hant_HK"><Text>請先選擇一座城市。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_HEAL" Language="zh_Hant_HK"><Text>治療</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_HEAL_TIP" Language="zh_Hant_HK"><Text>恢復全部生命值。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MOVES" Language="zh_Hant_HK"><Text>恢復移動</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MOVES_TIP" Language="zh_Hant_HK"><Text>本回合可再次移動和攻擊。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MOVES5" Language="zh_Hant_HK"><Text>+5 移動力</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MOVES5_TIP" Language="zh_Hant_HK"><Text>本回合額外獲得 5 點移動力。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LEVELUP" Language="zh_Hant_HK"><Text>升級</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LEVELUP_TIP" Language="zh_Hant_HK"><Text>獲得足夠下次晉升的經驗。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CORPS_TIP" Language="zh_Hant_HK"><Text>變為兵團，船艦則變為艦隊。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ARMY_TIP" Language="zh_Hant_HK"><Text>變為軍團，船艦則變為無敵艦隊。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DUPLICATE" Language="zh_Hant_HK"><Text>複製</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DUPLICATE_TIP" Language="zh_Hant_HK"><Text>在旁邊產生一個相同的單位。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DELETE" Language="zh_Hant_HK"><Text>刪除</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DELETE_TIP" Language="zh_Hant_HK"><Text>移除該單位。需要再次點擊確認。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DELETE_ASK" Language="zh_Hant_HK"><Text>確定刪除？</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DELETE_STATUS" Language="zh_Hant_HK"><Text>再次點擊以刪除該單位。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REPAIR_CITY_TIP" Language="zh_Hant_HK"><Text>完全恢復城市、城牆和營地的生命值。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_BUILD" Language="zh_Hant_HK"><Text>完成生產</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_BUILD_TIP" Language="zh_Hant_HK"><Text>完成正在生產的項目。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LOYALTY" Language="zh_Hant_HK"><Text>忠誠度全滿</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LOYALTY_TIP" Language="zh_Hant_HK"><Text>恢復城市的忠誠度。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_BUILDINGS_TIP" Language="zh_Hant_HK"><Text>加入或移除該城市的建築。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DISTRICTS_TIP" Language="zh_Hant_HK"><Text>加入或移除該城市的區域。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_POPULATION" Language="zh_Hant_HK"><Text>{1_Amount} 人口</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TAKE_TIP" Language="zh_Hant_HK"><Text>按右鍵可減少。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STRATEGIC10" Language="zh_Hant_HK"><Text>每種戰略資源 +10</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STOCK_TIP" Language="zh_Hant_HK"><Text>不超過儲量上限。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CITY_CENTER" Language="zh_Hant_HK"><Text>{1_Unit}只能放置在城市中心。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_IMPASSABLE" Language="zh_Hant_HK"><Text>該單元格無法通行。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_SHIP" Language="zh_Hant_HK"><Text>船艦需要水域單元格或沿海城市。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_LAND_UNIT" Language="zh_Hant_HK"><Text>陸地單位需要陸地單元格。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_UNKNOWN" Language="zh_Hant_HK"><Text>遊戲中沒有此項目。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NO_CAPITAL" Language="zh_Hant_HK"><Text>該玩家沒有首都。請改為放置到地圖上。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_BAD_TILE" Language="zh_Hant_HK"><Text>該單元格無效。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_RELIGION" Language="zh_Hant_HK"><Text>{1_Unit}需要宗教，而該玩家沒有宗教。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NO_ROOM" Language="zh_Hant_HK"><Text>那裡沒有空間放置{1_Unit}。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_SPAWNED" Language="zh_Hant_HK"><Text>已產生：{2_Unit} x {1_Count}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_HEALED" Language="zh_Hant_HK"><Text>單位已治療。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_MOVES" Language="zh_Hant_HK"><Text>移動和攻擊已恢復。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_ADDED_MOVES" Language="zh_Hant_HK"><Text>本回合移動力 +{1_Num}。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_PROMOTION" Language="zh_Hant_HK"><Text>該單位已有待選晉升，或無法晉升。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_PROMOTION" Language="zh_Hant_HK"><Text>該單位現在可以晉升。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_FORMATION" Language="zh_Hant_HK"><Text>僅限陸地和海上戰鬥單位。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_FORMATION" Language="zh_Hant_HK"><Text>編隊已變更。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_GREAT_PERSON" Language="zh_Hant_HK"><Text>偉人無法複製。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_UNIT_REMOVED" Language="zh_Hant_HK"><Text>單位已移除。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_HEALED_ALL" Language="zh_Hant_HK"><Text>已治療單位：{1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_MOVES_ALL" Language="zh_Hant_HK"><Text>可再次移動的單位：{1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_ADDED" Language="zh_Hant_HK"><Text>{2_Name} +{1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_ADDED_STOCK" Language="zh_Hant_HK"><Text>{2_Name} +{1_Num}（不超過儲量上限）</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_ADDED_EACH" Language="zh_Hant_HK"><Text>{2_Count} 種資源各 +{1_Num}（不超過儲量上限）</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_RESOURCE_CITY" Language="zh_Hant_HK"><Text>資源無法放置在城市、區域或奇觀之下。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_RESOURCE_TILE" Language="zh_Hant_HK"><Text>該單元格無法放置資源。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NEEDS_LAND" Language="zh_Hant_HK"><Text>{1_Name}需要陸地單元格。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NEEDS_WATER" Language="zh_Hant_HK"><Text>{1_Name}需要水域單元格。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_PLACED" Language="zh_Hant_HK"><Text>已放置：{1_Name}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_TAKEN" Language="zh_Hant_HK"><Text>{2_Name} -{1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_ADDED_POINTS" Language="zh_Hant_HK"><Text>{2_Name}點數 +{1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_COMPLETED" Language="zh_Hant_HK"><Text>已完成：{1_Name}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_COMPLETED_CHAIN" Language="zh_Hant_HK"><Text>已完成：{1_Name}及 {2_Num} 個前置項目</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_ALREADY_COMPLETE" Language="zh_Hant_HK"><Text>{1_Name}已經完成。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NOT_COMPLETE" Language="zh_Hant_HK"><Text>{1_Name}尚未完成。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_ALL_TECHS" Language="zh_Hant_HK"><Text>已完成科技：{1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_ALL_CIVICS" Language="zh_Hant_HK"><Text>已完成市政：{1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_REVEALED" Language="zh_Hant_HK"><Text>地圖已揭示。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_MY_VIEW" Language="zh_Hant_HK"><Text>已返回你的視野。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_WHOLE_MAP" Language="zh_Hant_HK"><Text>正在顯示整個地圖。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_REPAIRED_ALL" Language="zh_Hant_HK"><Text>所有城市和城牆已修復。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_REPAIRED_CITY" Language="zh_Hant_HK"><Text>城市和城牆已修復。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_BUILD" Language="zh_Hant_HK"><Text>生產已完成。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_LAST_CITIZEN" Language="zh_Hant_HK"><Text>城市至少需要 1 人口。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_POPULATION" Language="zh_Hant_HK"><Text>目前人口：{1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_EXPANSION" Language="zh_Hant_HK"><Text>需要 Rise and Fall 或 Gathering Storm 規則。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_LOYALTY" Language="zh_Hant_HK"><Text>忠誠度已恢復。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CAPITAL_FREE" Language="zh_Hant_HK"><Text>首都無法成為自由城市。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_FREE" Language="zh_Hant_HK"><Text>{1_City}現在是自由城市。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CAPITAL_RAZE" Language="zh_Hant_HK"><Text>首都無法夷平。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_REFUSED" Language="zh_Hant_HK"><Text>遊戲未接受：{1_Name}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_RAZED" Language="zh_Hant_HK"><Text>已夷平：{1_City}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_REMOVED" Language="zh_Hant_HK"><Text>已移除：{1_Name}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_TILE_CITY" Language="zh_Hant_HK"><Text>該單元格是城市中心。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_TILE_WONDER" Language="zh_Hant_HK"><Text>該單元格有奇觀。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_TILE_DISTRICT" Language="zh_Hant_HK"><Text>該單元格有區域。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NATURAL_WONDER" Language="zh_Hant_HK"><Text>自然奇觀無法變更。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_VOLCANO" Language="zh_Hant_HK"><Text>火山無法變更。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_BORDERS" Language="zh_Hant_HK"><Text>請選擇境內的單元格。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_DISTANCE" Language="zh_Hant_HK"><Text>請選擇距{1_City} 3 格以內的單元格。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CITY_HAS" Language="zh_Hant_HK"><Text>該城市已有：{1_Name}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CITY_LACKS" Language="zh_Hant_HK"><Text>該城市沒有：{1_Name}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NEEDS_DISTRICT" Language="zh_Hant_HK"><Text>{1_Name}需要先有此區域：{2_District}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_WONDER_REMOVE" Language="zh_Hant_HK"><Text>奇觀無法移除。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_WONDER_EXISTS" Language="zh_Hant_HK"><Text>{1_Name}已經存在。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_BUILT" Language="zh_Hant_HK"><Text>已建造：{1_Name}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_COAST" Language="zh_Hant_HK"><Text>{1_Name}需要海岸單元格。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CENTER" Language="zh_Hant_HK"><Text>{1_Name}必須與城市中心相鄰。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_FLOODPLAINS" Language="zh_Hant_HK"><Text>{1_Name}需要氾濫平原。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_DISTRICT_REMOVED" Language="zh_Hant_HK"><Text>已連同建築移除：{1_Name}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_ERASE_IMPROVEMENT" Language="zh_Hant_HK"><Text>請先清除該單元格的改良設施。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_ERASE_FEATURE" Language="zh_Hant_HK"><Text>請先清除該單元格的地貌。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_ERASE_RESOURCE" Language="zh_Hant_HK"><Text>請先清除該單元格的資源。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_TILE_HAS" Language="zh_Hant_HK"><Text>該單元格已有：{1_Name}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_GROW" Language="zh_Hant_HK"><Text>{1_Name}不適合此地形。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_RIVER" Language="zh_Hant_HK"><Text>{1_Name}需要臨河單元格。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_UNITS" Language="zh_Hant_HK"><Text>請先移開該單元格上的單位。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_TERRAIN" Language="zh_Hant_HK"><Text>只能變更平地和丘陵。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_CHANGED" Language="zh_Hant_HK"><Text>已變更：{1_Name}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NO_FIT" Language="zh_Hant_HK"><Text>{1_Name}不適合該單元格的地形、地貌或資源。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_ROAD" Language="zh_Hant_HK"><Text>道路需要可通行的陸地單元格。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NOTHING" Language="zh_Hant_HK"><Text>該單元格上沒有此內容。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_ERASED" Language="zh_Hant_HK"><Text>已清除。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_REPAIRED" Language="zh_Hant_HK"><Text>改良設施已修復。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_UNITS_REMOVED" Language="zh_Hant_HK"><Text>已移除單位：{1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_ERROR" Language="zh_Hant_HK"><Text>操作失敗。詳情見 Lua.log。</Text></Row>
+  </LocalizedText>
+</GameData>

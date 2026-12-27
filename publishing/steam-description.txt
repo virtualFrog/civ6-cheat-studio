@@ -20,7 +20,7 @@ Units, research and buildings are grouped by era, so you can see at a glance wha
 [*][b]Save first.[/b] Cheats change your game and cannot be undone.
 [*]Cheats are disabled in multiplayer.
 [*]Terrain changes may only show after you save and reload.
-[*]The window is in English.
+[*]The mod follows the language of your game (12 languages). Corrections are welcome in the comments.
 [/list]
 
 [h2]Found a problem?[/h2]

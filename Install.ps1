@@ -14,4 +14,8 @@ foreach ($file in Get-ChildItem -LiteralPath $source -Recurse -File) {
     Copy-Item -LiteralPath $file.FullName -Destination $to -Force
     $copied++
 }
+# Files that are no longer part of the mod
+Get-ChildItem -LiteralPath $target -Recurse -File |
+    Where-Object { -not (Test-Path -LiteralPath (Join-Path $source $_.FullName.Substring($target.Length + 1))) } |
+    Remove-Item
 "Installed to $target ($copied files changed)"

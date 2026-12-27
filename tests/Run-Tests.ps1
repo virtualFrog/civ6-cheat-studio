@@ -30,6 +30,15 @@ $xml.SelectNodes('//*[@ID][not(ancestor::Instance)]') | ForEach-Object { [void]$
 [void]$sb.Append("}`nINSTANCES={")
 $xml.SelectNodes('//Instance') | ForEach-Object {
   [void]$sb.Append("['$($_.Name)']={"); $_.SelectNodes('.//*[@ID]') | ForEach-Object { [void]$sb.Append("['$($_.ID)']=$(($_.Hidden -eq '1').ToString().ToLower()),") }; [void]$sb.Append('},') }
+[void]$sb.Append("}`nTEXT={")
+# English texts: ours, and the game's own that the mod borrows
+$add = { param($tag, $value) [void]$sb.Append("['$tag']=[==[$value]==],") }
+([xml][IO.File]::ReadAllText("$mod\Text\CheatStudio_Text_en_US.xml")).SelectNodes('//Row') | ForEach-Object { & $add $_.Tag $_.Text }
+$code = Get-ChildItem $mod -Recurse -Filter *.lua | ForEach-Object { [IO.File]::ReadAllText($_.FullName) }
+$borrowed = [regex]::Matches($code, '"(LOC_(?!CHEATSTUDIO)\w+)"') | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique
+Get-ChildItem "$GamePath\Base\Assets\Text\en_US", "$GamePath\DLC\Expansion1\Text\en_US", "$GamePath\DLC\Expansion2\Text\en_US" -Recurse -Filter *.xml | ForEach-Object {
+  foreach ($m in [regex]::Matches([IO.File]::ReadAllText($_.FullName), '<(?:Row|Replace) Tag="(\w+)"\s*>\s*<Text>([^<]*)</Text>')) {
+    if ($borrowed -contains $m.Groups[1].Value) { & $add $m.Groups[1].Value $m.Groups[2].Value } } }
 [void]$sb.Append('}')
 try {
   [void]$lua.DoString($sb.ToString())

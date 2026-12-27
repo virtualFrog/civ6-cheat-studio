@@ -52,7 +52,7 @@ pick("Monument"); act("Add building"); eq(P.blds[2],true,"monument"); eq(tile("M
 chip("Districts"); eq(tile("Canal"),nil,"no canal"); eq(tile("City Center"),nil,"no center"); pick("Seowon"); act("Place on map")
 place(6); eq(PLOTS[6].dist,-1,"foreign tile"); place(4); eq(PLOTS[4].dist,-1,"mountain"); place(7); eq(PLOTS[7].dist,-1,"too far"); eq(Controls.Window._hidden,true,"still placing")
 place(2); eq(PLOTS[2].dist,2,"seowon"); eq(Controls.Window._hidden,false,"window returns after one"); eq(status(),"Built Seowon.","status kept")
-pick("Campus"); act("Place on map"); place(4); eq(Controls.PlacingStatus._text,"The city already has this district: Campus.","replacement counts"); done()
+pick("Campus"); act("Place on map"); place(4); eq(Controls.PlacingStatus._text,"The city already has this: Campus.","replacement counts"); done()
 chip("Buildings"); pick("Library"); act("Add building"); eq(P.blds[1],true,"library in seowon")
 chip("Districts"); pick("Seowon"); act("Remove district"); eq(P.dists[2],nil,"district gone"); eq(P.blds[1],nil,"its buildings gone"); PLOTS[2].dist=-1
 pick("Harbor"); act("Place on map"); place(2); eq(P.dists[3],nil,"harbor on land"); done()
@@ -72,14 +72,14 @@ local n=#P.units; pick("Remove units"); act("Use on map"); place(1); assert(#P.u
 -- empire
 tab("Empire")
 local function give(label,key,want) pick(label); act("Add"); eq(P[key],want,label) end
-give("Gold","gold",1050); give("Faith","faith",1000); give("Diplomatic favor","favor",100); give("Envoys","env",1); give("Governor titles","gov",1); give("Era score","era",10)
+give("Gold","gold",1050); give("Faith","faith",1000); give("Diplomatic Favor","favor",100); give("Envoys","env",1); give("Governor Title","gov",1); give("Era Score","era",10)
 pick("Gold"); eq(Controls.PickInfo._text,"Now: 1050","value"); act("Take away"); eq(P.gold,50,"taken"); eq(status(),"Took away 1000 Gold.","take text")
 pick("Great General"); act("Add"); eq(P.gpp[0],100,"points"); eq(find("SecondaryInstance",nil,"Take away").Button._disabled,true,"no taking points")
 P.units={}; tab("Units"); pick("WARRIOR"); act("Spawn at capital"); tab("Empire"); act("Heal all units"); eq(P.units[1].dmg,0,"healed")
 act("Reveal map"); eq(REVEALED,true,"reveal"); act("Repair all cities"); eq(P.garrison,0,"cities"); act("Restore all moves")
 Click(Controls.CloseButton)
 -- quick bar
-SEL=P.units[1]; SEL.dmg=30; SEL.form=0; Events.UnitSelectionChanged.fire(); eq(Controls.QuickBar._hidden,false,"bar shows"); eq(Controls.QuickInfo._text,"Health 70/100, moves 2/2","info")
+SEL=P.units[1]; SEL.dmg=30; SEL.form=0; Events.UnitSelectionChanged.fire(); eq(Controls.QuickBar._hidden,false,"bar shows"); eq(Controls.QuickInfo._text,"Health 70/100, Moves 2/2","info")
 local U="QuickUnitActions"; quick(U,"Heal"); eq(SEL.dmg,0,"heal"); quick(U,"Corps"); eq(SEL.form,1,"corps"); quick(U,"Duplicate"); eq(P.units[2].form,1,"copies corps"); quick(U,"Army"); eq(SEL.form,2,"army")
 quick(U,"Level up"); eq(SEL.xp,15,"xp"); quick(U,"Restore moves"); quick(U,"+5 moves"); quick(U,"Delete"); eq(#P.units,2,"confirm"); quick(U,"Really delete?"); eq(#P.units,1,"deleted")
 SEL=nil; SELCITY=P.city; P.garrison=50; Events.CitySelectionChanged.fire(); eq(Controls.QuickCityActions._hidden,false,"city bar")
@@ -96,7 +96,7 @@ Events.InputActionTriggered.fire("CheatStudio_Bar"); eq(Controls.QuickBar._hidde
 SEL.xp=5; SEL.extra=0; Events.InputActionTriggered.fire("CheatStudio_LevelUp"); eq(SEL.xp,15,"level key"); eq(SEL.extra,1,"move to promote with")
 P.religion=4; P.units={}; Click(Controls.LaunchButton); tab("Units"); pick("MISSIONARY"); act("Spawn at capital"); SEL=P.units[1]; SEL.rel=7; quick("QuickUnitActions","Duplicate"); eq(P.units[2].rel,7,"copy keeps religion"); SEL=nil
 tab("Resources"); local iron=P.res[0]; act("Add every strategic"); assert(P.res[0]>iron,"class added"); eq(P.res[1],nil,"other classes untouched")
-tab("Empire"); pick("Era score"); act("Add"); local e=P.era; act("Take away"); eq(P.era,e-10,"era score down")
+tab("Empire"); pick("Era Score"); act("Add"); local e=P.era; act("Take away"); eq(P.era,e-10,"era score down")
 tab("Map"); act("Show whole map"); eq(OBS,1000,"observer"); act("Back to my view"); eq(OBS,0,"own view")
 tab("City"); act("Raze city"); eq(P.gone,nil,"first click only asks"); act("Really raze it?"); eq(P.gone,nil,"capital safe"); eq(status(),"A capital cannot be razed.","reason")
 P.capital={GetID=function() return 9 end}; Events.CitySelectionChanged.fire(); SELCITY=P.city; Events.CitySelectionChanged.fire()

@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+  <LocalizedText>
+    <Row Tag="LOC_CHEATSTUDIO_NAME" Language="ru_RU"><Text>Cheat Studio</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_KEY_TOGGLE" Language="ru_RU"><Text>Открыть или закрыть Cheat Studio</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_KEY_HEAL" Language="ru_RU"><Text>Вылечить выбранный юнит или город</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_KEY_MOVES" Language="ru_RU"><Text>Восстановить ходы и атаки выбранного юнита</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_KEY_LEVELUP" Language="ru_RU"><Text>Повысить уровень выбранного юнита</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_KEY_BUILD" Language="ru_RU"><Text>Завершить производство в выбранном городе</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_KEY_TECH" Language="ru_RU"><Text>Завершить текущую технологию</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_KEY_CIVIC" Language="ru_RU"><Text>Завершить текущий институт</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_KEY_BAR" Language="ru_RU"><Text>Показать или скрыть панель юнитов и городов</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LAUNCH_HIDE" Language="ru_RU"><Text>Cheat Studio (Ctrl+K)[NEWLINE]ПКМ – скрыть панель выбранного юнита или города.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LAUNCH_SHOW" Language="ru_RU"><Text>Cheat Studio (Ctrl+K)[NEWLINE]ПКМ – показать панель выбранного юнита или города.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_BAR_CLOSE_TIP" Language="ru_RU"><Text>Скрыть эту панель. Чтобы вернуть ее, щелкните ПКМ по значку Cheat Studio.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DOCK_FOLD_TIP" Language="ru_RU"><Text>Свернуть или развернуть меню</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DOCK_OPEN_TIP" Language="ru_RU"><Text>Открыть полное окно (Ctrl+K)</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_OPEN" Language="ru_RU"><Text>Открыть</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DOCK_HINT" Language="ru_RU"><Text>Выберите юнит или город, чтобы изменить его здесь.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DONE" Language="ru_RU"><Text>Готово</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DOCK_TOGGLE" Language="ru_RU"><Text>Меню рядом с исследованиями</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DOCK_TOGGLE_TIP" Language="ru_RU"><Text>Держит самые нужные читы рядом с исследованиями и институтами.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CLEAR_TIP" Language="ru_RU"><Text>Очистить поиск</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TYPE_AMOUNT" Language="ru_RU"><Text>Или введите число</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NOW" Language="ru_RU"><Text>Сейчас</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SINGLE" Language="ru_RU"><Text>Один</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CORPS" Language="ru_RU"><Text>Корпус</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ARMY" Language="ru_RU"><Text>Армия</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FLEET" Language="ru_RU"><Text>Флот</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ARMADA" Language="ru_RU"><Text>Армада</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PLAYER_YOU" Language="ru_RU"><Text>{1_Name} (вы)</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SIZE" Language="ru_RU"><Text>Размер</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SIZE_CORPS_TIP" Language="ru_RU"><Text>Два юнита в одном. Корабли образуют флот.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SIZE_ARMY_TIP" Language="ru_RU"><Text>Три юнита в одном. Корабли образуют армаду.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_HOW_MANY" Language="ru_RU"><Text>Количество</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AMOUNT" Language="ru_RU"><Text>Количество</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CHAIN" Language="ru_RU"><Text>Завершить</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CHAIN_ONE" Language="ru_RU"><Text>Только это</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CHAIN_ALL" Language="ru_RU"><Text>Это и все предыдущее</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CHAIN_ALL_TIP" Language="ru_RU"><Text>Также завершает все, что для этого нужно.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CITY" Language="ru_RU"><Text>Город</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CITY_NEXT_TIP" Language="ru_RU"><Text>Щелкните, чтобы перейти к следующему городу, или выберите город на карте.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NO_CITY" Language="ru_RU"><Text>Городов пока нет</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NO_MATCH" Language="ru_RU"><Text>По запросу «{1_Text}» ничего не найдено.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PLACE_ONE" Language="ru_RU"><Text>Щелкните по клетке. ПКМ или Esc – отмена.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PLACE_MANY" Language="ru_RU"><Text>Щелкайте по любым клеткам. ПКМ или Esc – закончить.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ALL" Language="ru_RU"><Text>Все</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LAND" Language="ru_RU"><Text>Суша</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NAVAL" Language="ru_RU"><Text>Море</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AIR" Language="ru_RU"><Text>Воздух</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CIVILIAN" Language="ru_RU"><Text>Мирные</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RELIGIOUS" Language="ru_RU"><Text>Религия</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ANY_ERA" Language="ru_RU"><Text>Любая эпоха</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SEARCH_UNITS" Language="ru_RU"><Text>Поиск юнитов</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PICK_UNIT" Language="ru_RU"><Text>Выберите юнит</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STAT_COMBAT" Language="ru_RU"><Text>Бой {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STAT_RANGED" Language="ru_RU"><Text>Дальний бой {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STAT_BOMBARD" Language="ru_RU"><Text>Обстрел {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STAT_MOVES" Language="ru_RU"><Text>Ходы {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STAT_HEALTH" Language="ru_RU"><Text>Здоровье {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STAT_POPULATION" Language="ru_RU"><Text>Население {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PLACE_ON_MAP" Language="ru_RU"><Text>Разместить на карте</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPAWN_CAPITAL" Language="ru_RU"><Text>Создать в столице</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PLACING_UNITS" Language="ru_RU"><Text>Размещение: {1_Count} x {2_Unit}, {3_Player}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PLACING" Language="ru_RU"><Text>Размещение: {1_Name}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PLACING_FOR" Language="ru_RU"><Text>Размещение: {1_Name}, {2_City}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SEARCH_RESOURCES" Language="ru_RU"><Text>Поиск ресурсов</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PICK_RESOURCE" Language="ru_RU"><Text>Выберите ресурс</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STRATEGIC_NOTE" Language="ru_RU"><Text>Стратегический ресурс. Запас ограничен.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LUXURY_NOTE" Language="ru_RU"><Text>Редкий ресурс</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_BONUS_NOTE" Language="ru_RU"><Text>Бонусный ресурс. Действует только на карте.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ADD_STOCKPILE" Language="ru_RU"><Text>Добавить в запас</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ADD_STRATEGIC" Language="ru_RU"><Text>Все стратегические</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ADD_LUXURY" Language="ru_RU"><Text>Все редкие</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ADD_STRATEGIC_TIP" Language="ru_RU"><Text>Добавляет указанное выше количество каждого стратегического ресурса.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ADD_LUXURY_TIP" Language="ru_RU"><Text>Добавляет указанное выше количество каждого редкого ресурса.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RESEARCH" Language="ru_RU"><Text>Наука</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SEARCH_RESEARCH" Language="ru_RU"><Text>Поиск исследований</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PICK_RESEARCH" Language="ru_RU"><Text>Выберите технологию или институт</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TECHS" Language="ru_RU"><Text>Технологии</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CIVICS" Language="ru_RU"><Text>Институты</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NO_TECH" Language="ru_RU"><Text>Этот игрок ничего не изучает.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NO_CIVIC" Language="ru_RU"><Text>Этот игрок не развивает институт.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STATE_COMPLETE" Language="ru_RU"><Text>Завершено</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STATE_INCOMPLETE" Language="ru_RU"><Text>Еще не завершено</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_COMPLETE" Language="ru_RU"><Text>Завершить</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REMOVE" Language="ru_RU"><Text>Убрать</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FINISH_TECH" Language="ru_RU"><Text>Завершить технологию</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FINISH_CIVIC" Language="ru_RU"><Text>Завершить институт</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ALL_TECHS" Language="ru_RU"><Text>Все технологии</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ALL_CIVICS" Language="ru_RU"><Text>Все институты</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FREE_CITY" Language="ru_RU"><Text>Сделать вольным городом</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FREE_CITY_ASK" Language="ru_RU"><Text>Точно отдать?</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FREE_CITY_TIP" Language="ru_RU"><Text>Город покинет империю. Нужен второй щелчок.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RAZE" Language="ru_RU"><Text>Разрушить город</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RAZE_ASK" Language="ru_RU"><Text>Точно разрушить?</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RAZE_TIP" Language="ru_RU"><Text>Уничтожает весь город. Нужен второй щелчок.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SEARCH_CITY" Language="ru_RU"><Text>Поиск зданий</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PICK_CITY" Language="ru_RU"><Text>Выберите здание, район или чудо</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_WONDER_NOTE" Language="ru_RU"><Text>Чудо. Клетку выбираете вы.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_BUILDING" Language="ru_RU"><Text>Здание</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_GOES_IN" Language="ru_RU"><Text>Место: {1_District}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ADD_BUILDING" Language="ru_RU"><Text>Добавить здание</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REMOVE_BUILDING" Language="ru_RU"><Text>Убрать здание</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REMOVE_DISTRICT" Language="ru_RU"><Text>Убрать район</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REMOVE_DISTRICT_TIP" Language="ru_RU"><Text>Также убирает здания в нем.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_FEATURE" Language="ru_RU"><Text>Стереть особенность</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_FEATURE_TIP" Language="ru_RU"><Text>Убирает леса, болота и тому подобное.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_IMPROVEMENT" Language="ru_RU"><Text>Стереть улучшение</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_IMPROVEMENT_TIP" Language="ru_RU"><Text>Убирает фермы, рудники и тому подобное.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_ROUTE" Language="ru_RU"><Text>Стереть дорогу</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_ROUTE_TIP" Language="ru_RU"><Text>Убирает дороги и железные дороги.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_RESOURCE" Language="ru_RU"><Text>Стереть ресурс</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_RESOURCE_TIP" Language="ru_RU"><Text>Убирает ресурс.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_UNITS" Language="ru_RU"><Text>Убрать юниты</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_UNITS_TIP" Language="ru_RU"><Text>Убирает все юниты с клетки, даже чужие.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REPAIR" Language="ru_RU"><Text>Починить</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REPAIR_TIP" Language="ru_RU"><Text>Чинит разграбленное улучшение.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MAP" Language="ru_RU"><Text>Карта</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SEARCH_MAP" Language="ru_RU"><Text>Поиск</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PICK_MAP" Language="ru_RU"><Text>Выберите, что поместить на карту</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE" Language="ru_RU"><Text>Стереть</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TERRAIN_NOTE" Language="ru_RU"><Text>Карта может обновиться лишь после сохранения и загрузки.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_IMPROVEMENT_NOTE" Language="ru_RU"><Text>Принадлежит владельцу клетки.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_USE_ON_MAP" Language="ru_RU"><Text>Применить на карте</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MY_VIEW" Language="ru_RU"><Text>Вернуть мой обзор</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_WHOLE_MAP" Language="ru_RU"><Text>Показать всю карту</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_WHOLE_MAP_TOGGLE" Language="ru_RU"><Text>Показать или скрыть всю карту</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_WHOLE_MAP_TIP" Language="ru_RU"><Text>Снимает туман, ничего не открывая. Щелкните еще раз, чтобы вернуться.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SEARCH" Language="ru_RU"><Text>Поиск</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PICK_EMPIRE" Language="ru_RU"><Text>Выберите, что добавить</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TREASURY" Language="ru_RU"><Text>Казна</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NOW_VALUE" Language="ru_RU"><Text>Сейчас: {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ADD" Language="ru_RU"><Text>Добавить</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TAKE" Language="ru_RU"><Text>Отнять</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_HEAL_ALL" Language="ru_RU"><Text>Вылечить все юниты</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MOVES_ALL" Language="ru_RU"><Text>Восстановить все ходы</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MOVES_ALL_TIP" Language="ru_RU"><Text>Все юниты снова могут ходить и атаковать.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REPAIR_ALL" Language="ru_RU"><Text>Починить все города</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REVEAL" Language="ru_RU"><Text>Открыть карту</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REVEAL_TIP" Language="ru_RU"><Text>Открывает всю карту. Отменить нельзя.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SELECT_UNIT" Language="ru_RU"><Text>Сначала выберите юнит.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SELECT_CITY" Language="ru_RU"><Text>Сначала выберите город.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_HEAL" Language="ru_RU"><Text>Вылечить</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_HEAL_TIP" Language="ru_RU"><Text>Полностью восстанавливает здоровье.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MOVES" Language="ru_RU"><Text>Вернуть ходы</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MOVES_TIP" Language="ru_RU"><Text>Снова ходит и атакует в этом ходу.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MOVES5" Language="ru_RU"><Text>+5 ходов</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MOVES5_TIP" Language="ru_RU"><Text>Пять дополнительных ходов в этом ходу.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LEVELUP" Language="ru_RU"><Text>Повысить</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LEVELUP_TIP" Language="ru_RU"><Text>Опыт, нужный для следующего повышения.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CORPS_TIP" Language="ru_RU"><Text>Превращает в корпус, а корабль – во флот.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ARMY_TIP" Language="ru_RU"><Text>Превращает в армию, а корабль – в армаду.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DUPLICATE" Language="ru_RU"><Text>Копировать</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DUPLICATE_TIP" Language="ru_RU"><Text>Создает рядом такой же юнит.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DELETE" Language="ru_RU"><Text>Удалить</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DELETE_TIP" Language="ru_RU"><Text>Удаляет юнит. Нужен второй щелчок.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DELETE_ASK" Language="ru_RU"><Text>Точно?</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DELETE_STATUS" Language="ru_RU"><Text>Щелкните еще раз, чтобы удалить юнит.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REPAIR_CITY_TIP" Language="ru_RU"><Text>Полное здоровье города, стен и военного лагеря.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_BUILD" Language="ru_RU"><Text>Достроить</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_BUILD_TIP" Language="ru_RU"><Text>Завершает текущее производство.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LOYALTY" Language="ru_RU"><Text>Лояльность</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LOYALTY_TIP" Language="ru_RU"><Text>Восстанавливает лояльность города.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_BUILDINGS_TIP" Language="ru_RU"><Text>Добавить или убрать здания в этом городе.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DISTRICTS_TIP" Language="ru_RU"><Text>Добавить или убрать районы в этом городе.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_POPULATION" Language="ru_RU"><Text>{1_Amount} население</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TAKE_TIP" Language="ru_RU"><Text>ПКМ – отнять.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STRATEGIC10" Language="ru_RU"><Text>+10 каждого стратегического ресурса</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STOCK_TIP" Language="ru_RU"><Text>Не больше предела запаса.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CITY_CENTER" Language="ru_RU"><Text>{1_Unit}: только в центре города.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_IMPASSABLE" Language="ru_RU"><Text>Эта клетка непроходима.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_SHIP" Language="ru_RU"><Text>Кораблям нужна вода или прибрежный город.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_LAND_UNIT" Language="ru_RU"><Text>Сухопутным юнитам нужна суша.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_UNKNOWN" Language="ru_RU"><Text>Игра не знает этого объекта.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NO_CAPITAL" Language="ru_RU"><Text>У этого игрока нет столицы. Разместите юнит на карте.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_BAD_TILE" Language="ru_RU"><Text>Недопустимая клетка.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_RELIGION" Language="ru_RU"><Text>{1_Unit}: нужна религия, а у этого игрока ее нет.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NO_ROOM" Language="ru_RU"><Text>Нет места: {1_Unit}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_SPAWNED" Language="ru_RU"><Text>Создано: {1_Count} x {2_Unit}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_HEALED" Language="ru_RU"><Text>Юнит вылечен.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_MOVES" Language="ru_RU"><Text>Ходы и атаки восстановлены.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_ADDED_MOVES" Language="ru_RU"><Text>Ходы в этом ходу: +{1_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_PROMOTION" Language="ru_RU"><Text>Повышение уже ждет или невозможно.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_PROMOTION" Language="ru_RU"><Text>Юнит можно повысить.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_FORMATION" Language="ru_RU"><Text>Только для сухопутных и морских боевых юнитов.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_FORMATION" Language="ru_RU"><Text>Формирование изменено.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_GREAT_PERSON" Language="ru_RU"><Text>Великих людей нельзя копировать.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_UNIT_REMOVED" Language="ru_RU"><Text>Юнит убран.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_HEALED_ALL" Language="ru_RU"><Text>Вылечено юнитов: {1_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_MOVES_ALL" Language="ru_RU"><Text>Снова готовы ходить: {1_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_ADDED" Language="ru_RU"><Text>{2_Name}: +{1_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_ADDED_STOCK" Language="ru_RU"><Text>{2_Name}: +{1_Num} (не больше предела запаса).</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_ADDED_EACH" Language="ru_RU"><Text>Ресурсы ({2_Count}): по +{1_Num} (не больше предела запаса).</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_RESOURCE_CITY" Language="ru_RU"><Text>Нельзя разместить ресурс под городом, районом или чудом.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_RESOURCE_TILE" Language="ru_RU"><Text>На этой клетке нельзя разместить ресурс.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NEEDS_LAND" Language="ru_RU"><Text>{1_Name}: нужна клетка суши.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NEEDS_WATER" Language="ru_RU"><Text>{1_Name}: нужна водная клетка.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_PLACED" Language="ru_RU"><Text>Размещено: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_TAKEN" Language="ru_RU"><Text>{2_Name}: -{1_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_ADDED_POINTS" Language="ru_RU"><Text>Очки ({2_Name}): +{1_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_COMPLETED" Language="ru_RU"><Text>Завершено: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_COMPLETED_CHAIN" Language="ru_RU"><Text>Завершено: {1_Name} и {2_Num} до этого.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_ALREADY_COMPLETE" Language="ru_RU"><Text>{1_Name}: уже завершено.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NOT_COMPLETE" Language="ru_RU"><Text>{1_Name}: еще не завершено.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_ALL_TECHS" Language="ru_RU"><Text>Завершено технологий: {1_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_ALL_CIVICS" Language="ru_RU"><Text>Завершено институтов: {1_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_REVEALED" Language="ru_RU"><Text>Карта открыта.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_MY_VIEW" Language="ru_RU"><Text>Снова ваш обзор.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_WHOLE_MAP" Language="ru_RU"><Text>Показана вся карта.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_REPAIRED_ALL" Language="ru_RU"><Text>Все города и стены починены.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_REPAIRED_CITY" Language="ru_RU"><Text>Город и стены починены.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_BUILD" Language="ru_RU"><Text>Производство завершено.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_LAST_CITIZEN" Language="ru_RU"><Text>В городе должно быть хотя бы 1 население.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_POPULATION" Language="ru_RU"><Text>Население теперь: {1_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_EXPANSION" Language="ru_RU"><Text>Нужны правила Rise and Fall или Gathering Storm.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_LOYALTY" Language="ru_RU"><Text>Лояльность восстановлена.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CAPITAL_FREE" Language="ru_RU"><Text>Столица не может стать вольным городом.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_FREE" Language="ru_RU"><Text>{1_City}: теперь вольный город.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CAPITAL_RAZE" Language="ru_RU"><Text>Столицу нельзя разрушить.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_REFUSED" Language="ru_RU"><Text>Игра это не приняла: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_RAZED" Language="ru_RU"><Text>Разрушено: {1_City}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_REMOVED" Language="ru_RU"><Text>Убрано: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_TILE_CITY" Language="ru_RU"><Text>На этой клетке центр города.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_TILE_WONDER" Language="ru_RU"><Text>На этой клетке стоит чудо.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_TILE_DISTRICT" Language="ru_RU"><Text>На этой клетке район.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NATURAL_WONDER" Language="ru_RU"><Text>Чудеса природы изменить нельзя.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_VOLCANO" Language="ru_RU"><Text>Вулканы изменить нельзя.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_BORDERS" Language="ru_RU"><Text>Выберите клетку в своих границах.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_DISTANCE" Language="ru_RU"><Text>Не дальше 3 клеток от города {1_City}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CITY_HAS" Language="ru_RU"><Text>В городе уже есть: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CITY_LACKS" Language="ru_RU"><Text>В городе этого нет: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NEEDS_DISTRICT" Language="ru_RU"><Text>{1_Name}: сначала нужен район: {2_District}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_WONDER_REMOVE" Language="ru_RU"><Text>Чудеса убрать нельзя.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_WONDER_EXISTS" Language="ru_RU"><Text>{1_Name}: уже существует.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_BUILT" Language="ru_RU"><Text>Построено: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_COAST" Language="ru_RU"><Text>{1_Name}: нужна прибрежная клетка.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CENTER" Language="ru_RU"><Text>{1_Name}: нужно соседство с центром города.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_FLOODPLAINS" Language="ru_RU"><Text>{1_Name}: нужны речные поймы.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_DISTRICT_REMOVED" Language="ru_RU"><Text>Убрано вместе со зданиями: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_ERASE_IMPROVEMENT" Language="ru_RU"><Text>Сначала сотрите улучшение на этой клетке.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_ERASE_FEATURE" Language="ru_RU"><Text>Сначала сотрите особенность на этой клетке.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_ERASE_RESOURCE" Language="ru_RU"><Text>Сначала сотрите ресурс на этой клетке.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_TILE_HAS" Language="ru_RU"><Text>На этой клетке уже есть: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_GROW" Language="ru_RU"><Text>{1_Name}: не подходит для этого ландшафта.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_RIVER" Language="ru_RU"><Text>{1_Name}: нужна клетка у реки.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_UNITS" Language="ru_RU"><Text>Сначала уведите юниты с этой клетки.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_TERRAIN" Language="ru_RU"><Text>Изменить можно только равнины и холмы.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_CHANGED" Language="ru_RU"><Text>Изменено: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NO_FIT" Language="ru_RU"><Text>{1_Name}: не подходит к ландшафту или ресурсу.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_ROAD" Language="ru_RU"><Text>Дорогам нужна проходимая суша.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NOTHING" Language="ru_RU"><Text>На этой клетке такого нет.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_ERASED" Language="ru_RU"><Text>Стерто.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_REPAIRED" Language="ru_RU"><Text>Улучшение починено.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_UNITS_REMOVED" Language="ru_RU"><Text>Убрано юнитов: {1_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_ERROR" Language="ru_RU"><Text>Не получилось. Подробности в Lua.log.</Text></Row>
+  </LocalizedText>
+</GameData>

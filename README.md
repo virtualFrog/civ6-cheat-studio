@@ -1,5 +1,7 @@
 # Cheat Studio for Civilization VI
 
+![Cheat Studio](publishing/cover.png)
+
 One searchable window for spawning units, adding resources and fixing up your
 empire, plus a small menu next to your research. Inspired by Sparrow's
 [Advanced Cheat Menu](https://github.com/sparrow8332/Advanced-Cheat-Menu); no code is shared.
@@ -41,7 +43,7 @@ More hotkeys can be set in the game's key bindings.
 - Great People cannot be spawned, only their points added.
 - Map editing keeps mountains and water as they are, and leaves cities, districts, wonders and volcanoes alone.
 - Terrain changes may only show after you save and reload.
-- The window is in English.
+- The mod follows the language of your game (all 12 that Civilization VI offers). Corrections to the translations are welcome.
 
 ## Reporting a problem
 
@@ -56,7 +58,8 @@ The scripts need PowerShell 7.
 - `Install.ps1` copies the mod into the Mods folder.
 - `Package.ps1` builds the zip in `dist`.
 - `tests\Run-Tests.ps1` runs the mod against a mocked game. It reads the names of interface calls from your own copy of the game; pass `-GamePath` if it is not in the default Steam folder. The first run downloads the MoonSharp Lua interpreter from NuGet.
-- `tools\make-art.ps1` paints the textures.
+- `tests\Check-Texts.ps1` checks the translations in `CheatStudio\Text`: nothing missing, and labels that fit their buttons.
+- `tools\make-art.ps1` paints the textures, `tools\make-cover.ps1` the cover images.
 
 ## Licence
 

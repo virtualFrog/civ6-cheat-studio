@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+  <LocalizedText>
+    <Row Tag="LOC_CHEATSTUDIO_NAME" Language="ja_JP"><Text>Cheat Studio</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_KEY_TOGGLE" Language="ja_JP"><Text>Cheat Studioを開く/閉じる</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_KEY_HEAL" Language="ja_JP"><Text>選択中のユニットか都市を回復</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_KEY_MOVES" Language="ja_JP"><Text>選択中のユニットの移動と攻撃を回復</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_KEY_LEVELUP" Language="ja_JP"><Text>選択中のユニットをレベルアップ</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_KEY_BUILD" Language="ja_JP"><Text>選択中の都市の生産を完了</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_KEY_TECH" Language="ja_JP"><Text>研究中の技術を完了</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_KEY_CIVIC" Language="ja_JP"><Text>進行中の社会制度を完了</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_KEY_BAR" Language="ja_JP"><Text>ユニット/都市バーの表示切り替え</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LAUNCH_HIDE" Language="ja_JP"><Text>Cheat Studio (Ctrl+K)[NEWLINE]右クリックで、選択中のユニット/都市のバーを隠します。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LAUNCH_SHOW" Language="ja_JP"><Text>Cheat Studio (Ctrl+K)[NEWLINE]右クリックで、選択中のユニット/都市のバーを表示します。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_BAR_CLOSE_TIP" Language="ja_JP"><Text>このバーを隠します。Cheat Studioのアイコンを右クリックすると再表示されます。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DOCK_FOLD_TIP" Language="ja_JP"><Text>メニューを折りたたむ/広げる</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DOCK_OPEN_TIP" Language="ja_JP"><Text>ウィンドウ全体を開く (Ctrl+K)</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_OPEN" Language="ja_JP"><Text>開く</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DOCK_HINT" Language="ja_JP"><Text>ユニットか都市を選択すると、ここで変更できます。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DONE" Language="ja_JP"><Text>完了</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DOCK_TOGGLE" Language="ja_JP"><Text>研究の横にメニューを表示</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DOCK_TOGGLE_TIP" Language="ja_JP"><Text>よく使うチートを研究と社会制度の横に表示します。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CLEAR_TIP" Language="ja_JP"><Text>検索をクリア</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TYPE_AMOUNT" Language="ja_JP"><Text>または数値を入力</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NOW" Language="ja_JP"><Text>現在</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SINGLE" Language="ja_JP"><Text>単体</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CORPS" Language="ja_JP"><Text>軍団</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ARMY" Language="ja_JP"><Text>大軍団</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FLEET" Language="ja_JP"><Text>艦隊</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ARMADA" Language="ja_JP"><Text>大艦隊</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PLAYER_YOU" Language="ja_JP"><Text>{1_Name} (自分)</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SIZE" Language="ja_JP"><Text>規模</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SIZE_CORPS_TIP" Language="ja_JP"><Text>2ユニット分です。船は艦隊になります。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SIZE_ARMY_TIP" Language="ja_JP"><Text>3ユニット分です。船は大艦隊になります。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_HOW_MANY" Language="ja_JP"><Text>数</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AMOUNT" Language="ja_JP"><Text>量</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CHAIN" Language="ja_JP"><Text>完了する範囲</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CHAIN_ONE" Language="ja_JP"><Text>これだけ</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CHAIN_ALL" Language="ja_JP"><Text>これと前提すべて</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CHAIN_ALL_TIP" Language="ja_JP"><Text>前提となるものもすべて完了します。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CITY" Language="ja_JP"><Text>都市</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CITY_NEXT_TIP" Language="ja_JP"><Text>クリックで次の都市へ。マップ上で都市を選択することもできます。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NO_CITY" Language="ja_JP"><Text>都市がありません</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NO_MATCH" Language="ja_JP"><Text>「{1_Text}」に一致するものはありません。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PLACE_ONE" Language="ja_JP"><Text>タイルをクリックしてください。右クリックかEscでキャンセル。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PLACE_MANY" Language="ja_JP"><Text>好きなだけタイルをクリックしてください。右クリックかEscで終了。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ALL" Language="ja_JP"><Text>すべて</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LAND" Language="ja_JP"><Text>陸上</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NAVAL" Language="ja_JP"><Text>海上</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AIR" Language="ja_JP"><Text>航空</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CIVILIAN" Language="ja_JP"><Text>民間人</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RELIGIOUS" Language="ja_JP"><Text>宗教</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ANY_ERA" Language="ja_JP"><Text>全時代</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SEARCH_UNITS" Language="ja_JP"><Text>ユニットを検索</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PICK_UNIT" Language="ja_JP"><Text>ユニットを選択</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STAT_COMBAT" Language="ja_JP"><Text>戦闘力 {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STAT_RANGED" Language="ja_JP"><Text>長距離 {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STAT_BOMBARD" Language="ja_JP"><Text>砲撃 {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STAT_MOVES" Language="ja_JP"><Text>移動力 {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STAT_HEALTH" Language="ja_JP"><Text>体力 {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STAT_POPULATION" Language="ja_JP"><Text>人口 {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PLACE_ON_MAP" Language="ja_JP"><Text>マップに配置</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPAWN_CAPITAL" Language="ja_JP"><Text>首都に作成</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PLACING_UNITS" Language="ja_JP"><Text>配置: {2_Unit} x {1_Count}、{3_Player}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PLACING" Language="ja_JP"><Text>配置: {1_Name}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PLACING_FOR" Language="ja_JP"><Text>配置: {1_Name}、{2_City}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SEARCH_RESOURCES" Language="ja_JP"><Text>資源を検索</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PICK_RESOURCE" Language="ja_JP"><Text>資源を選択</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STRATEGIC_NOTE" Language="ja_JP"><Text>戦略資源。備蓄には上限があります。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LUXURY_NOTE" Language="ja_JP"><Text>高級資源</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_BONUS_NOTE" Language="ja_JP"><Text>ボーナス資源。マップ上でのみ効果があります。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ADD_STOCKPILE" Language="ja_JP"><Text>備蓄に追加</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ADD_STRATEGIC" Language="ja_JP"><Text>全戦略資源を追加</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ADD_LUXURY" Language="ja_JP"><Text>全高級資源を追加</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ADD_STRATEGIC_TIP" Language="ja_JP"><Text>各戦略資源を上の量だけ追加します。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ADD_LUXURY_TIP" Language="ja_JP"><Text>各高級資源を上の量だけ追加します。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RESEARCH" Language="ja_JP"><Text>研究</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SEARCH_RESEARCH" Language="ja_JP"><Text>技術と制度を検索</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PICK_RESEARCH" Language="ja_JP"><Text>技術か社会制度を選択</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TECHS" Language="ja_JP"><Text>技術</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CIVICS" Language="ja_JP"><Text>社会制度</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NO_TECH" Language="ja_JP"><Text>そのプレイヤーは何も研究していません。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NO_CIVIC" Language="ja_JP"><Text>そのプレイヤーは社会制度を進めていません。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STATE_COMPLETE" Language="ja_JP"><Text>完了済み</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STATE_INCOMPLETE" Language="ja_JP"><Text>未完了</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_COMPLETE" Language="ja_JP"><Text>完了する</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REMOVE" Language="ja_JP"><Text>取り消す</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FINISH_TECH" Language="ja_JP"><Text>研究中の技術を完了</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FINISH_CIVIC" Language="ja_JP"><Text>進行中の制度を完了</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ALL_TECHS" Language="ja_JP"><Text>全技術を完了</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ALL_CIVICS" Language="ja_JP"><Text>全社会制度を完了</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FREE_CITY" Language="ja_JP"><Text>自由都市にする</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FREE_CITY_ASK" Language="ja_JP"><Text>本当に手放しますか？</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FREE_CITY_TIP" Language="ja_JP"><Text>都市が帝国を離れます。確認のためもう一度クリックします。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RAZE" Language="ja_JP"><Text>都市を完全破壊</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RAZE_ASK" Language="ja_JP"><Text>本当に破壊しますか？</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RAZE_TIP" Language="ja_JP"><Text>都市全体を破壊します。確認のためもう一度クリックします。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SEARCH_CITY" Language="ja_JP"><Text>建造物を検索</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PICK_CITY" Language="ja_JP"><Text>建造物、区域、遺産を選択</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_WONDER_NOTE" Language="ja_JP"><Text>遺産。タイルを選べます。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_BUILDING" Language="ja_JP"><Text>建造物</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_GOES_IN" Language="ja_JP"><Text>建設先: {1_District}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ADD_BUILDING" Language="ja_JP"><Text>建造物を追加</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REMOVE_BUILDING" Language="ja_JP"><Text>建造物を撤去</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REMOVE_DISTRICT" Language="ja_JP"><Text>区域を撤去</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REMOVE_DISTRICT_TIP" Language="ja_JP"><Text>中の建造物も撤去します。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_FEATURE" Language="ja_JP"><Text>特徴を消去</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_FEATURE_TIP" Language="ja_JP"><Text>森や湿原などを消します。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_IMPROVEMENT" Language="ja_JP"><Text>施設を消去</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_IMPROVEMENT_TIP" Language="ja_JP"><Text>農場や鉱山などを消します。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_ROUTE" Language="ja_JP"><Text>道路を消去</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_ROUTE_TIP" Language="ja_JP"><Text>道路と鉄道を消します。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_RESOURCE" Language="ja_JP"><Text>資源を消去</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_RESOURCE_TIP" Language="ja_JP"><Text>資源を消します。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_UNITS" Language="ja_JP"><Text>ユニットを除去</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_UNITS_TIP" Language="ja_JP"><Text>タイル上の全ユニットを除去します。他国のものも対象です。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REPAIR" Language="ja_JP"><Text>修復</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REPAIR_TIP" Language="ja_JP"><Text>略奪された施設を修復します。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MAP" Language="ja_JP"><Text>マップ</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SEARCH_MAP" Language="ja_JP"><Text>編集項目を検索</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PICK_MAP" Language="ja_JP"><Text>マップに置くものを選択</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE" Language="ja_JP"><Text>消去</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TERRAIN_NOTE" Language="ja_JP"><Text>表示の更新には、セーブとロードが必要な場合があります。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_IMPROVEMENT_NOTE" Language="ja_JP"><Text>タイルの所有者のものになります。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_USE_ON_MAP" Language="ja_JP"><Text>マップで使う</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MY_VIEW" Language="ja_JP"><Text>自分の視界に戻る</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_WHOLE_MAP" Language="ja_JP"><Text>マップ全体を表示</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_WHOLE_MAP_TOGGLE" Language="ja_JP"><Text>マップ全体の表示切り替え</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_WHOLE_MAP_TIP" Language="ja_JP"><Text>探索はせずに霧を晴らします。もう一度クリックすると戻ります。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SEARCH" Language="ja_JP"><Text>検索</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PICK_EMPIRE" Language="ja_JP"><Text>追加するものを選択</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TREASURY" Language="ja_JP"><Text>国庫</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NOW_VALUE" Language="ja_JP"><Text>現在: {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ADD" Language="ja_JP"><Text>追加</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TAKE" Language="ja_JP"><Text>減らす</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_HEAL_ALL" Language="ja_JP"><Text>全ユニットを回復</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MOVES_ALL" Language="ja_JP"><Text>全移動力を回復</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MOVES_ALL_TIP" Language="ja_JP"><Text>全ユニットが再び移動・攻撃できます。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REPAIR_ALL" Language="ja_JP"><Text>全都市を修復</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REVEAL" Language="ja_JP"><Text>マップを開示</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REVEAL_TIP" Language="ja_JP"><Text>マップ全体を探索済みにします。元に戻せません。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SELECT_UNIT" Language="ja_JP"><Text>先にユニットを選択してください。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SELECT_CITY" Language="ja_JP"><Text>先に都市を選択してください。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_HEAL" Language="ja_JP"><Text>回復</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_HEAL_TIP" Language="ja_JP"><Text>体力を全回復します。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MOVES" Language="ja_JP"><Text>再行動</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MOVES_TIP" Language="ja_JP"><Text>このターンにもう一度移動・攻撃できます。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MOVES5" Language="ja_JP"><Text>移動力+5</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MOVES5_TIP" Language="ja_JP"><Text>このターンの移動力が5増えます。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LEVELUP" Language="ja_JP"><Text>レベルアップ</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LEVELUP_TIP" Language="ja_JP"><Text>次の昇進に必要な経験値を与えます。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CORPS_TIP" Language="ja_JP"><Text>軍団にします。船は艦隊になります。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ARMY_TIP" Language="ja_JP"><Text>大軍団にします。船は大艦隊になります。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DUPLICATE" Language="ja_JP"><Text>複製</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DUPLICATE_TIP" Language="ja_JP"><Text>隣に同じユニットを作成します。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DELETE" Language="ja_JP"><Text>削除</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DELETE_TIP" Language="ja_JP"><Text>ユニットを削除します。確認のためもう一度クリックします。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DELETE_ASK" Language="ja_JP"><Text>本当に？</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DELETE_STATUS" Language="ja_JP"><Text>もう一度クリックすると削除します。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REPAIR_CITY_TIP" Language="ja_JP"><Text>都市、城壁、兵営の体力を全回復します。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_BUILD" Language="ja_JP"><Text>生産完了</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_BUILD_TIP" Language="ja_JP"><Text>生産中のものを完了します。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LOYALTY" Language="ja_JP"><Text>忠誠心最大</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LOYALTY_TIP" Language="ja_JP"><Text>都市の忠誠心を回復します。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_BUILDINGS_TIP" Language="ja_JP"><Text>この都市の建造物を追加・撤去します。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DISTRICTS_TIP" Language="ja_JP"><Text>この都市の区域を追加・撤去します。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_POPULATION" Language="ja_JP"><Text>人口 {1_Amount}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TAKE_TIP" Language="ja_JP"><Text>右クリックで減らします。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STRATEGIC10" Language="ja_JP"><Text>全戦略資源+10</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STOCK_TIP" Language="ja_JP"><Text>備蓄の上限まで。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CITY_CENTER" Language="ja_JP"><Text>{1_Unit}は都心にしか配置できません。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_IMPASSABLE" Language="ja_JP"><Text>そのタイルは通行できません。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_SHIP" Language="ja_JP"><Text>船には水域か沿岸都市が必要です。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_LAND_UNIT" Language="ja_JP"><Text>陸上ユニットには陸地が必要です。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_UNKNOWN" Language="ja_JP"><Text>ゲームにこの項目がありません。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NO_CAPITAL" Language="ja_JP"><Text>そのプレイヤーには首都がありません。マップに配置してください。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_BAD_TILE" Language="ja_JP"><Text>無効なタイルです。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_RELIGION" Language="ja_JP"><Text>{1_Unit}には宗教が必要ですが、そのプレイヤーにはありません。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NO_ROOM" Language="ja_JP"><Text>そこには{1_Unit}を置く場所がありません。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_SPAWNED" Language="ja_JP"><Text>作成: {2_Unit} x {1_Count}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_HEALED" Language="ja_JP"><Text>ユニットを回復しました。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_MOVES" Language="ja_JP"><Text>移動と攻撃を回復しました。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_ADDED_MOVES" Language="ja_JP"><Text>このターンの移動力+{1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_PROMOTION" Language="ja_JP"><Text>昇進待ちか、昇進できないユニットです。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_PROMOTION" Language="ja_JP"><Text>ユニットが昇進できるようになりました。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_FORMATION" Language="ja_JP"><Text>陸上か海上の戦闘ユニットだけが対象です。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_FORMATION" Language="ja_JP"><Text>編成を変更しました。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_GREAT_PERSON" Language="ja_JP"><Text>偉人は複製できません。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_UNIT_REMOVED" Language="ja_JP"><Text>ユニットを削除しました。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_HEALED_ALL" Language="ja_JP"><Text>回復したユニット: {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_MOVES_ALL" Language="ja_JP"><Text>再行動できるユニット: {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_ADDED" Language="ja_JP"><Text>{2_Name} +{1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_ADDED_STOCK" Language="ja_JP"><Text>{2_Name} +{1_Num} (備蓄の上限まで)</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_ADDED_EACH" Language="ja_JP"><Text>{2_Count}種の資源 各+{1_Num} (備蓄の上限まで)</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_RESOURCE_CITY" Language="ja_JP"><Text>都市、区域、遺産の下に資源は置けません。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_RESOURCE_TILE" Language="ja_JP"><Text>そのタイルに資源は置けません。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NEEDS_LAND" Language="ja_JP"><Text>{1_Name}には陸地タイルが必要です。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NEEDS_WATER" Language="ja_JP"><Text>{1_Name}には水域タイルが必要です。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_PLACED" Language="ja_JP"><Text>配置しました: {1_Name}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_TAKEN" Language="ja_JP"><Text>{2_Name} -{1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_ADDED_POINTS" Language="ja_JP"><Text>{2_Name}ポイント +{1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_COMPLETED" Language="ja_JP"><Text>完了しました: {1_Name}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_COMPLETED_CHAIN" Language="ja_JP"><Text>完了しました: {1_Name}と前提{2_Num}件</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_ALREADY_COMPLETE" Language="ja_JP"><Text>{1_Name}はすでに完了しています。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NOT_COMPLETE" Language="ja_JP"><Text>{1_Name}はまだ完了していません。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_ALL_TECHS" Language="ja_JP"><Text>完了した技術: {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_ALL_CIVICS" Language="ja_JP"><Text>完了した社会制度: {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_REVEALED" Language="ja_JP"><Text>マップを開示しました。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_MY_VIEW" Language="ja_JP"><Text>自分の視界に戻りました。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_WHOLE_MAP" Language="ja_JP"><Text>マップ全体を表示しています。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_REPAIRED_ALL" Language="ja_JP"><Text>全都市と城壁を修復しました。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_REPAIRED_CITY" Language="ja_JP"><Text>都市と城壁を修復しました。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_BUILD" Language="ja_JP"><Text>生産を完了しました。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_LAST_CITIZEN" Language="ja_JP"><Text>都市には人口が1以上必要です。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_POPULATION" Language="ja_JP"><Text>現在の人口: {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_EXPANSION" Language="ja_JP"><Text>Rise and FallかGathering Stormのルールが必要です。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_LOYALTY" Language="ja_JP"><Text>忠誠心を回復しました。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CAPITAL_FREE" Language="ja_JP"><Text>首都は自由都市にできません。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_FREE" Language="ja_JP"><Text>{1_City}は自由都市になりました。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CAPITAL_RAZE" Language="ja_JP"><Text>首都は破壊できません。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_REFUSED" Language="ja_JP"><Text>ゲームに拒否されました: {1_Name}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_RAZED" Language="ja_JP"><Text>破壊しました: {1_City}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_REMOVED" Language="ja_JP"><Text>取り除きました: {1_Name}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_TILE_CITY" Language="ja_JP"><Text>そのタイルは都心です。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_TILE_WONDER" Language="ja_JP"><Text>そのタイルには遺産があります。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_TILE_DISTRICT" Language="ja_JP"><Text>そのタイルには区域があります。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NATURAL_WONDER" Language="ja_JP"><Text>自然遺産は変更できません。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_VOLCANO" Language="ja_JP"><Text>火山は変更できません。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_BORDERS" Language="ja_JP"><Text>自国の領土内のタイルを選んでください。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_DISTANCE" Language="ja_JP"><Text>{1_City}から3タイル以内を選んでください。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CITY_HAS" Language="ja_JP"><Text>都市にすでにあります: {1_Name}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CITY_LACKS" Language="ja_JP"><Text>都市にありません: {1_Name}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NEEDS_DISTRICT" Language="ja_JP"><Text>{1_Name}には先にこの区域が必要です: {2_District}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_WONDER_REMOVE" Language="ja_JP"><Text>遺産は撤去できません。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_WONDER_EXISTS" Language="ja_JP"><Text>{1_Name}はすでに存在します。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_BUILT" Language="ja_JP"><Text>建設しました: {1_Name}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_COAST" Language="ja_JP"><Text>{1_Name}には沿岸タイルが必要です。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CENTER" Language="ja_JP"><Text>{1_Name}は都心に隣接する必要があります。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_FLOODPLAINS" Language="ja_JP"><Text>{1_Name}には氾濫原が必要です。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_DISTRICT_REMOVED" Language="ja_JP"><Text>建造物ごと撤去しました: {1_Name}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_ERASE_IMPROVEMENT" Language="ja_JP"><Text>先にそのタイルの施設を消去してください。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_ERASE_FEATURE" Language="ja_JP"><Text>先にそのタイルの特徴を消去してください。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_ERASE_RESOURCE" Language="ja_JP"><Text>先にそのタイルの資源を消去してください。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_TILE_HAS" Language="ja_JP"><Text>そのタイルにはすでにあります: {1_Name}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_GROW" Language="ja_JP"><Text>{1_Name}はこの地形に合いません。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_RIVER" Language="ja_JP"><Text>{1_Name}には川沿いのタイルが必要です。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_UNITS" Language="ja_JP"><Text>先にそのタイルのユニットを移動してください。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_TERRAIN" Language="ja_JP"><Text>変更できるのは平地と丘陵だけです。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_CHANGED" Language="ja_JP"><Text>変更しました: {1_Name}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NO_FIT" Language="ja_JP"><Text>{1_Name}はこのタイルの地形や資源に合いません。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_ROAD" Language="ja_JP"><Text>道路には通行可能な陸地が必要です。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NOTHING" Language="ja_JP"><Text>そのタイルには対象がありません。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_ERASED" Language="ja_JP"><Text>消去しました。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_REPAIRED" Language="ja_JP"><Text>施設を修復しました。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_UNITS_REMOVED" Language="ja_JP"><Text>除去したユニット: {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_ERROR" Language="ja_JP"><Text>失敗しました。詳細はLua.logにあります。</Text></Row>
+  </LocalizedText>
+</GameData>

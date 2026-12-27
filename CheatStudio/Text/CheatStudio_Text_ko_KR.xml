@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+  <LocalizedText>
+    <Row Tag="LOC_CHEATSTUDIO_NAME" Language="ko_KR"><Text>Cheat Studio</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_KEY_TOGGLE" Language="ko_KR"><Text>Cheat Studio 열기/닫기</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_KEY_HEAL" Language="ko_KR"><Text>선택한 유닛 또는 도시 회복</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_KEY_MOVES" Language="ko_KR"><Text>선택한 유닛의 이동과 공격 복원</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_KEY_LEVELUP" Language="ko_KR"><Text>선택한 유닛 레벨 올리기</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_KEY_BUILD" Language="ko_KR"><Text>선택한 도시의 생산 완료</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_KEY_TECH" Language="ko_KR"><Text>현재 기술 완료</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_KEY_CIVIC" Language="ko_KR"><Text>현재 사회 제도 완료</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_KEY_BAR" Language="ko_KR"><Text>유닛 및 도시 표시줄 표시/숨기기</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LAUNCH_HIDE" Language="ko_KR"><Text>Cheat Studio (Ctrl+K)[NEWLINE]오른쪽 클릭하면 선택한 유닛 또는 도시의 표시줄을 숨깁니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LAUNCH_SHOW" Language="ko_KR"><Text>Cheat Studio (Ctrl+K)[NEWLINE]오른쪽 클릭하면 선택한 유닛 또는 도시의 표시줄을 표시합니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_BAR_CLOSE_TIP" Language="ko_KR"><Text>이 표시줄을 숨깁니다. Cheat Studio 아이콘을 오른쪽 클릭하면 다시 나타납니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DOCK_FOLD_TIP" Language="ko_KR"><Text>이 메뉴 접기/펼치기</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DOCK_OPEN_TIP" Language="ko_KR"><Text>전체 창 열기 (Ctrl+K)</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_OPEN" Language="ko_KR"><Text>열기</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DOCK_HINT" Language="ko_KR"><Text>유닛이나 도시를 선택하면 여기에서 변경할 수 있습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DONE" Language="ko_KR"><Text>완료</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DOCK_TOGGLE" Language="ko_KR"><Text>연구 옆에 메뉴 표시</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DOCK_TOGGLE_TIP" Language="ko_KR"><Text>자주 쓰는 치트를 연구와 사회 제도 옆에 표시합니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CLEAR_TIP" Language="ko_KR"><Text>검색어 지우기</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TYPE_AMOUNT" Language="ko_KR"><Text>또는 수량 입력</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NOW" Language="ko_KR"><Text>현재</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SINGLE" Language="ko_KR"><Text>단일</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CORPS" Language="ko_KR"><Text>군단</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ARMY" Language="ko_KR"><Text>군대</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FLEET" Language="ko_KR"><Text>선단</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ARMADA" Language="ko_KR"><Text>함대</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PLAYER_YOU" Language="ko_KR"><Text>{1_Name} (나)</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SIZE" Language="ko_KR"><Text>규모</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SIZE_CORPS_TIP" Language="ko_KR"><Text>유닛 둘을 합친 것입니다. 함선은 선단이 됩니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SIZE_ARMY_TIP" Language="ko_KR"><Text>유닛 셋을 합친 것입니다. 함선은 함대가 됩니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_HOW_MANY" Language="ko_KR"><Text>개수</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AMOUNT" Language="ko_KR"><Text>수량</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CHAIN" Language="ko_KR"><Text>완료 범위</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CHAIN_ONE" Language="ko_KR"><Text>이것만</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CHAIN_ALL" Language="ko_KR"><Text>이것과 이전 모두</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CHAIN_ALL_TIP" Language="ko_KR"><Text>선행 조건도 모두 완료합니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CITY" Language="ko_KR"><Text>도시</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CITY_NEXT_TIP" Language="ko_KR"><Text>클릭하면 다음 도시로 넘어갑니다. 지도에서 도시를 선택해도 됩니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NO_CITY" Language="ko_KR"><Text>아직 도시 없음</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NO_MATCH" Language="ko_KR"><Text>"{1_Text}"에 대한 결과가 없습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PLACE_ONE" Language="ko_KR"><Text>타일을 클릭하세요. 오른쪽 클릭 또는 Esc로 취소합니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PLACE_MANY" Language="ko_KR"><Text>원하는 만큼 타일을 클릭하세요. 오른쪽 클릭 또는 Esc로 끝냅니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ALL" Language="ko_KR"><Text>전체</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LAND" Language="ko_KR"><Text>육상</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NAVAL" Language="ko_KR"><Text>해상</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AIR" Language="ko_KR"><Text>공중</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CIVILIAN" Language="ko_KR"><Text>민간</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RELIGIOUS" Language="ko_KR"><Text>종교</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ANY_ERA" Language="ko_KR"><Text>모든 시대</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SEARCH_UNITS" Language="ko_KR"><Text>유닛 검색</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PICK_UNIT" Language="ko_KR"><Text>유닛을 선택하세요</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STAT_COMBAT" Language="ko_KR"><Text>전투력 {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STAT_RANGED" Language="ko_KR"><Text>원거리 {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STAT_BOMBARD" Language="ko_KR"><Text>포격 {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STAT_MOVES" Language="ko_KR"><Text>이동력 {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STAT_HEALTH" Language="ko_KR"><Text>체력 {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STAT_POPULATION" Language="ko_KR"><Text>인구 {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PLACE_ON_MAP" Language="ko_KR"><Text>지도에 배치</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPAWN_CAPITAL" Language="ko_KR"><Text>수도에 생성</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PLACING_UNITS" Language="ko_KR"><Text>배치: {2_Unit} x {1_Count}, {3_Player}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PLACING" Language="ko_KR"><Text>배치: {1_Name}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PLACING_FOR" Language="ko_KR"><Text>배치: {1_Name}, {2_City}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SEARCH_RESOURCES" Language="ko_KR"><Text>자원 검색</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PICK_RESOURCE" Language="ko_KR"><Text>자원을 선택하세요</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STRATEGIC_NOTE" Language="ko_KR"><Text>전략 자원. 비축량에 한도가 있습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LUXURY_NOTE" Language="ko_KR"><Text>사치 자원</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_BONUS_NOTE" Language="ko_KR"><Text>보너스 자원. 지도에서만 효과가 있습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ADD_STOCKPILE" Language="ko_KR"><Text>비축량에 추가</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ADD_STRATEGIC" Language="ko_KR"><Text>모든 전략 자원 추가</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ADD_LUXURY" Language="ko_KR"><Text>모든 사치 자원 추가</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ADD_STRATEGIC_TIP" Language="ko_KR"><Text>위의 수량만큼 각 전략 자원을 추가합니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ADD_LUXURY_TIP" Language="ko_KR"><Text>위의 수량만큼 각 사치 자원을 추가합니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RESEARCH" Language="ko_KR"><Text>연구</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SEARCH_RESEARCH" Language="ko_KR"><Text>기술과 제도 검색</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PICK_RESEARCH" Language="ko_KR"><Text>기술이나 사회 제도를 선택하세요</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TECHS" Language="ko_KR"><Text>기술</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CIVICS" Language="ko_KR"><Text>사회 제도</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NO_TECH" Language="ko_KR"><Text>그 플레이어는 연구 중인 기술이 없습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NO_CIVIC" Language="ko_KR"><Text>그 플레이어는 진행 중인 사회 제도가 없습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STATE_COMPLETE" Language="ko_KR"><Text>완료됨</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STATE_INCOMPLETE" Language="ko_KR"><Text>아직 완료되지 않음</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_COMPLETE" Language="ko_KR"><Text>완료</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REMOVE" Language="ko_KR"><Text>제거</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FINISH_TECH" Language="ko_KR"><Text>현재 기술 완료</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FINISH_CIVIC" Language="ko_KR"><Text>현재 사회 제도 완료</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ALL_TECHS" Language="ko_KR"><Text>모든 기술 완료</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ALL_CIVICS" Language="ko_KR"><Text>모든 사회 제도 완료</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FREE_CITY" Language="ko_KR"><Text>자유 도시로 만들기</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FREE_CITY_ASK" Language="ko_KR"><Text>정말 포기할까요?</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FREE_CITY_TIP" Language="ko_KR"><Text>도시가 제국을 떠납니다. 한 번 더 클릭해야 합니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RAZE" Language="ko_KR"><Text>도시 파괴</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RAZE_ASK" Language="ko_KR"><Text>정말 파괴할까요?</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RAZE_TIP" Language="ko_KR"><Text>도시 전체를 파괴합니다. 한 번 더 클릭해야 합니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SEARCH_CITY" Language="ko_KR"><Text>건물 검색</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PICK_CITY" Language="ko_KR"><Text>건물, 특수지구, 불가사의를 선택하세요</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_WONDER_NOTE" Language="ko_KR"><Text>불가사의. 타일을 직접 고릅니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_BUILDING" Language="ko_KR"><Text>건물</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_GOES_IN" Language="ko_KR"><Text>건설 위치: {1_District}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ADD_BUILDING" Language="ko_KR"><Text>건물 추가</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REMOVE_BUILDING" Language="ko_KR"><Text>건물 제거</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REMOVE_DISTRICT" Language="ko_KR"><Text>특수지구 제거</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REMOVE_DISTRICT_TIP" Language="ko_KR"><Text>안에 있는 건물도 제거합니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_FEATURE" Language="ko_KR"><Text>지형 특성 삭제</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_FEATURE_TIP" Language="ko_KR"><Text>숲, 습지 등을 제거합니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_IMPROVEMENT" Language="ko_KR"><Text>시설 삭제</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_IMPROVEMENT_TIP" Language="ko_KR"><Text>농장, 광산 등을 제거합니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_ROUTE" Language="ko_KR"><Text>도로 삭제</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_ROUTE_TIP" Language="ko_KR"><Text>도로와 철도를 제거합니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_RESOURCE" Language="ko_KR"><Text>자원 삭제</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_RESOURCE_TIP" Language="ko_KR"><Text>자원을 제거합니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_UNITS" Language="ko_KR"><Text>유닛 제거</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_UNITS_TIP" Language="ko_KR"><Text>타일의 모든 유닛을 제거합니다. 다른 세력의 유닛도 포함됩니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REPAIR" Language="ko_KR"><Text>수리</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REPAIR_TIP" Language="ko_KR"><Text>약탈당한 시설을 수리합니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MAP" Language="ko_KR"><Text>지도</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SEARCH_MAP" Language="ko_KR"><Text>편집 항목 검색</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PICK_MAP" Language="ko_KR"><Text>지도에 놓을 것을 선택하세요</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE" Language="ko_KR"><Text>삭제</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TERRAIN_NOTE" Language="ko_KR"><Text>저장 후 다시 불러와야 지도에 표시될 수 있습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_IMPROVEMENT_NOTE" Language="ko_KR"><Text>타일 소유자에게 속합니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_USE_ON_MAP" Language="ko_KR"><Text>지도에서 사용</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MY_VIEW" Language="ko_KR"><Text>내 시야로 돌아가기</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_WHOLE_MAP" Language="ko_KR"><Text>전체 지도 표시</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_WHOLE_MAP_TOGGLE" Language="ko_KR"><Text>전체 지도 표시/숨기기</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_WHOLE_MAP_TIP" Language="ko_KR"><Text>탐험하지 않고 안개만 걷어냅니다. 다시 클릭하면 돌아갑니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SEARCH" Language="ko_KR"><Text>검색</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PICK_EMPIRE" Language="ko_KR"><Text>추가할 것을 선택하세요</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TREASURY" Language="ko_KR"><Text>국고</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NOW_VALUE" Language="ko_KR"><Text>현재: {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ADD" Language="ko_KR"><Text>추가</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TAKE" Language="ko_KR"><Text>빼기</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_HEAL_ALL" Language="ko_KR"><Text>모든 유닛 회복</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MOVES_ALL" Language="ko_KR"><Text>모든 이동력 복원</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MOVES_ALL_TIP" Language="ko_KR"><Text>모든 유닛이 다시 이동하고 공격할 수 있습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REPAIR_ALL" Language="ko_KR"><Text>모든 도시 수리</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REVEAL" Language="ko_KR"><Text>지도 공개</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REVEAL_TIP" Language="ko_KR"><Text>전체 지도를 탐험합니다. 되돌릴 수 없습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SELECT_UNIT" Language="ko_KR"><Text>먼저 유닛을 선택하세요.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SELECT_CITY" Language="ko_KR"><Text>먼저 도시를 선택하세요.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_HEAL" Language="ko_KR"><Text>회복</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_HEAL_TIP" Language="ko_KR"><Text>체력을 모두 회복합니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MOVES" Language="ko_KR"><Text>이동 복원</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MOVES_TIP" Language="ko_KR"><Text>이번 턴에 다시 이동하고 공격합니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MOVES5" Language="ko_KR"><Text>이동력 +5</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MOVES5_TIP" Language="ko_KR"><Text>이번 턴에 이동력이 5 늘어납니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LEVELUP" Language="ko_KR"><Text>레벨 올리기</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LEVELUP_TIP" Language="ko_KR"><Text>다음 진급에 필요한 경험치를 줍니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CORPS_TIP" Language="ko_KR"><Text>군단으로 만듭니다. 함선은 선단이 됩니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ARMY_TIP" Language="ko_KR"><Text>군대로 만듭니다. 함선은 함대가 됩니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DUPLICATE" Language="ko_KR"><Text>복제</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DUPLICATE_TIP" Language="ko_KR"><Text>옆에 같은 유닛을 하나 더 만듭니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DELETE" Language="ko_KR"><Text>삭제</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DELETE_TIP" Language="ko_KR"><Text>유닛을 제거합니다. 한 번 더 클릭해야 합니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DELETE_ASK" Language="ko_KR"><Text>정말 삭제?</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DELETE_STATUS" Language="ko_KR"><Text>다시 클릭하면 유닛이 삭제됩니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REPAIR_CITY_TIP" Language="ko_KR"><Text>도시와 성벽, 주둔지의 체력을 모두 회복합니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_BUILD" Language="ko_KR"><Text>생산 완료</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_BUILD_TIP" Language="ko_KR"><Text>생산 중인 것을 완료합니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LOYALTY" Language="ko_KR"><Text>충성심 최대</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LOYALTY_TIP" Language="ko_KR"><Text>도시의 충성심을 회복합니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_BUILDINGS_TIP" Language="ko_KR"><Text>이 도시의 건물을 추가하거나 제거합니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DISTRICTS_TIP" Language="ko_KR"><Text>이 도시의 특수지구를 추가하거나 제거합니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_POPULATION" Language="ko_KR"><Text>인구 {1_Amount}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TAKE_TIP" Language="ko_KR"><Text>오른쪽 클릭하면 뺍니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STRATEGIC10" Language="ko_KR"><Text>모든 전략 자원 +10</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STOCK_TIP" Language="ko_KR"><Text>비축 한도까지.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CITY_CENTER" Language="ko_KR"><Text>{1_Unit}: 도심부에만 배치할 수 있습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_IMPASSABLE" Language="ko_KR"><Text>통행할 수 없는 타일입니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_SHIP" Language="ko_KR"><Text>함선은 물 타일이나 해안 도시가 필요합니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_LAND_UNIT" Language="ko_KR"><Text>육상 유닛은 육지 타일이 필요합니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_UNKNOWN" Language="ko_KR"><Text>게임에 없는 항목입니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NO_CAPITAL" Language="ko_KR"><Text>그 플레이어는 수도가 없습니다. 지도에 배치하세요.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_BAD_TILE" Language="ko_KR"><Text>올바른 타일이 아닙니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_RELIGION" Language="ko_KR"><Text>{1_Unit}: 종교가 필요하지만 그 플레이어는 종교가 없습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NO_ROOM" Language="ko_KR"><Text>자리가 없습니다: {1_Unit}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_SPAWNED" Language="ko_KR"><Text>생성: {2_Unit} x {1_Count}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_HEALED" Language="ko_KR"><Text>유닛을 회복했습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_MOVES" Language="ko_KR"><Text>이동과 공격을 복원했습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_ADDED_MOVES" Language="ko_KR"><Text>이번 턴 이동력 +{1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_PROMOTION" Language="ko_KR"><Text>이미 진급 대기 중이거나 진급할 수 없습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_PROMOTION" Language="ko_KR"><Text>이제 유닛을 진급시킬 수 있습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_FORMATION" Language="ko_KR"><Text>육상 및 해상 전투 유닛만 가능합니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_FORMATION" Language="ko_KR"><Text>편성을 변경했습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_GREAT_PERSON" Language="ko_KR"><Text>위인은 복제할 수 없습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_UNIT_REMOVED" Language="ko_KR"><Text>유닛을 제거했습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_HEALED_ALL" Language="ko_KR"><Text>회복한 유닛: {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_MOVES_ALL" Language="ko_KR"><Text>다시 이동할 수 있는 유닛: {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_ADDED" Language="ko_KR"><Text>{2_Name} +{1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_ADDED_STOCK" Language="ko_KR"><Text>{2_Name} +{1_Num} (비축 한도까지)</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_ADDED_EACH" Language="ko_KR"><Text>자원 {2_Count}종 각 +{1_Num} (비축 한도까지)</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_RESOURCE_CITY" Language="ko_KR"><Text>도시, 특수지구, 불가사의 아래에는 자원을 놓을 수 없습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_RESOURCE_TILE" Language="ko_KR"><Text>그 타일에는 자원을 놓을 수 없습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NEEDS_LAND" Language="ko_KR"><Text>{1_Name}: 육지 타일이 필요합니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NEEDS_WATER" Language="ko_KR"><Text>{1_Name}: 물 타일이 필요합니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_PLACED" Language="ko_KR"><Text>배치됨: {1_Name}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_TAKEN" Language="ko_KR"><Text>{2_Name} -{1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_ADDED_POINTS" Language="ko_KR"><Text>{2_Name} 점수 +{1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_COMPLETED" Language="ko_KR"><Text>완료됨: {1_Name}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_COMPLETED_CHAIN" Language="ko_KR"><Text>완료됨: {1_Name} 및 이전 {2_Num}개</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_ALREADY_COMPLETE" Language="ko_KR"><Text>{1_Name}: 이미 완료되었습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NOT_COMPLETE" Language="ko_KR"><Text>{1_Name}: 아직 완료되지 않았습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_ALL_TECHS" Language="ko_KR"><Text>완료한 기술: {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_ALL_CIVICS" Language="ko_KR"><Text>완료한 사회 제도: {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_REVEALED" Language="ko_KR"><Text>지도를 공개했습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_MY_VIEW" Language="ko_KR"><Text>내 시야로 돌아왔습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_WHOLE_MAP" Language="ko_KR"><Text>전체 지도를 표시합니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_REPAIRED_ALL" Language="ko_KR"><Text>모든 도시와 성벽을 수리했습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_REPAIRED_CITY" Language="ko_KR"><Text>도시와 성벽을 수리했습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_BUILD" Language="ko_KR"><Text>생산을 완료했습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_LAST_CITIZEN" Language="ko_KR"><Text>도시에는 인구가 1 이상 필요합니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_POPULATION" Language="ko_KR"><Text>현재 인구: {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_EXPANSION" Language="ko_KR"><Text>Rise and Fall 또는 Gathering Storm 규칙이 필요합니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_LOYALTY" Language="ko_KR"><Text>충성심을 회복했습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CAPITAL_FREE" Language="ko_KR"><Text>수도는 자유 도시가 될 수 없습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_FREE" Language="ko_KR"><Text>이제 자유 도시입니다: {1_City}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CAPITAL_RAZE" Language="ko_KR"><Text>수도는 파괴할 수 없습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_REFUSED" Language="ko_KR"><Text>게임에서 거부됨: {1_Name}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_RAZED" Language="ko_KR"><Text>파괴됨: {1_City}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_REMOVED" Language="ko_KR"><Text>제거됨: {1_Name}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_TILE_CITY" Language="ko_KR"><Text>도심부 타일입니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_TILE_WONDER" Language="ko_KR"><Text>불가사의가 있는 타일입니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_TILE_DISTRICT" Language="ko_KR"><Text>특수지구가 있는 타일입니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NATURAL_WONDER" Language="ko_KR"><Text>자연경관은 변경할 수 없습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_VOLCANO" Language="ko_KR"><Text>화산은 변경할 수 없습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_BORDERS" Language="ko_KR"><Text>국경 안의 타일을 고르세요.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_DISTANCE" Language="ko_KR"><Text>3타일 이내를 고르세요: {1_City}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CITY_HAS" Language="ko_KR"><Text>도시에 이미 있음: {1_Name}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CITY_LACKS" Language="ko_KR"><Text>도시에 없음: {1_Name}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NEEDS_DISTRICT" Language="ko_KR"><Text>{1_Name}: 먼저 이 특수지구가 필요합니다: {2_District}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_WONDER_REMOVE" Language="ko_KR"><Text>불가사의는 제거할 수 없습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_WONDER_EXISTS" Language="ko_KR"><Text>{1_Name}: 이미 존재합니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_BUILT" Language="ko_KR"><Text>건설됨: {1_Name}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_COAST" Language="ko_KR"><Text>{1_Name}: 해안 타일이 필요합니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CENTER" Language="ko_KR"><Text>{1_Name}: 도심부와 인접해야 합니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_FLOODPLAINS" Language="ko_KR"><Text>{1_Name}: 범람원이 필요합니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_DISTRICT_REMOVED" Language="ko_KR"><Text>건물과 함께 제거됨: {1_Name}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_ERASE_IMPROVEMENT" Language="ko_KR"><Text>먼저 그 타일의 시설을 삭제하세요.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_ERASE_FEATURE" Language="ko_KR"><Text>먼저 그 타일의 지형 특성을 삭제하세요.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_ERASE_RESOURCE" Language="ko_KR"><Text>먼저 그 타일의 자원을 삭제하세요.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_TILE_HAS" Language="ko_KR"><Text>그 타일에 이미 있음: {1_Name}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_GROW" Language="ko_KR"><Text>{1_Name}: 이 지형에 맞지 않습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_RIVER" Language="ko_KR"><Text>{1_Name}: 강 옆의 타일이 필요합니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_UNITS" Language="ko_KR"><Text>먼저 그 타일의 유닛을 옮기세요.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_TERRAIN" Language="ko_KR"><Text>평지와 언덕만 변경할 수 있습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_CHANGED" Language="ko_KR"><Text>변경됨: {1_Name}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NO_FIT" Language="ko_KR"><Text>{1_Name}: 이 타일의 지형이나 자원에 맞지 않습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_ROAD" Language="ko_KR"><Text>도로에는 통행 가능한 육지 타일이 필요합니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NOTHING" Language="ko_KR"><Text>그 타일에는 해당하는 것이 없습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_ERASED" Language="ko_KR"><Text>삭제했습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_REPAIRED" Language="ko_KR"><Text>시설을 수리했습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_UNITS_REMOVED" Language="ko_KR"><Text>제거한 유닛: {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_ERROR" Language="ko_KR"><Text>실패했습니다. 자세한 내용은 Lua.log에 있습니다.</Text></Row>
+  </LocalizedText>
+</GameData>
