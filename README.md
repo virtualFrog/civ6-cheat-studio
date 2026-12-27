@@ -40,8 +40,10 @@ More hotkeys can be set in the game's key bindings.
 
 ## Install
 
-1. Download this repository with **Code > Download ZIP** and unzip it.
-2. Copy the `CheatStudio` folder into `Documents\My Games\Sid Meier's Civilization VI\Mods`, or run `Install.ps1`.
+Subscribe on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3864409004), or install it by hand:
+
+1. Download the zip from the [latest release](https://github.com/virtualFrog/civ6-cheat-studio/releases/latest) and unzip it.
+2. Copy the `CheatStudio` folder into `Documents\My Games\Sid Meier's Civilization VI\Mods`.
 3. Restart the game and check that Cheat Studio is enabled under Additional Content.
 
 ## Good to know
