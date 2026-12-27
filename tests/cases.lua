@@ -29,7 +29,10 @@ chip("1"); pick("GALLEY"); chip("Fleet"); act("Place on map"); eq(Controls.Windo
 place(3); eq(P.units[4].form,1,"fleet"); place(2); eq(#P.units,4,"refused on land"); done(); eq(Controls.Window._hidden,false,"reopens"); eq(UI.GetInterfaceMode(),1,"mode")
 pick("BUILDER"); eq(Controls.PickName._text,"BUILDER","civilian single"); pick("MISSIONARY"); act("Spawn at capital"); eq(#P.units,4,"needs religion")
 P.religion=4; act("Spawn at capital"); eq(P.units[5].rel,4,"religion")
-Click(Controls.PlayerPullDown._entries[2].Button); pick("WARRIOR"); act("Spawn at capital"); eq(#Players[1].units,1,"for egypt"); Click(Controls.PlayerPullDown._entries[1].Button)
+Click(Controls.PlayerPullDown._entries[2].Button); pick("WARRIOR"); act("Spawn at capital"); eq(#Players[1].units,1,"for egypt"); eq(status(),"Egypt: Spawned 1 x WARRIOR.","names the other player")
+Players[1].units={}; CLOSED=true; act("Spawn at capital"); eq(#Players[1].units,1,"closed tile, one unit"); eq(Players[1].units[1].x,9,"goes next door")
+FULL=true; act("Spawn at capital"); eq(#Players[1].units,1,"nothing left off the map"); eq(status(),"Egypt: No room for WARRIOR there.","says so"); CLOSED=nil; FULL=nil
+Click(Controls.PlayerPullDown._entries[1].Button)
 -- resources
 tab("Resources"); eq(tile("WARRIOR"),nil,"tab swaps tiles"); eq(tile("Site"),nil,"no artifacts"); pick("Iron")
 local edit; for _,b in ipairs(BUILT) do if b.name=="OptionInstance" and b.inst.Title._text=="Amount" then edit=b.inst.Edit end end

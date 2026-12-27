@@ -141,7 +141,8 @@ local function MakePlayer(id) local p={units={},gold=50,faith=0,favor=0,env=0,go
 end; MakePlayer(0); MakePlayer(1); MakePlayer(2); MakePlayer(3); WarTypes={FORMAL_WAR=7}; BEGAN=40; GlobalParameters={DIPLOMACY_WAR_MIN_TURNS=10}; GameInfo.DiplomaticStates={[2]={Name="Friendly"}}
 Units={GetUnitsInPlot=function(pl) local r={}; for i=0,1 do for _,u in ipairs(Players[i].units) do if u.x==pl.x then r[#r+1]=u end end end return r end}
 UnitManager={GetUnit=function(o,id) for _,u in ipairs(Players[o].units) do if u.id==id then return u end end end,
- InitUnit=function(o,t,x) table.insert(Players[o].units,NewUnit(o,t,x)) end, InitUnitValidAdjacentHex=function(o,t,x) table.insert(Players[o].units,NewUnit(o,t,9)) end,
+ -- CLOSED: the game refuses the tile, FULL: its neighbours too. It then leaves the unit off the map, as seen in the real game.
+ InitUnit=function(o,t,x) table.insert(Players[o].units,NewUnit(o,t,CLOSED and -9999 or x)) end, InitUnitValidAdjacentHex=function(o,t,x) table.insert(Players[o].units,NewUnit(o,t,FULL and -9999 or 9)) end,
  RestoreMovement=function(u) u.moved=true end,RestoreUnitAttacks=function() end,ChangeMovesRemaining=function(u,n) u.extra=(u.extra or 0)+n end,
  Kill=function(u) for i,v in ipairs(Players[u.owner].units) do if v==u then table.remove(Players[u.owner].units,i) return end end end}
 ResourceBuilder={SetResourceType=function(p,r,n) p.res=r end}

@@ -20,6 +20,10 @@ local function T(key, a, b, c)
 	return Locale.Lookup(tag);
 end
 
+local function CivName(iPlayer)
+	return Locale.Lookup(PlayerConfigurations[iPlayer]:GetCivilizationShortDescription());
+end
+
 local function GetUnitFromParams(params)
 	local pUnit = UnitManager.GetUnit(params.owner, params.unitID);
 	if pUnit == nil then return nil, T("SELECT_UNIT"); end
@@ -88,22 +92,35 @@ local function CollectUnitIDs(pPlayer)
 	return ids;
 end
 
--- Creates one unit and returns it. Occupied tiles fall back to a neighbour.
+-- The game creates a unit it cannot place too, but leaves it off the map. Those are removed again.
+local function TakeNewUnit(pPlayer, before)
+	local pPlaced, lost = nil, {};
+	for _, pUnit in pPlayer:GetUnits():Members() do
+		if not before[pUnit:GetID()] then
+			if pUnit:GetX() >= 0 and pUnit:GetY() >= 0 then
+				pPlaced = pUnit;
+			else
+				table.insert(lost, pUnit);
+			end
+		end
+	end
+	for _, pUnit in ipairs(lost) do UnitManager.Kill(pUnit, false); end
+	return pPlaced;
+end
+
+-- Creates one unit and returns it. Tiles that are taken or closed to the player fall back to a neighbour.
 local function CreateUnit(iPlayer, kUnitDef, iX, iY)
 	local pPlayer = Players[iPlayer];
 	local before = CollectUnitIDs(pPlayer);
 	local kOccupants = Units.GetUnitsInPlot(Map.GetPlot(iX, iY));
-	if kOccupants ~= nil and #kOccupants > 0 then
-		UnitManager.InitUnitValidAdjacentHex(iPlayer, kUnitDef.UnitType, iX, iY, 1);
-	else
+	if kOccupants == nil or #kOccupants == 0 then
 		UnitManager.InitUnit(iPlayer, kUnitDef.UnitType, iX, iY);
+		local pUnit = TakeNewUnit(pPlayer, before);
+		if pUnit ~= nil then return pUnit; end
 	end
-	for _, pUnit in pPlayer:GetUnits():Members() do
-		if not before[pUnit:GetID()] then return pUnit; end
-	end
-	return nil;
+	UnitManager.InitUnitValidAdjacentHex(iPlayer, kUnitDef.UnitType, iX, iY, 1);
+	return TakeNewUnit(pPlayer, before);
 end
-
 local function HealCity(pCity)
 	-- Gameplay scripts cannot list a city's districts, so look them up tile by tile
 	local pDistricts = pCity:GetDistricts();
@@ -166,8 +183,10 @@ function Handlers.SpawnUnit(params)
 			pUnit:GetReligion():SetReligionType(eReligion);
 		end
 	end
-	if created == 0 then return nil, T("E_NO_ROOM", UnitName(kUnitDef)); end
-	return T("M_SPAWNED", created, UnitName(kUnitDef));
+	-- Name the other player, so a unit for the wrong one is noticed
+	local owner = params.target ~= Game.GetLocalPlayer() and CivName(params.target) .. ": " or "";
+	if created == 0 then return nil, owner .. T("E_NO_ROOM", UnitName(kUnitDef)); end
+	return owner .. T("M_SPAWNED", created, UnitName(kUnitDef));
 end
 
 function Handlers.HealUnit(params)
@@ -789,9 +808,7 @@ end
 -- ===========================================================================
 -- Diplomacy between any two players
 -- ===========================================================================
-local function CivName(iPlayer)
-	return Locale.Lookup(PlayerConfigurations[iPlayer]:GetCivilizationShortDescription());
-end
+
 
 local function IsAllied(pDiplomacy, iOther)
 	return pDiplomacy.HasAllied ~= nil and pDiplomacy:HasAllied(iOther);
