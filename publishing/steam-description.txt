@@ -27,4 +27,7 @@ Units, resources, research and buildings are grouped by era, so you can see at a
 [h2]Found a problem?[/h2]
 Leave a comment with what you clicked and the message at the bottom of the window.
 
+[h2]Source code[/h2]
+[url=https://github.com/virtualFrog/civ6-cheat-studio]Cheat Studio on GitHub[/url]
+
 Inspired by Sparrow's Advanced Cheat Menu. Made by nevi0. This is an unofficial fan project, not affiliated with Firaxis Games or 2K.
