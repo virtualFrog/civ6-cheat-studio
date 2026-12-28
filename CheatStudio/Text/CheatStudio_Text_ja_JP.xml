@@ -161,7 +161,7 @@
     <Row Tag="LOC_CHEATSTUDIO_PLACE_MARKED" Language="ja_JP"><Text>強調されたタイルをクリックしてください。右クリックかEscでキャンセル。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_NO_SUITABLE" Language="ja_JP"><Text>{1_Name}：適したタイルがまだ見つかっていません。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_SAVE" Language="ja_JP"><Text>先にセーブ</Text></Row>
-    <Row Tag="LOC_CHEATSTUDIO_AUTO_SAVE_NOTE" Language="ja_JP"><Text>都市の破壊など、大きなチートの前にセーブします。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_SAVE_NOTE" Language="ja_JP"><Text>大きなチートの前に1ターン1回セーブし、最新の5つを残します。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_PLAY" Language="ja_JP"><Text>自動プレイ</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_PLAY_NOTE" Language="ja_JP"><Text>AIが代わりにプレイし、その後操作が戻ります。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_TURN_ON" Language="ja_JP"><Text>オンにする</Text></Row>
@@ -310,5 +310,34 @@
     <Row Tag="LOC_CHEATSTUDIO_M_MET" Language="ja_JP"><Text>{1_Name}と{2_Name}が接触しました。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_MET_ALL" Language="ja_JP"><Text>新たな接触: {1_Num}</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_DELEGATION" Language="ja_JP"><Text>使節を派遣しました: {1_Name}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PICK_RELIGION" Language="ja_JP"><Text>宗教か信仰を選択</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NOT_FOUNDED" Language="ja_JP"><Text>未創始</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_BELIEFS" Language="ja_JP"><Text>信仰</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SET_FOLLOWERS" Language="ja_JP"><Text>信者を{1_Num}人にする</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CONVERT" Language="ja_JP"><Text>都市を改宗</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CONVERT_ALL" Language="ja_JP"><Text>全都市を改宗</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAITH_REMOVE" Language="ja_JP"><Text>都市から取り除く</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAITH_REMOVE_ALL" Language="ja_JP"><Text>全都市から取り除く</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAITH_ONLY" Language="ja_JP"><Text>都市をこの宗教だけにする</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAITH_ONLY_ALL" Language="ja_JP"><Text>全都市をこの宗教だけにする</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAITH_TIP" Language="ja_JP"><Text>近くの都市や伝道師が宗教を再び広めることがあります。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAITH_CITY" Language="ja_JP"><Text>{1_City}: {3_Total}人中{2_Num}人</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAITH_TOTAL" Language="ja_JP"><Text>全都市: {1_Num}人</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FOUND_RELIGION_TIP" Language="ja_JP"><Text>選択した都市がそのプレイヤーのものなら聖都になります。そうでなければ首都が聖都になります。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ADD_BELIEF" Language="ja_JP"><Text>信仰を追加</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_FAITH" Language="ja_JP"><Text>宗教を1つに保つ</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_FAITH_NOTE" Language="ja_JP"><Text>毎ターン、自分の都市から他の宗教を取り除きます。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_FOLLOWERS" Language="ja_JP"><Text>{1_City}、{2_Religion}: 信者{3_Num}人。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_FAITH" Language="ja_JP"><Text>変更した都市: {1_Num}。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_FOUNDED" Language="ja_JP"><Text>{1_Civ}が宗教を創始しました: {2_Religion}。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_BELIEF" Language="ja_JP"><Text>{1_Civ}の新しい信仰: {2_Belief}。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_FOLLOWERS" Language="ja_JP"><Text>この都市の市民は{1_Num}人だけです。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_FAITH" Language="ja_JP"><Text>変更するものがありませんでした。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_MAJOR" Language="ja_JP"><Text>宗教を持てるのは文明だけで、都市国家は持てません。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_HAS_RELIGION" Language="ja_JP"><Text>そのプレイヤーはすでに宗教を持っています: {1_Religion}。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_HAS_PANTHEON" Language="ja_JP"><Text>そのプレイヤーはすでにパンテオンを持っています。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NO_RELIGION" Language="ja_JP"><Text>そのプレイヤーはまだ宗教を創始していません。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_BELIEF_TAKEN" Language="ja_JP"><Text>この信仰はすでに使われています: {1_Belief}。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAITH_NEXT_TIP" Language="ja_JP"><Text>クリックで次の宗教へ。</Text></Row>
   </LocalizedText>
 </GameData>

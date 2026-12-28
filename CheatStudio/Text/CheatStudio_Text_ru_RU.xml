@@ -161,7 +161,7 @@
     <Row Tag="LOC_CHEATSTUDIO_PLACE_MARKED" Language="ru_RU"><Text>Щелкните по выделенной клетке. ПКМ или Esc – отмена.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_NO_SUITABLE" Language="ru_RU"><Text>{1_Name}: подходящая клетка еще не открыта.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_SAVE" Language="ru_RU"><Text>Сначала сохранить</Text></Row>
-    <Row Tag="LOC_CHEATSTUDIO_AUTO_SAVE_NOTE" Language="ru_RU"><Text>Сохраняет игру перед крупными читами, например разрушением города.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_SAVE_NOTE" Language="ru_RU"><Text>Сохраняет перед крупными читами, раз в ход. Хранит 5 сохранений.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_PLAY" Language="ru_RU"><Text>Автоигра</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_PLAY_NOTE" Language="ru_RU"><Text>ИИ играет за вас, затем управление вернется к вам.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_TURN_ON" Language="ru_RU"><Text>Включить</Text></Row>
@@ -310,5 +310,34 @@
     <Row Tag="LOC_CHEATSTUDIO_M_MET" Language="ru_RU"><Text>Теперь знакомы: {1_Name}, {2_Name}.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_MET_ALL" Language="ru_RU"><Text>Новых знакомств: {1_Num}.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_DELEGATION" Language="ru_RU"><Text>Делегация отправлена: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PICK_RELIGION" Language="ru_RU"><Text>Выберите религию или верование</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NOT_FOUNDED" Language="ru_RU"><Text>Не основаны</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_BELIEFS" Language="ru_RU"><Text>Верования</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SET_FOLLOWERS" Language="ru_RU"><Text>Задать последователей: {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CONVERT" Language="ru_RU"><Text>Обратить город</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CONVERT_ALL" Language="ru_RU"><Text>Обратить все города</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAITH_REMOVE" Language="ru_RU"><Text>Убрать из города</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAITH_REMOVE_ALL" Language="ru_RU"><Text>Убрать из всех городов</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAITH_ONLY" Language="ru_RU"><Text>Только эта в городе</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAITH_ONLY_ALL" Language="ru_RU"><Text>Только эта во всех городах</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAITH_TIP" Language="ru_RU"><Text>Соседние города и миссионеры могут вернуть религии.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAITH_CITY" Language="ru_RU"><Text>{1_City}: {2_Num} из {3_Total}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAITH_TOTAL" Language="ru_RU"><Text>Все города: {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FOUND_RELIGION_TIP" Language="ru_RU"><Text>Выбранный город станет священным, если он принадлежит игроку, иначе столица.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ADD_BELIEF" Language="ru_RU"><Text>Добавить верование</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_FAITH" Language="ru_RU"><Text>Одна религия</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_FAITH_NOTE" Language="ru_RU"><Text>Каждый ход убирает другие религии из ваших городов.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_FOLLOWERS" Language="ru_RU"><Text>{1_City}, {2_Religion}: последователей: {3_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_FAITH" Language="ru_RU"><Text>Изменено городов: {1_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_FOUNDED" Language="ru_RU"><Text>{1_Civ}: основана религия, {2_Religion}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_BELIEF" Language="ru_RU"><Text>{1_Civ}: новое верование, {2_Belief}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_FOLLOWERS" Language="ru_RU"><Text>Жителей в этом городе всего {1_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_FAITH" Language="ru_RU"><Text>Менять было нечего.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_MAJOR" Language="ru_RU"><Text>Религия бывает только у цивилизаций, но не у городов-государств.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_HAS_RELIGION" Language="ru_RU"><Text>У этого игрока уже есть религия: {1_Religion}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_HAS_PANTHEON" Language="ru_RU"><Text>У этого игрока уже есть пантеон.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NO_RELIGION" Language="ru_RU"><Text>Этот игрок еще не основал религию.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_BELIEF_TAKEN" Language="ru_RU"><Text>Это верование уже занято: {1_Belief}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAITH_NEXT_TIP" Language="ru_RU"><Text>Щелкните, чтобы перейти к следующей религии.</Text></Row>
   </LocalizedText>
 </GameData>

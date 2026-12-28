@@ -59,7 +59,7 @@ end
 
 local function NeedsReligion(kUnitDef)
 	return kUnitDef.SpreadCharges > 0 or kUnitDef.ReligiousHealCharges > 0
-		or kUnitDef.ReligiousStrength > 0;
+		or kUnitDef.ReligiousStrength > 0 or kUnitDef.TrackReligion == true;
 end
 
 -- Returns nil when the unit may be created on the plot, otherwise the reason.
@@ -82,6 +82,21 @@ local function GetSpawnProblem(kUnitDef, pPlot)
 		return T("E_LAND_UNIT");
 	end
 	return nil;
+end
+
+-- Everyone on a tile. Units.GetUnitsInPlot leaves out religious units, traders and spies, which stand in layers of their own.
+local function GetAllUnitsAt(pPlot)
+	local found = {};
+	local iX, iY = pPlot:GetX(), pPlot:GetY();
+	for playerID = 0, 63 do
+		local pPlayer = Players[playerID];
+		if pPlayer ~= nil and pPlayer.GetUnits ~= nil and pPlayer:GetUnits() ~= nil then
+			for _, pUnit in pPlayer:GetUnits():Members() do
+				if pUnit:GetX() == iX and pUnit:GetY() == iY then table.insert(found, pUnit); end
+			end
+		end
+	end
+	return found;
 end
 
 local function CollectUnitIDs(pPlayer)
@@ -757,10 +772,7 @@ function Edits.Feature(pPlot, typeName)
 	if hasRows and not isValid then return nil, T("E_GROW", name); end
 	if not hasRows and (pPlot:IsWater() or pPlot:IsImpassable()) then return nil, T("E_NEEDS_LAND", name); end
 	if row.RequiresRiver and not pPlot:IsRiver() then return nil, T("E_RIVER", name); end
-	if row.Impassable then
-		local kUnits = Units.GetUnitsInPlot(pPlot);
-		if kUnits ~= nil and #kUnits > 0 then return nil, T("E_UNITS"); end
-	end
+	if row.Impassable and #GetAllUnitsAt(pPlot) > 0 then return nil, T("E_UNITS"); end
 	TerrainBuilder.SetFeatureType(pPlot, row.Index);
 	return T("M_PLACED", name);
 end
@@ -830,8 +842,7 @@ end
 local ANY_TILE = { EraseUnits = true };
 
 function Edits.EraseUnits(pPlot)
-	local doomed = {};
-	for _, pUnit in ipairs(Units.GetUnitsInPlot(pPlot) or {}) do table.insert(doomed, pUnit); end
+	local doomed = GetAllUnitsAt(pPlot);
 	if #doomed == 0 then return nil, T("E_NOTHING"); end
 	for _, pUnit in ipairs(doomed) do UnitManager.Kill(pUnit, false); end
 	return T("M_UNITS_REMOVED", #doomed);
@@ -1045,6 +1056,185 @@ function Handlers.SendDelegation(params)
 end
 
 -- ===========================================================================
+-- Religion. The game counts followers from the pressure of every religion in the city, so that is what
+-- changes here. People without a religion count too: they have a pressure of their own, out of reach.
+-- ===========================================================================
+local Faith = { Most = 8388607 };	-- the largest pressure the game can hold
+
+function Faith.GetName(religion)
+	local pReligions = Game.GetReligion();
+	local name = pReligions.GetName ~= nil and pReligions:GetName(religion) or nil;
+	return Locale.Lookup(name or GameInfo.Religions[religion].Name);
+end
+
+-- Which religions exist, with their founder, and which beliefs are taken
+function Faith.GetWorld()
+	local world = { Founder = {}, Taken = {} };
+	for _, row in ipairs(Game.GetReligion():GetReligions()) do
+		local kReligion = GameInfo.Religions[row.Religion];
+		if kReligion ~= nil and not kReligion.Pantheon then world.Founder[row.Religion] = row.Founder; end
+		for _, belief in pairs(row.Beliefs or {}) do world.Taken[belief] = true; end
+	end
+	for _, playerID in ipairs(PlayerManager.GetAliveMajorIDs()) do
+		local pReligion = Players[playerID]:GetReligion();
+		local pantheon = pReligion.GetPantheon ~= nil and pReligion:GetPantheon() or -1;
+		if pantheon >= 0 then world.Taken[pantheon] = true; end
+	end
+	return world;
+end
+
+-- religion -> followers, and the sum of them
+function Faith.Count(pCity)
+	local counts, sum = {}, 0;
+	for row in GameInfo.Religions() do
+		if not row.Pantheon then
+			local n = pCity:GetReligion():GetNumFollowers(row.Index);
+			if n > 0 then counts[row.Index] = n; sum = sum + n; end
+		end
+	end
+	return counts, sum;
+end
+
+-- Takes all pressure of a religion out of a city
+function Faith.Clear(pCity, religion)
+	pCity:GetReligion():RemovePressureOneReligion(religion, Faith.Most, -1);
+end
+
+-- Returns whether anyone had followed it
+function Faith.Remove(pCity, religion)
+	local counts, sum = Faith.Count(pCity);
+	Faith.Clear(pCity, religion);
+	if counts[religion] == nil then return false; end
+	-- With nobody else to turn to, some may hold on to it
+	if sum == counts[religion] and pCity:GetReligion():GetNumFollowers(religion) > 0 then
+		pCity:GetReligion():SetAllCityToReligion(-1);
+	end
+	return pCity:GetReligion():GetNumFollowers(religion) < counts[religion];
+end
+
+function Faith.KeepOnly(pCity, religion)
+	local isChanged = false;
+	for other in pairs(Faith.GetWorld().Founder) do
+		if other ~= religion and Faith.Remove(pCity, other) then isChanged = true; end
+	end
+	return isChanged;
+end
+
+function Faith.Convert(pCity, religion)
+	local before = pCity:GetReligion():GetNumFollowers(religion);
+	pCity:GetReligion():SetAllCityToReligion(religion);
+	return pCity:GetReligion():GetNumFollowers(religion) > before;
+end
+
+-- Gives every religion in wanted its number of followers. How much pressure that takes depends on the
+-- people without a religion, so this tries: more pressure when too few follow, less when too many do.
+function Faith.SetCounts(pCity, wanted)
+	local pReligion = pCity:GetReligion();
+	local goal = 0;
+	for _, n in pairs(wanted) do goal = goal + n; end
+	local function Apply(scale)
+		for religion in pairs(Faith.GetWorld().Founder) do Faith.Clear(pCity, religion); end
+		for religion, n in pairs(wanted) do
+			if n > 0 then pReligion:AddReligiousPressure(0, religion, n * scale, -1); end
+		end
+		local _, sum = Faith.Count(pCity);
+		return sum;
+	end
+	if goal == 0 then Apply(0); return; end
+	local most = math.max(1, math.floor(Faith.Most / pCity:GetPopulation()));
+	local low, high, scale = 0, nil, math.min(100, most);
+	local best, bestMiss = scale, nil;
+	for _ = 1, 40 do
+		local miss = Apply(scale) - goal;
+		if miss == 0 then return; end
+		if bestMiss == nil or math.abs(miss) < bestMiss then best, bestMiss = scale, math.abs(miss); end
+		if miss < 0 then low = scale; else high = scale; end
+		local nextScale = high ~= nil and math.floor((low + high) / 2) or math.min(scale * 4, most);
+		if nextScale == scale or nextScale <= low then break; end
+		scale = nextScale;
+	end
+	Apply(best);
+end
+
+function Handlers.SetFollowers(params)
+	local pCity, err = GetCityFromParams(params);
+	if pCity == nil then return nil, err; end
+	local wanted, sum = Faith.Count(pCity);
+	local religion = params.religion;
+	local room = pCity:GetPopulation() - params.count;
+	if room < 0 or params.count < 0 then return nil, T("E_FOLLOWERS", pCity:GetPopulation()); end
+	sum = sum - (wanted[religion] or 0);
+	wanted[religion] = nil;
+	-- People without a religion join first, then those of the largest other religion
+	while sum > room do
+		local largest = nil;
+		for other, n in pairs(wanted) do
+			if largest == nil or n > wanted[largest] or (n == wanted[largest] and other < largest) then largest = other; end
+		end
+		wanted[largest] = wanted[largest] - 1;
+		sum = sum - 1;
+	end
+	wanted[religion] = params.count;
+	Faith.SetCounts(pCity, wanted);
+	return T("M_FOLLOWERS", Locale.Lookup(pCity:GetName()), Faith.GetName(religion), pCity:GetReligion():GetNumFollowers(religion));
+end
+
+-- For one city, or for all cities of the target when no city is given
+function Handlers.EditFaith(params)
+	local cities = {};
+	if params.cityID ~= nil then
+		local pCity, err = GetCityFromParams(params);
+		if pCity == nil then return nil, err; end
+		cities[1] = pCity;
+	else
+		for _, pCity in Players[params.target]:GetCities():Members() do table.insert(cities, pCity); end
+	end
+	local changed = 0;
+	for _, pCity in ipairs(cities) do
+		if Faith[params.edit](pCity, params.religion) then changed = changed + 1; end
+	end
+	if changed == 0 then return nil, T("E_FAITH"); end
+	return T("M_FAITH", changed);
+end
+
+function Handlers.FoundReligion(params)
+	local pPlayer = Players[params.target];
+	if not pPlayer:IsMajor() then return nil, T("E_MAJOR"); end
+	local pReligion = pPlayer:GetReligion();
+	local name = Faith.GetName(params.religion);
+	local own = pReligion:GetReligionTypeCreated();
+	if own ~= nil and own > 0 then return nil, T("E_HAS_RELIGION", Faith.GetName(own)); end
+	if Faith.GetWorld().Founder[params.religion] ~= nil then return nil, T("E_REFUSED", name); end
+	-- The chosen city becomes the holy city if it is the player's own, otherwise the capital
+	local pCity = params.owner == params.target and GetCityFromParams(params) or pPlayer:GetCities():GetCapitalCity();
+	if pCity == nil then return nil, T("E_NO_CAPITAL"); end
+	pReligion:SetHolyCity(pCity);
+	Game.GetReligion():FoundReligion(params.target, params.religion);
+	if pReligion:GetReligionTypeCreated() ~= params.religion then return nil, T("E_REFUSED", name); end
+	Faith.Convert(pCity, params.religion);
+	return T("M_FOUNDED", CivName(params.target), name);
+end
+
+function Handlers.AddBelief(params)
+	local kBelief = GameInfo.Beliefs[params.belief];
+	local pPlayer = Players[params.target];
+	if not pPlayer:IsMajor() then return nil, T("E_MAJOR"); end
+	local name = Locale.Lookup(kBelief.Name);
+	if Faith.GetWorld().Taken[params.belief] then return nil, T("E_BELIEF_TAKEN", name); end
+	local pReligion = pPlayer:GetReligion();
+	if kBelief.BeliefClassType == "BELIEF_CLASS_PANTHEON" then
+		if pReligion.GetPantheon ~= nil and pReligion:GetPantheon() >= 0 then return nil, T("E_HAS_PANTHEON"); end
+		Game.GetReligion():FoundPantheon(params.target, params.belief);
+	else
+		local own = pReligion:GetReligionTypeCreated();
+		if own == nil or own <= 0 then return nil, T("E_NO_RELIGION"); end
+		Game.GetReligion():AddBelief(params.target, params.belief);
+	end
+	if not Faith.GetWorld().Taken[params.belief] then return nil, T("E_REFUSED", name); end
+	return T("M_BELIEF", CivName(params.target), name);
+end
+
+-- ===========================================================================
 -- Switches: cheats that run by themselves at the start of a player's turn.
 -- Kept as properties of the player, so they are part of the saved game.
 -- ===========================================================================
@@ -1057,6 +1247,11 @@ local Switches = {
 	Gold  = { Name = "AUTO_GOLD", Run = function(pPlayer)
 		local missing = GOLD_LEVEL - pPlayer:GetTreasury():GetGoldBalance();
 		if missing > 0 then pPlayer:GetTreasury():ChangeGoldBalance(missing); end
+	end },
+	Faith = { Name = "AUTO_FAITH", Run = function(pPlayer)
+		local religion = FindReligionForPlayer(pPlayer);
+		if religion == nil then return; end
+		for _, pCity in pPlayer:GetCities():Members() do Faith.KeepOnly(pCity, religion); end
 	end },
 	-- The window asks for KeepMoves after every move. An AI with endless moves might never end its turn.
 	Moves = { Name = "AUTO_MOVES", IsOwnOnly = true, Start = function(pPlayer) Handlers.RestoreAllMoves({ target = pPlayer:GetID() }); end,
@@ -1099,6 +1294,7 @@ function Handlers.SetSwitch(params)
 	if def == nil then return nil, T("E_UNKNOWN"); end
 	if def.IsOwnOnly and params.target ~= Game.GetLocalPlayer() then return nil, T("E_OWN_ONLY"); end
 	Players[params.target]:SetProperty("CheatStudio_Auto_" .. params.key, params.on);
+	if params.key == "Faith" and params.on == 1 then def.Run(Players[params.target]); end
 	if def.Start ~= nil and params.on == 1 then def.Start(Players[params.target]); end
 	if def.Stop ~= nil and params.on ~= 1 then def.Stop(Players[params.target]); end
 	local owner = params.target ~= Game.GetLocalPlayer() and CivName(params.target) .. ": " or "";
@@ -1165,6 +1361,20 @@ end
 ExposedMembers.CheatStudio.GetRelation = GetRelation;
 ExposedMembers.CheatStudio.GetDisasterTiles = GetDisasterTiles;
 ExposedMembers.CheatStudio.IsSwitchedOn = IsSwitchedOn;
+ExposedMembers.CheatStudio.GetReligions = Faith.GetWorld;
+ExposedMembers.CheatStudio.GetMainReligion = function(playerID) return FindReligionForPlayer(Players[playerID]); end
+ExposedMembers.CheatStudio.GetFollowers = function(cityOwner, cityID, playerID, religion)
+	local result = { City = 0, Population = 0, Total = 0 };
+	for _, pCity in Players[playerID]:GetCities():Members() do
+		result.Total = result.Total + pCity:GetReligion():GetNumFollowers(religion);
+	end
+	local pCity = Players[cityOwner] ~= nil and Players[cityOwner]:GetCities():FindID(cityID) or nil;
+	if pCity ~= nil then
+		result.City, result.Population = pCity:GetReligion():GetNumFollowers(religion), pCity:GetPopulation();
+		result.IsMain = pCity:GetReligion():GetMajorityReligion() == religion;
+	end
+	return result;
+end
 GameEvents.PlayerTurnStarted.Add(OnTurnStarted);
 GameEvents.CheatStudio_Command.Add(OnCheatStudioCommand);
 print("CheatStudio: gameplay script loaded");

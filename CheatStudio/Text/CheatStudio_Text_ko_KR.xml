@@ -161,7 +161,7 @@
     <Row Tag="LOC_CHEATSTUDIO_PLACE_MARKED" Language="ko_KR"><Text>강조된 타일을 클릭하세요. 오른쪽 클릭 또는 Esc로 취소합니다.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_NO_SUITABLE" Language="ko_KR"><Text>{1_Name}: 아직 발견한 적합한 타일이 없습니다.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_SAVE" Language="ko_KR"><Text>먼저 저장</Text></Row>
-    <Row Tag="LOC_CHEATSTUDIO_AUTO_SAVE_NOTE" Language="ko_KR"><Text>도시 파괴 같은 큰 치트 전에 게임을 저장합니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_SAVE_NOTE" Language="ko_KR"><Text>큰 치트 전에 턴마다 한 번 저장하고 최근 5개를 보관합니다.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_PLAY" Language="ko_KR"><Text>자동 플레이</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_PLAY_NOTE" Language="ko_KR"><Text>AI가 대신 플레이한 뒤 다시 직접 조작합니다.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_TURN_ON" Language="ko_KR"><Text>켜기</Text></Row>
@@ -310,5 +310,34 @@
     <Row Tag="LOC_CHEATSTUDIO_M_MET" Language="ko_KR"><Text>서로 만남: {1_Name}, {2_Name}</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_MET_ALL" Language="ko_KR"><Text>새로운 접촉: {1_Num}</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_DELEGATION" Language="ko_KR"><Text>대표단 파견: {1_Name}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PICK_RELIGION" Language="ko_KR"><Text>종교나 교리를 선택하세요</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NOT_FOUNDED" Language="ko_KR"><Text>미창시</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_BELIEFS" Language="ko_KR"><Text>교리</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SET_FOLLOWERS" Language="ko_KR"><Text>신자를 {1_Num}명으로 설정</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CONVERT" Language="ko_KR"><Text>도시 개종</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CONVERT_ALL" Language="ko_KR"><Text>모든 도시 개종</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAITH_REMOVE" Language="ko_KR"><Text>도시에서 제거</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAITH_REMOVE_ALL" Language="ko_KR"><Text>모든 도시에서 제거</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAITH_ONLY" Language="ko_KR"><Text>도시에 이 종교만 남기기</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAITH_ONLY_ALL" Language="ko_KR"><Text>모든 도시에 이 종교만</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAITH_TIP" Language="ko_KR"><Text>가까운 도시와 선교사가 종교를 다시 퍼뜨릴 수 있습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAITH_CITY" Language="ko_KR"><Text>{1_City}: {3_Total}명 중 {2_Num}명</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAITH_TOTAL" Language="ko_KR"><Text>모든 도시: {1_Num}명</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FOUND_RELIGION_TIP" Language="ko_KR"><Text>선택한 도시가 그 플레이어의 도시면 성도가 되고, 아니면 수도가 성도가 됩니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ADD_BELIEF" Language="ko_KR"><Text>교리 추가</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_FAITH" Language="ko_KR"><Text>종교 하나만 유지</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_FAITH_NOTE" Language="ko_KR"><Text>매 턴 내 도시에서 다른 종교를 제거합니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_FOLLOWERS" Language="ko_KR"><Text>{1_City}, {2_Religion}: 신자 {3_Num}명.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_FAITH" Language="ko_KR"><Text>변경된 도시: {1_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_FOUNDED" Language="ko_KR"><Text>{1_Civ} 종교 창시: {2_Religion}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_BELIEF" Language="ko_KR"><Text>{1_Civ} 새 교리: {2_Belief}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_FOLLOWERS" Language="ko_KR"><Text>이 도시의 시민은 {1_Num}명뿐입니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_FAITH" Language="ko_KR"><Text>변경할 것이 없었습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_MAJOR" Language="ko_KR"><Text>종교는 문명만 가질 수 있고 도시 국가는 가질 수 없습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_HAS_RELIGION" Language="ko_KR"><Text>이 플레이어에게는 이미 종교가 있습니다: {1_Religion}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_HAS_PANTHEON" Language="ko_KR"><Text>이 플레이어에게는 이미 종교관이 있습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NO_RELIGION" Language="ko_KR"><Text>이 플레이어는 아직 종교를 창시하지 않았습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_BELIEF_TAKEN" Language="ko_KR"><Text>이미 사용 중인 교리입니다: {1_Belief}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAITH_NEXT_TIP" Language="ko_KR"><Text>클릭하면 다음 종교로 넘어갑니다.</Text></Row>
   </LocalizedText>
 </GameData>

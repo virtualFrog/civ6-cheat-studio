@@ -161,7 +161,7 @@
     <Row Tag="LOC_CHEATSTUDIO_PLACE_MARKED"><Text>Click a highlighted tile. Right-click or Esc to cancel.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_NO_SUITABLE"><Text>{1_Name}: no suitable tile discovered yet.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_SAVE"><Text>Save first</Text></Row>
-    <Row Tag="LOC_CHEATSTUDIO_AUTO_SAVE_NOTE"><Text>Saves the game before big cheats, such as razing a city.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_SAVE_NOTE"><Text>Saves before big cheats, once per turn. Keeps the last 5 saves.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_PLAY"><Text>Autoplay</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_PLAY_NOTE"><Text>The AI plays for you, then you take over again.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_TURN_ON"><Text>Turn on</Text></Row>
@@ -310,5 +310,34 @@
     <Row Tag="LOC_CHEATSTUDIO_M_MET"><Text>{1_Name} has met {2_Name}.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_MET_ALL"><Text>New contacts: {1_Num}.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_DELEGATION"><Text>Delegation sent to {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PICK_RELIGION"><Text>Pick a religion or belief</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NOT_FOUNDED"><Text>Not founded</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_BELIEFS"><Text>Beliefs</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SET_FOLLOWERS"><Text>Set followers to {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CONVERT"><Text>Convert city</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CONVERT_ALL"><Text>Convert all cities</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAITH_REMOVE"><Text>Remove from city</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAITH_REMOVE_ALL"><Text>Remove from all cities</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAITH_ONLY"><Text>Keep only this in city</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAITH_ONLY_ALL"><Text>Keep only this everywhere</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAITH_TIP"><Text>Nearby cities and missionaries can still bring religions back.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAITH_CITY"><Text>{1_City}: {2_Num} of {3_Total}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAITH_TOTAL"><Text>All cities: {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FOUND_RELIGION_TIP"><Text>The chosen city becomes the holy city if the player owns it, otherwise the capital.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ADD_BELIEF"><Text>Add belief</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_FAITH"><Text>One religion</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_FAITH_NOTE"><Text>Removes other religions from your cities every turn.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_FOLLOWERS"><Text>{1_City}, {2_Religion}: {3_Num} followers.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_FAITH"><Text>Cities changed: {1_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_FOUNDED"><Text>{1_Civ} has founded a religion: {2_Religion}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_BELIEF"><Text>{1_Civ} has a new belief: {2_Belief}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_FOLLOWERS"><Text>This city has only {1_Num} citizens.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_FAITH"><Text>There was nothing to change.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_MAJOR"><Text>Only full civilizations can have a religion, not city-states.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_HAS_RELIGION"><Text>That player already has a religion: {1_Religion}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_HAS_PANTHEON"><Text>That player already has a pantheon.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NO_RELIGION"><Text>That player has not founded a religion yet.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_BELIEF_TAKEN"><Text>This belief is already taken: {1_Belief}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAITH_NEXT_TIP"><Text>Click for the next religion.</Text></Row>
   </BaseGameText>
 </GameData>

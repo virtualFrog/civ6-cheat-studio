@@ -12,6 +12,7 @@ Press [b]Ctrl+K[/b] in game, or click the hexagon button in the row at the top l
 [*][b]Set off disasters:[/b] floods, eruptions, storms, droughts and more, where you click.
 [*][b]Boost your empire:[/b] gold, faith, favor, envoys, governor titles, era score and Great People points.
 [*][b]Let it run by itself:[/b] heal units, finish builds and refill gold every turn, or let the AI play for a while.
+[*][b]Control religion:[/b] set followers per city, convert cities, clear out other religions, found new ones, and add beliefs.
 [*][b]Steer diplomacy:[/b] meet anyone, declare war, make peace, send delegations and form alliances, also between other players.
 [*][b]Fix the selected unit or city:[/b] heal, restore moves, level up, duplicate, finish production, add population.
 [/list]

@@ -31,7 +31,7 @@ local NAME_TEXT		= UI.GetColorValueFromHexLiteral(0xFFE8F8FF);
 local DIM_TEXT		= UI.GetColorValueFromHexLiteral(0xFF8EB6CD);
 
 local Tabs			= {};		-- key -> definition, see the tab sections below
-local TAB_ORDER		= { "Units", "Resources", "Research", "City", "Map", "Empire", "Diplomacy" };
+local TAB_ORDER		= { "Units", "Resources", "Research", "City", "Map", "Empire", "Religion", "Diplomacy" };
 
 local m_tab			= "Units";
 local m_pool		= {};		-- tile instances, reused by every tab
@@ -67,8 +67,9 @@ local m_windowY			= 0;
 local m_drag			= nil;		-- window position minus mouse position while dragging
 local m_reopenAfter		= false;	-- the window made room for an animation
 local m_afterSave		= nil;		-- { Do, Turn }: a big cheat waiting for the game to be saved
-local m_saveCount		= 0;
-local m_isAutoplay		= false;
+local UnitFaith			= {};		-- Target, Religion: chosen for religious units
+local m_savedTurn		= -1;		-- the turn of the last save, as one per turn is enough
+local Autoplay			= { Max = 200, IsOn = false, Scenes = 0 };	-- see Autoplay below
 
 -- ===========================================================================
 -- Helpers
@@ -119,15 +120,20 @@ end
 
 -- Saves the game, then does something big. Saving takes a moment, so the cheat waits for the
 -- game to report that it is done, or the save would already contain it.
-local function SaveThen(fn)
-	if not LoadSetting("SaveFirst", true) then fn(); return; end
-	m_saveCount = m_saveCount + 1;
+-- One save per turn is enough, and the names go round, so there are never more than a few per civilization.
+local function SaveThen(fn, isAlways)
 	local turn = Game.GetCurrentGameTurn();
+	if not LoadSetting("SaveFirst", true) or (turn == m_savedTurn and not isAlways) then fn(); return; end
+	local SAVE_SLOTS = 5;
+	local last = tonumber(Try(function() return GameConfiguration.GetValue("CheatStudio_SaveSlot"); end)) or 0;
+	local slot = last % SAVE_SLOTS + 1;
+	Try(function() GameConfiguration.SetValue("CheatStudio_SaveSlot", slot); end);
+	local civ = Locale.Lookup(PlayerConfigurations[Game.GetLocalPlayer()]:GetCivilizationShortDescription());
 	m_afterSave = { Do = fn, Turn = turn };
 	SetStatus(T("SAVING"), true);
 	local isAsked = pcall(function()
 		Network.SaveGame({
-			Name = "Cheat Studio turn " .. turn .. " (" .. m_saveCount .. ")",
+			Name = "Cheat Studio " .. string.gsub(civ, "[^%w \128-\255]", "") .. " " .. slot,
 			Location = SaveLocations.LOCAL_STORAGE,
 			Type = Network.GetGameConfigurationSaveType(),
 			IsAutosave = false,
@@ -144,7 +150,10 @@ end
 local function OnSaveComplete()
 	local waiting = m_afterSave;
 	m_afterSave = nil;
-	if waiting ~= nil and waiting.Turn == Game.GetCurrentGameTurn() then waiting.Do(); end
+	if waiting ~= nil and waiting.Turn == Game.GetCurrentGameTurn() then
+		m_savedTurn = waiting.Turn;
+		waiting.Do();
+	end
 end
 
 local function AskIsSwitchedOn(key)
@@ -471,6 +480,22 @@ local function BuildSlip()
 			chips.Items.Next.Text:SetText(pCity ~= nil and Locale.Lookup(pCity:GetName()) or T("NO_CITY"));
 		end);
 
+	AddOption("Faith", Locale.Lookup("LOC_UI_RELIGION_TITLE"), { { "Next", "", 200, T("FAITH_NEXT_TIP") } },
+		function() UnitFaith.Next(); end,
+		function(chips)
+			local religion = UnitFaith.Get();
+			local name = religion ~= nil and Try(function() return Locale.Lookup(Game.GetReligion():GetName(religion)); end);
+			SetFitted(chips.Items.Next.Text, name or T("NOT_FOUNDED"), 188, 14);
+		end);
+
+	-- A stepper: the middle shows the number, the others change it
+	AddOption("Followers", Locale.Lookup("LOC_UI_PEDIA_FOLLOWERS"), { { -5, "-5", 37 }, { -1, "-1", 37 }, { 0, "0", 37 }, { 1, "+1", 37 }, { 5, "+5", 37 } },
+		function(value) Tabs.Religion.Step(value); end,
+		function(chips, item)
+			chips.Select(0);
+			SetChipText(chips.Items[0], tostring(Tabs.Religion.GetWanted(item)), 37);
+		end);
+
 	m_primary = {};
 	ContextPtr:BuildInstanceForControl("PrimaryInstance", m_primary, Controls.ActionStack);
 	OnClick(m_primary.Button, function() m_actions[1].Do(); end);
@@ -562,14 +587,15 @@ function RefreshTiles(keepScroll)
 			shown = shown + 1;
 			local tile = m_pool[shown] or AddTile();
 			local inst = tile.Inst;
-			if tile.Item ~= item or tile.Look ~= look or tile.Paint ~= item.Paint then
-				tile.Item, tile.Look, tile.Paint = item, look, item.Paint;
+			if tile.Item ~= item or tile.Look ~= look or tile.Paint ~= item.Paint or tile.Name ~= item.Name then
+				tile.Item, tile.Look, tile.Paint, tile.Name = item, look, item.Paint, item.Name;
 				SetPaint(inst.Paint, item.Paint, look);
 				SetItemIcon(inst.Icon, item);
 				inst.Icon:SetAlpha(look.Icon);
 				inst.Name:SetText(item.Name);
 				inst.Name:SetColor(look.Text);
-				inst.Button:SetToolTipString(item.Name .. (item.Section ~= nil and "[NEWLINE]" .. item.Section.Name or ""));
+				inst.Button:SetToolTipString(item.Name .. (item.Section ~= nil and "[NEWLINE]" .. item.Section.Name or "")
+					.. (item.Text ~= nil and "[NEWLINE]" .. item.Text or ""));
 			end
 			local row = math.floor(index / COLUMNS);
 			inst.Tile:SetOffsetVal((index % COLUMNS) * STEP_X + (row % 2) * STEP_X / 2, top + row * STEP_Y);
@@ -694,24 +720,88 @@ local function StartPlacing(label, command, isOnce, plots)
 end
 
 -- Autoplay: the AI takes over the player for some turns. Uses the banner for its stop button.
-local MAX_AUTOPLAY = 200;
+-- A leader who wants to talk just as the player takes over can leave the interface hidden for good,
+-- as nobody can answer. So those talks are closed, and the window waits until the player is back.
+function Autoplay.Watch()
+	Autoplay.Time, Autoplay.NextClose, Autoplay.HasForced = 0, 0, false;
+	Autoplay.HandOver(0);
+end
 
-local function OnAutoplayEnd()
-	if not m_isAutoplay then return; end
-	m_isAutoplay = false;
+function Autoplay.CloseTalks()
+	for _, otherID in ipairs(PlayerManager.GetAliveMajorIDs()) do
+		if otherID ~= Autoplay.Me then
+			Try(function()
+				local sessionID = DiplomacyManager.FindOpenSessionID(Autoplay.Me, otherID)
+					or DiplomacyManager.FindOpenSessionID(otherID, Autoplay.Me);
+				if sessionID == nil then return; end
+				print("autoplay: closing a talk with player " .. otherID);
+				DiplomacyManager.CloseSession(sessionID);
+			end);
+		end
+	end
+end
+
+-- Called with the seconds since the last call, until everything is in order
+function Autoplay.HandOver(seconds)
+	Autoplay.Time = Autoplay.Time + seconds;
+	local time = Autoplay.Time;
+	local isBack = Game.GetLocalPlayer() >= 0;
+	if time >= Autoplay.NextClose then
+		Autoplay.NextClose = time + 0.5;
+		Autoplay.CloseTalks();
+	end
+	if Autoplay.Scenes > 0 and time > 3 and not Autoplay.HasForced then
+		-- Any large popup makes the game close a talk that is still showing
+		Autoplay.HasForced = true;
+		print("autoplay: a talk is still open, asking the game to close it");
+		LuaEvents.WonderBuiltPopup_Shown();
+		LuaEvents.WonderBuiltPopup_Closed();
+	end
+	if Autoplay.Scenes > 0 and time > 6 then
+		local view = ContextPtr:LookUpControl("/InGame/DiplomacyActionView");
+		if view == nil or view:IsHidden() then
+			print("autoplay: the talk is gone, bringing the interface back");
+			LuaEvents.DiplomacyActionView_ShowIngameUI();
+		end
+	end
+	if Autoplay.IsWaiting and isBack and Autoplay.Scenes <= 0 then
+		Autoplay.IsWaiting = false;
+		OpenWindow();
+	end
+	if time > 3 and Autoplay.Scenes <= 0 and (isBack or Autoplay.IsOn) then Autoplay.Time = nil; end
+	if time > 20 then
+		print("autoplay: gave up. Player: " .. Game.GetLocalPlayer() .. ", talks: " .. Autoplay.Scenes);
+		Autoplay.Time, Autoplay.IsWaiting = nil, false;
+	end
+end
+
+function Autoplay.OnTalkShown()
+	Autoplay.Scenes = Autoplay.Scenes + 1;
+	if Autoplay.IsOn then Autoplay.Watch(); Autoplay.KeepWatching(); end
+end
+
+function Autoplay.OnTalkClosed()
+	Autoplay.Scenes = math.max(Autoplay.Scenes - 1, 0);
+end
+
+function Autoplay.OnEnd()
+	if not Autoplay.IsOn then return; end
+	Autoplay.IsOn = false;
+	Autoplay.IsWaiting = true;
 	Controls.PlacingBanner:SetHide(true);
 	SetFitted(Controls.PlacingDoneText, T("DONE"), 76, 14);
 	SetStatus(T("M_AUTOPLAY_OVER"), true);
-	print("autoplay over");
-	OpenWindow();
+	print("autoplay over. Player: " .. Game.GetLocalPlayer() .. ", talks: " .. Autoplay.Scenes);
+	Autoplay.Watch();
+	Autoplay.KeepWatching();
 end
 
-local function StopAutoplay()
+function Autoplay.Stop()
 	AutoplayManager.SetActive(false);
-	OnAutoplayEnd();
+	Autoplay.OnEnd();
 end
 
-local function StartAutoplay(turns)
+function Autoplay.Start(turns)
 	if AutoplayManager == nil then SetStatus(T("E_AUTOPLAY"), false); return; end
 	local me = Game.GetLocalPlayer();
 	CloseWindow();
@@ -721,14 +811,13 @@ local function StartAutoplay(turns)
 	SetFitted(Controls.PlacingLabel, T("AUTO_PLAY") .. ": " .. T("PLAY_TURNS", turns), 500, 18);
 	SetFitted(Controls.PlacingDoneText, T("STOP"), 76, 14);
 	Controls.PlacingBanner:SetHide(false);
-	m_isAutoplay = true;
+	Autoplay.IsOn, Autoplay.Me = true, me;
 	print("autoplay for " .. turns .. " turns");
 	AutoplayManager.SetTurns(turns);
 	AutoplayManager.SetReturnAsPlayer(me);
 	AutoplayManager.SetObserveAsPlayer(me);
 	AutoplayManager.SetActive(true);
 end
-
 local function OnMapPlotSelected(plotID, edge, isDown, isRightButton)
 	if not m_isPlacing or isDown then return; end
 	if isRightButton then
@@ -883,8 +972,32 @@ local function ToggleFavorite(item)
 	SetStatus(T(isFavorite and "M_FAV_ADDED" or "M_FAV_REMOVED", item.Name), true);
 end
 
+-- The religion new missionaries and the like get: the one chosen for this player, else the player's main one
+function UnitFaith.Get()
+	local kShared = ExposedMembers.CheatStudio;
+	local list = {};
+	Try(function()
+		for religion in pairs(kShared.GetReligions().Founder) do table.insert(list, religion); end
+	end);
+	table.sort(list);
+	local chosen = Try(function() return kShared.GetMainReligion(m_target); end) or list[1];
+	if UnitFaith.Target == m_target then
+		for _, religion in ipairs(list) do
+			if religion == UnitFaith.Religion then chosen = religion; end
+		end
+	end
+	return chosen, list;
+end
+
+function UnitFaith.Next()
+	local chosen, list = UnitFaith.Get();
+	local current = 0;
+	for i, religion in ipairs(list) do if religion == chosen then current = i; end end
+	UnitFaith.Target, UnitFaith.Religion = m_target, list[current % math.max(#list, 1) + 1];
+end
+
 local function UnitParams(item, x, y)
-	return { target = m_target, unitType = item.Row.UnitType, count = m_count, formation = m_formation, x = x, y = y };
+	return { religion = item.Row.TrackReligion and UnitFaith.Get() or nil, target = m_target, unitType = item.Row.UnitType, count = m_count, formation = m_formation, x = x, y = y };
 end
 
 Tabs.Units = {
@@ -904,6 +1017,7 @@ Tabs.Units = {
 				local item = MakeItem(Locale.Lookup(row.Name), group, paint,
 					{ "ICON_" .. row.UnitType .. "_PORTRAIT", "ICON_" .. row.UnitType }, row);
 				item.Section = GetSection(row, group);
+				if row.TrackReligion then item.Options = { "Count", "Faith" }; end
 				table.insert(items, item);
 			end
 		end
@@ -991,7 +1105,7 @@ end -- Resources tab
 -- ===========================================================================
 -- What is in progress, and how much is missing, can only be read on the UI side
 local function FinishCurrent(kind, playerID)
-	if m_isAutoplay then return; end
+	if Autoplay.IsOn then return; end
 	local pPlayer = Players[playerID];
 	if kind == "Tech" then
 		local pTechs = pPlayer:GetTechs();
@@ -1353,6 +1467,7 @@ local SWITCHES = {
 	{ Key = "Build", Name = T("AUTO_BUILD"), Note = T("AUTO_BUILD_NOTE"), Icon = "ICON_DISTRICT_INDUSTRIAL_ZONE", Paint = CLAY },
 	{ Key = "Gold", Name = T("AUTO_GOLD"), Note = T("AUTO_GOLD_NOTE"), Art = "Gold", Paint = PLAINS },
 	{ Key = "Moves", Name = T("AUTO_MOVES"), Note = T("AUTO_MOVES_NOTE"), Icon = "ICON_UNITOPERATION_MOVE_TO", Paint = VIOLET },
+	{ Key = "Faith", Name = T("AUTO_FAITH"), Note = T("AUTO_FAITH_NOTE"), Art = "Faith", Paint = OCEAN },
 	{ Key = "Save", Name = T("AUTO_SAVE"), Note = T("AUTO_SAVE_NOTE"), Icon = "ICON_UNITOPERATION_FORTIFY", Paint = SLATE },
 };
 
@@ -1413,9 +1528,9 @@ Tabs.Empire = {
 		if item ~= nil and item.Kind == "Switch" then
 			return { { Label = T(AskIsSwitchedOn(item.Key) and "TURN_OFF" or "TURN_ON"), Do = function() ToggleSwitch(item); end } };
 		elseif item ~= nil and item.Kind == "Autoplay" then
-			local turns = math.min(m_amount, MAX_AUTOPLAY);
+			local turns = math.min(m_amount, Autoplay.Max);
 			return { { Label = T("PLAY_TURNS", turns), Do = function()
-				SaveThen(function() StartAutoplay(turns); end);
+				SaveThen(function() Autoplay.Start(turns); end, true);
 			end } };
 		end
 		local function Change(sign)
@@ -1438,6 +1553,131 @@ Tabs.Empire = {
 	end,
 };
 end -- Empire tab
+
+-- ===========================================================================
+-- Religion tab: followers in one city or all of them, new religions, and beliefs
+-- ===========================================================================
+do -- Religion tab
+local BELIEF_PAINT = { BELIEF_CLASS_PANTHEON = SLATE, BELIEF_CLASS_FOLLOWER = GRASS, BELIEF_CLASS_WORSHIP = PLAINS,
+	BELIEF_CLASS_FOUNDER = OCEAN, BELIEF_CLASS_ENHANCER = VIOLET };
+local m_world	= { Founder = {}, Taken = {} };		-- which religions and beliefs are in use
+local m_wanted	= { Key = "", Count = 0 };			-- the number on the stepper, for one religion in one city
+
+-- Followers of a religion in the chosen city and in all cities of the chosen player
+local function AskFollowers(item)
+	return Try(function() return ExposedMembers.CheatStudio.GetFollowers(m_cityOwner, m_cityID, m_target, item.Row.Index); end)
+		or { City = 0, Population = 0, Total = 0 };
+end
+
+-- Starts at the current number, and does so again when that changes
+local function GetWanted(item)
+	if item == nil or item.Group ~= "Founded" then return 0; end
+	local count = AskFollowers(item);
+	local key = table.concat({ item.Row.Index, m_cityOwner, m_cityID, count.City }, ",");
+	if m_wanted.Key ~= key then m_wanted.Key, m_wanted.Count = key, count.City; end
+	m_wanted.Count = math.max(0, math.min(m_wanted.Count, count.Population));
+	return m_wanted.Count;
+end
+
+Tabs.Religion = {
+	Label = Locale.Lookup("LOC_UI_RELIGION_TITLE"), Hint = T("SEARCH"), Prompt = T("PICK_RELIGION"), Filter = "Founded",
+	Filters = { { "Founded", Locale.Lookup("LOC_PEDIA_RELIGIONS_TITLE"), 84 }, { "New", T("NOT_FOUNDED"), 84 }, { "Belief", T("BELIEFS"), 84 } },
+	Options = { "City" },
+	StartsAtTop = true,
+	GetWanted = GetWanted,
+	Step = function(change) m_wanted.Count = m_wanted.Count + change; end,
+	Build = function()
+		local religions, beliefs, classes = {}, {}, {};
+		for row in GameInfo.Religions() do
+			if not row.Pantheon then
+				table.insert(religions, MakeItem(Locale.Lookup(row.Name), "New", SLATE, { "ICON_" .. row.ReligionType }, row, "Religion"));
+			end
+		end
+		SortByName(religions);
+		for row in GameInfo.BeliefClasses() do
+			table.insert(classes, { Type = row.BeliefClassType, Order = row.AdoptionOrder, Section = { Order = 0, Name = Locale.Lookup(row.Name) } });
+		end
+		table.sort(classes, function(a, b)
+			if a.Order ~= b.Order then return a.Order < b.Order; end
+			return a.Type < b.Type;
+		end);
+		for row in GameInfo.Beliefs() do
+			local item = MakeItem(Locale.Lookup(row.Name), "Belief", BELIEF_PAINT[row.BeliefClassType] or COAST, { "ICON_" .. row.BeliefType }, row, "Belief");
+			item.Text, item.Options = Locale.Lookup(row.Description), {};
+			table.insert(beliefs, item);
+		end
+		SortByName(beliefs);
+		for _, class in ipairs(classes) do
+			for _, item in ipairs(beliefs) do
+				if item.Row.BeliefClassType == class.Type then
+					item.Section = class.Section;
+					table.insert(religions, item);
+				end
+			end
+		end
+		return religions;
+	end,
+	-- Religions are founded and named during the game
+	Update = function()
+		m_world = Try(function() return ExposedMembers.CheatStudio.GetReligions(); end) or m_world;
+		for _, item in ipairs(Tabs.Religion.Items) do
+			if item.Kind == "Religion" then
+				local isFounded = m_world.Founder[item.Row.Index] ~= nil;
+				item.Group = isFounded and "Founded" or "New";
+				item.Paint = isFounded and VIOLET or SLATE;
+				item.Options = isFounded and { "City", "Followers" } or { "City" };
+				-- The nameless ones are for the player to name, which only the game's own screen can do
+				item.IsHidden = not isFounded and item.Row.RequiresCustomName == true;
+				local name = isFounded and Try(function() return Locale.Lookup(Game.GetReligion():GetName(item.Row.Index)); end) or Locale.Lookup(item.Row.Name);
+				if name ~= item.Name then item.Name, item.Search = name, Locale.ToLower(name); end
+			end
+		end
+	end,
+	-- A tick means the religion most of the city follows, or a belief that is taken
+	IsOwned = function(item)
+		if item.Kind == "Belief" then return m_world.Taken[item.Row.Index] == true; end
+		return item.Group == "Founded" and AskFollowers(item).IsMain == true;
+	end,
+	Info = function(item)
+		if item.Kind == "Belief" then return item.Text; end
+		if item.Group == "New" then return T("NOT_FOUNDED"); end
+		local pCity, count = FindCity(), AskFollowers(item);
+		local total = T("FAITH_TOTAL", count.Total);
+		if pCity == nil then return total; end
+		return T("FAITH_CITY", Locale.Lookup(pCity:GetName()), count.City, count.Population) .. "[NEWLINE]" .. total;
+	end,
+	Actions = function(item)
+		if item ~= nil and item.Kind == "Belief" then
+			return { { Label = T("ADD_BELIEF"), Do = function() Send("AddBelief", { target = m_target, belief = item.Row.Index }); end } };
+		end
+		local hasCity = FindCity() ~= nil;
+		if item ~= nil and item.Group == "New" then
+			return { { Label = Locale.Lookup("LOC_UNITOPERATION_FOUND_RELIGION_DESCRIPTION"), Tip = T("FOUND_RELIGION_TIP"), Do = function()
+				Send("FoundReligion", { target = m_target, religion = item.Row.Index, owner = m_cityOwner, cityID = m_cityID });
+			end } };
+		end
+		local wanted = GetWanted(item);
+		local function Edit(label, edit, isAll)
+			return { Label = label, Enabled = item ~= nil and (isAll or hasCity), Tip = edit ~= "Convert" and T("FAITH_TIP") or "", Do = function()
+				local params = { edit = edit, religion = item.Row.Index, target = m_target };
+				if not isAll then params.owner, params.cityID = m_cityOwner, m_cityID; end
+				Send("EditFaith", params);
+			end };
+		end
+		return {
+			{ Label = T("SET_FOLLOWERS", wanted), Enabled = item ~= nil and hasCity, Do = function()
+				Send("SetFollowers", { owner = m_cityOwner, cityID = m_cityID, religion = item.Row.Index, count = wanted });
+			end },
+			Edit(T("CONVERT"), "Convert"),
+			Edit(T("CONVERT_ALL"), "Convert", true),
+			Edit(T("FAITH_REMOVE"), "Remove"),
+			Edit(T("FAITH_REMOVE_ALL"), "Remove", true),
+			Edit(T("FAITH_ONLY"), "KeepOnly"),
+			Edit(T("FAITH_ONLY_ALL"), "KeepOnly", true),
+		};
+	end,
+};
+end -- Religion tab
 
 -- ===========================================================================
 -- Diplomacy tab: what the chosen player is to everyone else
@@ -1610,7 +1850,7 @@ local function ShowTab(key)
 end
 
 function OpenWindow()
-	if m_isAutoplay or Game.GetLocalPlayer() < 0 then return; end
+	if Autoplay.IsOn or Game.GetLocalPlayer() < 0 then return; end
 	BuildPlayerPullDown();
 	if FindCity() == nil then UseCity(Players[m_target]:GetCities():GetCapitalCity()); end
 	Controls.Window:SetHide(false);
@@ -1635,7 +1875,7 @@ local function BuildTabs()
 		tab.Items = tab.Build();
 		tab.Inst = {};
 		ContextPtr:BuildInstanceForControl("TabInstance", tab.Inst, Controls.TabStack);
-		SetFitted(tab.Inst.Text, tab.Label, 89, 18);
+		SetFitted(tab.Inst.Text, tab.Label, 79, 18);
 		OnClick(tab.Inst.Button, function() ShowTab(key); end);
 		tab.Chips = BuildChips(Controls.FilterStack, tab.Filters, function(filter)
 			tab.Filter = filter;
@@ -1925,6 +2165,7 @@ local Stay = {};			-- keeps the unit selected, same place
 -- the result of a command, so ticks and states are read again a moment later.
 -- There is one update function for the whole window, so both waits share it.
 function Stay.OnUpdate(seconds)
+	if Autoplay.Time ~= nil then Autoplay.HandOver(seconds); end
 	if Stay.Wait ~= nil then
 		Stay.Wait = Stay.Wait - seconds;
 		if Stay.Wait <= 0 then Stay.Wait = nil; Stay.OnSettled(); end
@@ -1941,8 +2182,10 @@ function Stay.OnUpdate(seconds)
 			end
 		end
 	end
-	if Stay.Wait == nil and Stay.RefreshWait == nil then ContextPtr:ClearUpdate(); end
+	if Stay.Wait == nil and Stay.RefreshWait == nil and Autoplay.Time == nil then ContextPtr:ClearUpdate(); end
 end
+
+function Autoplay.KeepWatching() ContextPtr:SetUpdate(Stay.OnUpdate); end
 
 local function RefreshSoon()
 	Stay.RefreshWait = 0.4;
@@ -1978,7 +2221,7 @@ local function OnSelectionChanged()
 	local pCity = UI.GetHeadSelectedCity();
 	if pCity == nil then return; end
 	UseCity(pCity);
-	if IsWindowOpen() and m_tab == "City" then
+	if IsWindowOpen() and (m_tab == "City" or m_tab == "Religion") then
 		RefreshTiles(true);
 		RefreshSlip();
 	end
@@ -2026,7 +2269,7 @@ function Stay.SelectAgain(isCycling)
 	local pUnit = Stay.GetTireless(m_stay.ID);
 	local reason = nil;
 	if pUnit == nil then reason = "unit is gone or the cheat is off";
-	elseif m_isPlacing or m_isAutoplay then reason = "busy";
+	elseif m_isPlacing or Autoplay.IsOn then reason = "busy";
 	elseif m_inputTime > m_stay.Time and os.clock() - m_inputTime < JUST_NOW then reason = "player's doing";
 	elseif os.clock() - m_stay.Time > (m_stay.IsTravelling and STAY_TIME.Travelling or m_stay.Count == 0 and STAY_TIME.First or STAY_TIME.Later) then reason = "too late";
 	elseif UI.GetHeadSelectedCity() ~= nil then reason = "city selected";
@@ -2063,7 +2306,7 @@ function Stay.Stop() m_stay = nil; Stay.Trips = {}; end
 -- The unit, if it is one that gets its moves back
 function Stay.GetTireless(unitID)
 	local playerID = Game.GetLocalPlayer();
-	if m_isAutoplay or playerID < 0 then return nil; end
+	if Autoplay.IsOn or playerID < 0 then return nil; end
 	if not Try(function() return ExposedMembers.CheatStudio.IsSwitchedOn(playerID, "Moves"); end) then return nil; end
 	local pUnit = UnitManager.GetUnit(playerID, unitID);
 	if pUnit == nil then return nil; end
@@ -2157,7 +2400,7 @@ end
 end -- Unlimited moves
 
 local function OnInputAction(actionId)
-	if m_isAutoplay then return; end
+	if Autoplay.IsOn then return; end
 	if actionId == Input.GetActionId("CheatStudio_Toggle") then
 		ToggleWindow();
 	elseif actionId == Input.GetActionId("CheatStudio_Heal") then
@@ -2240,7 +2483,9 @@ local function OnShutdown()
 	MarkTiles(nil);
 	StopDragging();
 	LuaEvents.WorldInput_WBSelectPlot.Remove(OnMapPlotSelected);
-	LuaEvents.AutoPlayEnd.Remove(OnAutoplayEnd);
+	LuaEvents.AutoPlayEnd.Remove(Autoplay.OnEnd);
+	LuaEvents.DiplomacyActionView_HideIngameUI.Remove(Autoplay.OnTalkShown);
+	LuaEvents.DiplomacyActionView_ShowIngameUI.Remove(Autoplay.OnTalkClosed);
 	for _, pair in ipairs(ANIMATIONS) do
 		LuaEvents[pair[1]].Remove(OnAnimationShown);
 		LuaEvents[pair[2]].Remove(OnAnimationClosed);
@@ -2289,7 +2534,7 @@ local function Initialize()
 	SetBarOff(LoadSetting("BarOff", false));
 	OnClick(Controls.CloseButton, CloseWindow);
 	OnClick(Controls.PlacingDone, function()
-		if m_isAutoplay then StopAutoplay(); else StopPlacing(true); end
+		if Autoplay.IsOn then Autoplay.Stop(); else StopPlacing(true); end
 	end);
 
 	ContextPtr:SetInputHandler(OnInput, true);
@@ -2299,7 +2544,9 @@ local function Initialize()
 		if isReload then AttachToHud(); end
 	end);
 	LuaEvents.WorldInput_WBSelectPlot.Add(OnMapPlotSelected);
-	LuaEvents.AutoPlayEnd.Add(OnAutoplayEnd);
+	LuaEvents.AutoPlayEnd.Add(Autoplay.OnEnd);
+	LuaEvents.DiplomacyActionView_HideIngameUI.Add(Autoplay.OnTalkShown);
+	LuaEvents.DiplomacyActionView_ShowIngameUI.Add(Autoplay.OnTalkClosed);
 	for _, pair in ipairs(ANIMATIONS) do
 		LuaEvents[pair[1]].Add(OnAnimationShown);
 		LuaEvents[pair[2]].Add(OnAnimationClosed);

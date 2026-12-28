@@ -161,7 +161,7 @@
     <Row Tag="LOC_CHEATSTUDIO_PLACE_MARKED" Language="zh_Hans_CN"><Text>点击一个高亮的单元格。右键或 Esc 取消。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_NO_SUITABLE" Language="zh_Hans_CN"><Text>{1_Name}：尚未发现合适的单元格。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_SAVE" Language="zh_Hans_CN"><Text>先存档</Text></Row>
-    <Row Tag="LOC_CHEATSTUDIO_AUTO_SAVE_NOTE" Language="zh_Hans_CN"><Text>在夷平城市等重大作弊前保存游戏。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_SAVE_NOTE" Language="zh_Hans_CN"><Text>重大作弊前保存，每回合一次，保留最近5个存档。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_PLAY" Language="zh_Hans_CN"><Text>自动游戏</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_PLAY_NOTE" Language="zh_Hans_CN"><Text>AI代您进行游戏，之后由您继续。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_TURN_ON" Language="zh_Hans_CN"><Text>开启</Text></Row>
@@ -310,5 +310,34 @@
     <Row Tag="LOC_CHEATSTUDIO_M_MET" Language="zh_Hans_CN"><Text>{1_Name}与{2_Name}已相遇。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_MET_ALL" Language="zh_Hans_CN"><Text>新接触：{1_Num}</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_DELEGATION" Language="zh_Hans_CN"><Text>已派遣代表团：{1_Name}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PICK_RELIGION" Language="zh_Hans_CN"><Text>选择宗教或信仰</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NOT_FOUNDED" Language="zh_Hans_CN"><Text>未创立</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_BELIEFS" Language="zh_Hans_CN"><Text>信仰</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SET_FOLLOWERS" Language="zh_Hans_CN"><Text>将信徒设为{1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CONVERT" Language="zh_Hans_CN"><Text>使城市改信</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CONVERT_ALL" Language="zh_Hans_CN"><Text>使所有城市改信</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAITH_REMOVE" Language="zh_Hans_CN"><Text>从城市移除</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAITH_REMOVE_ALL" Language="zh_Hans_CN"><Text>从所有城市移除</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAITH_ONLY" Language="zh_Hans_CN"><Text>城市中只保留此宗教</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAITH_ONLY_ALL" Language="zh_Hans_CN"><Text>所有城市只保留此宗教</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAITH_TIP" Language="zh_Hans_CN"><Text>附近的城市和传教士仍可能带回宗教。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAITH_CITY" Language="zh_Hans_CN"><Text>{1_City}：{2_Num}/{3_Total}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAITH_TOTAL" Language="zh_Hans_CN"><Text>所有城市：{1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FOUND_RELIGION_TIP" Language="zh_Hans_CN"><Text>如果所选城市属于该玩家，它将成为圣城，否则首都成为圣城。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ADD_BELIEF" Language="zh_Hans_CN"><Text>添加信仰</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_FAITH" Language="zh_Hans_CN"><Text>保持单一宗教</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_FAITH_NOTE" Language="zh_Hans_CN"><Text>每回合从您的城市移除其他宗教。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_FOLLOWERS" Language="zh_Hans_CN"><Text>{1_City}，{2_Religion}：{3_Num}名信徒。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_FAITH" Language="zh_Hans_CN"><Text>已更改的城市：{1_Num}。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_FOUNDED" Language="zh_Hans_CN"><Text>{1_Civ}创立了宗教：{2_Religion}。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_BELIEF" Language="zh_Hans_CN"><Text>{1_Civ}获得新信仰：{2_Belief}。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_FOLLOWERS" Language="zh_Hans_CN"><Text>该城市只有{1_Num}名公民。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_FAITH" Language="zh_Hans_CN"><Text>没有需要更改的内容。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_MAJOR" Language="zh_Hans_CN"><Text>只有文明可以拥有宗教，城邦不行。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_HAS_RELIGION" Language="zh_Hans_CN"><Text>该玩家已有宗教：{1_Religion}。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_HAS_PANTHEON" Language="zh_Hans_CN"><Text>该玩家已有万神殿。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NO_RELIGION" Language="zh_Hans_CN"><Text>该玩家尚未创立宗教。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_BELIEF_TAKEN" Language="zh_Hans_CN"><Text>此信仰已被占用：{1_Belief}。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAITH_NEXT_TIP" Language="zh_Hans_CN"><Text>点击切换到下一个宗教。</Text></Row>
   </LocalizedText>
 </GameData>

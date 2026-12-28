@@ -161,7 +161,7 @@
     <Row Tag="LOC_CHEATSTUDIO_PLACE_MARKED" Language="fr_FR"><Text>Cliquez sur une case en surbrillance. Clic droit ou Échap pour annuler.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_NO_SUITABLE" Language="fr_FR"><Text>{1_Name} : aucune case adaptée découverte pour l'instant.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_SAVE" Language="fr_FR"><Text>Sauver d'abord</Text></Row>
-    <Row Tag="LOC_CHEATSTUDIO_AUTO_SAVE_NOTE" Language="fr_FR"><Text>Sauvegarde avant les grosses triches, comme raser une ville.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_SAVE_NOTE" Language="fr_FR"><Text>Sauvegarde avant les grosses triches, une fois par tour. En garde 5.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_PLAY" Language="fr_FR"><Text>Jeu automatique</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_PLAY_NOTE" Language="fr_FR"><Text>L'IA joue pour vous, puis vous reprenez la main.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_TURN_ON" Language="fr_FR"><Text>Activer</Text></Row>
@@ -310,5 +310,34 @@
     <Row Tag="LOC_CHEATSTUDIO_M_MET" Language="fr_FR"><Text>{1_Name} et {2_Name} se connaissent maintenant.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_MET_ALL" Language="fr_FR"><Text>Nouveaux contacts : {1_Num}.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_DELEGATION" Language="fr_FR"><Text>Délégation envoyée : {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PICK_RELIGION" Language="fr_FR"><Text>Choisissez une religion ou croyance</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_NOT_FOUNDED" Language="fr_FR"><Text>Non fondées</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_BELIEFS" Language="fr_FR"><Text>Croyances</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SET_FOLLOWERS" Language="fr_FR"><Text>Fixer les fidèles à {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CONVERT" Language="fr_FR"><Text>Convertir la ville</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CONVERT_ALL" Language="fr_FR"><Text>Convertir toutes les villes</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAITH_REMOVE" Language="fr_FR"><Text>Retirer de la ville</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAITH_REMOVE_ALL" Language="fr_FR"><Text>Retirer de toutes les villes</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAITH_ONLY" Language="fr_FR"><Text>Seule religion de la ville</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAITH_ONLY_ALL" Language="fr_FR"><Text>Seule religion partout</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAITH_TIP" Language="fr_FR"><Text>Les villes proches et les missionnaires peuvent ramener des religions.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAITH_CITY" Language="fr_FR"><Text>{1_City} : {2_Num} sur {3_Total}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAITH_TOTAL" Language="fr_FR"><Text>Toutes les villes : {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FOUND_RELIGION_TIP" Language="fr_FR"><Text>La ville choisie devient la ville sainte si elle est au joueur, sinon la capitale.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ADD_BELIEF" Language="fr_FR"><Text>Ajouter la croyance</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_FAITH" Language="fr_FR"><Text>Une seule religion</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_FAITH_NOTE" Language="fr_FR"><Text>Retire les autres religions de vos villes à chaque tour.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_FOLLOWERS" Language="fr_FR"><Text>{1_City}, {2_Religion} : {3_Num} fidèles.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_FAITH" Language="fr_FR"><Text>Villes modifiées : {1_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_FOUNDED" Language="fr_FR"><Text>{1_Civ} a fondé une religion : {2_Religion}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_BELIEF" Language="fr_FR"><Text>{1_Civ} a une nouvelle croyance : {2_Belief}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_FOLLOWERS" Language="fr_FR"><Text>Cette ville n'a que {1_Num} citoyens.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_FAITH" Language="fr_FR"><Text>Il n'y avait rien à changer.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_MAJOR" Language="fr_FR"><Text>Seules les civilisations peuvent avoir une religion, pas les cités-états.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_HAS_RELIGION" Language="fr_FR"><Text>Ce joueur a déjà une religion : {1_Religion}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_HAS_PANTHEON" Language="fr_FR"><Text>Ce joueur a déjà un panthéon.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NO_RELIGION" Language="fr_FR"><Text>Ce joueur n'a pas encore fondé de religion.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_BELIEF_TAKEN" Language="fr_FR"><Text>Cette croyance est déjà prise : {1_Belief}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FAITH_NEXT_TIP" Language="fr_FR"><Text>Cliquez pour passer à la religion suivante.</Text></Row>
   </LocalizedText>
 </GameData>

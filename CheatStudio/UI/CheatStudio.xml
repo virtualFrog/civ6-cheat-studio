@@ -136,7 +136,7 @@
 
   <!-- Instances -->
   <Instance Name="TabInstance">
-    <GridButton ID="Button" Size="97,32" Texture="CheatStudio_ButtonWood.dds" SliceCorner="8,8" SliceSize="16,16" SliceTextureSize="32,32" StateOffsetIncrement="0,32">
+    <GridButton ID="Button" Size="85,32" Texture="CheatStudio_ButtonWood.dds" SliceCorner="8,8" SliceSize="16,16" SliceTextureSize="32,32" StateOffsetIncrement="0,32">
       <Grid ID="Marker" Anchor="C,C" Size="parent,parent" Texture="CheatStudio_ButtonBrass.dds" SliceStart="0,0" SliceCorner="8,8" SliceSize="16,16" SliceTextureSize="32,32" Hidden="1"/>
       <Label ID="Text" Style="FontFlair18" Anchor="C,C" String=""/>
     </GridButton>

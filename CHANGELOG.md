@@ -1,5 +1,14 @@
 # Changelog
 
+## 4
+
+- New: Religion tab. Set how many people in a city follow a religion, convert a city or all of them, remove a religion or keep only one, found religions, and add pantheons and beliefs.
+- New: choose the religion of missionaries, apostles and other religious units when you spawn them. Warrior Monks now get one too.
+- New: "One religion" (Empire tab, Automatic) removes other religions from your cities every turn.
+- Changed: saves before big cheats come once per turn at most, and only the last 5 are kept for each civilization. Autoplay always saves first.
+- Fixed: a leader who wanted to talk just as autoplay ended could leave the interface hidden.
+- Fixed: "Remove units" did not find religious units, traders and spies.
+
 ## 3
 
 - New: claim every free tile up to 5 tiles from a city (City tab), or from all cities at once (Empire tab).

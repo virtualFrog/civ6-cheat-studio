@@ -197,13 +197,16 @@ GameEvents.PlayerTurnStarted.fire(0); eq(P.units[1].dmg,0,"healed"); eq(P.gold,1
 act("Turn off"); eq(ticked("Refill gold"),false,"tick gone"); P.gold=5; GameEvents.PlayerTurnStarted.fire(0); eq(P.gold,5,"off")
 Click(Controls.PlayerPullDown._entries[2].Button); eq(ticked("Heal units"),false,"each player has their own"); pick("Heal units"); act("Turn on"); eq(status(),"Egypt: On: Heal units.","names the other player"); act("Turn off"); Click(Controls.PlayerPullDown._entries[1].Button)
 -- saving before big cheats
-eq(ticked("Save first"),true,"on by default"); assert(#SAVES>0,"earlier big cheats saved"); eq(SAVES[1],"Cheat Studio turn 60 (1)","save name")
+eq(ticked("Save first"),true,"on by default"); assert(#SAVES>0,"earlier big cheats saved"); eq(SAVES[1],"Cheat Studio Rome 1","save name"); eq(#SAVES,1,"one save per turn")
+local realTurn,day=Game.GetCurrentGameTurn,60; Game.GetCurrentGameTurn=function() return day end
+local function nextTurn() day=day+1 end; nextTurn()
 local n=#SAVES; tab("Research"); chip("Techs"); P.techs={}; SLOWSAVE=true; act("Complete all techs"); eq(P.techs[9],nil,"waits for the save"); eq(status(),"Saving the game first...","says so"); Events.SaveComplete.fire(); eq(P.techs[9],true,"then goes ahead")
-P.techs={}; Events.SaveComplete.fire(); eq(P.techs[9],nil,"only once"); act("Complete all techs"); local turn=Game.GetCurrentGameTurn; Game.GetCurrentGameTurn=function() return 61 end; Events.SaveComplete.fire(); eq(P.techs[9],nil,"not in a later turn"); Game.GetCurrentGameTurn=turn; SLOWSAVE=nil
+P.techs={}; Events.SaveComplete.fire(); eq(P.techs[9],nil,"only once"); nextTurn(); act("Complete all techs"); nextTurn(); Events.SaveComplete.fire(); eq(P.techs[9],nil,"not in a later turn"); SLOWSAVE=nil
+for i=1,12 do nextTurn(); act("Complete all techs"); act("Complete all techs") end; local names,different={},0; for _,v in ipairs(SAVES) do if not names[v] then names[v]=true; different=different+1 end end; eq(different,5,"never more than five saves"); P.techs={}; nextTurn()
 NOSAVE=true; act("Complete all techs"); eq(P.techs[9],nil,"no save, no cheat"); assert(status():find("Could not save",1,true),"says why"); n=#SAVES
 tab("Empire"); pick("Save first"); act("Turn off"); eq(CONFIG.CheatStudio_SaveFirst,0,"remembered"); tab("Research"); act("Complete all techs"); eq(P.techs[9],true,"goes ahead without"); eq(#SAVES,n,"no save"); NOSAVE=nil; tab("Empire"); act("Turn on")
 -- autoplay
-pick("Autoplay"); act("Play 10 turns"); eq(#SAVES,n+1,"saves first"); eq(AUTO.on,true,"runs"); eq(AUTO.turns,10,"turns"); eq(AUTO.back,0,"gives back"); eq(Controls.Window._hidden,true,"window away"); eq(Controls.PlacingBanner._hidden,false,"banner"); eq(Controls.PlacingDoneText._text,"Stop","stop button")
+pick("Autoplay"); act("Play 10 turns"); eq(#SAVES,n+1,"always saves first"); eq(AUTO.on,true,"runs"); eq(AUTO.turns,10,"turns"); eq(AUTO.back,0,"gives back"); eq(Controls.Window._hidden,true,"window away"); eq(Controls.PlacingBanner._hidden,false,"banner"); eq(Controls.PlacingDoneText._text,"Stop","stop button")
 Click(Controls.LaunchButton); eq(Controls.Window._hidden,true,"no window while the AI plays"); Events.InputActionTriggered.fire("CheatStudio_Tech"); Click(Controls.PlacingDone); eq(AUTO.on,false,"stopped"); eq(Controls.Window._hidden,false,"window back"); eq(Controls.PlacingDoneText._text,"Done","button text back"); eq(Controls.PlacingBanner._hidden,true,"banner gone")
 chip("1000"); act("Play 200 turns"); eq(AUTO.turns,200,"has a limit"); AutoplayManager.SetActive(false); LuaEvents.AutoPlayEnd.fire(); eq(Controls.Window._hidden,false,"ends by itself"); eq(status(),"Autoplay is over. It is your turn.","says so")
 local am=AutoplayManager; AutoplayManager=nil; act("Play 200 turns"); eq(status(),"Autoplay is not available.","missing"); eq(Controls.Window._hidden,false,"stays open"); AutoplayManager=am
@@ -215,7 +218,7 @@ Click(Controls.CloseButton); Click(Controls.LaunchButton); eq(Controls.TileScrol
 act("Remove from favorites"); eq(copies("BOMBER"),1,"gone"); eq(heading("Favorites"),nil,"heading gone"); find("SecondaryInstance",nil,"Add to favorites"); eq(Controls.PickName._text,"BOMBER","still picked")
 -- disasters
 LuaEvents.NaturalDisasterPopup_Shown.fire(); eq(Controls.Window._hidden,true,"makes room for a disaster"); LuaEvents.NaturalDisasterPopup_Closed.fire(); eq(Controls.Window._hidden,false,"back after it")
-n=#SAVES; tab("Map"); chip("Disasters"); eq(tile("Phase I"),nil,"no climate phases"); eq(copies("Eruption"),1,"one tile for eruptions"); eq(copies("Forest Fire"),1,"and for fires"); eq(tile("Tornado").Icon._tex,"ClimateEventStat_X","picture"); eq(tile("Meltdown").Icon._tex,"sheet","icon")
+nextTurn(); n=#SAVES; tab("Map"); chip("Disasters"); eq(tile("Phase I"),nil,"no climate phases"); eq(copies("Eruption"),1,"one tile for eruptions"); eq(copies("Forest Fire"),1,"and for fires"); eq(tile("Tornado").Icon._tex,"ClimateEventStat_X","picture"); eq(tile("Meltdown").Icon._tex,"sheet","icon")
 pick("Major Flood"); eq(info(),"Starts on: Floodplains.","where"); pick("Forest Fire"); eq(info(),"Starts on: Woods.","fire"); pick("Solar Flare"); eq(info(),"Starts anywhere.","anywhere"); pick("Meltdown"); eq(info(),"Starts on: Nuclear Power Plant.","reactor")
 local function strike(t,x) pick(t); act("Use on map"); place(x); return STRUCK[#STRUCK] end
 for _,p in ipairs(PLOTS) do p.feat=-1 end
@@ -281,6 +284,49 @@ LEG=5; u.x=1; u.queued=7; NOW=NOW+20; SEL=u; use(u,2); settle(); eq(u.x,7,"also 
 LEG=100; u.queued=5; out(u); settle(); eq(ORDERS,1,"does not try again without getting anywhere"); u.queued=nil; ORDERS=0; out(u); settle(); eq(ORDERS,0,"nothing without a destination")
 out(u); eq(u.moves,12,"spare moves"); act("Turn off"); eq(u.moves,2,"gone when switched off"); out(u); eq(u.moves,0,"off again"); drop(u); wait(); eq(SEL,nil,"dropped as usual")
 Game.GetCurrentGameTurn=turnWas
+end
+Game.GetCurrentGameTurn=realTurn
+-- every kind of unit goes, also those the game's own list leaves out
+do
+local full=Units.GetUnitsInPlot; Units.GetUnitsInPlot=function() return {} end; local n=#P.units; table.insert(P.units,1,P.units[1]); P.units[1]={id=9001,owner=0,x=5,GetX=function() return 5 end,GetY=function() return 0 end,GetID=function() return 9001 end}
+tab("Map"); chip("Erase"); pick("Remove units"); act("Use on map"); place(5); assert(status():find("Units removed",1,true),status()); done(); Units.GetUnitsInPlot=full
+end
+-- religion
+do
+P.religion=-1; P.pop=10; P.props={}
+local function people(r) return P.city:GetReligion():GetNumFollowers(r) end
+tab("Religion"); eq(tile("Buddhism"),nil,"none founded yet"); chip("Not founded"); eq(tile("Custom 1"),nil,"nameless ones are left out"); eq(tile("Pantheon"),nil,"a pantheon is no religion")
+REFUSE=true; pick("Buddhism"); act("Found Religion"); assert(status():find("did not accept",1,true),status()); REFUSE=nil
+act("Found Religion"); eq(P.religion,1,"founded"); eq(status(),"Rome has founded a religion: Buddhism.","says so"); eq(people(1),10,"the holy city follows")
+pick("Islam"); act("Found Religion"); eq(status(),"That player already has a religion: Buddhism.","only one")
+FOUNDED[2]=1; FOUNDED[4]=1; chip("Religions"); assert(tile("Buddhism") and tile("Islam")); assert(tile("Pastafarianism"),"the name given to it"); eq(tile("Buddhism").Owned._hidden,false,"main religion ticked"); eq(tile("Islam").Owned._hidden,true,"others not")
+P.none=500; P.press={[1]=300,[2]=200}; pick("Islam"); eq(info(),"Rome: 2 of 10[NEWLINE]All cities: 2","counts")
+chip("+1"); chip("+5"); act("Set followers to 8"); eq(people(2),8,"exactly"); eq(people(1),2,"the others make room"); eq(status(),"Rome, Islam: 8 followers.","text")
+chip("-5"); act("Set followers to 3"); eq(people(2),3,"fewer"); eq(people(1),2,"others stay"); chip("+5"); chip("+5"); act("Set followers to 10"); eq(people(2),10,"everyone"); eq(people(1),0,"nobody else")
+chip("-5"); chip("-5"); act("Set followers to 0"); eq(people(2),0,"nobody"); P.none=1; P.press={[1]=99}; pick("Buddhism"); chip("-1"); act("Set followers to 9"); eq(people(1),9,"hardly any pressure without a religion")
+for want=0,10 do P.none=700; P.press={[1]=350,[2]=123,[4]=77}; GameEvents.CheatStudio_Command.fire(0,{command="SetFollowers",owner=0,cityID=5,religion=2,count=want}); eq(people(2),want,"followers") end
+P.none=500; P.press={[1]=300,[2]=200}; pick("Islam"); act("Remove from city"); eq(people(2),0,"removed"); eq(status(),"Cities changed: 1.","count"); act("Remove from all cities"); eq(status(),"There was nothing to change.","twice")
+act("Convert city"); eq(people(2),10,"converted"); act("Remove from all cities"); eq(people(2),0,"also when it was the only one"); act("Convert all cities"); eq(people(2),10,"all converted")
+P.none=0; P.press={[1]=300,[2]=200,[4]=500}; pick("Buddhism"); act("Keep only this in city"); eq(people(1),10,"only this"); P.press={[2]=200,[4]=500}; act("Keep only this everywhere"); eq(people(2)+people(4),0,"clean, even without followers of its own")
+chip("Beliefs"); assert(heading("Pantheon").Group._y<heading("Founder").Group._y,"in the order of choosing"); pick("River Goddess"); eq(info(),"Housing.","what it does"); act("Add belief"); eq(P.pantheon,1,"pantheon"); eq(tile("River Goddess").Owned._hidden,false,"taken")
+act("Add belief"); eq(status(),"This belief is already taken: River Goddess.","twice"); pick("Fire God"); act("Add belief"); eq(status(),"That player already has a pantheon.","one pantheon")
+pick("Tithe"); act("Add belief"); eq(P.beliefs[1],0,"belief"); eq(status(),"Rome has a new belief: Tithe.","text")
+Click(Controls.PlayerPullDown._entries[2].Button); Players[1].religion=-1; act("Add belief"); Click(Controls.PlayerPullDown._entries[1].Button)
+tab("Empire"); P.none=500; P.press={[1]=300,[2]=200}; pick("One religion"); act("Turn on"); eq(people(2),0,"cleaned at once"); P.press={[1]=300,[2]=900}; GameEvents.PlayerTurnStarted.fire(0); eq(people(2),0,"and every turn"); act("Turn off"); P.press={[2]=900}; GameEvents.PlayerTurnStarted.fire(0); assert(people(2)>0,"not when off")
+end
+-- religious units come with the religion of choice
+tab("Units"); chip("All"); pick("MISSIONARY"); P.units={}; local function faith() for i,b in ipairs(BUILT) do if b.name=="OptionInstance" and b.inst.Title._text=="Religion" then return BUILT[i+1].inst end end end
+eq(faith().Text._text,"Buddhism","own religion first"); act("Spawn at capital"); eq(P.units[1].rel,1,"gets it"); Click(faith().Button); eq(faith().Text._text,"Islam","next"); act("Spawn at capital"); eq(P.units[2].rel,2,"gets the chosen one"); Click(faith().Button); eq(faith().Text._text,"Pastafarianism","custom name"); Click(faith().Button); eq(faith().Text._text,"Buddhism","round again")
+local f=FOUNDED; FOUNDED={}; P.religion=-1; pick("WARRIOR"); pick("MISSIONARY"); eq(faith().Text._text,"Not founded","none"); act("Spawn at capital"); eq(#P.units,2,"no blank ones"); FOUNDED=f; P.religion=1; P.units={}
+-- a leader who talks just as autoplay ends
+do
+local function tick(s) for i=1,s*2 do if UPDATE then UPDATE(0.5) end end end
+local hide=LuaEvents.DiplomacyActionView_HideIngameUI
+tab("Empire"); pick("Autoplay"); act("Play 10 turns"); TALKS={[1]=70}; hide.fire(); LOCAL=-1; LuaEvents.AutoPlayEnd.fire(); eq(TALKS[1],nil,"talk closed"); eq(Controls.Window._hidden,true,"waits for the player"); LOCAL=0; tick(1); eq(Controls.Window._hidden,false,"then opens")
+TALKS={[1]=71}; hide.fire(); eq(Controls.Window._hidden,true,"a talk right after"); tick(1); eq(TALKS[1],nil,"closed too"); eq(Controls.Window._hidden,false,"window back"); tick(5); TALKS={[1]=72}; hide.fire(); tick(5); eq(TALKS[1],72,"later talks are left alone"); LuaEvents.DiplomacyActionView_ShowIngameUI.fire(); TALKS={}
+-- the game loses the talk without bringing the interface back
+local shown,look=0,ContextPtr.LookUpControl; LuaEvents.DiplomacyActionView_ShowIngameUI.Add(function() shown=shown+1 end); ContextPtr.LookUpControl=function(c,path) if path=="/InGame/DiplomacyActionView" then return {IsHidden=function() return true end} end return look(c,path) end
+STUCK=true; pick("Autoplay"); act("Play 10 turns"); AutoplayManager.SetActive(false); LuaEvents.AutoPlayEnd.fire(); TALKS={[1]=73}; hide.fire(); tick(9); eq(shown,1,"interface brought back once"); eq(Controls.Window._hidden,false,"window too"); STUCK=nil; ContextPtr.LookUpControl=look
 end
 for _,l in ipairs(LOG) do assert(not l:find("Error in"), l) end
 return pass

@@ -54,7 +54,7 @@ local LAND,CIV="FORMATION_CLASS_LAND_COMBAT","FORMATION_CLASS_CIVILIAN"
 GameInfo={ Units_XP2={}, Governors={},
  Units=Table({U(0,"UNIT_WARRIOR","DOMAIN_LAND",LAND),U(1,"UNIT_GALLEY","DOMAIN_SEA","FORMATION_CLASS_NAVAL",{PrereqTech="TECH_CURRENCY"}),
   U(2,"UNIT_BUILDER","DOMAIN_LAND",CIV),U(3,"UNIT_BOMBER","DOMAIN_AIR","FORMATION_CLASS_AIR",{PrereqTech="TECH_FUTURE"}),
-  U(4,"UNIT_MISSIONARY","DOMAIN_LAND",CIV,{SpreadCharges=3}),U(5,"UNIT_GREAT_GENERAL","DOMAIN_LAND",CIV)},"UnitType"),
+  U(4,"UNIT_MISSIONARY","DOMAIN_LAND",CIV,{SpreadCharges=3,TrackReligion=true}),U(5,"UNIT_GREAT_GENERAL","DOMAIN_LAND",CIV)},"UnitType"),
  GreatPersonClasses=Table({{Index=0,GreatPersonClassType="G",Name="Great General",UnitType="UNIT_GREAT_GENERAL"}},"GreatPersonClassType"),
  Resources=Table({{Index=0,ResourceType="RESOURCE_IRON",Name="Iron",ResourceClassType="RESOURCECLASS_STRATEGIC",SeaFrequency=0,Frequency=1,PrereqTech="TECH_CURRENCY"},
   {Index=1,ResourceType="RESOURCE_FISH",Name="Fish",ResourceClassType="RESOURCECLASS_BONUS",SeaFrequency=5,Frequency=0},
@@ -190,3 +190,31 @@ UnitManager.GetQueuedDestination=function(u) return u.queued end
 UnitManager.CanStartOperation=function(u,op,_,p) return false end
 -- Walks as far as the moves go, one tile costs LEG of them
 ORDERS=0; UnitManager.RequestOperation=function(u,op,p) assert(op=="move" and p.m==8 and p.x and p.y); ORDERS=ORDERS+1; local n=u.stuck and 0 or math.min(math.floor(u.moves/LEG),p.x-u.x); u.x=u.x+n; u.moves=u.moves-n*LEG; u.queued=u.x~=p.x and p.x or nil; Events.UnitMovementPointsChanged.fire(u.owner,u.id) end
+
+-- Religion. People without one have a pressure of their own (none). Followers are shares of all pressure.
+GameInfo.Religions=Table({{Index=0,ReligionType="RELIGION_PANTHEON",Name="Pantheon",Pantheon=true},{Index=1,ReligionType="RELIGION_BUDDHISM",Name="Buddhism"},{Index=2,ReligionType="RELIGION_ISLAM",Name="Islam"},{Index=3,ReligionType="RELIGION_TAOISM",Name="Taoism"},{Index=4,ReligionType="RELIGION_CUSTOM_1",Name="Custom 1",RequiresCustomName=true}},"ReligionType")
+GameInfo.BeliefClasses=Table({{BeliefClassType="BELIEF_CLASS_FOUNDER",Name="Founder",AdoptionOrder=3},{BeliefClassType="BELIEF_CLASS_PANTHEON",Name="Pantheon",AdoptionOrder=1}},"BeliefClassType")
+GameInfo.Beliefs=Table({{Index=0,BeliefType="BELIEF_TITHE",Name="Tithe",Description="Gold for followers.",BeliefClassType="BELIEF_CLASS_FOUNDER"},{Index=1,BeliefType="BELIEF_RIVER",Name="River Goddess",Description="Housing.",BeliefClassType="BELIEF_CLASS_PANTHEON"},{Index=2,BeliefType="BELIEF_FIRE",Name="Fire God",Description="Faith.",BeliefClassType="BELIEF_CLASS_PANTHEON"}},"BeliefType")
+FOUNDED={}
+local gr={GetReligions=function() local l={}; for r,p in pairs(FOUNDED) do l[#l+1]={Religion=r,Founder=p,Beliefs=Players[p].beliefs or {}} end return l end,
+ GetName=function(_,r) return r==4 and "Pastafarianism" or GameInfo.Religions[r].Name end,
+ FoundReligion=function(_,p,r) assert(Players[p].holy,"holy city first"); if not REFUSE then Players[p].religion=r; FOUNDED[r]=p end end,
+ FoundPantheon=function(_,p,b) Players[p].pantheon=b end,AddBelief=function(_,p,b) Players[p].beliefs=Players[p].beliefs or {}; table.insert(Players[p].beliefs,b) end}
+Game.GetReligion=function() return gr end
+local function AddFaith(p) p.press={}; p.none=500; local old=p.GetReligion
+  local r={}; for k,v in pairs(old()) do r[k]=v end; r.GetPantheon=function() return p.pantheon or -1 end; r.SetHolyCity=function(_,c) assert(c==p.city); p.holy=true end
+  function p:GetReligion() return r end
+  -- whole people by largest remainder, as nobody can be split
+  local function share() local all=p.none; for _,v in pairs(p.press) do all=all+v end; local n,left={},p.pop; local rows={}
+    if all==0 then return n end
+    for k,v in pairs(p.press) do rows[#rows+1]={k=k,v=p.pop*v/all} end; rows[#rows+1]={k=-1,v=p.pop*p.none/all}
+    for _,w in ipairs(rows) do n[w.k]=math.floor(w.v); left=left-n[w.k] end
+    table.sort(rows,function(a,b) local x,y=a.v%1,b.v%1; if x~=y then return x>y end return a.k<b.k end); for j=1,left do n[rows[j].k]=n[rows[j].k]+1 end return n end
+  local cr={GetNumFollowers=function(_,k) assert(k); return share()[k] or 0 end,GetMajorityReligion=function() for k,n in pairs(share()) do if k>=0 and n*2>p.pop then return k end end return -1 end,
+    AddReligiousPressure=function(_,e,k,n,who) assert(e==0 and who==-1 and n>0 and n<=8388607 and n==math.floor(n)); p.press[k]=(p.press[k] or 0)+n end,
+    RemovePressureOneReligion=function(_,k,n,who) assert(who==-1 and k>=0); p.press[k]=math.max(0,(p.press[k] or 0)-n) end,
+    SetAllCityToReligion=function(_,k) p.press={}; if k>=0 then p.press[k]=1000; p.none=0 else p.none=500 end end}
+  p.city.GetReligion=function() return cr end end
+for i=0,3 do AddFaith(Players[i]) end
+-- Talks with leaders: other player -> session
+TALKS={}; CLOSED_TALKS=0; DiplomacyManager={FindOpenSessionID=function(a,b) return TALKS[a==0 and b or a] end,CloseSession=function(id) for k,v in pairs(TALKS) do if v==id then TALKS[k]=nil; CLOSED_TALKS=CLOSED_TALKS+1; if not STUCK then LuaEvents.DiplomacyActionView_ShowIngameUI.fire() end end end end}
