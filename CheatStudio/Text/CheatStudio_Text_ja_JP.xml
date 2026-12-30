@@ -339,5 +339,27 @@
     <Row Tag="LOC_CHEATSTUDIO_E_NO_RELIGION" Language="ja_JP"><Text>そのプレイヤーはまだ宗教を創始していません。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_BELIEF_TAKEN" Language="ja_JP"><Text>この信仰はすでに使われています: {1_Belief}。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_FAITH_NEXT_TIP" Language="ja_JP"><Text>クリックで次の宗教へ。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LOYALTY_BY" Language="ja_JP"><Text>忠誠心 {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LOYALTY_ALL" Language="ja_JP"><Text>全都市の忠誠心を最大に</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_LOYALTY" Language="ja_JP"><Text>忠誠心を最大に</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_LOYALTY_NOTE" Language="ja_JP"><Text>毎ターン、自分の全都市の忠誠心を最大にします。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LOYALTY_NOW" Language="ja_JP"><Text>{1_City}：忠誠心 {2_Num} / {3_Max}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LOYALTY_NOTE" Language="ja_JP"><Text>0になると都市は帝国を離れます。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_LOYALTY_BY" Language="ja_JP"><Text>{1_City}：忠誠心 {2_Num}。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_LOYALTY_ALL" Language="ja_JP"><Text>全都市の忠誠心を回復しました。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_DO" Language="ja_JP"><Text>今すぐ実行</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_GOLD_NOTE" Language="ja_JP"><Text>都市の所有者からゴールドを奪い、自分のものにします。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_BOOST_NOTE" Language="ja_JP"><Text>所有者が持ち、自分が持たない技術すべてのブーストを得ます。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_PILLAGE_NOTE" Language="ja_JP"><Text>この区域と建造物を略奪します：{1_Name}。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_PARTISANS_NOTE" Language="ja_JP"><Text>都市の周りに敵対ユニットが現れます。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_UNREST_NOTE" Language="ja_JP"><Text>都市の忠誠心が{1_Num}下がります。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_SPY_GOLD" Language="ja_JP"><Text>{1_Civ}から奪ったゴールド：{2_Num}。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_SPY_BOOST" Language="ja_JP"><Text>得た技術ブースト：{1_Num}。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_SPY_PILLAGED" Language="ja_JP"><Text>{1_City}：{2_Name}を略奪しました。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_SPY_PARTISANS" Language="ja_JP"><Text>{1_City}：敵対ユニットが{2_Num}体現れました。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_SPY_OWN" Language="ja_JP"><Text>他のプレイヤーの都市を選択</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_SPY_GOLD" Language="ja_JP"><Text>{1_Civ}にはゴールドがありません。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_SPY_BOOST" Language="ja_JP"><Text>{1_Civ}には、まだブーストを得られる技術がありません。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_SPY_PILLAGED" Language="ja_JP"><Text>すでに略奪されています：{1_Name}。</Text></Row>
   </LocalizedText>
 </GameData>

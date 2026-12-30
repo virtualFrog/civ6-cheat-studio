@@ -136,20 +136,36 @@ local function CreateUnit(iPlayer, kUnitDef, iX, iY)
 	UnitManager.InitUnitValidAdjacentHex(iPlayer, kUnitDef.UnitType, iX, iY, 1);
 	return TakeNewUnit(pPlayer, before);
 end
+-- Gameplay scripts cannot list a city's districts, so look them up tile by tile.
+-- Calls fn(pDistrict, kDistrict) for each one but the city center, until it returns true.
+local function ForEachDistrict(pCity, fn)
+	for _, pPlot in ipairs(Map.GetNeighborPlots(pCity:GetX(), pCity:GetY(), 3)) do
+		local kDistrict = GameInfo.Districts[pPlot:GetDistrictType()];
+		if kDistrict ~= nil and not kDistrict.CityCenter then
+			local pDistrict = pCity:GetDistricts():GetDistrictAtLocation(pPlot:GetX(), pPlot:GetY());
+			if pDistrict ~= nil and fn(pDistrict, kDistrict) then return; end
+		end
+	end
+end
+
 local function HealCity(pCity)
-	-- Gameplay scripts cannot list a city's districts, so look them up tile by tile
-	local pDistricts = pCity:GetDistricts();
-	local function HealAt(iX, iY)
-		local pDistrict = pDistricts:GetDistrictAtLocation(iX, iY);
-		if pDistrict == nil then return; end
+	local function Heal(pDistrict)
 		pDistrict:SetDamage(DefenseTypes.DISTRICT_GARRISON, 0);
 		pDistrict:SetDamage(DefenseTypes.DISTRICT_OUTER, 0);
 	end
-	HealAt(pCity:GetX(), pCity:GetY());
-	for _, pPlot in ipairs(Map.GetNeighborPlots(pCity:GetX(), pCity:GetY(), 3)) do
-		local kDistrict = GameInfo.Districts[pPlot:GetDistrictType()];
-		if kDistrict ~= nil and not kDistrict.CityCenter and kDistrict.HitPoints > 0 then
-			HealAt(pPlot:GetX(), pPlot:GetY());
+	local pCenter = pCity:GetDistricts():GetDistrictAtLocation(pCity:GetX(), pCity:GetY());
+	if pCenter ~= nil then Heal(pCenter); end
+	ForEachDistrict(pCity, function(pDistrict, kDistrict)
+		if kDistrict.HitPoints > 0 then Heal(pDistrict); end
+	end);
+	-- Then whatever was pillaged
+	ForEachDistrict(pCity, function(pDistrict)
+		if pDistrict:IsPillaged() then pDistrict:SetPillaged(false); end
+	end);
+	local pBuildings = pCity:GetBuildings();
+	for kBuilding in GameInfo.Buildings() do
+		if pBuildings:HasBuilding(kBuilding.Index) and pBuildings:IsPillaged(kBuilding.Index) then
+			pBuildings:SetPillaged(kBuilding.Index, false);
 		end
 	end
 end
@@ -211,11 +227,29 @@ function Handlers.HealUnit(params)
 	return T("M_HEALED");
 end
 
+-- RestoreMovement alone only gives the moves back. The unit still counts as having moved: an enemy's
+-- zone of control keeps holding it. RestoreMovementToFormation ends that.
+local function RefreshUnit(pUnit)
+	UnitManager.RestoreMovement(pUnit);
+	UnitManager.RestoreMovementToFormation(pUnit);
+	UnitManager.RestoreUnitAttacks(pUnit);
+end
+
+-- What nothing ends is that only a unit that has not moved yet may enter or attack a tile that costs more
+-- than its moves. So a used unit gets enough for any tile: hills 2, woods 1, across a river 2.
+local TILE_COST_MAX = 5;
+local function RefreshUsedUnit(pUnit)
+	RefreshUnit(pUnit);
+	local missing = TILE_COST_MAX - pUnit:GetMovementMovesRemaining();
+	if missing > 0 and GameInfo.Units[pUnit:GetType()].Domain ~= "DOMAIN_AIR" then
+		UnitManager.ChangeMovesRemaining(pUnit, missing);
+	end
+end
+
 function Handlers.RestoreMoves(params)
 	local pUnit, err = GetUnitFromParams(params);
 	if pUnit == nil then return nil, err; end
-	UnitManager.RestoreMovement(pUnit);
-	UnitManager.RestoreUnitAttacks(pUnit);
+	RefreshUsedUnit(pUnit);
 	return T("M_MOVES");
 end
 
@@ -286,8 +320,8 @@ end
 function Handlers.RestoreAllMoves(params)
 	local n = 0;
 	for _, pUnit in Players[params.target]:GetUnits():Members() do
-		UnitManager.RestoreMovement(pUnit);
-		UnitManager.RestoreUnitAttacks(pUnit);
+		local isUsed = pUnit:GetMovementMovesRemaining() < pUnit:GetMaxMoves();
+		if isUsed then RefreshUsedUnit(pUnit); else RefreshUnit(pUnit); end
 		n = n + 1;
 	end
 	return T("M_MOVES_ALL", n);
@@ -430,6 +464,22 @@ function Handlers.FullLoyalty(params)
 	if pCity.ChangeLoyalty == nil then return nil, T("E_EXPANSION"); end
 	pCity:ChangeLoyalty(100);
 	return T("M_LOYALTY");
+end
+
+function Handlers.ChangeLoyalty(params)
+	local pCity, err = GetCityFromParams(params);
+	if pCity == nil then return nil, err; end
+	if pCity.ChangeLoyalty == nil then return nil, T("E_EXPANSION"); end
+	pCity:ChangeLoyalty(params.amount);
+	return T("M_LOYALTY_BY", Locale.Lookup(pCity:GetName()), (params.amount > 0 and "+" or "") .. params.amount);
+end
+
+function Handlers.FullLoyaltyAll(params)
+	for _, pCity in Players[params.target]:GetCities():Members() do
+		if pCity.ChangeLoyalty == nil then return nil, T("E_EXPANSION"); end
+		pCity:ChangeLoyalty(100);
+	end
+	return T("M_LOYALTY_ALL");
 end
 
 -- Borders stop growing at this distance in the game's rules as well
@@ -756,6 +806,113 @@ function Handlers.RemoveDistrict(params)
 	pCity:GetBuildQueue():RemoveDistrict(kDistrict.Index);
 	pCity:GetDistricts():RemoveDistrict(kDistrict.Index);
 	return T("M_DISTRICT_REMOVED", name);
+end
+
+-- ===========================================================================
+-- What spies do, at once and without a spy. The local player gets the gains.
+-- ===========================================================================
+local Spy = { Partisans = 3, Barbarians = 63 };
+
+function Spy.Gold(pCity, params)
+	local pOwner = Players[params.owner];
+	local amount = math.min(params.amount, math.floor(pOwner:GetTreasury():GetGoldBalance()));
+	if amount <= 0 then return nil, T("E_SPY_GOLD", CivName(params.owner)); end
+	pOwner:GetTreasury():ChangeGoldBalance(-amount);
+	Players[Game.GetLocalPlayer()]:GetTreasury():ChangeGoldBalance(amount);
+	return T("M_SPY_GOLD", CivName(params.owner), amount);
+end
+
+-- The first techs have no boost, so the list of boosts decides
+function Spy.Boost(pCity, params)
+	local pTheirs, pMine = Players[params.owner]:GetTechs(), Players[Game.GetLocalPlayer()]:GetTechs();
+	-- Which of the two gameplay scripts have depends on the rules in play
+	local IsBoosted = pMine.HasBoostBeenTriggered or pMine.HasBeenBoosted;
+	if IsBoosted == nil then print("CheatStudio: cannot tell which techs are boosted"); end
+	local n = 0;
+	for kBoost in GameInfo.Boosts() do
+		local row = kBoost.TechnologyType ~= nil and GameInfo.Technologies[kBoost.TechnologyType] or nil;
+		if row ~= nil and pTheirs:HasTech(row.Index) and not pMine:HasTech(row.Index)
+			and not (IsBoosted ~= nil and IsBoosted(pMine, row.Index)) then
+			pMine:TriggerBoost(row.Index, 1);
+			n = n + 1;
+		end
+	end
+	if n == 0 then return nil, T("E_SPY_BOOST", CivName(params.owner)); end
+	return T("M_SPY_BOOST", n);
+end
+
+-- Pillages one finished district of the kind, or the unique one that stands in for it
+function Spy.Pillage(pCity, params)
+	local kWanted = GameInfo.Districts[params.districtType];
+	if kWanted == nil then return nil, T("E_UNKNOWN"); end
+	local fits = { [params.districtType] = true };
+	for row in GameInfo.DistrictReplaces() do
+		if row.ReplacesDistrictType == params.districtType then fits[row.CivUniqueDistrictType] = true; end
+	end
+	local name, isDone = nil, false;
+	ForEachDistrict(pCity, function(pDistrict, kDistrict)
+		if not fits[kDistrict.DistrictType] or not pDistrict:IsComplete() then return false; end
+		name = Locale.Lookup(kDistrict.Name);
+		if pDistrict:IsPillaged() then return false; end
+		pDistrict:SetPillaged(true);
+		isDone = true;
+		print("CheatStudio: pillaged " .. kDistrict.DistrictType .. ", now " .. tostring(pDistrict:IsPillaged()));
+		return true;
+	end);
+	if name == nil then return nil, T("E_CITY_LACKS", Locale.Lookup(kWanted.Name)); end
+	if not isDone then return nil, T("E_SPY_PILLAGED", name); end
+	local pBuildings = pCity:GetBuildings();
+	for kBuilding in GameInfo.Buildings() do
+		if kBuilding.PrereqDistrict == params.districtType and pBuildings:HasBuilding(kBuilding.Index) then
+			pBuildings:SetPillaged(kBuilding.Index, true);
+		end
+	end
+	return T("M_SPY_PILLAGED", Locale.Lookup(pCity:GetName()), name);
+end
+
+-- The strongest common foot soldier the city's owner could have
+function Spy.FindPartisan(pOwner)
+	local kBest = nil;
+	for kUnit in GameInfo.Units() do
+		local kTech = kUnit.PrereqTech ~= nil and GameInfo.Technologies[kUnit.PrereqTech] or nil;
+		if kUnit.PromotionClass == "PROMOTION_CLASS_MELEE" and kUnit.Domain == "DOMAIN_LAND" and kUnit.TraitType == nil
+			and kUnit.PrereqCivic == nil and kUnit.CanTrain ~= false
+			and (kUnit.PrereqTech == nil or (kTech ~= nil and pOwner:GetTechs():HasTech(kTech.Index)))
+			and (kBest == nil or kUnit.Combat > kBest.Combat) then
+			kBest = kUnit;
+		end
+	end
+	return kBest;
+end
+
+function Spy.Rebels(pCity, params)
+	local kUnitDef = Spy.FindPartisan(Players[params.owner]);
+	if kUnitDef == nil or Players[Spy.Barbarians] == nil then return nil, T("E_UNKNOWN"); end
+	local free = {};
+	for _, pPlot in ipairs(Map.GetNeighborPlots(pCity:GetX(), pCity:GetY(), 2)) do
+		local kOccupants = Units.GetUnitsInPlot(pPlot);
+		if not pPlot:IsCity() and not pPlot:IsWater() and not pPlot:IsImpassable() and pPlot:GetDistrictType() == -1
+			and (kOccupants == nil or #kOccupants == 0) then
+			table.insert(free, pPlot);
+		end
+	end
+	local created = 0;
+	for i = 1, math.min(Spy.Partisans, #free) do
+		local pPlot = table.remove(free, Game.GetRandNum(#free, "Cheat Studio partisans") + 1);
+		if CreateUnit(Spy.Barbarians, kUnitDef, pPlot:GetX(), pPlot:GetY()) ~= nil then created = created + 1; end
+	end
+	if created == 0 then return nil, T("E_NO_ROOM", UnitName(kUnitDef)); end
+	return T("M_SPY_PARTISANS", Locale.Lookup(pCity:GetName()), created);
+end
+
+function Handlers.SpyAction(params)
+	local pCity, err = GetCityFromParams(params);
+	if pCity == nil then return nil, err; end
+	if (params.action == "Gold" or params.action == "Boost") and params.owner == Game.GetLocalPlayer() then
+		return nil, T("E_SPY_OWN");
+	end
+	if params.action == "Unrest" then return Handlers.ChangeLoyalty(params); end
+	return Spy[params.action](pCity, params);
 end
 
 -- ===========================================================================
@@ -1253,6 +1410,7 @@ local Switches = {
 		if religion == nil then return; end
 		for _, pCity in pPlayer:GetCities():Members() do Faith.KeepOnly(pCity, religion); end
 	end },
+	Loyalty = { Name = "AUTO_LOYALTY", Run = function(pPlayer) Handlers.FullLoyaltyAll({ target = pPlayer:GetID() }); end },
 	-- The window asks for KeepMoves after every move. An AI with endless moves might never end its turn.
 	Moves = { Name = "AUTO_MOVES", IsOwnOnly = true, Start = function(pPlayer) Handlers.RestoreAllMoves({ target = pPlayer:GetID() }); end,
 		Stop = function(pPlayer)		-- the spare moves go
@@ -1274,10 +1432,7 @@ function Handlers.KeepMoves(params)
 	local isSpent = pUnit:GetMovementMovesRemaining() <= 0
 		or pUnit.GetAttacksRemaining == nil or pUnit:GetAttacksRemaining() <= 0
 		or (pUnit.HasMovedIntoZOC ~= nil and pUnit:HasMovedIntoZOC());
-	if isSpent then
-		UnitManager.RestoreMovement(pUnit);
-		UnitManager.RestoreUnitAttacks(pUnit);
-	end
+	if isSpent then RefreshUnit(pUnit); end
 	local spare = GameInfo.Units[pUnit:GetType()].Domain ~= "DOMAIN_AIR" and SPARE_MOVES or 0;
 	local missing = pUnit:GetMaxMoves() + spare - pUnit:GetMovementMovesRemaining();
 	if missing > 0 then UnitManager.ChangeMovesRemaining(pUnit, missing); end
@@ -1294,7 +1449,7 @@ function Handlers.SetSwitch(params)
 	if def == nil then return nil, T("E_UNKNOWN"); end
 	if def.IsOwnOnly and params.target ~= Game.GetLocalPlayer() then return nil, T("E_OWN_ONLY"); end
 	Players[params.target]:SetProperty("CheatStudio_Auto_" .. params.key, params.on);
-	if params.key == "Faith" and params.on == 1 then def.Run(Players[params.target]); end
+	if (params.key == "Faith" or params.key == "Loyalty") and params.on == 1 then def.Run(Players[params.target]); end
 	if def.Start ~= nil and params.on == 1 then def.Start(Players[params.target]); end
 	if def.Stop ~= nil and params.on ~= 1 then def.Stop(Players[params.target]); end
 	local owner = params.target ~= Game.GetLocalPlayer() and CivName(params.target) .. ": " or "";

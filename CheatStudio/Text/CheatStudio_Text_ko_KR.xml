@@ -339,5 +339,27 @@
     <Row Tag="LOC_CHEATSTUDIO_E_NO_RELIGION" Language="ko_KR"><Text>이 플레이어는 아직 종교를 창시하지 않았습니다.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_BELIEF_TAKEN" Language="ko_KR"><Text>이미 사용 중인 교리입니다: {1_Belief}.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_FAITH_NEXT_TIP" Language="ko_KR"><Text>클릭하면 다음 종교로 넘어갑니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LOYALTY_BY" Language="ko_KR"><Text>충성도 {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LOYALTY_ALL" Language="ko_KR"><Text>모든 도시 충성도 최대</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_LOYALTY" Language="ko_KR"><Text>충성도 최대</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_LOYALTY_NOTE" Language="ko_KR"><Text>매 턴 내 모든 도시의 충성도를 가득 채웁니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LOYALTY_NOW" Language="ko_KR"><Text>{1_City}: 충성도 {2_Num} / {3_Max}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LOYALTY_NOTE" Language="ko_KR"><Text>0이 되면 도시가 제국을 떠납니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_LOYALTY_BY" Language="ko_KR"><Text>{1_City}: 충성도 {2_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_LOYALTY_ALL" Language="ko_KR"><Text>모든 도시의 충성도를 회복했습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_DO" Language="ko_KR"><Text>지금 실행</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_GOLD_NOTE" Language="ko_KR"><Text>도시 소유자의 금을 빼앗아 나에게 줍니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_BOOST_NOTE" Language="ko_KR"><Text>소유자에게는 있고 나에게는 없는 모든 기술의 촉진을 얻습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_PILLAGE_NOTE" Language="ko_KR"><Text>이 특수지구와 건물을 약탈합니다: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_PARTISANS_NOTE" Language="ko_KR"><Text>도시 주변에 적대적인 유닛이 나타납니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_UNREST_NOTE" Language="ko_KR"><Text>도시의 충성도가 {1_Num} 감소합니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_SPY_GOLD" Language="ko_KR"><Text>{1_Civ}에게서 빼앗은 금: {2_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_SPY_BOOST" Language="ko_KR"><Text>얻은 기술 촉진: {1_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_SPY_PILLAGED" Language="ko_KR"><Text>{1_City}: {2_Name} 약탈됨.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_SPY_PARTISANS" Language="ko_KR"><Text>{1_City}: 적대적인 유닛 {2_Num}개가 나타났습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_SPY_OWN" Language="ko_KR"><Text>다른 플레이어의 도시를 선택하세요.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_SPY_GOLD" Language="ko_KR"><Text>{1_Civ}: 금이 없습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_SPY_BOOST" Language="ko_KR"><Text>{1_Civ}: 아직 촉진을 얻을 수 있는 기술이 없습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_SPY_PILLAGED" Language="ko_KR"><Text>이미 약탈되었습니다: {1_Name}.</Text></Row>
   </LocalizedText>
 </GameData>

@@ -339,5 +339,27 @@
     <Row Tag="LOC_CHEATSTUDIO_E_NO_RELIGION" Language="pl_PL"><Text>Ten gracz nie założył jeszcze religii.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_BELIEF_TAKEN" Language="pl_PL"><Text>To wierzenie jest już zajęte: {1_Belief}.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_FAITH_NEXT_TIP" Language="pl_PL"><Text>Kliknij, aby przejść do następnej religii.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LOYALTY_BY" Language="pl_PL"><Text>Lojalność {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LOYALTY_ALL" Language="pl_PL"><Text>Pełna lojalność wszędzie</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_LOYALTY" Language="pl_PL"><Text>Pełna lojalność</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_LOYALTY_NOTE" Language="pl_PL"><Text>Co turę uzupełnia lojalność wszystkich twoich miast.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LOYALTY_NOW" Language="pl_PL"><Text>{1_City}: lojalność {2_Num} z {3_Max}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LOYALTY_NOTE" Language="pl_PL"><Text>Przy 0 miasto opuszcza swoje imperium.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_LOYALTY_BY" Language="pl_PL"><Text>{1_City}: lojalność {2_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_LOYALTY_ALL" Language="pl_PL"><Text>Przywrócono lojalność we wszystkich miastach.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_DO" Language="pl_PL"><Text>Wykonaj teraz</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_GOLD_NOTE" Language="pl_PL"><Text>Zabiera złoto właścicielowi miasta i daje je tobie.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_BOOST_NOTE" Language="pl_PL"><Text>Daje ci przyspieszenie każdej technologii, którą ma właściciel, a ty nie.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_PILLAGE_NOTE" Language="pl_PL"><Text>Plądruje tę dzielnicę i jej budynki: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_PARTISANS_NOTE" Language="pl_PL"><Text>Wokół miasta pojawiają się wrogie jednostki.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_UNREST_NOTE" Language="pl_PL"><Text>Miasto traci lojalność: {1_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_SPY_GOLD" Language="pl_PL"><Text>Zabrane złoto, {1_Civ}: {2_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_SPY_BOOST" Language="pl_PL"><Text>Uzyskane przyspieszenia technologii: {1_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_SPY_PILLAGED" Language="pl_PL"><Text>{1_City}: splądrowano, {2_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_SPY_PARTISANS" Language="pl_PL"><Text>{1_City}: pojawiły się wrogie jednostki, {2_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_SPY_OWN" Language="pl_PL"><Text>Wybierz miasto innego gracza.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_SPY_GOLD" Language="pl_PL"><Text>{1_Civ}: brak złota.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_SPY_BOOST" Language="pl_PL"><Text>{1_Civ}: brak technologii, które można ci jeszcze przyspieszyć.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_SPY_PILLAGED" Language="pl_PL"><Text>Już splądrowano: {1_Name}.</Text></Row>
   </LocalizedText>
 </GameData>

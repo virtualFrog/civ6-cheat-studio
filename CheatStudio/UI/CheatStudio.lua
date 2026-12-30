@@ -10,7 +10,7 @@
 
 include("InstanceManager");
 
-local ICON_SIZES	= { 50, 64, 42, 38 };
+local ICON_SIZES	= { 50, 64, 42, 38, 40, 32 };	-- spy missions only come in 40, Civilopedia chapters in 32
 local DOCK_SIZES	= { 38, 32, 45, 42, 50 };
 local COLUMNS		= 6;
 local TILE_W		= 104;
@@ -418,9 +418,53 @@ local function FindCity()
 	return pPlayer ~= nil and pPlayer:GetCities():FindID(m_cityID) or nil;
 end
 
+-- On the tabs that work on a city, the player at the top follows it
 local function UseCity(pCity)
 	m_cityOwner = pCity ~= nil and pCity:GetOwner() or -1;
 	m_cityID = pCity ~= nil and pCity:GetID() or -1;
+	if pCity ~= nil and m_cityOwner ~= m_target and (m_tab == "City" or m_tab == "Religion") then
+		m_target = m_cityOwner;
+		Controls.PlayerPullDown:GetButton():SetText(PlayerName(m_target));
+	end
+end
+
+-- Choosing a city. Spies only work in the cities of others.
+local CityPick = {};
+function CityPick.IsSpy()
+	local item = Tabs[m_tab].Pick;
+	return item ~= nil and item.Kind == "Spy";
+end
+
+function CityPick.HasTarget() return FindCity() ~= nil and m_cityOwner ~= Game.GetLocalPlayer(); end
+
+function CityPick.Next()
+	local owners = { m_target };
+	if CityPick.IsSpy() then
+		owners = {};
+		for _, list in ipairs({ PlayerManager.GetAliveMajorIDs(), PlayerManager.GetAliveMinorIDs() }) do
+			for _, playerID in ipairs(list) do
+				if playerID ~= Game.GetLocalPlayer() then table.insert(owners, playerID); end
+			end
+		end
+	end
+	local cities, current = {}, 0;
+	for _, playerID in ipairs(owners) do
+		for _, pCity in Players[playerID]:GetCities():Members() do
+			table.insert(cities, pCity);
+			if m_cityOwner == playerID and pCity:GetID() == m_cityID then current = #cities; end
+		end
+	end
+	UseCity(cities[current % math.max(#cities, 1) + 1]);
+	RefreshTiles(true);
+end
+
+function CityPick.GetLabel()
+	local pCity = FindCity();
+	if CityPick.IsSpy() then
+		if not CityPick.HasTarget() then return T("E_SPY_OWN"); end
+		return Locale.Lookup(pCity:GetName()) .. ", " .. PlayerName(m_cityOwner);
+	end
+	return pCity ~= nil and Locale.Lookup(pCity:GetName()) or T("NO_CITY");
 end
 
 local function BuildSlip()
@@ -466,19 +510,8 @@ local function BuildSlip()
 	}, function(value) m_chain = value; end, function(chips) chips.Select(m_chain); end);
 
 	AddOption("City", T("CITY"), { { "Next", "", 200, T("CITY_NEXT_TIP") } },
-		function()
-			local cities, current = {}, 0;
-			for _, pCity in Players[m_target]:GetCities():Members() do
-				table.insert(cities, pCity);
-				if m_cityOwner == m_target and pCity:GetID() == m_cityID then current = #cities; end
-			end
-			UseCity(cities[current % math.max(#cities, 1) + 1]);
-			RefreshTiles(true);
-		end,
-		function(chips)
-			local pCity = FindCity();
-			chips.Items.Next.Text:SetText(pCity ~= nil and Locale.Lookup(pCity:GetName()) or T("NO_CITY"));
-		end);
+		CityPick.Next,
+		function(chips) SetChipText(chips.Items.Next, CityPick.GetLabel(), 200); end);
 
 	AddOption("Faith", Locale.Lookup("LOC_UI_RELIGION_TITLE"), { { "Next", "", 200, T("FAITH_NEXT_TIP") } },
 		function() UnitFaith.Next(); end,
@@ -1190,9 +1223,9 @@ local function CityParams(extra)
 end
 
 -- Lets go of the city first, since it is about to change hands or disappear
-local function LoseCity(command)
+local function LoseCity(command, extra)
 	return function()
-		local params = CityParams({});
+		local params = CityParams(extra or {});
 		SaveThen(function()
 			UI.DeselectAllCities();
 			UseCity(nil);
@@ -1215,10 +1248,90 @@ local function WithCityFate(actions)
 	return actions;
 end
 
+-- Loyalty came with the first expansion, dams with the second
+local CITY_FILTERS = { { "Building", Locale.Lookup("LOC_PEDIA_BUILDINGS_TITLE"), 88 }, { "District", Locale.Lookup("LOC_PEDIA_DISTRICTS_TITLE"), 84 },
+	{ "Wonder", Locale.Lookup("LOC_HUD_CITY_WONDERS"), 84 } };
+if GameInfo.Governors ~= nil then table.insert(CITY_FILTERS, { "Loyalty", Locale.Lookup("LOC_CULTURAL_IDENTITY_LOYALTY_SUBSECTION"), 70 }); end
+table.insert(CITY_FILTERS, { "Spy", Locale.Lookup("LOC_UNIT_SPY_NAME"), 60 });
+
+local UNREST = 35;	-- what the best spies achieve
+local SPY_ITEMS = {
+	{ Action = "Gold", Operation = "SIPHON_FUNDS", Paint = PLAINS, Note = T("SPY_GOLD_NOTE"), Amount = 1000 },
+	{ Action = "Boost", Operation = "STEAL_TECH_BOOST", Paint = OCEAN, Note = T("SPY_BOOST_NOTE") },
+	{ Action = "Pillage", Operation = "SABOTAGE_PRODUCTION", Paint = CLAY, District = "DISTRICT_INDUSTRIAL_ZONE" },
+	{ Action = "Pillage", Operation = "DISRUPT_ROCKETRY", Paint = CLAY, District = "DISTRICT_SPACEPORT" },
+	{ Action = "Pillage", Operation = "BREACH_DAM", Paint = COAST, District = "DISTRICT_DAM" },
+	{ Action = "Rebels", Operation = "RECRUIT_PARTISANS", Paint = SLATE, Note = T("SPY_PARTISANS_NOTE") },
+	{ Action = "Unrest", Operation = "FOMENT_UNREST", Paint = VIOLET, Note = T("SPY_UNREST_NOTE", UNREST), Amount = -UNREST },
+};
+
+-- The names of the missions are the game's own. Those the rules in play do not have are left out.
+local function AddCityActions(items)
+	if GameInfo.Governors ~= nil then
+		table.insert(items, MakeItem(Locale.Lookup("LOC_CULTURAL_IDENTITY_LOYALTY_SUBSECTION"), "Loyalty", GRASS, { "ICON_CIVILOPEDIA_GOVERNORS" }, nil, "Loyalty"));
+	end
+	for _, def in ipairs(SPY_ITEMS) do
+		local kOperation = GameInfo.UnitOperations["UNITOPERATION_SPY_" .. def.Operation];
+		local kDistrict = GameInfo.Districts[def.District or ""];
+		if kOperation ~= nil and (def.District == nil or kDistrict ~= nil) then
+			local item = MakeItem(Locale.Lookup(kOperation.Description), "Spy", def.Paint, { kOperation.Icon }, nil, "Spy");
+			item.Spy = def;
+			item.Note = def.Note or T("SPY_PILLAGE_NOTE", Locale.Lookup(kDistrict.Name));
+			if def.Action == "Gold" then item.Amount, item.Options = def.Amount, { "City", "Amount" }; end
+			table.insert(items, item);
+		end
+	end
+end
+
+-- Lower loyalty can cost a city its empire, so the game is saved first
+local function LowerLoyalty(command, params)
+	local loyalty = Try(function() return FindCity():GetCulturalIdentity():GetLoyalty(); end);
+	if loyalty == nil or loyalty + params.amount <= 0 then LoseCity(command, params)(); return; end
+	CityParams(params);
+	SaveThen(function() Send(command, params); end);
+end
+
+local function GetLoyaltyInfo()
+	local pCity = FindCity();
+	local now = pCity ~= nil and Try(function()
+		local pIdentity = pCity:GetCulturalIdentity();
+		return T("LOYALTY_NOW", Locale.Lookup(pCity:GetName()), math.floor(pIdentity:GetLoyalty() + 0.5), pIdentity:GetMaxLoyalty()) .. "[NEWLINE]";
+	end) or "";
+	return now .. T("LOYALTY_NOTE");
+end
+
+local function GetLoyaltyActions(hasCity)
+	local function Change(amount)
+		return { Label = T("LOYALTY_BY", (amount > 0 and "+" or "") .. amount), Enabled = hasCity,
+			Do = function()
+				if amount < 0 then LowerLoyalty("ChangeLoyalty", { amount = amount }); return; end
+				Send("ChangeLoyalty", CityParams({ amount = amount }));
+			end };
+	end
+	return {
+		{ Label = T("LOYALTY"), Enabled = hasCity, Do = function() Send("FullLoyalty", CityParams({})); end },
+		{ Label = T("LOYALTY_ALL"), Do = function() Send("FullLoyaltyAll", { target = m_target }); end },
+		Change(50), Change(25), Change(-25), Change(-50),
+		{ Label = T("FREE_CITY"), Confirm = T("FREE_CITY_ASK"), Enabled = hasCity, Tip = T("FREE_CITY_TIP"), Do = LoseCity("FreeCity") },
+	};
+end
+
+local function GetSpyActions(item, hasCity)
+	local actions = { { Label = T("SPY_DO"), Enabled = hasCity, Do = function()
+		if item.Spy.Action == "Unrest" then LowerLoyalty("SpyAction", { action = "Unrest", amount = item.Spy.Amount }); return; end
+		local amount = item.Spy.Action == "Gold" and m_amount or item.Spy.Amount;
+		Send("SpyAction", CityParams({ action = item.Spy.Action, districtType = item.Spy.District, amount = amount }));
+	end } };
+	if item.Spy.District ~= nil then
+		table.insert(actions, { Label = T("REPAIR"), Enabled = hasCity, Tip = T("REPAIR_CITY_TIP"),
+			Do = function() Send("HealCity", CityParams({})); end });
+	end
+	return actions;
+end
+
 Tabs.City = {
 	Label = T("CITY"), Hint = T("SEARCH_CITY"), Prompt = T("PICK_CITY"), Filter = "Building",
-	Filters = { { "Building", Locale.Lookup("LOC_PEDIA_BUILDINGS_TITLE"), 88 }, { "District", Locale.Lookup("LOC_PEDIA_DISTRICTS_TITLE"), 84 },
-		{ "Wonder", Locale.Lookup("LOC_HUD_CITY_WONDERS"), 84 } },
+	Filters = CITY_FILTERS,
 	Options = { "City" },
 	Build = function()
 		local replaces = {};
@@ -1244,17 +1357,21 @@ Tabs.City = {
 				Add(row, "District", paint, "ICON_" .. row.DistrictType);
 			end
 		end
-		return SortByEra(items);
+		SortByEra(items);
+		AddCityActions(items);
+		return items;
 	end,
 	IsOwned = function(item)
 		local pCity = FindCity();
-		if pCity == nil then return false; end
+		if pCity == nil or item.Row == nil then return false; end
 		local isOwned = AskIsOwned(item.Kind, m_cityOwner, item.Row.Index, m_cityID);
 		if isOwned ~= nil then return isOwned; end
 		if item.Kind == "District" then return pCity:GetDistricts():HasDistrict(item.Row.Index); end
 		return pCity:GetBuildings():HasBuilding(item.Row.Index);
 	end,
 	Info = function(item)
+		if item.Kind == "Loyalty" then return GetLoyaltyInfo(); end
+		if item.Kind == "Spy" then return item.Note; end
 		local era = item.Section.Name .. "[NEWLINE]";
 		if item.Kind == "District" then return era .. Locale.Lookup("LOC_DISTRICT_NAME"); end
 		if item.Kind == "Wonder" then return era .. T("WONDER_NOTE"); end
@@ -1264,6 +1381,8 @@ Tabs.City = {
 	Actions = function(item)
 		local kind = item ~= nil and item.Kind or "Building";
 		local canAct = item ~= nil and FindCity() ~= nil;
+		if kind == "Loyalty" then return GetLoyaltyActions(canAct); end
+		if kind == "Spy" then return GetSpyActions(item, CityPick.HasTarget()); end
 		if kind == "Building" then
 			return WithCityFate({
 				{ Label = T("ADD_BUILDING"), Enabled = canAct, Do = function() Send("AddBuilding", CityParams({ buildingType = item.Row.BuildingType })); end },
@@ -1468,6 +1587,7 @@ local SWITCHES = {
 	{ Key = "Gold", Name = T("AUTO_GOLD"), Note = T("AUTO_GOLD_NOTE"), Art = "Gold", Paint = PLAINS },
 	{ Key = "Moves", Name = T("AUTO_MOVES"), Note = T("AUTO_MOVES_NOTE"), Icon = "ICON_UNITOPERATION_MOVE_TO", Paint = VIOLET },
 	{ Key = "Faith", Name = T("AUTO_FAITH"), Note = T("AUTO_FAITH_NOTE"), Art = "Faith", Paint = OCEAN },
+	{ Key = "Loyalty", Name = T("AUTO_LOYALTY"), Note = T("AUTO_LOYALTY_NOTE"), Icon = "ICON_CIVILOPEDIA_GOVERNORS", Paint = COAST },
 	{ Key = "Save", Name = T("AUTO_SAVE"), Note = T("AUTO_SAVE_NOTE"), Icon = "ICON_UNITOPERATION_FORTIFY", Paint = SLATE },
 };
 
@@ -1511,7 +1631,7 @@ Tabs.Empire = {
 		for _, def in ipairs(SWITCHES) do
 			local item = MakeItem(def.Name, "Auto", def.Paint, { def.Icon }, nil, "Switch");
 			item.Key, item.Note, item.Art, item.Options = def.Key, def.Note, def.Art, {};
-			table.insert(items, item);
+			if def.Key ~= "Loyalty" or GameInfo.Governors ~= nil then table.insert(items, item); end
 		end
 		local item = MakeItem(T("AUTO_PLAY"), "Auto", OCEAN, { "ICON_UNITOPERATION_SKIP_TURN" }, nil, "Autoplay");
 		item.Note, item.Amount = T("AUTO_PLAY_NOTE"), 10;
@@ -2216,6 +2336,49 @@ local function CheckForResult()
 	if kShared.Ok then RefreshSoon(); end
 end
 
+-- The game only selects the player's own cities, so clicks on other cities are looked at here
+function CityPick.Take(pCity)
+	if pCity == nil or pCity:GetOwner() == Game.GetLocalPlayer() then return; end
+	UI.DeselectAllCities();
+	UseCity(pCity);
+	RefreshTiles(true);
+	RefreshSlip();
+end
+
+function CityPick.IsReady()
+	return IsWindowOpen() and not m_isPlacing and (m_tab == "City" or m_tab == "Religion");
+end
+
+-- A press that moves on before it ends drags the map
+function CityPick.OnMouse(message)
+	local CLICK_RANGE = 10;
+	if message == MouseEvents.LButtonDown then CityPick.X, CityPick.Y = UIManager:GetMousePos(); return; end
+	if message ~= MouseEvents.LButtonUp then return; end
+	local downX, downY = CityPick.X, CityPick.Y;
+	CityPick.X, CityPick.Y = nil, nil;
+	if not CityPick.IsReady() or m_drag ~= nil or UI.GetInterfaceMode() ~= InterfaceModeTypes.SELECTION then return; end
+	Try(function()
+		local x, y = UIManager:GetMousePos();
+		if downX ~= nil and math.abs(x - downX) + math.abs(y - downY) > CLICK_RANGE then return; end
+		if not UIManager:GetMouseOverWorld() then return; end
+		CityPick.Take(Cities.GetCityInPlot(UI.GetCursorPlotCoord()));
+	end);
+end
+
+-- A click on the name of a foreign city opens its leader or city-state and only tells whose it is
+function CityPick.OnBanner(playerID)
+	if not CityPick.IsReady() then return; end
+	Try(function()
+		local x, y = UI.GetCursorPlotCoord();
+		local nearest, best = nil, nil;
+		for _, pCity in Players[playerID]:GetCities():Members() do
+			local distance = Map.GetPlotDistance(x, y, pCity:GetX(), pCity:GetY());
+			if best == nil or distance < best then nearest, best = pCity, distance; end
+		end
+		CityPick.Take(nearest);
+	end);
+end
+
 local function OnSelectionChanged()
 	RefreshQuickBar();
 	local pCity = UI.GetHeadSelectedCity();
@@ -2422,6 +2585,7 @@ end
 
 local function OnInput(pInputStruct)
 	if pInputStruct:GetMessageType() == MouseEvents.LButtonUp or pInputStruct:GetMessageType() == KeyEvents.KeyUp then Stay.OnPlayerInput(); end
+	CityPick.OnMouse(pInputStruct:GetMessageType());
 	if pInputStruct:GetMessageType() == MouseEvents.LButtonUp then StopDragging(); end
 	if pInputStruct:GetMessageType() == KeyEvents.KeyUp and pInputStruct:GetKey() == Keys.VK_ESCAPE then
 		if m_isPlacing then StopPlacing(true); return true; end
@@ -2483,6 +2647,8 @@ local function OnShutdown()
 	MarkTiles(nil);
 	StopDragging();
 	LuaEvents.WorldInput_WBSelectPlot.Remove(OnMapPlotSelected);
+	LuaEvents.CityBannerManager_TalkToLeader.Remove(CityPick.OnBanner);
+	LuaEvents.CityBannerManager_RaiseMinorCivPanel.Remove(CityPick.OnBanner);
 	LuaEvents.AutoPlayEnd.Remove(Autoplay.OnEnd);
 	LuaEvents.DiplomacyActionView_HideIngameUI.Remove(Autoplay.OnTalkShown);
 	LuaEvents.DiplomacyActionView_ShowIngameUI.Remove(Autoplay.OnTalkClosed);
@@ -2544,6 +2710,8 @@ local function Initialize()
 		if isReload then AttachToHud(); end
 	end);
 	LuaEvents.WorldInput_WBSelectPlot.Add(OnMapPlotSelected);
+	LuaEvents.CityBannerManager_TalkToLeader.Add(CityPick.OnBanner);
+	LuaEvents.CityBannerManager_RaiseMinorCivPanel.Add(CityPick.OnBanner);
 	LuaEvents.AutoPlayEnd.Add(Autoplay.OnEnd);
 	LuaEvents.DiplomacyActionView_HideIngameUI.Add(Autoplay.OnTalkShown);
 	LuaEvents.DiplomacyActionView_ShowIngameUI.Add(Autoplay.OnTalkClosed);

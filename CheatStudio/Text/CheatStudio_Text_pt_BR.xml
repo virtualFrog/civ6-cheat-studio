@@ -339,5 +339,27 @@
     <Row Tag="LOC_CHEATSTUDIO_E_NO_RELIGION" Language="pt_BR"><Text>Esse jogador ainda não fundou uma religião.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_BELIEF_TAKEN" Language="pt_BR"><Text>Esta crença já está em uso: {1_Belief}.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_FAITH_NEXT_TIP" Language="pt_BR"><Text>Clique para ir à próxima religião.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LOYALTY_BY" Language="pt_BR"><Text>Lealdade {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LOYALTY_ALL" Language="pt_BR"><Text>Lealdade total, todas</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_LOYALTY" Language="pt_BR"><Text>Lealdade total</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_LOYALTY_NOTE" Language="pt_BR"><Text>Enche a lealdade de todas as suas cidades a cada turno.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LOYALTY_NOW" Language="pt_BR"><Text>{1_City}: lealdade {2_Num} de {3_Max}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LOYALTY_NOTE" Language="pt_BR"><Text>Com 0 a cidade deixa o império.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_LOYALTY_BY" Language="pt_BR"><Text>{1_City}: lealdade {2_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_LOYALTY_ALL" Language="pt_BR"><Text>Lealdade restaurada em todas as cidades.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_DO" Language="pt_BR"><Text>Fazer agora</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_GOLD_NOTE" Language="pt_BR"><Text>Tira ouro do dono da cidade e dá a você.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_BOOST_NOTE" Language="pt_BR"><Text>Dá a você um impulso para cada tecnologia que o dono tem e você não.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_PILLAGE_NOTE" Language="pt_BR"><Text>Pilha este distrito e seus edifícios: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_PARTISANS_NOTE" Language="pt_BR"><Text>Unidades hostis aparecem ao redor da cidade.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_UNREST_NOTE" Language="pt_BR"><Text>A cidade perde {1_Num} de lealdade.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_SPY_GOLD" Language="pt_BR"><Text>Ouro tirado de {1_Civ}: {2_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_SPY_BOOST" Language="pt_BR"><Text>Impulsos de tecnologia obtidos: {1_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_SPY_PILLAGED" Language="pt_BR"><Text>{1_City}: {2_Name}, pilhagem concluída.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_SPY_PARTISANS" Language="pt_BR"><Text>{1_City}: {2_Num} unidades hostis apareceram.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_SPY_OWN" Language="pt_BR"><Text>Escolha uma cidade de outro jogador.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_SPY_GOLD" Language="pt_BR"><Text>{1_Civ} não tem ouro.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_SPY_BOOST" Language="pt_BR"><Text>{1_Civ} não tem tecnologias para as quais você ainda possa receber um impulso.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_SPY_PILLAGED" Language="pt_BR"><Text>Já foi pilhado: {1_Name}.</Text></Row>
   </LocalizedText>
 </GameData>

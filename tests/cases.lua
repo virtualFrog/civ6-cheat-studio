@@ -242,7 +242,7 @@ PLOTS[2].imp=-1; chip("Improvements"); pick("Tribal Village"); eq(info():find("B
 pick("Farm"); act("Use on map"); place(2); eq(PLOTS[2].impOwner,0,"a farm has an owner"); done(); PLOTS[2].imp=-1
 -- unlimited moves
 P.units={}; UnitManager.InitUnit(0,"UNIT_WARRIOR",1); local u=P.units[1]; local function use(unit,left) unit.moves=left; Events.UnitMovementPointsChanged.fire(unit.owner,unit.id); SETTLE() end
-use(u,0); eq(u.moves,0,"off at first"); tab("Empire"); chip("Automatic"); pick("Unlimited moves"); act("Turn on"); eq(u.moves,2,"starts at once"); eq(status(),"On: Unlimited moves.","on"); u.attacks=0; use(u,0); eq(u.moves,12,"moves back"); eq(u.attacks,1,"attack back"); eq(status(),"On: Unlimited moves.","without a word")
+use(u,0); eq(u.moves,0,"off at first"); tab("Empire"); chip("Automatic"); pick("Unlimited moves"); act("Turn on"); eq(u.moves,5,"starts at once"); eq(status(),"On: Unlimited moves.","on"); u.attacks=0; use(u,0); eq(u.moves,12,"moves back"); eq(u.attacks,1,"attack back"); eq(status(),"On: Unlimited moves.","without a word")
 u.moves=0; Events.UnitMovementPointsCleared.fire(0,u.id); SETTLE(); eq(u.moves,12,"also when cleared"); GIVES=1; CLAMP=true; use(u,0); eq(u.moves,1,"less than the maximum does not go round in circles"); local r=RESTORES; Events.UnitMovementPointsChanged.fire(0,u.id); SETTLE(); eq(RESTORES,r,"nor when the event comes late"); use(u,0.5); eq(u.moves,1,"and still works"); GIVES=nil; CLAMP=nil
 UnitManager.InitUnit(1,"UNIT_WARRIOR",5); local foe=E.units[#E.units]; use(foe,0); eq(foe.moves,0,"not for others"); Events.UnitMovementPointsChanged.fire(0,9999)
 for i=1,300 do use(u,0) end; eq(u.moves,0,"has a limit"); local gt=Game.GetCurrentGameTurn; Game.GetCurrentGameTurn=function() return 61 end; use(u,0); eq(u.moves,12,"new turn, new start"); Game.GetCurrentGameTurn=gt
@@ -327,6 +327,42 @@ TALKS={[1]=71}; hide.fire(); eq(Controls.Window._hidden,true,"a talk right after
 -- the game loses the talk without bringing the interface back
 local shown,look=0,ContextPtr.LookUpControl; LuaEvents.DiplomacyActionView_ShowIngameUI.Add(function() shown=shown+1 end); ContextPtr.LookUpControl=function(c,path) if path=="/InGame/DiplomacyActionView" then return {IsHidden=function() return true end} end return look(c,path) end
 STUCK=true; pick("Autoplay"); act("Play 10 turns"); AutoplayManager.SetActive(false); LuaEvents.AutoPlayEnd.fire(); TALKS={[1]=73}; hide.fire(); tick(9); eq(shown,1,"interface brought back once"); eq(Controls.Window._hidden,false,"window too"); STUCK=nil; ContextPtr.LookUpControl=look
+end
+-- an enemy's zone of control holds a unit apart from its moves
+do
+local function send(c,u) GameEvents.CheatStudio_Command.fire(0,{command=c,owner=0,unitID=u.id,target=0}) end
+P.units={}; UnitManager.InitUnit(0,"UNIT_WARRIOR",1); local u=P.units[1] function u:GetAttacksRemaining() return u.attacks or 1 end
+for _,c in ipairs({"RestoreMoves","RestoreAllMoves","KeepMoves"}) do u.zoc=true; u.moves=0; u.attacks=0; send(c,u); eq(u.zoc,false,c.." frees it"); eq(u.attacks,1,c.." attacks"); assert(u.moves>=2,c) end
+local r=RESTORES; send("KeepMoves",u); eq(RESTORES,r,"nothing to restore")
+-- hills with woods across a river cost 5, and only a fresh unit may go there with less
+u.moves=0; send("RestoreMoves",u); eq(u.moves,5,"enough for any tile"); u.moves=0; send("RestoreAllMoves",u); eq(u.moves,5,"for all units too"); u.moves=2; send("RestoreAllMoves",u); eq(u.moves,2,"fresh units keep theirs")
+end
+-- loyalty and what spies do
+do
+local E=Players[1]
+local function player(i) Click(Controls.PlayerPullDown._entries[i].Button) end
+local function info() return Controls.PickInfo._text end
+player(1); tab("City"); chip("Loyalty"); pick("Loyalty"); if info():find("Rome",1,true)==nil then chip("Rome") end
+P.loyalty=60; pick("Loyalty"); eq(info(),"Rome: loyalty 60 of 100[NEWLINE]At 0 the city leaves its empire.","loyalty shown")
+act("Loyalty +25"); eq(P.loyalty,85,"up"); eq(status(),"Rome: loyalty +25.","says so"); act("Loyalty -50"); eq(P.loyalty,35,"down"); act("Full loyalty"); eq(P.loyalty,100,"full")
+P.loyalty=5; act("Full loyalty, all cities"); eq(P.loyalty,100,"all"); eq(status(),"Loyalty restored in all cities.","text")
+tab("Empire"); pick("Full loyalty"); P.loyalty=5; act("Turn on"); eq(P.loyalty,100,"at once"); P.loyalty=5; GameEvents.PlayerTurnStarted.fire(0); eq(P.loyalty,100,"every turn"); act("Turn off"); P.loyalty=5; GameEvents.PlayerTurnStarted.fire(0); eq(P.loyalty,5,"off")
+tab("City"); chip("Loyalty"); eq(tile("Loyalty").Icon._hidden,false,"loyalty icon"); chip("Spy"); for _,n in ipairs({"SIPHON_FUNDS","STEAL_TECH_BOOST","SABOTAGE_PRODUCTION","RECRUIT_PARTISANS","FOMENT_UNREST"}) do eq(tile(n).Icon._hidden,false,n.." icon") end eq(tile("DISRUPT_ROCKETRY"),nil,"no spaceports"); eq(tile("BREACH_DAM"),nil,"no dams")
+pick("SIPHON_FUNDS"); eq(find("PrimaryInstance",nil,"Do it now").Button._disabled,true,"not from oneself"); chip("Pick a city of another player."); eq(find("PrimaryInstance",nil,"Do it now").Button._disabled,false,"the button offers foreign cities")
+local function mouse(m,x) MOUSE={x or 0,0}; INPUT({GetMessageType=function() return m end}) end
+local function shown() return Controls.PlayerPullDown:GetButton()._text end
+local theirs=E:GetCities():GetCapitalCity(); local them=shown(); player(1); eq(shown()~=them,true,"back to me")
+CLICKCITY=theirs; OVERWORLD=false; mouse(8); mouse(6); eq(shown()~=them,true,"not through a window"); OVERWORLD=true; mouse(8); mouse(6,50); eq(shown()~=them,true,"dragging the map picks nothing")
+mouse(8); mouse(6); eq(shown(),them,"a click takes the city and its owner"); eq(find("PrimaryInstance",nil,"Do it now").Button._disabled,false,"ready")
+player(1); LuaEvents.CityBannerManager_TalkToLeader(1); eq(find("PrimaryInstance",nil,"Do it now").Button._disabled,false,"its name works too")
+CLICKCITY=P:GetCities():GetCapitalCity(); mouse(8); mouse(6); eq(find("PrimaryInstance",nil,"Do it now").Button._disabled,false,"own cities are left to the game"); CLICKCITY=nil
+player(2); P.gold=0; E.gold=700; pick("SIPHON_FUNDS"); act("Do it now"); eq(E.gold,0,"all there is"); eq(P.gold,700,"to me"); act("Do it now"); eq(P.gold,700,"no debts"); assert(status():find("has no gold",1,true),"reason")
+E.gold=700; chip("100"); act("Do it now"); eq(E.gold,600,"chosen amount")
+P.techs={[8]=true}; P.boosts={}; E.techs={[7]=true,[8]=true,[9]=true}; pick("STEAL_TECH_BOOST"); act("Do it now"); eq(P.boosts[9],true,"boost"); eq(P.boosts[8],nil,"not for known techs"); eq(P.boosts[7],nil,"nor for those without one"); eq(status(),"Tech boosts gained: 1.","text"); act("Do it now"); assert(status():find("no tech",1,true),"none left")
+local d2=PLOTS[2].dist; PLOTS[2].dist=-1; E.blds={[2]=true,[8]=true}; pick("SABOTAGE_PRODUCTION"); act("Do it now"); eq(status(),"The city does not have this: Industrial Zone.","none there"); PLOTS[2].dist=7; UNDONE=2; act("Do it now"); eq(E.pillD[2],nil,"not while it is being built"); UNDONE=nil; act("Do it now"); eq(E.pillD[2],true,"unique district"); eq(E.pillB[8],true,"its building"); eq(E.pillB[2],nil,"no other"); eq(status(),"Rome: Hansa pillaged.","text")
+act("Do it now"); eq(status(),"This is already pillaged: Hansa.","twice"); PLOTS[3].dist=7; E.pillD[3]=true; act("Repair"); eq(E.pillD[2],false,"repaired"); eq(E.pillD[3],false,"the second of its kind too"); eq(E.pillB[8],false,"building too"); PLOTS[2].dist=d2; PLOTS[3].dist=-1
+E.units={}; P.units={}; Players[63].units={}; pick("RECRUIT_PARTISANS"); act("Do it now"); local b=Players[63].units; assert(#b>0 and #b<=3,"partisans "..#b); for _,u in ipairs(b) do eq(u:GetName(),"UNIT_WARRIOR","unit"); assert(u.x~=1 and u.x~=3 and u.x~=4,"on free land") end
+E.loyalty=60; pick("FOMENT_UNREST"); act("Do it now"); eq(E.loyalty,25,"unrest"); eq(P.loyalty,5,"only theirs"); act("Do it now"); eq(E.loyalty,0,"down to nothing"); eq(find("PrimaryInstance",nil,"Do it now").Button._disabled,true,"the window lets go of the city"); player(1)
 end
 for _,l in ipairs(LOG) do assert(not l:find("Error in"), l) end
 return pass

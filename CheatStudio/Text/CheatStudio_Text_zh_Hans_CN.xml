@@ -339,5 +339,27 @@
     <Row Tag="LOC_CHEATSTUDIO_E_NO_RELIGION" Language="zh_Hans_CN"><Text>该玩家尚未创立宗教。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_BELIEF_TAKEN" Language="zh_Hans_CN"><Text>此信仰已被占用：{1_Belief}。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_FAITH_NEXT_TIP" Language="zh_Hans_CN"><Text>点击切换到下一个宗教。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LOYALTY_BY" Language="zh_Hans_CN"><Text>忠诚度 {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LOYALTY_ALL" Language="zh_Hans_CN"><Text>所有城市忠诚度全满</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_LOYALTY" Language="zh_Hans_CN"><Text>忠诚度全满</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_LOYALTY_NOTE" Language="zh_Hans_CN"><Text>每回合将您所有城市的忠诚度补满。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LOYALTY_NOW" Language="zh_Hans_CN"><Text>{1_City}：忠诚度 {2_Num} / {3_Max}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LOYALTY_NOTE" Language="zh_Hans_CN"><Text>降至0时，城市会脱离其帝国。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_LOYALTY_BY" Language="zh_Hans_CN"><Text>{1_City}：忠诚度 {2_Num}。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_LOYALTY_ALL" Language="zh_Hans_CN"><Text>所有城市的忠诚度已恢复。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_DO" Language="zh_Hans_CN"><Text>立即执行</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_GOLD_NOTE" Language="zh_Hans_CN"><Text>夺取城市所有者的金币并交给您。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_BOOST_NOTE" Language="zh_Hans_CN"><Text>对于所有者拥有而您没有的每项科技，您都会获得提升。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_PILLAGE_NOTE" Language="zh_Hans_CN"><Text>掠夺此区域及其建筑：{1_Name}。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_PARTISANS_NOTE" Language="zh_Hans_CN"><Text>城市周围会出现敌对单位。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_UNREST_NOTE" Language="zh_Hans_CN"><Text>城市失去{1_Num}点忠诚度。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_SPY_GOLD" Language="zh_Hans_CN"><Text>从{1_Civ}夺取的金币：{2_Num}。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_SPY_BOOST" Language="zh_Hans_CN"><Text>获得的科技提升：{1_Num}。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_SPY_PILLAGED" Language="zh_Hans_CN"><Text>{1_City}：{2_Name}已被掠夺。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_SPY_PARTISANS" Language="zh_Hans_CN"><Text>{1_City}：出现了{2_Num}个敌对单位。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_SPY_OWN" Language="zh_Hans_CN"><Text>请选择其他玩家的城市。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_SPY_GOLD" Language="zh_Hans_CN"><Text>{1_Civ}没有金币。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_SPY_BOOST" Language="zh_Hans_CN"><Text>{1_Civ}没有您还能获得提升的科技。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_SPY_PILLAGED" Language="zh_Hans_CN"><Text>已被掠夺：{1_Name}。</Text></Row>
   </LocalizedText>
 </GameData>

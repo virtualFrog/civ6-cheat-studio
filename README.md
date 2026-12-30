@@ -13,7 +13,7 @@ By nevi0.
 - **Units:** find any unit by name, spawn it alone, as a corps or as an army, and click tiles to place it.
 - **Resources:** add to your stockpile, or place resources on the map.
 - **Research:** complete or remove single techs and civics, with everything before them if you like.
-- **City:** add or remove buildings and districts, place wonders, make a free city or raze it.
+- **City:** add or remove buildings and districts, place wonders, change loyalty, make a free city or raze it, and do what spies do without a spy.
 - **Map:** change features, improvements, roads and terrain, place tribal villages, or set off disasters by clicking tiles.
 - **Empire:** gold, faith, diplomatic favor, envoys, governor titles, era score and Great People points; heal all units, repair all cities, claim free tiles around them, reveal the map.
 - **Automatic:** heal units, finish builds and refill gold every turn, give your units unlimited moves and attacks, let the AI play for a while, and save before big cheats.
@@ -21,7 +21,7 @@ By nevi0.
 - **Diplomacy:** meet anyone, declare war, make peace, send delegations, and form or end alliances, also between two other players.
 - **Eras:** units, resources, research and buildings are grouped by era. Past eras look faded, the current one stands out, and future ones are only outlined.
 - **Docked menu:** the most used cheats, above your research and civics. Turn it off in the window or in the World Tracker's list.
-- **Bar for the selected unit or city:** heal, restore moves, level up, duplicate, finish production, add population and more.
+- **Bar for the selected unit or city:** heal, restore moves, level up, duplicate, finish production, add population and more. Right-click the hexagon button to hide it or bring it back.
 - **Other players:** most cheats also work for any civilization or city-state you pick.
 
 ## Screenshots
@@ -35,7 +35,8 @@ By nevi0.
 ## Use
 
 Press **Ctrl+K** in game, or click the hexagon button in the row at the top left.
-Right-click that button to show or hide the bar for the selected unit or city.
+**Right-click that button** to hide the bar for the selected unit or city, or to bring it back after closing it.
+On the City and Religion tabs, click any city on the map to select it.
 Drag the window by its title to move it.
 When placing something, left-click tiles and right-click to stop.
 More hotkeys can be set in the game's key bindings.

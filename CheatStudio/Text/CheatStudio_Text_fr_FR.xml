@@ -339,5 +339,27 @@
     <Row Tag="LOC_CHEATSTUDIO_E_NO_RELIGION" Language="fr_FR"><Text>Ce joueur n'a pas encore fondé de religion.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_BELIEF_TAKEN" Language="fr_FR"><Text>Cette croyance est déjà prise : {1_Belief}.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_FAITH_NEXT_TIP" Language="fr_FR"><Text>Cliquez pour passer à la religion suivante.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LOYALTY_BY" Language="fr_FR"><Text>Loyauté {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LOYALTY_ALL" Language="fr_FR"><Text>Loyauté totale partout</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_LOYALTY" Language="fr_FR"><Text>Loyauté totale</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_LOYALTY_NOTE" Language="fr_FR"><Text>Remplit la loyauté de toutes vos villes à chaque tour.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LOYALTY_NOW" Language="fr_FR"><Text>{1_City} : loyauté {2_Num} sur {3_Max}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LOYALTY_NOTE" Language="fr_FR"><Text>À 0, la ville quitte son empire.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_LOYALTY_BY" Language="fr_FR"><Text>{1_City} : loyauté {2_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_LOYALTY_ALL" Language="fr_FR"><Text>Loyauté restaurée dans toutes les villes.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_DO" Language="fr_FR"><Text>Exécuter</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_GOLD_NOTE" Language="fr_FR"><Text>Prend de l'or au propriétaire de la ville et vous le donne.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_BOOST_NOTE" Language="fr_FR"><Text>Vous donne un coup de pouce pour chaque technologie que le propriétaire a et pas vous.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_PILLAGE_NOTE" Language="fr_FR"><Text>Pille ce quartier et ses bâtiments : {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_PARTISANS_NOTE" Language="fr_FR"><Text>Des unités hostiles apparaissent autour de la ville.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_UNREST_NOTE" Language="fr_FR"><Text>La ville perd {1_Num} points de loyauté.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_SPY_GOLD" Language="fr_FR"><Text>Or pris à {1_Civ} : {2_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_SPY_BOOST" Language="fr_FR"><Text>Coups de pouce technologiques obtenus : {1_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_SPY_PILLAGED" Language="fr_FR"><Text>{1_City} : {2_Name}, pillage effectué.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_SPY_PARTISANS" Language="fr_FR"><Text>{1_City} : {2_Num} unités hostiles sont apparues.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_SPY_OWN" Language="fr_FR"><Text>Choisissez une ville d'un autre joueur.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_SPY_GOLD" Language="fr_FR"><Text>{1_Civ} n'a pas d'or.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_SPY_BOOST" Language="fr_FR"><Text>{1_Civ} n'a aucune technologie pour laquelle vous pourriez encore avoir un coup de pouce.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_SPY_PILLAGED" Language="fr_FR"><Text>Déjà pillé : {1_Name}.</Text></Row>
   </LocalizedText>
 </GameData>

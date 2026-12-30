@@ -339,5 +339,27 @@
     <Row Tag="LOC_CHEATSTUDIO_E_NO_RELIGION" Language="es_ES"><Text>Ese jugador aún no ha fundado una religión.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_BELIEF_TAKEN" Language="es_ES"><Text>Esta creencia ya está ocupada: {1_Belief}.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_FAITH_NEXT_TIP" Language="es_ES"><Text>Haz clic para pasar a la siguiente religión.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LOYALTY_BY" Language="es_ES"><Text>Lealtad {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LOYALTY_ALL" Language="es_ES"><Text>Lealtad total, todas</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_LOYALTY" Language="es_ES"><Text>Lealtad total</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_LOYALTY_NOTE" Language="es_ES"><Text>Llena la lealtad de todas tus ciudades cada turno.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LOYALTY_NOW" Language="es_ES"><Text>{1_City}: lealtad {2_Num} de {3_Max}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LOYALTY_NOTE" Language="es_ES"><Text>Con 0 la ciudad abandona su imperio.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_LOYALTY_BY" Language="es_ES"><Text>{1_City}: lealtad {2_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_LOYALTY_ALL" Language="es_ES"><Text>Lealtad restaurada en todas las ciudades.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_DO" Language="es_ES"><Text>Hacerlo ahora</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_GOLD_NOTE" Language="es_ES"><Text>Quita oro al dueño de la ciudad y te lo da.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_BOOST_NOTE" Language="es_ES"><Text>Te da un impulso por cada tecnología que tiene el dueño y tú no.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_PILLAGE_NOTE" Language="es_ES"><Text>Saquea este distrito y sus edificios: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_PARTISANS_NOTE" Language="es_ES"><Text>Aparecen unidades hostiles alrededor de la ciudad.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_UNREST_NOTE" Language="es_ES"><Text>La ciudad pierde {1_Num} de lealtad.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_SPY_GOLD" Language="es_ES"><Text>Oro quitado a {1_Civ}: {2_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_SPY_BOOST" Language="es_ES"><Text>Impulsos de tecnología obtenidos: {1_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_SPY_PILLAGED" Language="es_ES"><Text>{1_City}: {2_Name}, saqueo completado.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_SPY_PARTISANS" Language="es_ES"><Text>{1_City}: han aparecido {2_Num} unidades hostiles.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_SPY_OWN" Language="es_ES"><Text>Elige una ciudad de otro jugador.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_SPY_GOLD" Language="es_ES"><Text>{1_Civ} no tiene oro.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_SPY_BOOST" Language="es_ES"><Text>{1_Civ} no tiene tecnologías para las que aún puedas recibir un impulso.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_SPY_PILLAGED" Language="es_ES"><Text>Esto ya está saqueado: {1_Name}.</Text></Row>
   </LocalizedText>
 </GameData>

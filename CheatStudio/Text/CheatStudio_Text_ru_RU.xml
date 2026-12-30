@@ -339,5 +339,27 @@
     <Row Tag="LOC_CHEATSTUDIO_E_NO_RELIGION" Language="ru_RU"><Text>Этот игрок еще не основал религию.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_BELIEF_TAKEN" Language="ru_RU"><Text>Это верование уже занято: {1_Belief}.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_FAITH_NEXT_TIP" Language="ru_RU"><Text>Щелкните, чтобы перейти к следующей религии.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LOYALTY_BY" Language="ru_RU"><Text>Лояльность {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LOYALTY_ALL" Language="ru_RU"><Text>Лояльность всех городов</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_LOYALTY" Language="ru_RU"><Text>Полная лояльность</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_LOYALTY_NOTE" Language="ru_RU"><Text>Каждый ход восполняет лояльность всех ваших городов.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LOYALTY_NOW" Language="ru_RU"><Text>{1_City}: лояльность {2_Num} из {3_Max}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LOYALTY_NOTE" Language="ru_RU"><Text>При 0 город покидает свою державу.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_LOYALTY_BY" Language="ru_RU"><Text>{1_City}: лояльность {2_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_LOYALTY_ALL" Language="ru_RU"><Text>Лояльность восстановлена во всех городах.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_DO" Language="ru_RU"><Text>Выполнить</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_GOLD_NOTE" Language="ru_RU"><Text>Забирает золото у владельца города и отдает вам.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_BOOST_NOTE" Language="ru_RU"><Text>Дает вам озарение для каждой технологии, которая есть у владельца, но не у вас.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_PILLAGE_NOTE" Language="ru_RU"><Text>Разоряет этот район и его здания: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_PARTISANS_NOTE" Language="ru_RU"><Text>Вокруг города появляются враждебные юниты.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_UNREST_NOTE" Language="ru_RU"><Text>Город теряет лояльность: {1_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_SPY_GOLD" Language="ru_RU"><Text>Забрано золота, {1_Civ}: {2_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_SPY_BOOST" Language="ru_RU"><Text>Получено озарений: {1_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_SPY_PILLAGED" Language="ru_RU"><Text>{1_City}: разорение, {2_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_SPY_PARTISANS" Language="ru_RU"><Text>{1_City}: появились враждебные юниты, {2_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_SPY_OWN" Language="ru_RU"><Text>Выберите город другого игрока.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_SPY_GOLD" Language="ru_RU"><Text>{1_Civ}: нет золота.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_SPY_BOOST" Language="ru_RU"><Text>{1_Civ}: нет технологий, для которых вы еще можете получить озарение.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_SPY_PILLAGED" Language="ru_RU"><Text>Уже разорено: {1_Name}.</Text></Row>
   </LocalizedText>
 </GameData>

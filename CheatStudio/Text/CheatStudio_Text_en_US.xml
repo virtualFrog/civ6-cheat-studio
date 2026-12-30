@@ -339,5 +339,27 @@
     <Row Tag="LOC_CHEATSTUDIO_E_NO_RELIGION"><Text>That player has not founded a religion yet.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_BELIEF_TAKEN"><Text>This belief is already taken: {1_Belief}.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_FAITH_NEXT_TIP"><Text>Click for the next religion.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LOYALTY_BY"><Text>Loyalty {1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LOYALTY_ALL"><Text>Full loyalty, all cities</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_LOYALTY"><Text>Full loyalty</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_LOYALTY_NOTE"><Text>Fills the loyalty of all your cities every turn.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LOYALTY_NOW"><Text>{1_City}: loyalty {2_Num} of {3_Max}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LOYALTY_NOTE"><Text>At 0 the city leaves its empire.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_LOYALTY_BY"><Text>{1_City}: loyalty {2_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_LOYALTY_ALL"><Text>Loyalty restored in all cities.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_DO"><Text>Do it now</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_GOLD_NOTE"><Text>Takes gold from the owner of the city and gives it to you.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_BOOST_NOTE"><Text>Gives you a boost for every tech the owner has and you do not.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_PILLAGE_NOTE"><Text>Pillages this district and its buildings: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_PARTISANS_NOTE"><Text>Hostile units appear around the city.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPY_UNREST_NOTE"><Text>The city loses {1_Num} loyalty.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_SPY_GOLD"><Text>Gold taken from {1_Civ}: {2_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_SPY_BOOST"><Text>Tech boosts gained: {1_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_SPY_PILLAGED"><Text>{1_City}: {2_Name} pillaged.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_SPY_PARTISANS"><Text>{1_City}: {2_Num} hostile units have appeared.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_SPY_OWN"><Text>Pick a city of another player.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_SPY_GOLD"><Text>{1_Civ} has no gold.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_SPY_BOOST"><Text>{1_Civ} has no tech that you could still get a boost for.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_SPY_PILLAGED"><Text>This is already pillaged: {1_Name}.</Text></Row>
   </BaseGameText>
 </GameData>

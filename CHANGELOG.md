@@ -1,5 +1,13 @@
 # Changelog
 
+## 5
+
+- New: raise or lower the loyalty of any city, fill it in all cities at once, or keep it full every turn (City tab, Loyalty, and Empire tab, Automatic).
+- New: do what spies do, at once and without a spy (City tab, Spy). Siphon funds, steal tech boosts, sabotage production, disrupt rocketry, breach dams, recruit partisans and foment unrest.
+- New: click a city of another player on the map to select it (City and Religion tabs).
+- Changed: repairing a city also repairs its pillaged districts and buildings.
+- Fixed: units whose moves were restored stayed stuck in an enemy's zone of control, or ignored orders to attack again. Restoring now gives a unit at least 5 moves, enough for any tile.
+
 ## 4
 
 - New: Religion tab. Set how many people in a city follow a religion, convert a city or all of them, remove a religion or keep only one, found religions, and add pantheons and beliefs.

@@ -2,6 +2,8 @@ Find any unit by name, drop an army next to your rival, or finish your research 
 
 Press [b]Ctrl+K[/b] in game, or click the hexagon button in the row at the top left.
 
+Select a unit or city and a bar with quick cheats appears at the bottom of the screen. [b]Right-click the hexagon button[/b] to hide that bar, or to bring it back after closing it.
+
 [h2]What you can do[/h2]
 [list]
 [*][b]Spawn units:[/b] single, as a corps or as an army, on the map or at your capital. Missionaries, apostles and other religious units come with the religion you choose.
@@ -14,6 +16,8 @@ Press [b]Ctrl+K[/b] in game, or click the hexagon button in the row at the top l
 [*][b]Let it run by itself:[/b] heal units, finish builds and refill gold every turn, give your units unlimited moves and attacks, or let the AI play for a while.
 [*][b]Control religion:[/b] set followers per city, convert cities, clear out other religions, found new ones, and add beliefs.
 [*][b]Steer diplomacy:[/b] meet anyone, declare war, make peace, send delegations and form alliances, also between other players.
+[*][b]Control loyalty:[/b] raise or lower it in any city, or keep your own cities loyal every turn.
+[*][b]Do what spies do, without a spy:[/b] siphon funds, steal tech boosts, sabotage districts, recruit partisans and foment unrest.
 [*][b]Fix the selected unit or city:[/b] heal, restore moves, level up, duplicate, finish production, add population.
 [/list]
 
