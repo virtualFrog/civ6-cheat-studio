@@ -18,7 +18,7 @@ By nevi0.
 - **Empire:** gold, faith, diplomatic favor, envoys, governor titles, era score and Great People points; heal all units, repair all cities, claim free tiles around them, reveal the map.
 - **Automatic:** heal units, finish builds and refill gold every turn, give your units unlimited moves and attacks, let the AI play for a while, and save before big cheats.
 - **Religion:** set followers per city, convert cities, remove a religion or keep only one, found religions, and add pantheons and beliefs.
-- **Diplomacy:** meet anyone, declare war, make peace, send delegations, and form or end alliances, also between two other players.
+- **Diplomacy:** meet anyone, declare war, make peace, send delegations, and form alliances, also between two other players. Alliances that civilizations agreed on themselves only end when they run out.
 - **Eras:** units, resources, research and buildings are grouped by era. Past eras look faded, the current one stands out, and future ones are only outlined.
 - **Docked menu:** the most used cheats, above your research and civics. Turn it off in the window or in the World Tracker's list.
 - **Bar for the selected unit or city:** heal, restore moves, level up, duplicate, finish production, add population and more. Right-click the hexagon button to hide it or bring it back.
@@ -28,9 +28,17 @@ By nevi0.
 
 | | |
 | --- | --- |
-| ![Units by era](publishing/screenshots/01-units.jpg) | ![Diplomacy](publishing/screenshots/02-diplomacy.jpg) |
-| ![Research](publishing/screenshots/03-research.jpg) | ![City](publishing/screenshots/04-city.jpg) |
-| ![Placing a unit](publishing/screenshots/07-placing.jpg) | ![Docked menu](publishing/screenshots/08-docked-menu.jpg) |
+| ![Units by era](publishing/screenshots/01-units.jpg)<br>Units by era | ![Religious units, with the religion you choose](publishing/screenshots/02-units-religious.jpg)<br>Religious units, with the religion you choose |
+| ![Resources](publishing/screenshots/03-resources.jpg)<br>Resources | ![Techs and civics](publishing/screenshots/04-research.jpg)<br>Techs and civics |
+| ![Buildings](publishing/screenshots/05-city-buildings.jpg)<br>Buildings | ![Districts](publishing/screenshots/06-city-districts.jpg)<br>Districts |
+| ![Wonders](publishing/screenshots/07-city-wonders.jpg)<br>Wonders | ![Loyalty](publishing/screenshots/08-city-loyalty.jpg)<br>Loyalty |
+| ![What spies do, without a spy](publishing/screenshots/09-city-spy.jpg)<br>What spies do, without a spy | ![Map features](publishing/screenshots/10-map-features.jpg)<br>Map features |
+| ![Disasters](publishing/screenshots/11-map-disasters.jpg)<br>Disasters | ![Where a disaster can start](publishing/screenshots/12-disaster-placing.jpg)<br>Where a disaster can start |
+| ![Empire](publishing/screenshots/13-empire.jpg)<br>Empire | ![Great People points](publishing/screenshots/14-great-people.jpg)<br>Great People points |
+| ![Unlimited moves and other automatic cheats](publishing/screenshots/15-empire-automatic.jpg)<br>Unlimited moves and other automatic cheats | ![Followers of a religion](publishing/screenshots/16-religion.jpg)<br>Followers of a religion |
+| ![Beliefs](publishing/screenshots/17-religion-beliefs.jpg)<br>Beliefs | ![Diplomacy](publishing/screenshots/18-diplomacy.jpg)<br>Diplomacy |
+| ![Placing a unit](publishing/screenshots/19-placing.jpg)<br>Placing a unit | ![Docked menu next to your research](publishing/screenshots/20-docked-menu.jpg)<br>Docked menu next to your research |
+| ![Bar for the selected unit](publishing/screenshots/21-selected-unit.jpg)<br>Bar for the selected unit | ![Bar for the selected city](publishing/screenshots/22-selected-city.jpg)<br>Bar for the selected city |
 
 ## Use
 
