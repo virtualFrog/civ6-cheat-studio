@@ -306,6 +306,7 @@
     <Row Tag="LOC_CHEATSTUDIO_DELEGATION_SENT" Language="ko_KR"><Text>대표단 파견됨</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_NOTHING_HERE" Language="ko_KR"><Text>여기에는 아무것도 없습니다.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_ALLIED" Language="ko_KR"><Text>먼저 동맹을 끝내십시오.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_ALLIANCE_TERM" Language="ko_KR"><Text>당사자들이 직접 맺은 동맹입니다. 기한이 끝나야 종료됩니다.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_RELATION" Language="ko_KR"><Text>{1_Name}, {2_Name}: {3_State}</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_MET" Language="ko_KR"><Text>서로 만남: {1_Name}, {2_Name}</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_MET_ALL" Language="ko_KR"><Text>새로운 접촉: {1_Num}</Text></Row>

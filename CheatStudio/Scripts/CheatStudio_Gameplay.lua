@@ -1179,7 +1179,10 @@ function Handlers.SetRelation(params)
 	if params.relation == "War" and GetRelation(params.target, params.other) == "Allied" then return nil, T("E_ALLIED"); end
 	def.Do(params.target, params.other);
 	-- The game has the last word, so look at what came of it
-	if GetRelation(params.target, params.other) ~= def.Result then return nil, T("E_REFUSED", Locale.Lookup(def.Label)); end
+	local relation = GetRelation(params.target, params.other);
+	-- Alliances the players agreed on themselves run for their term. Nothing scripts can do ends them.
+	if params.relation == "EndAlliance" and relation == "Allied" then return nil, T("E_ALLIANCE_TERM"); end
+	if relation ~= def.Result then return nil, T("E_REFUSED", Locale.Lookup(def.Label)); end
 	return T("M_RELATION", CivName(params.target), CivName(params.other), Locale.Lookup(def.State));
 end
 

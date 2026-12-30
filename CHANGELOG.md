@@ -1,5 +1,10 @@
 # Changelog
 
+## 6
+
+- Changed: ending an alliance that civilizations agreed on themselves now says why it stays: it only ends when it runs out.
+- Fixed: long names such as Industrialization no longer break in the middle of the word on their tile.
+
 ## 5
 
 - New: raise or lower the loyalty of any city, fill it in all cities at once, or keep it full every turn (City tab, Loyalty, and Empire tab, Automatic).

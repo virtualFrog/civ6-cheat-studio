@@ -306,6 +306,7 @@
     <Row Tag="LOC_CHEATSTUDIO_DELEGATION_SENT" Language="zh_Hans_CN"><Text>已派遣代表团</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_NOTHING_HERE" Language="zh_Hans_CN"><Text>这里什么都没有。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_ALLIED" Language="zh_Hans_CN"><Text>请先结束同盟。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_ALLIANCE_TERM" Language="zh_Hans_CN"><Text>这个同盟是他们自己缔结的，只有到期后才会结束。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_RELATION" Language="zh_Hans_CN"><Text>{1_Name}，{2_Name}：{3_State}</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_MET" Language="zh_Hans_CN"><Text>{1_Name}与{2_Name}已相遇。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_MET_ALL" Language="zh_Hans_CN"><Text>新接触：{1_Num}</Text></Row>

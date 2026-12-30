@@ -186,6 +186,31 @@ local function SetFitted(label, text, width, size)
 	end
 end
 
+-- Names on tiles wrap between words. One long word would break in the middle, which shows as a second
+-- line when it stands alone, so such names get smaller type. Chinese, Japanese and Korean may break anywhere.
+local function SetTileName(label, item)
+	if item.SizedName ~= item.Name then
+		local LONG, SMALLEST = 11, 8;
+		item.SizedName, item.NameSize = item.Name, 12;
+		local longest = "";
+		for word in string.gmatch(item.Name, "[^ %-]+") do
+			if #word > #longest then longest = word; end
+		end
+		if #longest >= LONG and not string.find(longest, "[\227-\237]") then
+			label:SetFontSize(12);
+			label:SetText("I");
+			local line = label:GetSizeY();
+			label:SetText(longest);
+			while item.NameSize > SMALLEST and label:GetSizeY() > line * 1.5 * item.NameSize / 12 do
+				item.NameSize = item.NameSize - 1;
+				label:SetFontSize(item.NameSize);
+			end
+		end
+	end
+	label:SetFontSize(item.NameSize);
+	label:SetText(item.Name);
+end
+
 local function SetIcon(control, names, sizes)
 	for _, name in ipairs(names or {}) do
 		for _, size in ipairs(sizes or ICON_SIZES) do
@@ -625,7 +650,7 @@ function RefreshTiles(keepScroll)
 				SetPaint(inst.Paint, item.Paint, look);
 				SetItemIcon(inst.Icon, item);
 				inst.Icon:SetAlpha(look.Icon);
-				inst.Name:SetText(item.Name);
+				SetTileName(inst.Name, item);
 				inst.Name:SetColor(look.Text);
 				inst.Button:SetToolTipString(item.Name .. (item.Section ~= nil and "[NEWLINE]" .. item.Section.Name or "")
 					.. (item.Text ~= nil and "[NEWLINE]" .. item.Text or ""));

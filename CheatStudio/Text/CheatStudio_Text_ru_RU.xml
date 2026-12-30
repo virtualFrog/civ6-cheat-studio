@@ -306,6 +306,7 @@
     <Row Tag="LOC_CHEATSTUDIO_DELEGATION_SENT" Language="ru_RU"><Text>Делегация отправлена</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_NOTHING_HERE" Language="ru_RU"><Text>Здесь ничего нет.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_ALLIED" Language="ru_RU"><Text>Сначала расторгните союз.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_ALLIANCE_TERM" Language="ru_RU"><Text>Этот союз они заключили сами. Он закончится только по истечении срока.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_RELATION" Language="ru_RU"><Text>{1_Name}, {2_Name}: {3_State}.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_MET" Language="ru_RU"><Text>Теперь знакомы: {1_Name}, {2_Name}.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_MET_ALL" Language="ru_RU"><Text>Новых знакомств: {1_Num}.</Text></Row>

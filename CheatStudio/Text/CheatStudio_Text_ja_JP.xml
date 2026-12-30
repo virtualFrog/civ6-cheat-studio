@@ -306,6 +306,7 @@
     <Row Tag="LOC_CHEATSTUDIO_DELEGATION_SENT" Language="ja_JP"><Text>使節を派遣済み</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_NOTHING_HERE" Language="ja_JP"><Text>ここには何もありません。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_ALLIED" Language="ja_JP"><Text>先に同盟を終了してください。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_ALLIANCE_TERM" Language="ja_JP"><Text>この同盟は当事者同士が結んだものです。期限が来るまで終わりません。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_RELATION" Language="ja_JP"><Text>{1_Name}, {2_Name}: {3_State}</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_MET" Language="ja_JP"><Text>{1_Name}と{2_Name}が接触しました。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_MET_ALL" Language="ja_JP"><Text>新たな接触: {1_Num}</Text></Row>

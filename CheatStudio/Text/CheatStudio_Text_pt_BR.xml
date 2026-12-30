@@ -306,6 +306,7 @@
     <Row Tag="LOC_CHEATSTUDIO_DELEGATION_SENT" Language="pt_BR"><Text>Delegação enviada</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_NOTHING_HERE" Language="pt_BR"><Text>Nada por aqui.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_ALLIED" Language="pt_BR"><Text>Encerre a aliança primeiro.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_ALLIANCE_TERM" Language="pt_BR"><Text>Eles mesmos firmaram esta aliança. Ela só termina quando expirar.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_RELATION" Language="pt_BR"><Text>{1_Name}, {2_Name}: {3_State}.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_MET" Language="pt_BR"><Text>{1_Name} e {2_Name} agora se conhecem.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_MET_ALL" Language="pt_BR"><Text>Novos contatos: {1_Num}.</Text></Row>
