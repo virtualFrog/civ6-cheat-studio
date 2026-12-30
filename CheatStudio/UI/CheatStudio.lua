@@ -799,6 +799,41 @@ function Autoplay.CloseTalks()
 	end
 end
 
+-- The mod "Prehistoric Era" has a calendar of its own, which depends on when the local player left the
+-- Stone Age. The AI plays without a local player, so the top bar then shows a wrong date. This asks that
+-- mod's calendar for the date of the player who started autoplay, and puts it there.
+-- Kalendae writes dates in its own way, so with that mod the date is left alone.
+function Autoplay.HasOwnCalendar()
+	if not Autoplay.IsPrehistoric then
+		Autoplay.IsPrehistoric = Try(function()
+			if not Modding.IsModActive("a5c8e3d1-9b42-4f7e-8a16-2c5d9e0f3b7a") then return false; end
+			if Modding.IsModActive("fb013591-1ab0-4527-8224-0c36e2ea35d2") then return false; end
+			include("PrehistoricCalendarSupport");
+			return PRCalendar.IsPrehistoricStart();
+		end) == true;
+	end
+	return Autoplay.IsPrehistoric;
+end
+
+function Autoplay.FixDate()
+	if not Autoplay.HasOwnCalendar() then return; end
+	Try(function()
+		local me = Game.GetLocalPlayer();
+		if me < 0 then me = Autoplay.Me; end
+		local label = ContextPtr:LookUpControl("/InGame/TopPanel/CurrentDate");
+		if me == nil or label == nil then return; end
+		local turn = Game.GetCurrentGameTurn();
+		if GameCapabilities.HasCapability("CAPABILITY_DISPLAY_NORMALIZED_TURN") then
+			turn = turn - GameConfiguration.GetStartTurn() + 1;		-- as the top bar counts
+		end
+		local date, shown = PRCalendar.MakeYearStr(turn, me), label:GetText();
+		if shown == date then return; end
+		label:SetText(date);
+		print("date corrected on turn " .. turn .. ": " .. tostring(shown) .. " -> " .. date .. ". Player " .. me
+			.. ", local " .. Game.GetLocalPlayer() .. ", left the Stone Age on " .. tostring(PRCalendar.GetExitTurn(me)));
+	end);
+end
+
 -- Called with the seconds since the last call, until everything is in order
 function Autoplay.HandOver(seconds)
 	Autoplay.Time = Autoplay.Time + seconds;
@@ -807,6 +842,7 @@ function Autoplay.HandOver(seconds)
 	if time >= Autoplay.NextClose then
 		Autoplay.NextClose = time + 0.5;
 		Autoplay.CloseTalks();
+		Autoplay.FixDate();
 	end
 	if Autoplay.Scenes > 0 and time > 3 and not Autoplay.HasForced then
 		-- Any large popup makes the game close a talk that is still showing
@@ -2665,6 +2701,9 @@ local EVENT_HANDLERS = {
 	{ "UnitSelectionChanged", Stay.OnSelection },
 	{ "CycleUnitSelectionRequest", Stay.OnCycle },
 	{ "LocalPlayerTurnEnd", Stay.Stop },
+	{ "TurnBegin", Autoplay.FixDate },
+	{ "LocalPlayerTurnBegin", Autoplay.FixDate },
+	{ "LocalPlayerChanged", Autoplay.FixDate },
 	{ "LoadGameViewStateDone", AttachToHud },
 };
 

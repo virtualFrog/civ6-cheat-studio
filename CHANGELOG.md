@@ -1,5 +1,10 @@
 # Changelog
 
+## 7
+
+- Fixed: ships and other fast units still ignored orders to attack again after Restore moves. Restoring now gives a used unit 5 moves on top of its normal ones.
+- Fixed: with the mod Prehistoric Era, the date in the top bar was wrong during and after Autoplay.
+
 ## 6
 
 - Changed: ending an alliance that civilizations agreed on themselves now says why it stays: it only ends when it runs out.

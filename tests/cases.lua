@@ -242,7 +242,7 @@ PLOTS[2].imp=-1; chip("Improvements"); pick("Tribal Village"); eq(info():find("B
 pick("Farm"); act("Use on map"); place(2); eq(PLOTS[2].impOwner,0,"a farm has an owner"); done(); PLOTS[2].imp=-1
 -- unlimited moves
 P.units={}; UnitManager.InitUnit(0,"UNIT_WARRIOR",1); local u=P.units[1]; local function use(unit,left) unit.moves=left; Events.UnitMovementPointsChanged.fire(unit.owner,unit.id); SETTLE() end
-use(u,0); eq(u.moves,0,"off at first"); tab("Empire"); chip("Automatic"); pick("Unlimited moves"); act("Turn on"); eq(u.moves,5,"starts at once"); eq(status(),"On: Unlimited moves.","on"); u.attacks=0; use(u,0); eq(u.moves,12,"moves back"); eq(u.attacks,1,"attack back"); eq(status(),"On: Unlimited moves.","without a word")
+use(u,0); eq(u.moves,0,"off at first"); tab("Empire"); chip("Automatic"); pick("Unlimited moves"); act("Turn on"); eq(u.moves,7,"starts at once"); eq(status(),"On: Unlimited moves.","on"); u.attacks=0; use(u,0); eq(u.moves,12,"moves back"); eq(u.attacks,1,"attack back"); eq(status(),"On: Unlimited moves.","without a word")
 u.moves=0; Events.UnitMovementPointsCleared.fire(0,u.id); SETTLE(); eq(u.moves,12,"also when cleared"); GIVES=1; CLAMP=true; use(u,0); eq(u.moves,1,"less than the maximum does not go round in circles"); local r=RESTORES; Events.UnitMovementPointsChanged.fire(0,u.id); SETTLE(); eq(RESTORES,r,"nor when the event comes late"); use(u,0.5); eq(u.moves,1,"and still works"); GIVES=nil; CLAMP=nil
 UnitManager.InitUnit(1,"UNIT_WARRIOR",5); local foe=E.units[#E.units]; use(foe,0); eq(foe.moves,0,"not for others"); Events.UnitMovementPointsChanged.fire(0,9999)
 for i=1,300 do use(u,0) end; eq(u.moves,0,"has a limit"); local gt=Game.GetCurrentGameTurn; Game.GetCurrentGameTurn=function() return 61 end; use(u,0); eq(u.moves,12,"new turn, new start"); Game.GetCurrentGameTurn=gt
@@ -334,8 +334,21 @@ local function send(c,u) GameEvents.CheatStudio_Command.fire(0,{command=c,owner=
 P.units={}; UnitManager.InitUnit(0,"UNIT_WARRIOR",1); local u=P.units[1] function u:GetAttacksRemaining() return u.attacks or 1 end
 for _,c in ipairs({"RestoreMoves","RestoreAllMoves","KeepMoves"}) do u.zoc=true; u.moves=0; u.attacks=0; send(c,u); eq(u.zoc,false,c.." frees it"); eq(u.attacks,1,c.." attacks"); assert(u.moves>=2,c) end
 local r=RESTORES; send("KeepMoves",u); eq(RESTORES,r,"nothing to restore")
--- hills with woods across a river cost 5, and only a fresh unit may go there with less
-u.moves=0; send("RestoreMoves",u); eq(u.moves,5,"enough for any tile"); u.moves=0; send("RestoreAllMoves",u); eq(u.moves,5,"for all units too"); u.moves=2; send("RestoreAllMoves",u); eq(u.moves,2,"fresh units keep theirs")
+-- a used unit ignores attack orders unless it has more than its normal 2 moves
+u.moves=0; send("RestoreMoves",u); eq(u.moves,7,"normal moves and 5 more"); u.moves=0; send("RestoreAllMoves",u); eq(u.moves,7,"for all units too"); u.moves=2; send("RestoreAllMoves",u); eq(u.moves,2,"fresh units keep theirs")
+end
+-- the calendar of the mod "Prehistoric Era" while and after the AI plays
+do local label={t="4000 BC",GetText=function(s) return s.t end,SetText=function(s,v) s.t=v end}; local look,inc=ContextPtr.LookUpControl,include
+ContextPtr.LookUpControl=function(c,path) if path=="/InGame/TopPanel/CurrentDate" then return label end return look(c,path) end
+Events.TurnBegin.fire(); eq(label.t,"4000 BC","without that mod nothing changes")
+local mods={["a5c8e3d1-9b42-4f7e-8a16-2c5d9e0f3b7a"]=true,["fb013591-1ab0-4527-8224-0c36e2ea35d2"]=true}; Modding={IsModActive=function(id) return mods[id]==true end}
+include=function(f) if f=="PrehistoricCalendarSupport" then PRCalendar={IsPrehistoricStart=function() return true end,GetExitTurn=function(p) return p==0 and 41 or nil end,MakeYearStr=function(t,p) return p==0 and "3300 BC" or "wrong" end} end end
+local has=GameCapabilities; GameCapabilities={HasCapability=function() return false end}
+Events.TurnBegin.fire(); eq(label.t,"4000 BC","Kalendae writes its own dates"); mods["fb013591-1ab0-4527-8224-0c36e2ea35d2"]=nil
+tab("Empire"); pick("Autoplay"); act("Play 10 turns"); eq(LOCAL,-1,"nobody plays"); Events.TurnBegin.fire(); eq(label.t,"3300 BC","right while the AI plays")
+label.t="wrong"; AutoplayManager.SetActive(false); LuaEvents.AutoPlayEnd.fire(); eq(label.t,"3300 BC","right when it ends")
+label.t="wrong"; Events.TurnBegin.fire(); eq(label.t,"3300 BC","and in later turns"); for i=1,50 do if UPDATE then UPDATE(0.1) end end
+ContextPtr.LookUpControl,include,GameCapabilities,Modding=look,inc,has,nil
 end
 -- loyalty and what spies do
 do

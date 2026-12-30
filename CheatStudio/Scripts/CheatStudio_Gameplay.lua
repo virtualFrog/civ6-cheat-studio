@@ -235,12 +235,12 @@ local function RefreshUnit(pUnit)
 	UnitManager.RestoreUnitAttacks(pUnit);
 end
 
--- What nothing ends is that only a unit that has not moved yet may enter or attack a tile that costs more
--- than its moves. So a used unit gets enough for any tile: hills 2, woods 1, across a river 2.
-local TILE_COST_MAX = 5;
+-- That is not enough: seen in the game, a used unit back at its normal moves still ignores orders to attack,
+-- even a ship with 5 moves and a target one move away. With 5 moves on top of its normal ones it obeys.
+local EXTRA_MOVES = 5;
 local function RefreshUsedUnit(pUnit)
 	RefreshUnit(pUnit);
-	local missing = TILE_COST_MAX - pUnit:GetMovementMovesRemaining();
+	local missing = pUnit:GetMaxMoves() + EXTRA_MOVES - pUnit:GetMovementMovesRemaining();
 	if missing > 0 and GameInfo.Units[pUnit:GetType()].Domain ~= "DOMAIN_AIR" then
 		UnitManager.ChangeMovesRemaining(pUnit, missing);
 	end
