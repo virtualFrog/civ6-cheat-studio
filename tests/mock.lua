@@ -54,7 +54,7 @@ local function Table(rows,key) local m={}; for _,r in ipairs(rows) do m[r[key]]=
 local LAND,CIV="FORMATION_CLASS_LAND_COMBAT","FORMATION_CLASS_CIVILIAN"
 GameInfo={ Units_XP2={}, Governors={},
  Units=Table({U(0,"UNIT_WARRIOR","DOMAIN_LAND",LAND),U(1,"UNIT_GALLEY","DOMAIN_SEA","FORMATION_CLASS_NAVAL",{PrereqTech="TECH_CURRENCY"}),
-  U(2,"UNIT_BUILDER","DOMAIN_LAND",CIV),U(3,"UNIT_BOMBER","DOMAIN_AIR","FORMATION_CLASS_AIR",{PrereqTech="TECH_FUTURE"}),
+  U(2,"UNIT_BUILDER","DOMAIN_LAND",CIV,{BuildCharges=3}),U(3,"UNIT_BOMBER","DOMAIN_AIR","FORMATION_CLASS_AIR",{PrereqTech="TECH_FUTURE"}),
   U(4,"UNIT_MISSIONARY","DOMAIN_LAND",CIV,{SpreadCharges=3,TrackReligion=true}),U(5,"UNIT_GREAT_GENERAL","DOMAIN_LAND",CIV)},"UnitType"),
  GreatPersonClasses=Table({{Index=0,GreatPersonClassType="G",Name="Great General",UnitType="UNIT_GREAT_GENERAL"}},"GreatPersonClassType"),
  Resources=Table({{Index=0,ResourceType="RESOURCE_IRON",Name="Iron",ResourceClassType="RESOURCECLASS_STRATEGIC",SeaFrequency=0,Frequency=1,PrereqTech="TECH_CURRENCY"},
@@ -69,7 +69,7 @@ GameInfo={ Units_XP2={}, Governors={},
   {Index=2,DistrictType="DISTRICT_SEOWON",Name="Seowon",HitPoints=0,RequiresPlacement=true,OnePerCity=true},{Index=3,DistrictType="DISTRICT_HARBOR",Name="Harbor",HitPoints=100,RequiresPlacement=true,OnePerCity=true,Coast=true},
   {Index=6,DistrictType="DISTRICT_INDUSTRIAL_ZONE",Name="Industrial Zone",HitPoints=0,RequiresPlacement=true},{Index=7,DistrictType="DISTRICT_HANSA",Name="Hansa",HitPoints=0,RequiresPlacement=true},{Index=4,DistrictType="DISTRICT_CANAL",Name="Canal",RequiresPlacement=true},{Index=5,DistrictType="DISTRICT_MBANZA",Name="Mbanza",HitPoints=0,RequiresPlacement=true}},"DistrictType"),
  District_RequiredFeatures=Table({{DistrictType="DISTRICT_MBANZA",FeatureType="FEATURE_FOREST"}},"DistrictType"),
- Governments=Table({{GovernmentType="G2",Tier="Tier1",PrereqTech="TECH_FUTURE"},{GovernmentType="G1",Tier="Tier1",PrereqTech="TECH_CURRENCY"}},"GovernmentType"),
+ Governments=Table({{Index=1,Hash=901,Name="Democracy",PrereqCivic=nil,GovernmentType="G2",Tier="Tier1",PrereqTech="TECH_FUTURE"},{Index=0,Hash=900,Name="Monarchy",InherentBonusDesc="Bonus.",GovernmentType="G1",Tier="Tier1",PrereqTech="TECH_CURRENCY"}},"GovernmentType"),
  DistrictReplaces=Table({{CivUniqueDistrictType="DISTRICT_HANSA",ReplacesDistrictType="DISTRICT_INDUSTRIAL_ZONE"},{CivUniqueDistrictType="DISTRICT_SEOWON",ReplacesDistrictType="DISTRICT_CAMPUS"}},"CivUniqueDistrictType"),
  Buildings=Table({{Index=0,BuildingType="BUILDING_PALACE",Name="Palace"},{Index=1,BuildingType="BUILDING_LIBRARY",Name="Library",PrereqTech="TECH_CURRENCY",PrereqDistrict="DISTRICT_CAMPUS"},
   {Index=8,BuildingType="BUILDING_WORKSHOP",Name="Workshop",PrereqDistrict="DISTRICT_INDUSTRIAL_ZONE"},{Index=2,BuildingType="BUILDING_MONUMENT",Name="Monument",PrereqDistrict="DISTRICT_CITY_CENTER"},{Index=3,BuildingType="BUILDING_ORACLE",Name="Oracle",IsWonder=true,PrereqTech="TECH_FUTURE"},{Index=5,BuildingType="BUILDING_WAT",Name="Wat",PurchaseYield="YIELD_FAITH",PrereqDistrict="DISTRICT_CAMPUS"},{Index=7,BuildingType="BUILDING_POWER_PLANT",Name="Nuclear Power Plant",PrereqDistrict="DISTRICT_CAMPUS"},{Index=6,BuildingType="BUILDING_GOV",Name="Gov Hall",GovernmentTierRequirement="Tier1"},
@@ -91,8 +91,8 @@ IconManager={FindIconAtlas=function(s,n,z) assert(type(n)=="string"); if (n:find
 -- World: plots by x. 1=city 2=land 3=water 4=mountain 5=land 6=foreign land 7=land far from the city
 local function Plot(x,o) local p={x=x,o=o,res=-1,feat=-1,imp=-1,route=-1,terr=o.water and 2 or (o.imp and 3 or 0),dist=o.city and 0 or -1,wonder=-1}
   function p:GetX() return x end function p:GetY() return 0 end function p:GetIndex() return x end function p:GetOwner() return o.owner or 0 end function p:SetOwner(id,city) assert(city==5); if not REFUSE then o.owner=id end end
-  function p:IsCity() return o.city or false end function p:IsWater() return o.water or false end function p:IsImpassable() return o.imp or false end
-  function p:IsMountain() return o.imp or false end function p:IsCoastalLand() return o.coast or false end function p:IsNaturalWonder() return false end function p:IsRiver() return false end
+  function p:IsCity() return o.city or false end function p:IsWater() return o.water or p.terr==2 end function p:IsLake() return p.lake==true end function p:IsWOfCliff() return p.cliffW==true end function p:IsNWOfCliff() return p.cliffNW==true end function p:IsNEOfCliff() return p.cliffNE==true end function p:IsImpassable() return o.imp or false end
+  function p:IsMountain() return o.imp or false end function p:IsCoastalLand() return o.coast or false end function p:IsNaturalWonder() return false end function p:IsRiver() return p.river==true end
   function p:GetDistrictType() return p.dist end function p:GetWonderType() return p.wonder end function p:GetImprovementType() return p.imp end
   function p:GetFeatureType() return p.feat end function p:GetResourceType() return p.res end function p:GetRouteType() return p.route end function p:GetTerrainType() return p.terr end return p end
 PLOTS={Plot(1,{city=true,coast=true}),Plot(2,{}),Plot(3,{water=true}),Plot(4,{imp=true}),Plot(5,{}),Plot(6,{owner=1}),Plot(7,{})}
@@ -108,8 +108,9 @@ local function NewUnit(owner,t,x) nextID=nextID+1; local u={id=nextID,t=t,x=x,dm
   u.moves=2 function u:GetMovementMovesRemaining() return u.moves end function u:GetMaxMoves() return 2 end
   -- ZOC: the marker stays through RestoreMovement, as in the game. RestoreMovementToFormation clears it.
   function u:HasMovedIntoZOC() return u.zoc==true end
-  function u:GetExperience() return {GetExperienceForNextLevel=function() return 15 end,GetExperiencePoints=function() return u.xp end,ChangeExperience=function(_,n) u.xp=u.xp+n end} end
-  function u:GetReligion() return {SetReligionType=function(_,r) u.rel=r end,GetReligionType=function() return u.rel end} end return u end
+  function u:GetExperience() return {GetExperienceForNextLevel=function() return 15 end,GetExperiencePoints=function() return u.xp end,ChangeExperience=function(_,n) u.xp=u.xp+n end,HasPromotion=function(_,i) assert(type(i)=="number"); return u.promo==i end,SetPromotion=function(_,i) if not REFUSE then u.promo=i end end,SetVeteranName=function(_,n) assert(type(n)=="string"); u.title=n end} end
+  u.spread=1 function u:GetSpreadCharges() return u.spread end function u:GetActionCharges() return u.acts or 0 end function u:ChangeActionCharges(n) u.acts=u.acts+n end
+  function u:GetReligion() return {SetReligionType=function(_,r) u.rel=r end,GetReligionType=function() return u.rel end,ChangeSpreadCharges=function(_,n) u.spread=u.spread+n end} end return u end
 Players={}
 local function MakePlayer(id) local p={units={},gold=50,faith=0,favor=0,env=0,gov=0,era=0,res={},religion=-1,tech=3,pop=4,garrison=50,loyalty=60,boosts={},pillB={},pillD={},techs={},civics={},gpp={},blds={},dists={[0]=true}}; Players[id]=p
   local city={GetID=function() return 5 end,GetOwner=function() return id end,GetX=function() return 1 end,GetY=function() return 0 end,GetName=function() return "Rome" end,GetPopulation=function() return p.pop end,
@@ -124,7 +125,7 @@ local function MakePlayer(id) local p={units={},gold=50,faith=0,favor=0,env=0,go
   p.city=city
   function p:GetID() return id end p.props={} function p:SetProperty(k,v) assert(type(k)=="string" and v~=nil); p.props[k]=v end function p:GetProperty(k) return p.props[k] end
   function p:GetUnits() return {Members=function() return Members(p.units)() end} end
-  function p:GetCities() return {FindID=function(_,i) return i==5 and not p.gone and city or nil end,GetCapitalCity=function() return p.capital or city end,Members=Members({city})} end
+  function p:GetCities() return {FindID=function(_,i) return i==5 and not p.gone and city or nil end,GetCapitalCity=function() if p.nocap then return nil end return p.capital or city end,Members=Members({city})} end
   function p:GetTreasury() return {ChangeGoldBalance=function(_,n) p.gold=p.gold+n end,GetGoldBalance=function() return p.gold end} end
   function p:GetReligion() return {ChangeFaithBalance=function(_,n) p.faith=p.faith+n end,GetFaithBalance=function() return p.faith end,GetReligionTypeCreated=function() return p.religion end,GetReligionInMajorityOfCities=function() return -1 end} end
   p.met,p.war,p.ally,p.deleg={},{},{},{}
@@ -149,14 +150,15 @@ UnitManager={GetUnit=function(o,id) for _,u in ipairs(Players[o].units) do if u.
  RestoreMovement=function(u) u.moved=true; RESTORES=(RESTORES or 0)+1; assert(RESTORES<5000,"restoring never ends"); u.moves=GIVES or 2; Events.UnitMovementPointsChanged.fire(u.owner,u.id) end,RestoreMovementToFormation=function(u) u.zoc=false end,RestoreUnitAttacks=function(u) u.attacks=1 end,ChangeMovesRemaining=function(u,n) u.extra=(u.extra or 0)+n; if not CLAMP then u.moves=u.moves+n end; Events.UnitMovementPointsChanged.fire(u.owner,u.id) end,
  Kill=function(u) for i,v in ipairs(Players[u.owner].units) do if v==u then table.remove(Players[u.owner].units,i) return end end end}
 ResourceBuilder={SetResourceType=function(p,r,n) p.res=r end}
-TerrainBuilder={SetFeatureType=function(p,i) p.feat=i end,SetTerrainType=function(p,i) p.terr=i end}
+AreaBuilder={Recalculate=function() AREAS=(AREAS or 0)+1; for _,p in ipairs(PLOTS) do p.lake=p.terr==2 and not p.o.water end end}; TerrainManager={GetCoastalLowlandType=function(p) return p.low or -1 end}; DirectionTypes={DIRECTION_WEST=-1,DIRECTION_NORTHWEST=-20,DIRECTION_NORTHEAST=20}; Map.GetAdjacentPlot=function(x,y,d) assert(d); return PLOTS[x+d] end
+TerrainBuilder={SetWOfCliff=function(p,v) p.cliffW=v end,SetNWOfCliff=function(p,v) p.cliffNW=v end,SetNEOfCliff=function(p,v) p.cliffNE=v end,SetFeatureType=function(p,i) p.feat=i end,SetTerrainType=function(p,i) p.terr=i end}
 ImprovementBuilder={CanHaveImprovement=function(p) return p.feat==-1 end,SetImprovementType=function(p,i,o) p.imp=i; p.impOwner=o end,SetImprovementPillaged=function(p,v) p.pill=v end}
 RouteBuilder={SetRouteType=function(p,i) assert(i); p.route=i end}
 PlayersVisibility={[0]={RevealAllPlots=function() REVEALED=true end,IsRevealed=function(_,i) assert(type(i)=="number"); return i~=HIDDEN end}}
-PlayerManager={GetAliveIDs=function() return {0,1} end,GetAliveMajorIDs=function() return {0,1} end,GetAliveMinorIDs=function() return {2,3} end}
+PlayerManager={GetAliveIDs=function() return {0,1,2,3} end,GetAliveMajorIDs=function() return {0,1} end,GetAliveMinorIDs=function() return {2,3} end}
 PlayerConfigurations={}; for i,n in pairs({[0]="Rome",[1]="Egypt",[2]="Geneva",[3]="FREE_CITIES"}) do PlayerConfigurations[i]={GetCivilizationShortDescription=function() return n end,GetLeaderTypeName=function() return "LEADER_"..n end,GetCivilizationTypeName=function() return "CIVILIZATION_"..n end} end
 PlayerTypes={OBSERVER=1000}; OBS=0; PlayerManager.SetLocalObserverTo=function(i) OBS=i end
-CityManager={TransferCityToFreeCities=function() Players[0].gone="free" end}; Cities={DestroyCity=function() Players[0].gone="razed" end}
+CityManager={TransferCityToFreeCities=function() Players[0].gone="free" end}; Cities={DestroyCity=function(c) Players[c:GetOwner()].gone="razed" end}
 ERA=1; Game={GetCurrentGameTurn=function() return 60 end,GetLocalObserver=function() return OBS end,GetLocalPlayer=function() return LOCAL end,GetEras=function() return {GetCurrentEra=function() return ERA end,ChangePlayerEraScore=function(_,p,n) Players[p].era=Players[p].era+n end,GetPlayerCurrentScore=function(_,p) return Players[p].era end} end}
 CONFIG={}; GameConfiguration={SetValue=function(k,v) CONFIG[k]=v end,GetValue=function(k) return CONFIG[k] end,IsAnyMultiplayer=function() return false end}
 -- SLOWSAVE: the save is not done yet, NOSAVE: saving fails
@@ -231,3 +233,37 @@ GameInfo.Boosts=Table({{BoostID=1,TechnologyType="TECH_WRITING"},{BoostID=2,Tech
 -- The mouse is over the map, unless a window covers it. CLICKCITY is what stands there.
 OVERWORLD=true; UIManager.GetMouseOverWorld=function() return OVERWORLD end; UI.GetCursorPlotCoord=function() return 1,0 end
 Cities=Cities or {}; Cities.GetCityInPlot=function(x,y) assert(x and y); return CLICKCITY end
+
+-- Governments, promotions, Great People by name, heroes, weapons, giving cities away. Hashes differ from indexes on purpose.
+GameInfo.Policies=Table({{Index=0,Hash=800,PolicyType="POLICY_AGOGE",Name="Agoge",Description="Cheaper units.",PrereqCivic="CIVIC_LAWS"},{Index=1,Hash=801,PolicyType="POLICY_DARK",Name="Isolationism",Description="Dark."}},"PolicyType")
+GameInfo.UnitPromotionClasses=Table({{PromotionClassType="PROMOTION_CLASS_MELEE",Name="Melee"},{PromotionClassType="PROMOTION_CLASS_RECON",Name="Recon"}},"PromotionClassType")
+GameInfo.UnitPromotions=Table({{Index=4,UnitPromotionType="PROMOTION_BATTLECRY",Name="Battlecry",Description="+7 against infantry.",Level=1,PromotionClass="PROMOTION_CLASS_MELEE"},{Index=5,UnitPromotionType="PROMOTION_RANGER",Name="Ranger",Description="Woods.",Level=1,PromotionClass="PROMOTION_CLASS_RECON"},{Index=6,UnitPromotionType="PROMOTION_ODD",Name="Odd",Description="",Level=1}},"UnitPromotionType")
+GameInfo.WMDs=Table({{Index=0,WeaponType="WMD_NUCLEAR_DEVICE",Name="Nuclear Device"}},"WeaponType")
+GameInfo.GreatPersonClasses.G.Hash=70; GameInfo.Eras.A.Hash=60; GameInfo.Eras.C.Hash=62
+GameInfo.GreatPersonIndividuals=Table({{Index=0,Hash=500,GreatPersonIndividualType="GP_EINSTEIN",Name="Albert Einstein",GreatPersonClassType="G",EraType="C"},{Index=1,Hash=501,GreatPersonIndividualType="GP_SUNTZU",Name="Sun Tzu",GreatPersonClassType="G",EraType="A"}},"GreatPersonIndividualType")
+GameInfo.HeroClasses=Table({{Index=0,HeroClassType="HEROCLASS_MAUI",UnitType="UNIT_WARRIOR",Name="Maui"}},"HeroClassType")
+PAST={{Individual=1,Claimant=1}}; Game.GetGreatPeople=function() return {GetPastTimeline=function() return PAST end,GrantPerson=function(_,i,c,e,cost,p,b) assert(i==500 and c==70 and e==62 and cost==0 and b==false); if not REFUSE then UnitManager.InitUnit(p,"UNIT_GREAT_GENERAL",1); PAST[#PAST+1]={Individual=0,Claimant=p} end end} end
+HEROES={}; Game.GetHeroesManager=function() return {IsHeroDiscovered=function(_,p,i) assert(p and i); return HEROES[i]==p end,SetHeroDiscovered=function(_,p,i,v) assert(v==true); HEROES[i]=p end} end
+CityTransferTypes={BY_GIFT=3}; CityManager.TransferCity=function(c,p,t) assert(t==3); GIVEN=p; if not REFUSE then PLOTS[1].o.owner=p end end
+CityManager.SetAsCapital=function(c) local p=Players[c:GetOwner()]; if not REFUSE and (not NEEDPALACE or (p.blds[0] and not p.oldpalace)) then p.capital=c end end
+UnitManager.PlaceUnit=function(u,x,y) assert(y); if not REFUSE then u.x=x end end
+FALLOUT={}; do local old=Game.GetFalloutManager; Game.GetFalloutManager=function() local f=old(); f.HasFallout=function(_,i) return FALLOUT[i]==true end; f.RemoveFallout=function(_,i) FALLOUT[i]=nil end; return f end end
+local function Extend(p)
+  p.wmd,p.light,p.gov8,p.pol8,p.friends,p.cboost,p.current=0,0,{},{},{},{},0
+  function p:GetWMDs() return {GetWeaponCount=function(_,i) assert(i==0); return p.wmd end,ChangeWeaponCount=function(_,i,n) assert(i==0); p.wmd=p.wmd+n end} end
+  function p:GetStats() return {GetScienceVictoryPoints=function() return p.light end,ChangeScienceVictoryPoints=function(_,n) p.light=p.light+n end} end
+  local culture=p.GetCulture; function p:GetCulture() local c=culture(p)
+    c.IsGovernmentUnlocked=function(_,i) CRASHED=CRASHED or i>=9; return p.gov8[i]==true end; c.UnlockGovernment=function(_,i) assert(i<9,"index"); p.gov8[i]=true end
+    c.IsPolicyUnlocked=function(_,i) CRASHED=CRASHED or i>=9; return p.pol8[i]==true end; c.UnlockPolicy=function(_,i) assert(i<9,"index"); if not REFUSE then p.pol8[i]=true end end
+    c.SetCurrentGovernment=function(_,i) assert(p.gov8[i],"locked"); p.current=i end; c.GetCurrentGovernment=function() return p.current end
+    c.HasBoostBeenTriggered=function(_,i) return p.cboost[i]==true end; c.TriggerBoost=function(_,i,n) assert(n==1); p.cboost[i]=true end; return c end
+  local d=p:GetDiplomacy(); d.HasDeclaredFriendship=function(_,o) return p.friends[o]==true end; d.SetHasDeclaredFriendship=function(_,o,v) assert(v==true); p.friends[o]=true end
+  p.city.AttachModifierByID=function(_,m) p.modifier=m end; p.city.GetGrowth=function() return {GetAmenities=function() return 4 end} end
+  local cities=p.GetCities; function p:GetCities() local c=cities(p); c.Create=function(_,x,y) assert(y); PLOTS[x].o.city=true end; return c end
+end
+for _,id in ipairs({0,1,2,3,63}) do Extend(Players[id]) end
+UnitCommandTypes=UnitCommandTypes or {}; UnitCommandTypes.NAME_UNIT=77; Events.UnitCommandStarted=setmetatable({},{__call=function(_,p,u,c) assert(c==77); RENAMED=u end})
+-- Notifications
+POPUPS=true; NOTES={[31]="boost",[32]="other",[33]="boost",[34]="boost"}; NotificationTypes={TECH_BOOST=501,CIVIC_BOOST=502,OTHER=503}
+LuaEvents.TutorialUIRoot_DisableTechAndCivicPopups=setmetatable({},{__call=function() POPUPS=false end}); LuaEvents.TutorialUIRoot_EnableTechAndCivicPopups=setmetatable({},{__call=function() POPUPS=true end})
+NotificationManager={Find=function(p,i) assert(p and i); return NOTES[i] and {GetType=function() return NOTES[i]=="boost" and 501 or 503 end} or nil end,Dismiss=function(p,i) assert(p==0); NOTES[i]=nil end}

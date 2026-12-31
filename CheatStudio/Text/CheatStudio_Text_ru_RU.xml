@@ -81,6 +81,7 @@
     <Row Tag="LOC_CHEATSTUDIO_CIVICS" Language="ru_RU"><Text>Институты</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_NO_TECH" Language="ru_RU"><Text>Этот игрок ничего не изучает.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_NO_CIVIC" Language="ru_RU"><Text>Этот игрок не развивает институт.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STATE_BOOSTED" Language="ru_RU"><Text>Ускорено, еще не завершено</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_STATE_COMPLETE" Language="ru_RU"><Text>Завершено</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_STATE_INCOMPLETE" Language="ru_RU"><Text>Еще не завершено</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_COMPLETE" Language="ru_RU"><Text>Завершить</Text></Row>
@@ -167,6 +168,7 @@
     <Row Tag="LOC_CHEATSTUDIO_TURN_ON" Language="ru_RU"><Text>Включить</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_TURN_OFF" Language="ru_RU"><Text>Выключить</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_PLAY_TURNS" Language="ru_RU"><Text>Сыграть ходов: {1_Count}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TURNS_LEFT" Language="ru_RU"><Text>Автоигра, осталось ходов: {1_Count}</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_STOP" Language="ru_RU"><Text>Стоп</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_ON" Language="ru_RU"><Text>Включено: {1_Name}.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_OFF" Language="ru_RU"><Text>Выключено: {1_Name}.</Text></Row>
@@ -287,7 +289,10 @@
     <Row Tag="LOC_CHEATSTUDIO_E_GROW" Language="ru_RU"><Text>{1_Name}: не подходит для этого ландшафта.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_RIVER" Language="ru_RU"><Text>{1_Name}: нужна клетка у реки.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_UNITS" Language="ru_RU"><Text>Сначала уведите юниты с этой клетки.</Text></Row>
-    <Row Tag="LOC_CHEATSTUDIO_E_TERRAIN" Language="ru_RU"><Text>Изменить можно только равнины и холмы.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_TERRAIN" Language="ru_RU"><Text>Горы и воду менять нельзя: игра может вылететь много ходов спустя.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_WATER_NOTE" Language="ru_RU"><Text>Отменить нельзя. Может быть видно лишь после загрузки.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_WATER_RIVER" Language="ru_RU"><Text>Рядом с рекой воду разместить нельзя.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_WATER_LOWLAND" Language="ru_RU"><Text>Эту клетку может затопить море. Выберите другую.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_CHANGED" Language="ru_RU"><Text>Изменено: {1_Name}.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_NO_FIT" Language="ru_RU"><Text>{1_Name}: не подходит к ландшафту или ресурсу.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_ROAD" Language="ru_RU"><Text>Дорогам нужна проходимая суша.</Text></Row>
@@ -362,5 +367,68 @@
     <Row Tag="LOC_CHEATSTUDIO_E_SPY_GOLD" Language="ru_RU"><Text>{1_Civ}: нет золота.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_SPY_BOOST" Language="ru_RU"><Text>{1_Civ}: нет технологий, для которых вы еще можете получить озарение.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_SPY_PILLAGED" Language="ru_RU"><Text>Уже разорено: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_POLICIES" Language="ru_RU"><Text>Курсы</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SELECTED" Language="ru_RU"><Text>Выбран</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MANAGE" Language="ru_RU"><Text>Правка</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PERSONS" Language="ru_RU"><Text>По имени</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_UNLOCK" Language="ru_RU"><Text>Открыть</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_UNLOCK_ALL" Language="ru_RU"><Text>Открыть все</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SET_GOVERNMENT" Language="ru_RU"><Text>Перейти к нему</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_UNLOCKED" Language="ru_RU"><Text>Открыто: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_UNLOCKED_ALL" Language="ru_RU"><Text>Открыто: {1_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_GOVERNMENT" Language="ru_RU"><Text>Новый строй: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_MAJOR_ONLY" Language="ru_RU"><Text>Только для цивилизаций, не для городов-государств.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NEEDS_CAPITAL" Language="ru_RU"><Text>У этого игрока нет столицы.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_BOOST" Language="ru_RU"><Text>Дать ускорение</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_BOOST" Language="ru_RU"><Text>Ускорено: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_BOOST_ALL" Language="ru_RU"><Text>Ускорить все</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_BOOST_ALL" Language="ru_RU"><Text>Ускорено: {1_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_BOOST" Language="ru_RU"><Text>{1_Name}: ускорения нет или оно уже получено.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_GIVE_CITY" Language="ru_RU"><Text>Сменить владельца</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_GIVE_NOTE" Language="ru_RU"><Text>Город перейдёт к новому владельцу ниже. Сначала игра сохранится.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RECEIVER" Language="ru_RU"><Text>Новый владелец</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RECEIVER_TIP" Language="ru_RU"><Text>Щёлкните для следующей цивилизации.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_GIVEN" Language="ru_RU"><Text>{1_City}: новый владелец — {2_Civ}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_FREE_CITY" Language="ru_RU"><Text>Это вольный город. Сначала дайте ему владельца.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CAPITAL_GIVE" Language="ru_RU"><Text>У столицы нельзя сменить владельца.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FOUND_CITY" Language="ru_RU"><Text>Основать город</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FOUND_NOTE" Language="ru_RU"><Text>Основывает город для игрока, выбранного сверху.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_CITY_FOUNDED" Language="ru_RU"><Text>Новый город: {1_Civ}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CITY_NEAR" Language="ru_RU"><Text>Другой город слишком близко. Нужно клеток между ними: {1_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_TILE_OWNER" Language="ru_RU"><Text>Эта клетка принадлежит другому игроку.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AMENITIES_NOTE" Language="ru_RU"><Text>Добавленное остаётся навсегда.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AMENITIES_BY" Language="ru_RU"><Text>Довольство {1_Amount}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_AMENITIES" Language="ru_RU"><Text>{1_City}: довольство +{2_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TELEPORT" Language="ru_RU"><Text>Телепорт</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TELEPORT_TIP" Language="ru_RU"><Text>Переносит юнит на выбранную клетку.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_TELEPORT" Language="ru_RU"><Text>Юнит на месте.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PROMOTIONS" Language="ru_RU"><Text>Повышения</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PROMOTIONS_TIP" Language="ru_RU"><Text>Показывает все повышения для этого класса юнитов.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PROMOTE" Language="ru_RU"><Text>Дать повышение</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_PROMOTED" Language="ru_RU"><Text>Повышение получено: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_HAS_PROMOTION" Language="ru_RU"><Text>У юнита это уже есть: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CHARGES" Language="ru_RU"><Text>Пополнить</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CHARGES_TIP" Language="ru_RU"><Text>Строители, религиозные юниты, герои и великие люди снова могут действовать.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_CHARGES" Language="ru_RU"><Text>Заряды пополнены.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CHARGES" Language="ru_RU"><Text>У этого юнита нет зарядов.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RENAME" Language="ru_RU"><Text>Дать имя</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RENAME_TIP" Language="ru_RU"><Text>Даёт выбранному юниту любое имя.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TYPE_NAME" Language="ru_RU"><Text>Введите имя</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_RENAMED" Language="ru_RU"><Text>Новое имя: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_FALLOUT" Language="ru_RU"><Text>Убрать радиацию</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_FALLOUT_TIP" Language="ru_RU"><Text>Убирает радиоактивное заражение с клетки.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LIGHT_YEARS" Language="ru_RU"><Text>Световые годы</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LIGHT_YEARS_NOTE" Language="ru_RU"><Text>Путь экспедиции к экзопланете. Игра может закончиться.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RECRUIT" Language="ru_RU"><Text>Призвать</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_RECRUITED" Language="ru_RU"><Text>{1_Name} теперь здесь: {2_Civ}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_RECRUITED" Language="ru_RU"><Text>Уже призван: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CONVERT_STATES" Language="ru_RU"><Text>Обратить все гор.-гос.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REMOVE_STATES" Language="ru_RU"><Text>Убрать из гор.-гос.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ONLY_STATES" Language="ru_RU"><Text>Только эта в гор.-гос.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_HEROES" Language="ru_RU"><Text>Герои</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DISCOVER" Language="ru_RU"><Text>Открыть героя</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_HERO_NOTE" Language="ru_RU"><Text>Открытого героя может призвать город. Или создайте его сразу.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_DISCOVERED" Language="ru_RU"><Text>Герой открыт: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_DISCOVERED" Language="ru_RU"><Text>Уже открыт: {1_Name}.</Text></Row>
   </LocalizedText>
 </GameData>

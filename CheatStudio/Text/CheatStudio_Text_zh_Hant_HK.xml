@@ -81,6 +81,7 @@
     <Row Tag="LOC_CHEATSTUDIO_CIVICS" Language="zh_Hant_HK"><Text>市政</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_NO_TECH" Language="zh_Hant_HK"><Text>該玩家沒有正在研究的科技。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_NO_CIVIC" Language="zh_Hant_HK"><Text>該玩家沒有正在推進的市政。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STATE_BOOSTED" Language="zh_Hant_HK"><Text>已加速，尚未完成</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_STATE_COMPLETE" Language="zh_Hant_HK"><Text>已完成</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_STATE_INCOMPLETE" Language="zh_Hant_HK"><Text>尚未完成</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_COMPLETE" Language="zh_Hant_HK"><Text>完成</Text></Row>
@@ -167,6 +168,7 @@
     <Row Tag="LOC_CHEATSTUDIO_TURN_ON" Language="zh_Hant_HK"><Text>開啟</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_TURN_OFF" Language="zh_Hant_HK"><Text>關閉</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_PLAY_TURNS" Language="zh_Hant_HK"><Text>進行{1_Count}回合</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TURNS_LEFT" Language="zh_Hant_HK"><Text>自動遊戲，剩餘回合：{1_Count}</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_STOP" Language="zh_Hant_HK"><Text>停止</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_ON" Language="zh_Hant_HK"><Text>已開啟：{1_Name}。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_OFF" Language="zh_Hant_HK"><Text>已關閉：{1_Name}。</Text></Row>
@@ -223,8 +225,8 @@
     <Row Tag="LOC_CHEATSTUDIO_M_HEALED" Language="zh_Hant_HK"><Text>單位已治療。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_MOVES" Language="zh_Hant_HK"><Text>移動和攻擊已恢復。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_ADDED_MOVES" Language="zh_Hant_HK"><Text>本回合移動力 +{1_Num}。</Text></Row>
-    <Row Tag="LOC_CHEATSTUDIO_E_PROMOTION" Language="zh_Hant_HK"><Text>該單位已有待選晉升，或無法晉升。</Text></Row>
-    <Row Tag="LOC_CHEATSTUDIO_M_PROMOTION" Language="zh_Hant_HK"><Text>該單位現在可以晉升。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_PROMOTION" Language="zh_Hant_HK"><Text>該單位已有待選強化，或無法強化。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_PROMOTION" Language="zh_Hant_HK"><Text>該單位現在可以強化。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_FORMATION" Language="zh_Hant_HK"><Text>僅限陸地和海上戰鬥單位。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_FORMATION" Language="zh_Hant_HK"><Text>編隊已變更。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_GREAT_PERSON" Language="zh_Hant_HK"><Text>偉人無法複製。</Text></Row>
@@ -287,7 +289,10 @@
     <Row Tag="LOC_CHEATSTUDIO_E_GROW" Language="zh_Hant_HK"><Text>{1_Name}不適合此地形。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_RIVER" Language="zh_Hant_HK"><Text>{1_Name}需要臨河單元格。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_UNITS" Language="zh_Hant_HK"><Text>請先移開該單元格上的單位。</Text></Row>
-    <Row Tag="LOC_CHEATSTUDIO_E_TERRAIN" Language="zh_Hant_HK"><Text>只能變更平地和丘陵。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_TERRAIN" Language="zh_Hant_HK"><Text>山脈和水域不能變更，否則遊戲可能在許多回合後當機。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_WATER_NOTE" Language="zh_Hant_HK"><Text>無法復原。可能要在存檔並重新載入後才會顯示。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_WATER_RIVER" Language="zh_Hant_HK"><Text>河流旁邊不能放置水域。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_WATER_LOWLAND" Language="zh_Hant_HK"><Text>海平面上升可能淹沒此單元格，請選擇其他單元格。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_CHANGED" Language="zh_Hant_HK"><Text>已變更：{1_Name}</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_NO_FIT" Language="zh_Hant_HK"><Text>{1_Name}不適合該單元格的地形、地貌或資源。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_ROAD" Language="zh_Hant_HK"><Text>道路需要可通行的陸地單元格。</Text></Row>
@@ -362,5 +367,68 @@
     <Row Tag="LOC_CHEATSTUDIO_E_SPY_GOLD" Language="zh_Hant_HK"><Text>{1_Civ}沒有金幣。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_SPY_BOOST" Language="zh_Hant_HK"><Text>{1_Civ}沒有您還能獲得提升的科技。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_SPY_PILLAGED" Language="zh_Hant_HK"><Text>已被掠奪：{1_Name}。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_POLICIES" Language="zh_Hant_HK"><Text>政策</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SELECTED" Language="zh_Hant_HK"><Text>已選</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MANAGE" Language="zh_Hant_HK"><Text>管理</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PERSONS" Language="zh_Hant_HK"><Text>依姓名</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_UNLOCK" Language="zh_Hant_HK"><Text>解鎖</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_UNLOCK_ALL" Language="zh_Hant_HK"><Text>全部解鎖</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SET_GOVERNMENT" Language="zh_Hant_HK"><Text>改用此政體</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_UNLOCKED" Language="zh_Hant_HK"><Text>已解鎖{1_Name}。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_UNLOCKED_ALL" Language="zh_Hant_HK"><Text>已解鎖：{1_Num}。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_GOVERNMENT" Language="zh_Hant_HK"><Text>新政體：{1_Name}。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_MAJOR_ONLY" Language="zh_Hant_HK"><Text>只適用於文明，不適用於城邦。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NEEDS_CAPITAL" Language="zh_Hant_HK"><Text>該玩家沒有首都。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_BOOST" Language="zh_Hant_HK"><Text>觸發加速</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_BOOST" Language="zh_Hant_HK"><Text>已加速：{1_Name}。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_BOOST_ALL" Language="zh_Hant_HK"><Text>全部觸發加速</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_BOOST_ALL" Language="zh_Hant_HK"><Text>已加速：{1_Num}。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_BOOST" Language="zh_Hant_HK"><Text>{1_Name}沒有加速，或已獲得加速。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_GIVE_CITY" Language="zh_Hant_HK"><Text>更換擁有者</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_GIVE_NOTE" Language="zh_Hant_HK"><Text>城市將歸下方的新主人所有。會先存檔。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RECEIVER" Language="zh_Hant_HK"><Text>新主人</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RECEIVER_TIP" Language="zh_Hant_HK"><Text>點擊切換到下一個文明。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_GIVEN" Language="zh_Hant_HK"><Text>{1_City}現在屬於{2_Civ}。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_FREE_CITY" Language="zh_Hant_HK"><Text>這是自由城市，請先指定擁有者。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CAPITAL_GIVE" Language="zh_Hant_HK"><Text>首都不能更換擁有者。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FOUND_CITY" Language="zh_Hant_HK"><Text>建立城市</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FOUND_NOTE" Language="zh_Hant_HK"><Text>為上方所選的玩家建立城市。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_CITY_FOUNDED" Language="zh_Hant_HK"><Text>{1_Civ}有了新城市。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CITY_NEAR" Language="zh_Hant_HK"><Text>離另一座城市太近，中間需隔{1_Num}個單元格。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_TILE_OWNER" Language="zh_Hant_HK"><Text>該單元格屬於其他玩家。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AMENITIES_NOTE" Language="zh_Hant_HK"><Text>加入後將永久保留。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AMENITIES_BY" Language="zh_Hant_HK"><Text>宜居度 {1_Amount}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_AMENITIES" Language="zh_Hant_HK"><Text>{1_City}：宜居度 +{2_Num}。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TELEPORT" Language="zh_Hant_HK"><Text>傳送</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TELEPORT_TIP" Language="zh_Hant_HK"><Text>把單位移到你點擊的單元格。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_TELEPORT" Language="zh_Hant_HK"><Text>單位已到達。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PROMOTIONS" Language="zh_Hant_HK"><Text>強化</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PROMOTIONS_TIP" Language="zh_Hant_HK"><Text>列出該單位類別的所有強化。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PROMOTE" Language="zh_Hant_HK"><Text>給予強化</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_PROMOTED" Language="zh_Hant_HK"><Text>已給予強化：{1_Name}。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_HAS_PROMOTION" Language="zh_Hant_HK"><Text>該單位已擁有：{1_Name}。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CHARGES" Language="zh_Hant_HK"><Text>補滿次數</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CHARGES_TIP" Language="zh_Hant_HK"><Text>建造者、宗教單位、英雄和偉人可以再次行動。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_CHARGES" Language="zh_Hant_HK"><Text>次數已補滿。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CHARGES" Language="zh_Hant_HK"><Text>該單位沒有可補充的次數。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RENAME" Language="zh_Hant_HK"><Text>重新命名</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RENAME_TIP" Language="zh_Hant_HK"><Text>為所選單位取一個名字。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TYPE_NAME" Language="zh_Hant_HK"><Text>輸入名字</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_RENAMED" Language="zh_Hant_HK"><Text>新名字：{1_Name}。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_FALLOUT" Language="zh_Hant_HK"><Text>清除輻射</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_FALLOUT_TIP" Language="zh_Hant_HK"><Text>清除單元格上的核污染。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LIGHT_YEARS" Language="zh_Hant_HK"><Text>光年</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LIGHT_YEARS_NOTE" Language="zh_Hant_HK"><Text>系外行星遠征的進度。可能會結束遊戲。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RECRUIT" Language="zh_Hant_HK"><Text>招募</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_RECRUITED" Language="zh_Hant_HK"><Text>{1_Name}加入了{2_Civ}。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_RECRUITED" Language="zh_Hant_HK"><Text>已被招募：{1_Name}。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CONVERT_STATES" Language="zh_Hant_HK"><Text>使所有城邦改信</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REMOVE_STATES" Language="zh_Hant_HK"><Text>從所有城邦移除</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ONLY_STATES" Language="zh_Hant_HK"><Text>所有城邦只保留此宗教</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_HEROES" Language="zh_Hant_HK"><Text>英雄</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DISCOVER" Language="zh_Hant_HK"><Text>發現</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_HERO_NOTE" Language="zh_Hant_HK"><Text>發現英雄後，城市可以召喚他們。也可以直接產生。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_DISCOVERED" Language="zh_Hant_HK"><Text>發現英雄：{1_Name}。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_DISCOVERED" Language="zh_Hant_HK"><Text>已發現：{1_Name}。</Text></Row>
   </LocalizedText>
 </GameData>

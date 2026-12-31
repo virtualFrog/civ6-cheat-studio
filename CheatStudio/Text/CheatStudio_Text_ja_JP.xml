@@ -81,6 +81,7 @@
     <Row Tag="LOC_CHEATSTUDIO_CIVICS" Language="ja_JP"><Text>社会制度</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_NO_TECH" Language="ja_JP"><Text>そのプレイヤーは何も研究していません。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_NO_CIVIC" Language="ja_JP"><Text>そのプレイヤーは社会制度を進めていません。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STATE_BOOSTED" Language="ja_JP"><Text>ブースト済み、未完了</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_STATE_COMPLETE" Language="ja_JP"><Text>完了済み</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_STATE_INCOMPLETE" Language="ja_JP"><Text>未完了</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_COMPLETE" Language="ja_JP"><Text>完了する</Text></Row>
@@ -167,6 +168,7 @@
     <Row Tag="LOC_CHEATSTUDIO_TURN_ON" Language="ja_JP"><Text>オンにする</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_TURN_OFF" Language="ja_JP"><Text>オフにする</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_PLAY_TURNS" Language="ja_JP"><Text>{1_Count}ターン進める</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TURNS_LEFT" Language="ja_JP"><Text>自動プレイ、残りターン：{1_Count}</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_STOP" Language="ja_JP"><Text>停止</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_ON" Language="ja_JP"><Text>オン: {1_Name}。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_OFF" Language="ja_JP"><Text>オフ: {1_Name}。</Text></Row>
@@ -223,8 +225,8 @@
     <Row Tag="LOC_CHEATSTUDIO_M_HEALED" Language="ja_JP"><Text>ユニットを回復しました。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_MOVES" Language="ja_JP"><Text>移動と攻撃を回復しました。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_ADDED_MOVES" Language="ja_JP"><Text>このターンの移動力+{1_Num}</Text></Row>
-    <Row Tag="LOC_CHEATSTUDIO_E_PROMOTION" Language="ja_JP"><Text>昇進待ちか、昇進できないユニットです。</Text></Row>
-    <Row Tag="LOC_CHEATSTUDIO_M_PROMOTION" Language="ja_JP"><Text>ユニットが昇進できるようになりました。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_PROMOTION" Language="ja_JP"><Text>レベルアップ待ちか、レベルアップできないユニットです。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_PROMOTION" Language="ja_JP"><Text>ユニットがレベルアップできるようになりました。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_FORMATION" Language="ja_JP"><Text>陸上か海上の戦闘ユニットだけが対象です。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_FORMATION" Language="ja_JP"><Text>編成を変更しました。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_GREAT_PERSON" Language="ja_JP"><Text>偉人は複製できません。</Text></Row>
@@ -287,7 +289,10 @@
     <Row Tag="LOC_CHEATSTUDIO_E_GROW" Language="ja_JP"><Text>{1_Name}はこの地形に合いません。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_RIVER" Language="ja_JP"><Text>{1_Name}には川沿いのタイルが必要です。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_UNITS" Language="ja_JP"><Text>先にそのタイルのユニットを移動してください。</Text></Row>
-    <Row Tag="LOC_CHEATSTUDIO_E_TERRAIN" Language="ja_JP"><Text>変更できるのは平地と丘陵だけです。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_TERRAIN" Language="ja_JP"><Text>山と水域は変更できません。何ターンも後にゲームが落ちるおそれがあります。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_WATER_NOTE" Language="ja_JP"><Text>元に戻せません。表示にはセーブとロードが必要な場合があります。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_WATER_RIVER" Language="ja_JP"><Text>川に接するタイルは水域にできません。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_WATER_LOWLAND" Language="ja_JP"><Text>このタイルは海面上昇で水没する可能性があります。別のタイルを選んでください。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_CHANGED" Language="ja_JP"><Text>変更しました: {1_Name}</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_NO_FIT" Language="ja_JP"><Text>{1_Name}はこのタイルの地形や資源に合いません。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_ROAD" Language="ja_JP"><Text>道路には通行可能な陸地が必要です。</Text></Row>
@@ -362,5 +367,68 @@
     <Row Tag="LOC_CHEATSTUDIO_E_SPY_GOLD" Language="ja_JP"><Text>{1_Civ}にはゴールドがありません。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_SPY_BOOST" Language="ja_JP"><Text>{1_Civ}には、まだブーストを得られる技術がありません。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_SPY_PILLAGED" Language="ja_JP"><Text>すでに略奪されています：{1_Name}。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_POLICIES" Language="ja_JP"><Text>政策</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SELECTED" Language="ja_JP"><Text>選択中</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MANAGE" Language="ja_JP"><Text>管理</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PERSONS" Language="ja_JP"><Text>名前別</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_UNLOCK" Language="ja_JP"><Text>解除する</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_UNLOCK_ALL" Language="ja_JP"><Text>すべて解除</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SET_GOVERNMENT" Language="ja_JP"><Text>この政府に変更</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_UNLOCKED" Language="ja_JP"><Text>{1_Name}を解除しました。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_UNLOCKED_ALL" Language="ja_JP"><Text>解除した数：{1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_GOVERNMENT" Language="ja_JP"><Text>新しい政府：{1_Name}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_MAJOR_ONLY" Language="ja_JP"><Text>文明にのみ使えます。都市国家には使えません。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NEEDS_CAPITAL" Language="ja_JP"><Text>そのプレイヤーには首都がありません。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_BOOST" Language="ja_JP"><Text>ブーストを発動</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_BOOST" Language="ja_JP"><Text>ブースト発動：{1_Name}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_BOOST_ALL" Language="ja_JP"><Text>すべてブースト</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_BOOST_ALL" Language="ja_JP"><Text>ブーストした数：{1_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_BOOST" Language="ja_JP"><Text>{1_Name}にはブーストがないか、発動済みです。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_GIVE_CITY" Language="ja_JP"><Text>所有者を変更</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_GIVE_NOTE" Language="ja_JP"><Text>都市は下の新しい所有者に渡ります。先にセーブします。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RECEIVER" Language="ja_JP"><Text>新しい所有者</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RECEIVER_TIP" Language="ja_JP"><Text>クリックで次の文明に切り替えます。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_GIVEN" Language="ja_JP"><Text>{1_City}の新しい所有者：{2_Civ}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_FREE_CITY" Language="ja_JP"><Text>自由都市です。先に所有者を決めてください。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CAPITAL_GIVE" Language="ja_JP"><Text>首都の所有者は変更できません。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FOUND_CITY" Language="ja_JP"><Text>都市を建設</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FOUND_NOTE" Language="ja_JP"><Text>上で選んだプレイヤーの都市を建設します。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_CITY_FOUNDED" Language="ja_JP"><Text>新しい都市：{1_Civ}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CITY_NEAR" Language="ja_JP"><Text>別の都市が近すぎます。間に{1_Num}タイル必要です。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_TILE_OWNER" Language="ja_JP"><Text>そのタイルは他のプレイヤーのものです。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AMENITIES_NOTE" Language="ja_JP"><Text>追加した分はずっと残ります。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AMENITIES_BY" Language="ja_JP"><Text>快適性 {1_Amount}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_AMENITIES" Language="ja_JP"><Text>{1_City}：快適性 +{2_Num}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TELEPORT" Language="ja_JP"><Text>テレポート</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TELEPORT_TIP" Language="ja_JP"><Text>クリックしたタイルにユニットを移します。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_TELEPORT" Language="ja_JP"><Text>ユニットが到着しました。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PROMOTIONS" Language="ja_JP"><Text>レベルアップ</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PROMOTIONS_TIP" Language="ja_JP"><Text>このユニットの兵科のレベルアップをすべて表示します。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PROMOTE" Language="ja_JP"><Text>レベルアップを与える</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_PROMOTED" Language="ja_JP"><Text>レベルアップを与えました：{1_Name}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_HAS_PROMOTION" Language="ja_JP"><Text>ユニットはすでに持っています：{1_Name}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CHARGES" Language="ja_JP"><Text>回数を補充</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CHARGES_TIP" Language="ja_JP"><Text>労働者、宗教ユニット、英雄、偉人が再び行動できます。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_CHARGES" Language="ja_JP"><Text>回数を補充しました。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CHARGES" Language="ja_JP"><Text>このユニットには補充できる回数がありません。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RENAME" Language="ja_JP"><Text>名前を変更</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RENAME_TIP" Language="ja_JP"><Text>選択中のユニットに好きな名前を付けます。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TYPE_NAME" Language="ja_JP"><Text>名前を入力</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_RENAMED" Language="ja_JP"><Text>新しい名前：{1_Name}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_FALLOUT" Language="ja_JP"><Text>放射能を除去</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_FALLOUT_TIP" Language="ja_JP"><Text>タイルの放射能汚染を取り除きます。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LIGHT_YEARS" Language="ja_JP"><Text>光年</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LIGHT_YEARS_NOTE" Language="ja_JP"><Text>系外惑星探査の進み具合。ゲームが終わることがあります。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RECRUIT" Language="ja_JP"><Text>獲得する</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_RECRUITED" Language="ja_JP"><Text>{1_Name}が加わりました：{2_Civ}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_RECRUITED" Language="ja_JP"><Text>すでに獲得されています：{1_Name}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CONVERT_STATES" Language="ja_JP"><Text>全都市国家を改宗</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REMOVE_STATES" Language="ja_JP"><Text>全都市国家から取り除く</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ONLY_STATES" Language="ja_JP"><Text>都市国家をこの宗教だけに</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_HEROES" Language="ja_JP"><Text>英雄</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DISCOVER" Language="ja_JP"><Text>発見する</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_HERO_NOTE" Language="ja_JP"><Text>発見した英雄は都市で呼べます。すぐに出すこともできます。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_DISCOVERED" Language="ja_JP"><Text>英雄を発見：{1_Name}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_DISCOVERED" Language="ja_JP"><Text>すでに発見済み：{1_Name}</Text></Row>
   </LocalizedText>
 </GameData>

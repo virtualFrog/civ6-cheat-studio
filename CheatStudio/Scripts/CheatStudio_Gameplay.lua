@@ -327,6 +327,101 @@ function Handlers.RestoreAllMoves(params)
 	return T("M_MOVES_ALL", n);
 end
 
+-- The window selects this unit again, as the game let go of it
+local function SelectAgain(pUnit)
+	ExposedMembers.CheatStudio.Select = { Owner = pUnit:GetOwner(), ID = pUnit:GetID() };
+end
+
+function Handlers.Teleport(params)
+	local pUnit, err = GetUnitFromParams(params);
+	if pUnit == nil then return nil, err; end
+	local pPlot = Map.GetPlot(params.x, params.y);
+	if pPlot == nil then return nil, T("E_BAD_TILE"); end
+	local kUnitDef = GameInfo.Units[pUnit:GetType()];
+	if kUnitDef.MakeTradeRoute then return nil, T("E_REFUSED", UnitName(kUnitDef)); end	-- on its way along a route
+	local problem = GetSpawnProblem(kUnitDef, pPlot);
+	if problem ~= nil then return nil, problem; end
+	if pPlot:IsCity() and pPlot:GetOwner() ~= params.owner then return nil, T("E_TILE_OWNER"); end
+	for _, pOther in ipairs(GetAllUnitsAt(pPlot)) do
+		if pOther:GetOwner() ~= params.owner
+			or GameInfo.Units[pOther:GetType()].FormationClass == kUnitDef.FormationClass then return nil, T("E_UNITS"); end
+	end
+	UnitManager.PlaceUnit(pUnit, params.x, params.y);
+	if pUnit:GetX() ~= params.x or pUnit:GetY() ~= params.y then return nil, T("E_REFUSED", UnitName(kUnitDef)); end
+	SelectAgain(pUnit);
+	return T("M_TELEPORT");
+end
+
+function Handlers.Promote(params)
+	local pUnit, err = GetUnitFromParams(params);
+	if pUnit == nil then return nil, err; end
+	local row = GameInfo.UnitPromotions[params.promotionType];
+	if row == nil then return nil, T("E_UNKNOWN"); end
+	local name = Locale.Lookup(row.Name);
+	if GameInfo.Units[pUnit:GetType()].PromotionClass ~= row.PromotionClass then return nil, T("E_REFUSED", name); end
+	local pExperience = pUnit:GetExperience();
+	local canAsk = pExperience.HasPromotion ~= nil;
+	if canAsk and pExperience:HasPromotion(row.Index) then return nil, T("E_HAS_PROMOTION", name); end
+	pExperience:SetPromotion(row.Index);
+	if canAsk and not pExperience:HasPromotion(row.Index) then return nil, T("E_REFUSED", name); end
+	return T("M_PROMOTED", name);
+end
+
+function Handlers.Rename(params)
+	local pUnit, err = GetUnitFromParams(params);
+	if pUnit == nil then return nil, err; end
+	pUnit:GetExperience():SetVeteranName(params.name);
+	print("CheatStudio: the unit is now called " .. tostring(pUnit:GetName()));
+	-- The game's panels only read the name again when something else about the unit changes
+	UnitManager.ChangeMovesRemaining(pUnit, 1);
+	UnitManager.ChangeMovesRemaining(pUnit, -1);
+	SelectAgain(pUnit);
+	return T("M_RENAMED", params.name);
+end
+
+local RELIGIOUS_CHARGES = {
+	{ "SpreadCharges", "GetSpreadCharges", "ChangeSpreadCharges" },
+	{ "ReligiousHealCharges", "GetReligiousHealCharges", "ChangeReligiousHealCharges" },
+};
+function Handlers.RefillCharges(params)
+	local pUnit, err = GetUnitFromParams(params);
+	if pUnit == nil then return nil, err; end
+	local kUnitDef = GameInfo.Units[pUnit:GetType()];
+	-- Scripts cannot change build charges, so a new unit takes the place of the old one
+	if (kUnitDef.BuildCharges or 0) > 0 then
+		local iX, iY = pUnit:GetX(), pUnit:GetY();
+		UnitManager.Kill(pUnit, false);
+		local pPlayer = Players[params.owner];
+		local before = CollectUnitIDs(pPlayer);
+		UnitManager.InitUnit(params.owner, kUnitDef.UnitType, iX, iY);
+		local pNew = TakeNewUnit(pPlayer, before);
+		if pNew == nil then
+			UnitManager.InitUnitValidAdjacentHex(params.owner, kUnitDef.UnitType, iX, iY, 1);
+			pNew = TakeNewUnit(pPlayer, before);
+		end
+		if pNew == nil then return nil, T("E_NO_ROOM", UnitName(kUnitDef)); end
+		SelectAgain(pNew);
+		return T("M_CHARGES");
+	end
+	local isDone = false;
+	for _, def in ipairs(RELIGIOUS_CHARGES) do
+		local most = kUnitDef[def[1]] or 0;
+		if most > 0 then
+			local left = pUnit[def[2]] ~= nil and pUnit[def[2]](pUnit) or 0;
+			local pReligion = pUnit:GetReligion();
+			if left < most then pReligion[def[3]](pReligion, most - left); end
+			isDone = true;
+		end
+	end
+	-- Heroes and Great People. Their full number is not known here.
+	if not isDone and pUnit.GetActionCharges ~= nil and pUnit:GetActionCharges() > 0 then
+		pUnit:ChangeActionCharges(1);
+		isDone = true;
+	end
+	if not isDone then return nil, T("E_CHARGES"); end
+	return T("M_CHARGES");
+end
+
 -- ===========================================================================
 -- Resources
 -- ===========================================================================
@@ -378,6 +473,7 @@ end
 local EMPIRE_NAMES = {
 	Gold = "LOC_YIELD_GOLD_NAME", Faith = "LOC_YIELD_FAITH_NAME", Favor = "LOC_DIPLOMATIC_FAVOR_NAME",
 	Envoys = "LOC_CITY_STATES_ENVOYS", Governors = "LOC_ACTION_PANEL_GOVERNOR_OPPORTUNITY", EraScore = "LOC_CATEGORY_ERA_SCORE_NAME",
+	Science = "LOC_CHEATSTUDIO_LIGHT_YEARS",
 };
 local EmpireChange = {
 	Gold      = function(pPlayer, n) pPlayer:GetTreasury():ChangeGoldBalance(n); end,
@@ -386,6 +482,7 @@ local EmpireChange = {
 	Envoys    = function(pPlayer, n) pPlayer:GetInfluence():ChangeTokensToGive(n); end,
 	Governors = function(pPlayer, n) pPlayer:GetGovernors():ChangeGovernorPoints(n); end,
 	EraScore  = function(pPlayer, n) Game.GetEras():ChangePlayerEraScore(pPlayer:GetID(), n); end,
+	Science   = function(pPlayer, n) pPlayer:GetStats():ChangeScienceVictoryPoints(n); end,
 };
 
 function Handlers.Empire(params)
@@ -399,6 +496,55 @@ function Handlers.GreatPeople(params)
 	if kClass == nil then return nil, T("E_UNKNOWN"); end
 	Players[params.target]:GetGreatPeoplePoints():ChangePointsTotal(kClass.Index, params.amount);
 	return T("M_ADDED_POINTS", params.amount, Locale.Lookup(kClass.Name));
+end
+
+function Handlers.Weapons(params)
+	local row = GameInfo.WMDs[params.weaponType];
+	if row == nil then return nil, T("E_UNKNOWN"); end
+	local pWeapons, amount = Players[params.target]:GetWMDs(), params.amount;
+	if amount < 0 and pWeapons.GetWeaponCount ~= nil then amount = -math.min(-amount, pWeapons:GetWeaponCount(row.Index)); end
+	pWeapons:ChangeWeaponCount(row.Index, amount);
+	return T(amount < 0 and "M_TAKEN" or "M_ADDED", math.abs(amount), Locale.Lookup(row.Name));
+end
+
+-- Which Great People are taken: index -> player. nil when scripts cannot tell.
+local function GetClaimedPeople()
+	local pGreatPeople = Game.GetGreatPeople();
+	if pGreatPeople.GetPastTimeline == nil then return nil; end
+	local claimed = {};
+	for _, entry in ipairs(pGreatPeople:GetPastTimeline()) do
+		local row = GameInfo.GreatPersonIndividuals[entry.Individual];
+		if row ~= nil and entry.Claimant ~= nil then claimed[row.Index] = entry.Claimant; end
+	end
+	return claimed;
+end
+
+function Handlers.Recruit(params)
+	local row = GameInfo.GreatPersonIndividuals[params.personType];
+	local pPlayer = Players[params.target];
+	if row == nil then return nil, T("E_UNKNOWN"); end
+	if not pPlayer:IsMajor() then return nil, T("E_MAJOR_ONLY"); end
+	if pPlayer:GetCities():GetCapitalCity() == nil then return nil, T("E_NEEDS_CAPITAL"); end
+	local name = Locale.Lookup(row.Name);
+	if (GetClaimedPeople() or {})[row.Index] ~= nil then return nil, T("E_RECRUITED", name); end
+	local before = CollectUnitIDs(pPlayer);
+	Game.GetGreatPeople():GrantPerson(row.Hash, GameInfo.GreatPersonClasses[row.GreatPersonClassType].Hash,
+		GameInfo.Eras[row.EraType].Hash, 0, params.target, false);
+	local isHere = false;
+	for unitID in pairs(CollectUnitIDs(pPlayer)) do if not before[unitID] then isHere = true; end end
+	if not isHere then return nil, T("E_REFUSED", name); end
+	return T("M_RECRUITED", name, CivName(params.target));
+end
+
+function Handlers.DiscoverHero(params)
+	local row = GameInfo.HeroClasses[params.heroType];
+	if not Players[params.target]:IsMajor() then return nil, T("E_MAJOR_ONLY"); end
+	local pHeroes, name = Game.GetHeroesManager(), Locale.Lookup(row.Name);
+	local canAsk = pHeroes.IsHeroDiscovered ~= nil;
+	if canAsk and pHeroes:IsHeroDiscovered(params.target, row.Index) then return nil, T("E_DISCOVERED", name); end
+	pHeroes:SetHeroDiscovered(params.target, row.Index, true);
+	if canAsk and not pHeroes:IsHeroDiscovered(params.target, row.Index) then return nil, T("E_REFUSED", name); end
+	return T("M_DISCOVERED", name);
 end
 
 function Handlers.FinishTech(params)
@@ -528,9 +674,20 @@ local function IsCapital(pCity)
 	return pCapital ~= nil and pCapital:GetID() == pCity:GetID();
 end
 
+-- Free cities belong to a player of their own. The game calls one of them its capital, which means nothing.
+local function IsFreeCity(pCity)
+	return PlayerConfigurations[pCity:GetOwner()]:GetCivilizationTypeName() == "CIVILIZATION_FREE_CITIES";
+end
+
+-- City-states may be taken over or razed as well, as in a war
+local function IsRealCapital(pCity)
+	return Players[pCity:GetOwner()]:IsMajor() and IsCapital(pCity);
+end
+
 function Handlers.FreeCity(params)
 	local pCity, err = GetCityFromParams(params);
 	if pCity == nil then return nil, err; end
+	if IsFreeCity(pCity) then return nil, T("E_FREE_CITY"); end
 	if IsCapital(pCity) then return nil, T("E_CAPITAL_FREE"); end
 	if CityManager.TransferCityToFreeCities == nil then return nil, T("E_EXPANSION"); end
 	local name = Locale.Lookup(pCity:GetName());
@@ -538,10 +695,29 @@ function Handlers.FreeCity(params)
 	return T("M_FREE", name);
 end
 
+function Handlers.GiveCity(params)
+	local pCity, err = GetCityFromParams(params);
+	if pCity == nil then return nil, err; end
+	if IsRealCapital(pCity) then return nil, T("E_CAPITAL_GIVE"); end
+	local name, pPlot = Locale.Lookup(pCity:GetName()), Map.GetPlot(pCity:GetX(), pCity:GetY());
+	CityManager.TransferCity(pCity, params.receiver, CityTransferTypes.BY_GIFT);
+	print("CheatStudio: gave " .. name .. " to " .. params.receiver .. ", now belongs to " .. pPlot:GetOwner());
+	if pPlot:GetOwner() ~= params.receiver then return nil, T("E_REFUSED", name); end
+	return T("M_GIVEN", name, CivName(params.receiver));
+end
+
+-- The effects come from Great People of the base game, so saved games do not depend on this mod
+function Handlers.AddAmenities(params)
+	local pCity, err = GetCityFromParams(params);
+	if pCity == nil then return nil, err; end
+	pCity:AttachModifierByID(params.amount == 3 and "GREATPERSON_CITY_AMENITIES_LARGE" or "GREATPERSON_CITY_AMENITIES_SMALL");
+	return T("M_AMENITIES", Locale.Lookup(pCity:GetName()), params.amount);
+end
+
 function Handlers.RazeCity(params)
 	local pCity, err = GetCityFromParams(params);
 	if pCity == nil then return nil, err; end
-	if IsCapital(pCity) then return nil, T("E_CAPITAL_RAZE"); end
+	if IsRealCapital(pCity) then return nil, T("E_CAPITAL_RAZE"); end
 	local name = Locale.Lookup(pCity:GetName());
 	Cities.DestroyCity(pCity);
 	if GetCityFromParams(params) ~= nil then return nil, T("E_REFUSED", name); end
@@ -603,6 +779,96 @@ function Handlers.LearnResearch(params)
 	if n == 0 then return nil, T("E_ALREADY_COMPLETE", name); end
 	if n == 1 then return T("M_COMPLETED", name); end
 	return T("M_COMPLETED_CHAIN", name, n - 1);
+end
+
+-- Whether a tech or civic already got its boost
+function Research.IsBoosted(kind, pPlayer, index)
+	local pOwner = kind == "Tech" and pPlayer:GetTechs() or pPlayer:GetCulture();
+	local Ask = pOwner.HasBoostBeenTriggered or pOwner.HasBeenBoosted;
+	return Ask ~= nil and Ask(pOwner, index) == true;
+end
+
+-- Boosts those of the listed techs or civics that have a boost in the game's list and did not get it yet
+local function TriggerBoosts(kind, pPlayer, rows)
+	local def, hasBoost, n = Research[kind], {}, 0;
+	for kBoost in GameInfo.Boosts() do
+		if kBoost[def.Type] ~= nil then hasBoost[kBoost[def.Type]] = true; end
+	end
+	local pOwner = kind == "Tech" and pPlayer:GetTechs() or pPlayer:GetCulture();
+	for _, row in ipairs(rows) do
+		if hasBoost[row[def.Type]] and not def.Has(pPlayer, row.Index) and not Research.IsBoosted(kind, pPlayer, row.Index) then
+			pOwner:TriggerBoost(row.Index, 1);
+			n = n + 1;
+		end
+	end
+	return n;
+end
+
+function Handlers.Boost(params)
+	local def = Research[params.kind];
+	local row = GameInfo[def.Table][params.typeName];
+	if row == nil then return nil, T("E_UNKNOWN"); end
+	local pPlayer, name = Players[params.target], Locale.Lookup(row.Name);
+	if def.Has(pPlayer, row.Index) then return nil, T("E_ALREADY_COMPLETE", name); end
+	if TriggerBoosts(params.kind, pPlayer, { row }) == 0 then return nil, T("E_BOOST", name); end
+	return T("M_BOOST", name);
+end
+
+function Handlers.BoostAll(params)
+	local rows = {};
+	for row in GameInfo[Research[params.kind].Table]() do table.insert(rows, row); end
+	return T("M_BOOST_ALL", TriggerBoosts(params.kind, Players[params.target], rows));
+end
+
+-- Governments and policies. Has returns nil when scripts cannot tell.
+-- In scripts these take the index. With a hash, which the window needs, IsGovernmentUnlocked crashes the game.
+local Govern = {
+	Government = {
+		Table = "Governments",
+		Has = function(pCulture, row) if pCulture.IsGovernmentUnlocked ~= nil then return pCulture:IsGovernmentUnlocked(row.Index); end end,
+		Unlock = function(pCulture, row) pCulture:UnlockGovernment(row.Index); end,
+	},
+	Policy = {
+		Table = "Policies",
+		Has = function(pCulture, row) if pCulture.IsPolicyUnlocked ~= nil then return pCulture:IsPolicyUnlocked(row.Index); end end,
+		Unlock = function(pCulture, row) pCulture:UnlockPolicy(row.Index); end,
+	},
+};
+
+function Handlers.Unlock(params)
+	local def = Govern[params.kind];
+	if not Players[params.target]:IsMajor() then return nil, T("E_MAJOR_ONLY"); end
+	local pCulture = Players[params.target]:GetCulture();
+	local row = GameInfo[def.Table][params.typeName];
+	if row == nil then return nil, T("E_UNKNOWN"); end
+	def.Unlock(pCulture, row);
+	if def.Has(pCulture, row) == false then return nil, T("E_REFUSED", Locale.Lookup(row.Name)); end
+	return T("M_UNLOCKED", Locale.Lookup(row.Name));
+end
+
+-- Leaves out what no tech or civic unlocks, such as the cards of dark ages
+function Handlers.UnlockAll(params)
+	local def = Govern[params.kind];
+	if not Players[params.target]:IsMajor() then return nil, T("E_MAJOR_ONLY"); end
+	local pCulture, n = Players[params.target]:GetCulture(), 0;
+	for row in GameInfo[def.Table]() do
+		if (row.PrereqCivic ~= nil or row.PrereqTech ~= nil) and def.Has(pCulture, row) ~= true then
+			def.Unlock(pCulture, row);
+			n = n + 1;
+		end
+	end
+	return T("M_UNLOCKED_ALL", n);
+end
+
+function Handlers.SetGovernment(params)
+	local message, reason = Handlers.Unlock({ target = params.target, kind = "Government", typeName = params.typeName });
+	if message == nil then return nil, reason; end
+	local pCulture, row = Players[params.target]:GetCulture(), GameInfo.Governments[params.typeName];
+	pCulture:SetCurrentGovernment(row.Index);
+	if pCulture.GetCurrentGovernment ~= nil and pCulture:GetCurrentGovernment() ~= row.Index then
+		return nil, T("E_REFUSED", Locale.Lookup(row.Name));
+	end
+	return T("M_GOVERNMENT", Locale.Lookup(row.Name));
 end
 
 function Handlers.ForgetResearch(params)
@@ -675,6 +941,26 @@ local function GetBuildSiteProblem(pCity, pPlot)
 	end
 	if pPlot:IsImpassable() then return T("E_IMPASSABLE"); end
 	return nil;
+end
+
+function Handlers.FoundCity(params)
+	local pPlot = Map.GetPlot(params.x, params.y);
+	if pPlot == nil then return nil, T("E_BAD_TILE"); end
+	local reason = GetProtectedReason(pPlot);
+	if reason ~= nil then return nil, reason; end
+	if pPlot:IsWater() then return nil, T("E_BAD_TILE"); end
+	if pPlot:IsImpassable() then return nil, T("E_IMPASSABLE"); end
+	if pPlot:GetOwner() ~= -1 and pPlot:GetOwner() ~= params.target then return nil, T("E_TILE_OWNER"); end
+	for _, pUnit in ipairs(GetAllUnitsAt(pPlot)) do
+		if pUnit:GetOwner() ~= params.target then return nil, T("E_UNITS"); end
+	end
+	local range = tonumber(GlobalParameters.CITY_MIN_RANGE) or 3;
+	for _, pNear in ipairs(Map.GetNeighborPlots(params.x, params.y, range)) do
+		if pNear:IsCity() then return nil, T("E_CITY_NEAR", range); end
+	end
+	Players[params.target]:GetCities():Create(params.x, params.y);
+	if not pPlot:IsCity() then return nil, T("E_REFUSED", T("FOUND_CITY")); end
+	return T("M_CITY_FOUNDED", CivName(params.target));
 end
 
 function Handlers.AddBuilding(params)
@@ -936,7 +1222,7 @@ end
 
 function Edits.Terrain(pPlot, typeName)
 	local row = GameInfo.Terrains[typeName];
-	-- Turning mountains or water into land breaks the AI's map data
+	-- New mountains, and land where mountains or water were, crash the game on an AI turn much later
 	if pPlot:IsWater() or pPlot:IsMountain() then return nil, T("E_TERRAIN"); end
 	if pPlot:GetTerrainType() == row.Index then return nil, T("E_TILE_HAS", Locale.Lookup(row.Name)); end
 	if pPlot:GetImprovementType() ~= -1 then return nil, T("E_ERASE_IMPROVEMENT"); end
@@ -946,11 +1232,50 @@ function Edits.Terrain(pPlot, typeName)
 	return T("M_CHANGED", Locale.Lookup(row.Name));
 end
 
+-- Cliffs only stand between land and water. Three edges belong to the tile, three to its neighbours.
+local function RemoveCliffs(pPlot)
+	local x, y = pPlot:GetX(), pPlot:GetY();
+	for _, edge in ipairs({
+		{ pPlot, "W" }, { pPlot, "NW" }, { pPlot, "NE" },
+		{ Map.GetAdjacentPlot(x, y, DirectionTypes.DIRECTION_WEST), "W" },
+		{ Map.GetAdjacentPlot(x, y, DirectionTypes.DIRECTION_NORTHWEST), "NW" },
+		{ Map.GetAdjacentPlot(x, y, DirectionTypes.DIRECTION_NORTHEAST), "NE" },
+	}) do
+		local pOwner, side = edge[1], edge[2];
+		if pOwner ~= nil and pOwner["Is" .. side .. "OfCliff"](pOwner) then
+			TerrainBuilder["Set" .. side .. "OfCliff"](pOwner, false);
+		end
+	end
+end
+
+-- Land to water is the one direction the game copes with: rising seas do the same. There is no way back.
+function Edits.Water(pPlot, typeName)
+	local row = GameInfo.Terrains[typeName];
+	if pPlot:IsWater() then return nil, T("E_TILE_HAS", Locale.Lookup(row.Name)); end
+	if pPlot:IsMountain() then return nil, T("E_TERRAIN"); end
+	if pPlot:IsRiver() then return nil, T("E_WATER_RIVER"); end
+	-- The game still means to flood these tiles
+	if TerrainManager ~= nil and TerrainManager.GetCoastalLowlandType ~= nil
+		and TerrainManager.GetCoastalLowlandType(pPlot) ~= -1 then return nil, T("E_WATER_LOWLAND"); end
+	if #GetAllUnitsAt(pPlot) > 0 then return nil, T("E_UNITS"); end
+	if pPlot:GetImprovementType() ~= -1 then return nil, T("E_ERASE_IMPROVEMENT"); end
+	if pPlot:GetFeatureType() ~= -1 then return nil, T("E_ERASE_FEATURE"); end
+	if pPlot:GetResourceType() ~= -1 then return nil, T("E_ERASE_RESOURCE"); end
+	if pPlot:GetRouteType() ~= -1 then RouteBuilder.SetRouteType(pPlot, RouteTypes.NONE); end
+	RemoveCliffs(pPlot);
+	TerrainBuilder.SetTerrainType(pPlot, row.Index);
+	if not pPlot:IsWater() then return nil, T("E_REFUSED", Locale.Lookup(row.Name)); end
+	AreaBuilder.Recalculate();		-- which tiles belong together, and what is a lake
+	print("CheatStudio: water at " .. pPlot:GetX() .. "," .. pPlot:GetY() .. ", lake: " .. tostring(pPlot:IsLake()));
+	return T("M_CHANGED", Locale.Lookup(row.Name));
+end
+
 function Edits.Improvement(pPlot, typeName)
 	local row = GameInfo.Improvements[typeName];
 	local name = Locale.Lookup(row.Name);
 	if pPlot:GetImprovementType() ~= -1 then return nil, T("E_ERASE_IMPROVEMENT"); end
 	if not ImprovementBuilder.CanHaveImprovement(pPlot, row.Index, -1) then
+		print("CheatStudio: refused " .. typeName .. ", mountain: " .. tostring(pPlot:IsMountain()));
 		return nil, T("E_NO_FIT", name);
 	end
 	-- Tribal villages belong to nobody, wherever they stand
@@ -995,8 +1320,15 @@ function Edits.Repair(pPlot)
 	return T("M_REPAIRED");
 end
 
--- Units may stand anywhere, so these skip the protected tile check
-local ANY_TILE = { EraseUnits = true };
+-- Units and fallout may be anywhere, so these skip the protected tile check
+local ANY_TILE = { EraseUnits = true, EraseFallout = true };
+
+function Edits.EraseFallout(pPlot)
+	local pFallout = Game.GetFalloutManager();
+	if pFallout == nil or not pFallout:HasFallout(pPlot:GetIndex()) then return nil, T("E_NOTHING"); end
+	pFallout:RemoveFallout(pPlot:GetIndex());
+	return T("M_ERASED");
+end
 
 function Edits.EraseUnits(pPlot)
 	local doomed = GetAllUnitsAt(pPlot);
@@ -1138,13 +1470,18 @@ local function IsAllied(pDiplomacy, iOther)
 	return pDiplomacy.HasAllied ~= nil and pDiplomacy:HasAllied(iOther);
 end
 
--- "War", "Unmet", "Allied" or "Peace", and whether the first player has a delegation at the second
+local function AreFriends(iPlayer, iOther)
+	local pDiplomacy = Players[iPlayer]:GetDiplomacy();
+	return pDiplomacy.HasDeclaredFriendship ~= nil and pDiplomacy:HasDeclaredFriendship(iOther);
+end
+
+-- "War", "Unmet", "Allied" or "Peace", whether the first player has a delegation at the second, and whether they are friends
 local function GetRelation(iPlayer, iOther)
 	local pDiplomacy = Players[iPlayer]:GetDiplomacy();
 	local hasDelegation = pDiplomacy.HasDelegationAt ~= nil and pDiplomacy:HasDelegationAt(iOther);
 	if pDiplomacy:IsAtWarWith(iOther) then return "War", hasDelegation; end
 	if not pDiplomacy:HasMet(iOther) then return "Unmet", hasDelegation; end
-	return IsAllied(pDiplomacy, iOther) and "Allied" or "Peace", hasDelegation;
+	return IsAllied(pDiplomacy, iOther) and "Allied" or "Peace", hasDelegation, AreFriends(iPlayer, iOther);
 end
 
 local function Introduce(iPlayer, iOther)
@@ -1184,6 +1521,14 @@ function Handlers.SetRelation(params)
 	if params.relation == "EndAlliance" and relation == "Allied" then return nil, T("E_ALLIANCE_TERM"); end
 	if relation ~= def.Result then return nil, T("E_REFUSED", Locale.Lookup(def.Label)); end
 	return T("M_RELATION", CivName(params.target), CivName(params.other), Locale.Lookup(def.State));
+end
+
+function Handlers.Befriend(params)
+	for _, pair in ipairs({ { params.target, params.other }, { params.other, params.target } }) do
+		if not AreFriends(pair[1], pair[2]) then Players[pair[1]]:GetDiplomacy():SetHasDeclaredFriendship(pair[2], true); end
+	end
+	if not AreFriends(params.target, params.other) then return nil, T("E_REFUSED", Locale.Lookup("LOC_DIPLOACTION_DECLARE_FRIENDSHIP_NAME")); end
+	return T("M_RELATION", CivName(params.target), CivName(params.other), Locale.Lookup("LOC_DIPLO_STATE_DECLARED_FRIEND_NAME"));
 end
 
 function Handlers.Meet(params)
@@ -1339,7 +1684,7 @@ function Handlers.SetFollowers(params)
 	return T("M_FOLLOWERS", Locale.Lookup(pCity:GetName()), Faith.GetName(religion), pCity:GetReligion():GetNumFollowers(religion));
 end
 
--- For one city, or for all cities of the target when no city is given
+-- For one city, for all city-states, or for all cities of the target
 function Handlers.EditFaith(params)
 	local cities = {};
 	if params.cityID ~= nil then
@@ -1347,8 +1692,14 @@ function Handlers.EditFaith(params)
 		if pCity == nil then return nil, err; end
 		cities[1] = pCity;
 	else
-		for _, pCity in Players[params.target]:GetCities():Members() do table.insert(cities, pCity); end
+		for _, playerID in ipairs(params.states and PlayerManager.GetAliveIDs() or { params.target }) do
+			local pPlayer = Players[playerID];
+			for _, pCity in pPlayer:GetCities():Members() do
+				if not params.states or not (pPlayer:IsMajor() or IsFreeCity(pCity)) then table.insert(cities, pCity); end
+			end
+		end
 	end
+	print("CheatStudio: religion in " .. #cities .. " cities");
 	local changed = 0;
 	for _, pCity in ipairs(cities) do
 		if Faith[params.edit](pCity, params.religion) then changed = changed + 1; end
@@ -1511,12 +1862,17 @@ ExposedMembers.CheatStudio.IsOwned = function(kind, playerID, index, cityID)
 	local pPlayer = Players[playerID];
 	if pPlayer == nil then return false; end
 	if Research[kind] ~= nil then return Research[kind].Has(pPlayer, index); end
+	if Govern[kind] ~= nil then return Govern[kind].Has(pPlayer:GetCulture(), GameInfo[Govern[kind].Table][index]); end
 	local pCity = pPlayer:GetCities():FindID(cityID);
 	if pCity == nil then return false; end
 	if kind == "District" then return pCity:GetDistricts():HasDistrict(index); end
 	return pCity:GetBuildings():HasBuilding(index);
 end
+ExposedMembers.CheatStudio.IsBoosted = function(kind, playerID, index) return Research.IsBoosted(kind, Players[playerID], index); end
+-- The window can be behind with names given by a script
+ExposedMembers.CheatStudio.GetUnitName = function(playerID, unitID) return UnitManager.GetUnit(playerID, unitID):GetName(); end
 ExposedMembers.CheatStudio.GetRelation = GetRelation;
+ExposedMembers.CheatStudio.GetClaimedPeople = GetClaimedPeople;
 ExposedMembers.CheatStudio.GetDisasterTiles = GetDisasterTiles;
 ExposedMembers.CheatStudio.IsSwitchedOn = IsSwitchedOn;
 ExposedMembers.CheatStudio.GetReligions = Faith.GetWorld;

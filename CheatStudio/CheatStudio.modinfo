@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Mod id="7c0e5b0a-3f5d-4e55-9a35-6d2f1c8b9e41" version="7">
+<Mod id="7c0e5b0a-3f5d-4e55-9a35-6d2f1c8b9e41" version="8">
   <Properties>
     <Name>Cheat Studio</Name>
     <Description>LOC_CHEATSTUDIO_MOD_DESCRIPTION</Description>
@@ -53,6 +53,8 @@
       <File>Art/CheatStudio_ButtonBrass.dds</File>
       <File>Art/CheatStudio_ButtonWood.dds</File>
       <File>Art/CheatStudio_Empire.dds</File>
+      <File>Art/CheatStudio_Boosted.dds</File>
+      <File>Art/CheatStudio_Governments.dds</File>
       <File>Art/CheatStudio_Hover.dds</File>
       <File>Art/CheatStudio_Launch.dds</File>
       <File>Art/CheatStudio_Owned.dds</File>
@@ -110,6 +112,8 @@
     <File>Art/CheatStudio_ButtonBrass.dds</File>
     <File>Art/CheatStudio_ButtonWood.dds</File>
     <File>Art/CheatStudio_Empire.dds</File>
+    <File>Art/CheatStudio_Boosted.dds</File>
+    <File>Art/CheatStudio_Governments.dds</File>
     <File>Art/CheatStudio_Hover.dds</File>
     <File>Art/CheatStudio_Launch.dds</File>
     <File>Art/CheatStudio_Owned.dds</File>

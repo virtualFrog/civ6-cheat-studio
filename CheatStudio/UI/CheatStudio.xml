@@ -38,7 +38,7 @@
       <Container ID="DockEmpire" Anchor="L,T" Offset="7,6" Size="282,96"/>
       <Label ID="DockName" Style="FontNormal14" Anchor="L,T" Offset="10,106" Color="240,220,178,255" String=""/>
       <Label ID="DockInfo" Style="FontNormal12" Anchor="R,T" Offset="10,107" Color="205,182,142,255" String=""/>
-      <Container ID="DockUnit" Anchor="L,T" Offset="42,124" Size="212,96" Hidden="1"/>
+      <Container ID="DockUnit" Anchor="L,T" Offset="7,124" Size="282,96" Hidden="1"/>
       <Container ID="DockCity" Anchor="L,T" Offset="42,124" Size="212,96" Hidden="1"/>
       <Label ID="DockHint" Style="FontNormal14" Anchor="C,T" Offset="0,158" WrapWidth="220" Align="Center" Color="205,182,142,255" String="LOC_CHEATSTUDIO_DOCK_HINT"/>
       <Label ID="DockStatus" Style="FontNormal12" Anchor="L,B" Offset="10,5" TruncateWidth="276" TruncatedTooltip="1" Color="205,182,142,255" String=""/>
@@ -196,6 +196,10 @@
       <Box ID="TypeBox" Size="200,26" Color="16,38,62,255" Hidden="1">
         <Label ID="TypeHint" Style="FontNormal14" Anchor="L,C" Offset="8,0" Color="150,160,170,255" String="LOC_CHEATSTUDIO_TYPE_AMOUNT"/>
         <EditBox ID="Edit" Style="FontNormal16" Anchor="L,C" Offset="8,0" Size="parent-16,16" MaxLength="6" EditMode="1" NumberInput="1" String="" CallOnChar="1"/>
+      </Box>
+      <Box ID="NameBox" Size="200,26" Color="16,38,62,255" Hidden="1">
+        <Label ID="NameHint" Style="FontNormal14" Anchor="L,C" Offset="8,0" Color="150,160,170,255" String="LOC_CHEATSTUDIO_TYPE_NAME"/>
+        <EditBox ID="NameEdit" Style="FontNormal16" Anchor="L,C" Offset="8,0" Size="parent-16,16" MaxLength="48" EditMode="1" String="" CallOnChar="1"/>
       </Box>
     </Stack>
   </Instance>

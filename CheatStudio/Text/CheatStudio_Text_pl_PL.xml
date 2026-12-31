@@ -81,6 +81,7 @@
     <Row Tag="LOC_CHEATSTUDIO_CIVICS" Language="pl_PL"><Text>Idee</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_NO_TECH" Language="pl_PL"><Text>Ten gracz niczego nie bada.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_NO_CIVIC" Language="pl_PL"><Text>Ten gracz nie rozwija żadnej idei.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STATE_BOOSTED" Language="pl_PL"><Text>Z premią, jeszcze nieukończone</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_STATE_COMPLETE" Language="pl_PL"><Text>Ukończone</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_STATE_INCOMPLETE" Language="pl_PL"><Text>Jeszcze nieukończone</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_COMPLETE" Language="pl_PL"><Text>Ukończ</Text></Row>
@@ -167,6 +168,7 @@
     <Row Tag="LOC_CHEATSTUDIO_TURN_ON" Language="pl_PL"><Text>Włącz</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_TURN_OFF" Language="pl_PL"><Text>Wyłącz</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_PLAY_TURNS" Language="pl_PL"><Text>Rozegraj tury: {1_Count}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TURNS_LEFT" Language="pl_PL"><Text>Autogra, pozostało tur: {1_Count}</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_STOP" Language="pl_PL"><Text>Stop</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_ON" Language="pl_PL"><Text>Włączono: {1_Name}.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_OFF" Language="pl_PL"><Text>Wyłączono: {1_Name}.</Text></Row>
@@ -287,7 +289,10 @@
     <Row Tag="LOC_CHEATSTUDIO_E_GROW" Language="pl_PL"><Text>{1_Name}: nie pasuje do tego terenu.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_RIVER" Language="pl_PL"><Text>{1_Name}: wymaga pola przy rzece.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_UNITS" Language="pl_PL"><Text>Najpierw przesuń jednostki z tego pola.</Text></Row>
-    <Row Tag="LOC_CHEATSTUDIO_E_TERRAIN" Language="pl_PL"><Text>Można zmieniać tylko równiny i wzgórza.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_TERRAIN" Language="pl_PL"><Text>Gór i wody nie można zmieniać: gra mogłaby się zawiesić wiele tur później.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_WATER_NOTE" Language="pl_PL"><Text>Nie można cofnąć. Może być widoczne dopiero po wczytaniu gry.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_WATER_RIVER" Language="pl_PL"><Text>Nie można umieścić wody przy rzece.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_WATER_LOWLAND" Language="pl_PL"><Text>To pole może zalać podnoszące się morze. Wybierz inne.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_CHANGED" Language="pl_PL"><Text>Zmieniono: {1_Name}.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_NO_FIT" Language="pl_PL"><Text>{1_Name}: nie pasuje do terenu lub zasobu na tym polu.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_ROAD" Language="pl_PL"><Text>Drogi wymagają dostępnego pola lądowego.</Text></Row>
@@ -362,5 +367,68 @@
     <Row Tag="LOC_CHEATSTUDIO_E_SPY_GOLD" Language="pl_PL"><Text>{1_Civ}: brak złota.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_SPY_BOOST" Language="pl_PL"><Text>{1_Civ}: brak technologii, które można ci jeszcze przyspieszyć.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_SPY_PILLAGED" Language="pl_PL"><Text>Już splądrowano: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_POLICIES" Language="pl_PL"><Text>Doktryny</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SELECTED" Language="pl_PL"><Text>Wybrana</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MANAGE" Language="pl_PL"><Text>Zarządzaj</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PERSONS" Language="pl_PL"><Text>Po nazwisku</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_UNLOCK" Language="pl_PL"><Text>Odblokuj</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_UNLOCK_ALL" Language="pl_PL"><Text>Odblokuj wszystko</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SET_GOVERNMENT" Language="pl_PL"><Text>Zmień ustrój</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_UNLOCKED" Language="pl_PL"><Text>Odblokowano: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_UNLOCKED_ALL" Language="pl_PL"><Text>Odblokowano: {1_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_GOVERNMENT" Language="pl_PL"><Text>Nowy ustrój: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_MAJOR_ONLY" Language="pl_PL"><Text>Działa tylko dla cywilizacji, nie dla miast-państw.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NEEDS_CAPITAL" Language="pl_PL"><Text>Ten gracz nie ma stolicy.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_BOOST" Language="pl_PL"><Text>Uruchom premię</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_BOOST" Language="pl_PL"><Text>Premia uruchomiona: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_BOOST_ALL" Language="pl_PL"><Text>Uruchom wszystkie premie</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_BOOST_ALL" Language="pl_PL"><Text>Uruchomione premie: {1_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_BOOST" Language="pl_PL"><Text>{1_Name}: brak premii lub już ją przyznano.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_GIVE_CITY" Language="pl_PL"><Text>Zmień właściciela</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_GIVE_NOTE" Language="pl_PL"><Text>Miasto przejdzie do nowego właściciela poniżej. Najpierw zapis gry.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RECEIVER" Language="pl_PL"><Text>Nowy właściciel</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RECEIVER_TIP" Language="pl_PL"><Text>Kliknij, aby wybrać następną cywilizację.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_GIVEN" Language="pl_PL"><Text>{1_City} ma nowego właściciela: {2_Civ}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_FREE_CITY" Language="pl_PL"><Text>To wolne miasto. Najpierw nadaj mu właściciela.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CAPITAL_GIVE" Language="pl_PL"><Text>Stolica nie może zmienić właściciela.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FOUND_CITY" Language="pl_PL"><Text>Załóż miasto</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FOUND_NOTE" Language="pl_PL"><Text>Zakłada miasto dla gracza wybranego u góry.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_CITY_FOUNDED" Language="pl_PL"><Text>Nowe miasto: {1_Civ}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CITY_NEAR" Language="pl_PL"><Text>Inne miasto jest za blisko. Zostaw odstęp, pola: {1_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_TILE_OWNER" Language="pl_PL"><Text>To pole należy do kogoś innego.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AMENITIES_NOTE" Language="pl_PL"><Text>Dodane pozostają na stałe.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AMENITIES_BY" Language="pl_PL"><Text>Udogodnienia {1_Amount}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_AMENITIES" Language="pl_PL"><Text>{1_City}: udogodnienia +{2_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TELEPORT" Language="pl_PL"><Text>Teleportuj</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TELEPORT_TIP" Language="pl_PL"><Text>Przenosi jednostkę na wskazane pole.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_TELEPORT" Language="pl_PL"><Text>Jednostka dotarła na miejsce.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PROMOTIONS" Language="pl_PL"><Text>Awanse</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PROMOTIONS_TIP" Language="pl_PL"><Text>Pokazuje wszystkie awanse dla tej klasy jednostek.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PROMOTE" Language="pl_PL"><Text>Nadaj awans</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_PROMOTED" Language="pl_PL"><Text>Nadano awans: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_HAS_PROMOTION" Language="pl_PL"><Text>Jednostka już to ma: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CHARGES" Language="pl_PL"><Text>Odnów ładunki</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CHARGES_TIP" Language="pl_PL"><Text>Budowniczy, jednostki religijne, bohaterowie i wielcy ludzie mogą znów działać.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_CHARGES" Language="pl_PL"><Text>Ładunki odnowione.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CHARGES" Language="pl_PL"><Text>Ta jednostka nie ma ładunków.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RENAME" Language="pl_PL"><Text>Zmień nazwę</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RENAME_TIP" Language="pl_PL"><Text>Nadaje wybranej jednostce dowolną nazwę.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TYPE_NAME" Language="pl_PL"><Text>Wpisz nazwę</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_RENAMED" Language="pl_PL"><Text>Nowa nazwa: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_FALLOUT" Language="pl_PL"><Text>Usuń skażenie</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_FALLOUT_TIP" Language="pl_PL"><Text>Usuwa skażenie nuklearne z pola.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LIGHT_YEARS" Language="pl_PL"><Text>Lata świetlne</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LIGHT_YEARS_NOTE" Language="pl_PL"><Text>Postęp wyprawy na egzoplanetę. Może zakończyć grę.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RECRUIT" Language="pl_PL"><Text>Zwerbuj</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_RECRUITED" Language="pl_PL"><Text>{1_Name} dołącza: {2_Civ}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_RECRUITED" Language="pl_PL"><Text>Już zwerbowano: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CONVERT_STATES" Language="pl_PL"><Text>Nawróć miasta-państwa</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REMOVE_STATES" Language="pl_PL"><Text>Usuń z miast-państw</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ONLY_STATES" Language="pl_PL"><Text>Tylko ta w m.-państwach</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_HEROES" Language="pl_PL"><Text>Bohaterowie</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DISCOVER" Language="pl_PL"><Text>Odkryj</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_HERO_NOTE" Language="pl_PL"><Text>Odkrytego bohatera może wezwać miasto. Możesz też stworzyć go od razu.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_DISCOVERED" Language="pl_PL"><Text>Odkryto bohatera: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_DISCOVERED" Language="pl_PL"><Text>Już odkryto: {1_Name}.</Text></Row>
   </LocalizedText>
 </GameData>

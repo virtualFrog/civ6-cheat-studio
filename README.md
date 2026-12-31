@@ -12,16 +12,16 @@ By nevi0.
 
 - **Units:** find any unit by name, spawn it alone, as a corps or as an army, and click tiles to place it.
 - **Resources:** add to your stockpile, or place resources on the map.
-- **Research:** complete or remove single techs and civics, with everything before them if you like.
-- **City:** add or remove buildings and districts, place wonders, change loyalty, make a free city or raze it, and do what spies do without a spy.
-- **Map:** change features, improvements, roads and terrain, place tribal villages, or set off disasters by clicking tiles.
-- **Empire:** gold, faith, diplomatic favor, envoys, governor titles, era score and Great People points; heal all units, repair all cities, claim free tiles around them, reveal the map.
+- **Research:** complete or remove single techs and civics, with everything before them if you like, trigger boosts, unlock governments and policies, and switch governments.
+- **City:** add or remove buildings and districts, place wonders, change loyalty, add amenities, found cities, change a city's owner (city-states too), make a free city or raze it, and do what spies do without a spy.
+- **Map:** change features, improvements, roads and terrain, turn land into a lake, clean up fallout, place tribal villages, or set off disasters by clicking tiles.
+- **Empire:** gold, faith, diplomatic favor, envoys, governor titles, era score, nuclear weapons, light-years and Great People points; recruit Great People by name and discover heroes; heal all units, repair all cities, claim free tiles around them, reveal the map.
 - **Automatic:** heal units, finish builds and refill gold every turn, give your units unlimited moves and attacks, let the AI play for a while, and save before big cheats.
-- **Religion:** set followers per city, convert cities, remove a religion or keep only one, found religions, and add pantheons and beliefs.
-- **Diplomacy:** meet anyone, declare war, make peace, send delegations, and form alliances, also between two other players. Alliances that civilizations agreed on themselves only end when they run out.
+- **Religion:** set followers per city, convert cities or all city-states at once, remove a religion or keep only one, found religions, and add pantheons and beliefs.
+- **Diplomacy:** meet anyone, declare war, make peace, send delegations, declare friendship, and form alliances, also between two other players. Alliances that civilizations agreed on themselves only end when they run out.
 - **Eras:** units, resources, research and buildings are grouped by era. Past eras look faded, the current one stands out, and future ones are only outlined.
 - **Docked menu:** the most used cheats, above your research and civics. Turn it off in the window or in the World Tracker's list.
-- **Bar for the selected unit or city:** heal, restore moves, level up, duplicate, finish production, add population and more. Right-click the hexagon button to hide it or bring it back.
+- **Bar for the selected unit or city:** heal, restore moves, level up, choose promotions, teleport, refill charges, rename, duplicate, finish production, add population and more. Right-click the hexagon button to hide it or bring it back.
 - **Other players:** most cheats also work for any civilization or city-state you pick.
 
 ## Screenshots
@@ -60,12 +60,12 @@ Subscribe on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedet
 ## Good to know
 
 - Cheats change your game for good. Save first.
-- This is a first version. It has been played with Gathering Storm, but not every cheat has been tried in a real game yet.
+- Made for and played with Gathering Storm. Not every cheat has been tried in a real game yet.
 - Cheats are disabled in multiplayer.
 - "Now" is the era the world is in, not your own progress.
-- Great People cannot be spawned, only their points added.
+- Great People are recruited by name and appear at the capital. They cannot be placed on the map.
 - Alliances made here may lack a type, such as research or military, and its bonuses.
-- Map editing keeps mountains and water as they are, and leaves cities, districts, wonders and volcanoes alone.
+- Map editing can turn land into a lake or coast, but not back. It keeps mountains and water as they are, because changing them can crash the game many turns later. It leaves cities, districts, wonders and volcanoes alone.
 - Terrain changes may only show after you save and reload.
 - The mod follows the language of your game (all 12 that Civilization VI offers). Corrections to the translations are welcome.
 
@@ -83,7 +83,7 @@ The scripts need PowerShell 7.
 - `Package.ps1` builds the zip in `dist`.
 - `tests\Run-Tests.ps1` runs the mod against a mocked game. It reads the names of interface calls from your own copy of the game; pass `-GamePath` if it is not in the default Steam folder. The first run downloads the MoonSharp Lua interpreter from NuGet.
 - `tests\Check-Texts.ps1` checks the translations in `CheatStudio\Text`: nothing missing, and labels that fit their buttons.
-- `tools\make-art.ps1` paints the textures, `tools\make-cover.ps1` the cover images.
+- `tools\make-art.ps1` paints the textures, `tools\make-symbols.ps1` the government icons, `tools\make-cover.ps1` the cover images.
 - `tools\capture-game.ps1` takes screenshots while you play.
 
 ## Licence

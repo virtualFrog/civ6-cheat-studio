@@ -114,7 +114,7 @@ local function Send(command, params)
 	params = params or {};
 	params.command = command;
 	params.OnStart = "CheatStudio_Command";
-	print("sending " .. command);
+	print("sending " .. command .. (params.owner ~= nil and ", city of player " .. params.owner or ""));
 	UI.RequestPlayerOperation(Game.GetLocalPlayer(), PlayerOperations.EXECUTE_SCRIPT, params);
 end
 
@@ -229,6 +229,10 @@ end
 -- The first items of the Empire tab have their own pictures in CheatStudio_Empire.dds
 local EMPIRE_ART		= { Gold = 0, Faith = 1, Favor = 2, Envoys = 3, Governors = 4, EraScore = 5 };
 local EMPIRE_ART_SIZE	= 48;
+-- The game has one icon for all governments, so these have a sheet of their own
+local GOVERNMENT_ART	= { GOVERNMENT_CHIEFDOM = 0, GOVERNMENT_AUTOCRACY = 1, GOVERNMENT_OLIGARCHY = 2, GOVERNMENT_CLASSICAL_REPUBLIC = 3,
+	GOVERNMENT_MONARCHY = 4, GOVERNMENT_THEOCRACY = 5, GOVERNMENT_MERCHANT_REPUBLIC = 6, GOVERNMENT_FASCISM = 7, GOVERNMENT_COMMUNISM = 8,
+	GOVERNMENT_DEMOCRACY = 9, GOVERNMENT_CORPORATE_LIBERTARIANISM = 10, GOVERNMENT_DIGITAL_DEMOCRACY = 11, GOVERNMENT_SYNTHETIC_TECHNOCRACY = 12 };
 
 local function SetItemIcon(control, item)
 	if item.Texture ~= nil then
@@ -237,10 +241,11 @@ local function SetItemIcon(control, item)
 		control:SetHide(false);
 		return;
 	end
-	local art = EMPIRE_ART[item.Art or item.Kind or ""];
-	if art == nil then SetIcon(control, item.Icons); return; end
+	local government = GOVERNMENT_ART[item.TypeName or ""];
+	local art = government or EMPIRE_ART[item.Art or item.Kind or ""];
+	if art == nil then SetIcon(control, item.Icons, item.IconSizes); return; end
 	control:SetSizeVal(EMPIRE_ART_SIZE, EMPIRE_ART_SIZE);
-	control:SetTexture(EMPIRE_ART_SIZE * art, 0, "CheatStudio_Empire.dds");
+	control:SetTexture(EMPIRE_ART_SIZE * art, 0, government ~= nil and "CheatStudio_Governments.dds" or "CheatStudio_Empire.dds");
 	control:SetHide(false);
 end
 
@@ -460,6 +465,19 @@ function CityPick.IsSpy()
 	return item ~= nil and item.Kind == "Spy";
 end
 
+function CityPick.IsCityState(playerID)
+	return not Players[playerID]:IsMajor() and PlayerConfigurations[playerID]:GetCivilizationTypeName() ~= "CIVILIZATION_FREE_CITIES";
+end
+
+-- The capital, or any city of a player without one, such as the free cities
+function CityPick.GetFirst(playerID)
+	local pCities = Players[playerID]:GetCities();
+	local pCapital = pCities:GetCapitalCity();
+	if pCapital ~= nil then return pCapital; end
+	for _, pCity in pCities:Members() do return pCity; end
+	return nil;
+end
+
 function CityPick.HasTarget() return FindCity() ~= nil and m_cityOwner ~= Game.GetLocalPlayer(); end
 
 function CityPick.Next()
@@ -490,6 +508,23 @@ function CityPick.GetLabel()
 		return Locale.Lookup(pCity:GetName()) .. ", " .. PlayerName(m_cityOwner);
 	end
 	return pCity ~= nil and Locale.Lookup(pCity:GetName()) or T("NO_CITY");
+end
+
+-- Who gets a city that changes its owner. For cities of others that is the player, until another one is chosen.
+function CityPick.GetReceiver(isNext)
+	if CityPick.ReceiverFor ~= m_cityOwner then
+		CityPick.ReceiverFor, CityPick.Receiver = m_cityOwner, Game.GetLocalPlayer();
+	end
+	local list, current = {}, 1;
+	for _, playerID in ipairs(PlayerManager.GetAliveMajorIDs()) do
+		if playerID ~= m_cityOwner then
+			table.insert(list, playerID);
+			if playerID == CityPick.Receiver then current = #list; end
+		end
+	end
+	if isNext then current = current % math.max(#list, 1) + 1; end
+	CityPick.Receiver = list[current];
+	return CityPick.Receiver;
 end
 
 local function BuildSlip()
@@ -545,6 +580,19 @@ local function BuildSlip()
 			local name = religion ~= nil and Try(function() return Locale.Lookup(Game.GetReligion():GetName(religion)); end);
 			SetFitted(chips.Items.Next.Text, name or T("NOT_FOUNDED"), 188, 14);
 		end);
+
+	AddOption("Receiver", T("RECEIVER"), { { "Next", "", 200, T("RECEIVER_TIP") } },
+		function() CityPick.GetReceiver(true); end,
+		function(chips)
+			local playerID = CityPick.GetReceiver();
+			SetFitted(chips.Items.Next.Text, playerID ~= nil and PlayerName(playerID) or "", 188, 14);
+		end);
+
+	local name = AddOption("Name", T("RENAME"), {}, function() end, function() end);
+	name.NameBox:SetHide(false);
+	name.NameEdit:RegisterStringChangedCallback(function()
+		name.NameHint:SetHide((name.NameEdit:GetText() or "") ~= "");
+	end);
 
 	-- A stepper: the middle shows the number, the others change it
 	AddOption("Followers", Locale.Lookup("LOC_UI_PEDIA_FOLLOWERS"), { { -5, "-5", 37 }, { -1, "-1", 37 }, { 0, "0", 37 }, { 1, "+1", 37 }, { 5, "+5", 37 } },
@@ -658,7 +706,9 @@ function RefreshTiles(keepScroll)
 			local row = math.floor(index / COLUMNS);
 			inst.Tile:SetOffsetVal((index % COLUMNS) * STEP_X + (row % 2) * STEP_X / 2, top + row * STEP_Y);
 			index = index + 1;
-			inst.Owned:SetHide(not (tab.IsOwned ~= nil and Try(function() return tab.IsOwned(item); end) or false));
+			local owned = tab.IsOwned ~= nil and Try(function() return tab.IsOwned(item); end) or false;
+			inst.Owned:SetHide(not owned);
+			inst.Owned:SetTexture(0, 0, owned == "Boosted" and "CheatStudio_Boosted.dds" or "CheatStudio_Owned.dds");
 			inst.Ring:SetHide(item ~= tab.Pick);
 			inst.Tile:SetHide(false);
 		end
@@ -687,6 +737,7 @@ end
 local function DropFocus()
 	Controls.Search:DropFocus();
 	m_options.Amount.Inst.Edit:DropFocus();
+	m_options.Name.Inst.NameEdit:DropFocus();
 end
 
 -- Moving the window by its title strip. Offsets count from the middle of the screen.
@@ -755,7 +806,7 @@ local function StopPlacing(reopen)
 	if UI.GetInterfaceMode() == InterfaceModeTypes.WB_SELECT_PLOT then
 		UI.SetInterfaceMode(InterfaceModeTypes.SELECTION);
 	end
-	if reopen then OpenWindow(); end
+	if reopen and m_placeOnce ~= "FromBar" then OpenWindow(); end		-- the bar works without the window
 end
 
 -- plots: the tiles to mark, when only some of them will do
@@ -895,6 +946,13 @@ function Autoplay.Stop()
 	Autoplay.OnEnd();
 end
 
+-- Counts down in the banner
+function Autoplay.ShowTurnsLeft()
+	if not Autoplay.IsOn then return; end
+	local left = math.max(Autoplay.LastTurn - Game.GetCurrentGameTurn(), 0);
+	SetFitted(Controls.PlacingLabel, T("TURNS_LEFT", left), 500, 18);
+end
+
 function Autoplay.Start(turns)
 	if AutoplayManager == nil then SetStatus(T("E_AUTOPLAY"), false); return; end
 	local me = Game.GetLocalPlayer();
@@ -902,10 +960,10 @@ function Autoplay.Start(turns)
 	UI.DeselectAllUnits();
 	UI.DeselectAllCities();
 	SetStatus(T("AUTO_PLAY_NOTE"), true);
-	SetFitted(Controls.PlacingLabel, T("AUTO_PLAY") .. ": " .. T("PLAY_TURNS", turns), 500, 18);
 	SetFitted(Controls.PlacingDoneText, T("STOP"), 76, 14);
 	Controls.PlacingBanner:SetHide(false);
-	Autoplay.IsOn, Autoplay.Me = true, me;
+	Autoplay.IsOn, Autoplay.Me, Autoplay.LastTurn = true, me, Game.GetCurrentGameTurn() + turns;
+	Autoplay.ShowTurnsLeft();
 	print("autoplay for " .. turns .. " turns");
 	AutoplayManager.SetTurns(turns);
 	AutoplayManager.SetReturnAsPlayer(me);
@@ -1035,7 +1093,7 @@ end
 local FAVORITES = { Order = 0, Name = T("FAVORITES") };
 
 local function IsFavorite(item)
-	return LoadSetting("Fav_" .. item.Row.UnitType, false);
+	return item.Kind == nil and LoadSetting("Fav_" .. item.Row.UnitType, false);
 end
 
 local function ListFavorites(tab)
@@ -1094,10 +1152,77 @@ local function UnitParams(item, x, y)
 	return { religion = item.Row.TrackReligion and UnitFaith.Get() or nil, target = m_target, unitType = item.Row.UnitType, count = m_count, formation = m_formation, x = x, y = y };
 end
 
+do -- Units tab
+-- The filter "Selected" is about the unit selected on the map: its name, and the promotions of its class
+local function AddSelectedItems(items)
+	local item = MakeItem(T("RENAME"), "Selected", SLATE, { "ICON_UNITCOMMAND_NAME_UNIT" }, nil, "Rename");
+	item.Options = { "Name" };
+	table.insert(items, item);
+	local promotions = {};
+	for row in GameInfo.UnitPromotions() do
+		local kClass = GameInfo.UnitPromotionClasses[row.PromotionClass or ""];
+		if kClass ~= nil then
+			item = MakeItem(Locale.Lookup(row.Name), "Selected", CLAY, { "ICON_UNITCOMMAND_PROMOTE" }, row, "Promotion");
+			item.Options, item.Section = {}, { Order = 0, Name = Locale.Lookup(kClass.Name) };
+			table.insert(promotions, item);
+		end
+	end
+	table.sort(promotions, function(a, b)
+		if a.Row.PromotionClass ~= b.Row.PromotionClass then return a.Row.PromotionClass < b.Row.PromotionClass; end
+		if a.Row.Level ~= b.Row.Level then return a.Row.Level < b.Row.Level; end
+		return a.Name < b.Name;
+	end);
+	local section = nil;		-- one heading per class
+	for _, promotion in ipairs(promotions) do
+		if section == nil or section.Name ~= promotion.Section.Name then section = promotion.Section; end
+		promotion.Section = section;
+		table.insert(items, promotion);
+	end
+end
+
+local function HideUnfitting(tab)
+	local pUnit = UI.GetHeadSelectedUnit();
+	local kUnit = pUnit ~= nil and GameInfo.Units[pUnit:GetUnitType()] or nil;
+	for _, item in ipairs(tab.Items) do
+		if item.Kind ~= nil then
+			item.IsHidden = tab.Filter ~= "Selected" or kUnit == nil
+				or (item.Kind == "Promotion" and item.Row.PromotionClass ~= kUnit.PromotionClass);
+			if item.IsHidden and tab.Pick == item then tab.Pick = nil; end
+		end
+	end
+end
+
+local function GetSelectedActions(item)
+	local pUnit = UI.GetHeadSelectedUnit();
+	local function ForUnit(command, extra)
+		if pUnit == nil then SetStatus(T("SELECT_UNIT"), false); return; end
+		extra.owner, extra.unitID = pUnit:GetOwner(), pUnit:GetID();
+		Send(command, extra);
+	end
+	if item.Kind == "Promotion" then
+		return { { Label = T("PROMOTE"), Enabled = pUnit ~= nil, Do = function()
+			ForUnit("Promote", { promotionType = item.Row.UnitPromotionType });
+		end } };
+	end
+	return { { Label = T("RENAME"), Enabled = pUnit ~= nil, Do = function()
+		local name = m_options.Name.Inst.NameEdit:GetText() or "";
+		if name == "" then SetStatus(T("TYPE_NAME"), false); return; end
+		-- The game's own command also updates its panels, but it only takes some units
+		local canStart = pUnit ~= nil and Try(function() return UnitManager.CanStartCommand(pUnit, UnitCommandTypes.NAME_UNIT, true); end) == true;
+		print("rename, by the game itself: " .. tostring(canStart));
+		if canStart then
+			UnitManager.RequestCommand(pUnit, UnitCommandTypes.NAME_UNIT, { [UnitCommandTypes.PARAM_NAME] = name });
+			SetStatus(T("M_RENAMED", name), true);
+			return;
+		end
+		ForUnit("Rename", { name = name });
+	end } };
+end
+
 Tabs.Units = {
 	Label = Locale.Lookup("LOC_PEDIA_UNITS_TITLE"), Hint = T("SEARCH_UNITS"), Prompt = T("PICK_UNIT"), Filter = "All",
 	Filters = { { "All", T("ALL"), 40 }, { "Land", T("LAND"), 62, nil, CLAY }, { "Naval", T("NAVAL"), 68, nil, OCEAN }, { "Air", T("AIR"), 52, nil, SLATE },
-		{ "Civilian", T("CIVILIAN"), 82, nil, PLAINS }, { "Religious", T("RELIGIOUS"), 90, nil, VIOLET } },
+		{ "Civilian", T("CIVILIAN"), 82, nil, PLAINS }, { "Religious", T("RELIGIOUS"), 90, nil, VIOLET }, { "Selected", T("SELECTED"), 70 } },
 	Options = { "Size", "Count" },
 	Build = function()
 		-- Great People need a named individual behind them, so the plain unit is useless
@@ -1115,11 +1240,21 @@ Tabs.Units = {
 				table.insert(items, item);
 			end
 		end
-		return SortByEra(items);
+		SortByEra(items);
+		AddSelectedItems(items);
+		return items;
 	end,
-	Update = function() ListFavorites(Tabs.Units); end,
+	Update = function()
+		ListFavorites(Tabs.Units);
+		HideUnfitting(Tabs.Units);
+	end,
+	IsOwned = function(item)
+		return item.Kind == "Promotion" and UI.GetHeadSelectedUnit():GetExperience():HasPromotion(item.Row.Index);
+	end,
 	Title = function(item) return WithFormation(item.Name, item.Row, m_formation); end,
 	Info = function(item)
+		if item.Kind == "Promotion" then return Locale.Lookup(item.Row.Description); end
+		if item.Kind == "Rename" then return T("RENAME_TIP"); end
 		local row = item.Row;
 		local text = T("STAT_MOVES", row.BaseMoves);
 		if row.Combat > 0 then text = T("STAT_COMBAT", row.Combat) .. ", " .. text; end
@@ -1128,6 +1263,7 @@ Tabs.Units = {
 		return item.Section.Name .. "[NEWLINE]" .. text;
 	end,
 	Actions = function(item)
+		if item ~= nil and item.Kind ~= nil then return GetSelectedActions(item); end
 		return {
 			{ Label = T("PLACE_ON_MAP"), Enabled = item ~= nil, Do = function()
 				local name = WithFormation(item.Name, item.Row, m_formation);
@@ -1140,6 +1276,7 @@ Tabs.Units = {
 		};
 	end,
 };
+end -- Units tab
 
 -- ===========================================================================
 -- Resources tab
@@ -1216,7 +1353,8 @@ end
 
 Tabs.Research = {
 	Label = T("RESEARCH"), Hint = T("SEARCH_RESEARCH"), Prompt = T("PICK_RESEARCH"), Filter = "Tech",
-	Filters = { { "Tech", T("TECHS"), 80, nil, OCEAN }, { "Civic", T("CIVICS"), 80, nil, VIOLET } },
+	Filters = { { "Tech", T("TECHS"), 80, nil, OCEAN }, { "Civic", T("CIVICS"), 80, nil, VIOLET },
+		{ "Government", Locale.Lookup("LOC_PEDIA_GOVERNMENTS_PAGEGROUP_GOVERNMENTS_NAME"), 100, nil, PLAINS }, { "Policy", T("POLICIES"), 80, nil, CLAY } },
 	Options = { "Chain" },
 	Build = function()
 		local dater = MakeDater();
@@ -1237,26 +1375,72 @@ Tabs.Research = {
 			if a.Row.Cost ~= b.Row.Cost then return a.Row.Cost < b.Row.Cost; end
 			return a.TypeName < b.TypeName;
 		end);
+		local function AddOthers(iterator, kind, typeKey, paint)
+			local list = {};
+			for row in iterator do
+				local item = MakeItem(Locale.Lookup(row.Name), kind, paint, { "ICON_" .. row[typeKey] }, row, kind);
+				item.TypeName, item.Section, item.Options = row[typeKey], dater.OfUnlock(row) or dater.Any, {};
+				if kind == "Government" then item.IconSizes = { 32 }; end		-- the sheet for 50 only holds one of them
+				table.insert(list, item);
+			end
+			for _, item in ipairs(SortByEra(list)) do table.insert(items, item); end
+		end
+		AddOthers(GameInfo.Governments(), "Government", "GovernmentType", PLAINS);
+		AddOthers(GameInfo.Policies(), "Policy", "PolicyType", CLAY);
 		return items;
+	end,
+	-- A government that is still picked would turn "Unlock all" on the policies into the one for governments
+	Update = function()
+		local tab = Tabs.Research;
+		if tab.Pick ~= nil and tab.Pick.Kind ~= tab.Filter then tab.Pick = nil; end
 	end,
 	IsOwned = function(item)
 		local isOwned = AskIsOwned(item.Kind, m_target, item.Row.Index);
+		if isOwned == false and (item.Kind == "Tech" or item.Kind == "Civic") then
+			return Try(function() return ExposedMembers.CheatStudio.IsBoosted(item.Kind, m_target, item.Row.Index); end) and "Boosted" or false;
+		end
 		if isOwned ~= nil then return isOwned; end
 		local pPlayer = Players[m_target];
 		if item.Kind == "Tech" then return pPlayer:GetTechs():HasTech(item.Row.Index); end
+		if item.Kind == "Government" then return pPlayer:GetCulture():IsGovernmentUnlocked(item.Row.Hash); end
+		if item.Kind == "Policy" then return pPlayer:GetCulture():IsPolicyUnlocked(item.Row.Hash); end
 		return pPlayer:GetCulture():HasCivic(item.Row.Index);
 	end,
 	Info = function(item)
+		if item.Kind == "Policy" then return Locale.Lookup(item.Row.Description or ""); end
+		if item.Kind == "Government" then return Locale.Lookup(item.Row.InherentBonusDesc or ""); end
 		local isOwned = Try(function() return Tabs.Research.IsOwned(item); end);
-		return item.Section.Name .. "[NEWLINE]" .. T(isOwned and "STATE_COMPLETE" or "STATE_INCOMPLETE");
+		return item.Section.Name .. "[NEWLINE]" .. (isOwned == "Boosted" and T("STATE_BOOSTED") or isOwned and T("STATE_COMPLETE") or T("STATE_INCOMPLETE"));
 	end,
 	Actions = function(item)
 		local kind = Tabs.Research.Filter;
 		local function Params()
 			return { target = m_target, kind = item.Kind, typeName = item.TypeName, chain = m_chain };
 		end
+		if kind == "Government" or kind == "Policy" then
+			local actions = {
+				{ Label = T("UNLOCK"), Enabled = item ~= nil, Do = function() Send("Unlock", Params()); end },
+				{ Label = T("UNLOCK_ALL"), Do = function()
+					SaveThen(function() Send("UnlockAll", { target = m_target, kind = kind }); end);
+				end },
+			};
+			if kind == "Government" then
+				table.insert(actions, 1, { Label = T("SET_GOVERNMENT"), Enabled = item ~= nil, Do = function()
+					local params = Params();
+					SaveThen(function() Send("SetGovernment", params); end);
+				end });
+			end
+			return actions;
+		end
 		return {
 			{ Label = T("COMPLETE"), Enabled = item ~= nil, Do = function() Send("LearnResearch", Params()); end },
+			{ Label = T("BOOST"), Enabled = item ~= nil, Do = function() Send("Boost", Params()); end },
+			{ Label = T("BOOST_ALL"), Do = function()
+				SaveThen(function()
+					if m_target == Game.GetLocalPlayer() then Tabs.Research.Hush(); end
+					Send("BoostAll", { target = m_target, kind = kind });
+				end);
+			end },
 			{ Label = T("REMOVE"), Enabled = item ~= nil, Do = function() Send("ForgetResearch", Params()); end },
 			{ Label = T(kind == "Tech" and "FINISH_TECH" or "FINISH_CIVIC"), Do = function()
 				FinishCurrent(kind, m_target);
@@ -1309,10 +1493,10 @@ local function WithCityFate(actions)
 	return actions;
 end
 
--- Loyalty came with the first expansion, dams with the second
+
 local CITY_FILTERS = { { "Building", Locale.Lookup("LOC_PEDIA_BUILDINGS_TITLE"), 88 }, { "District", Locale.Lookup("LOC_PEDIA_DISTRICTS_TITLE"), 84 },
 	{ "Wonder", Locale.Lookup("LOC_HUD_CITY_WONDERS"), 84 } };
-if GameInfo.Governors ~= nil then table.insert(CITY_FILTERS, { "Loyalty", Locale.Lookup("LOC_CULTURAL_IDENTITY_LOYALTY_SUBSECTION"), 70 }); end
+table.insert(CITY_FILTERS, { "Manage", T("MANAGE"), 70 });
 table.insert(CITY_FILTERS, { "Spy", Locale.Lookup("LOC_UNIT_SPY_NAME"), 60 });
 
 local UNREST = 35;	-- what the best spies achieve
@@ -1328,9 +1512,18 @@ local SPY_ITEMS = {
 
 -- The names of the missions are the game's own. Those the rules in play do not have are left out.
 local function AddCityActions(items)
+	-- Loyalty came with the first expansion, dams with the second
 	if GameInfo.Governors ~= nil then
-		table.insert(items, MakeItem(Locale.Lookup("LOC_CULTURAL_IDENTITY_LOYALTY_SUBSECTION"), "Loyalty", GRASS, { "ICON_CIVILOPEDIA_GOVERNORS" }, nil, "Loyalty"));
+		table.insert(items, MakeItem(Locale.Lookup("LOC_CULTURAL_IDENTITY_LOYALTY_SUBSECTION"), "Manage", GRASS, { "ICON_CIVILOPEDIA_GOVERNORS" }, nil, "Loyalty"));
 	end
+	local function AddManage(kind, name, paint, icon, note, options)
+		local item = MakeItem(name, "Manage", paint, { icon }, nil, kind);
+		item.Note, item.Options = note, options;
+		table.insert(items, item);
+	end
+	AddManage("Amenities", Locale.Lookup("LOC_HUD_CITY_AMENITIES"), VIOLET, "ICON_DISTRICT_ENTERTAINMENT_COMPLEX", T("AMENITIES_NOTE"));
+	AddManage("GiveCity", T("GIVE_CITY"), CLAY, "ICON_UNITCOMMAND_GIFT", T("GIVE_NOTE"), { "City", "Receiver" });
+	AddManage("FoundCity", T("FOUND_CITY"), OCEAN, "ICON_UNITOPERATION_FOUND_CITY", T("FOUND_NOTE"), {});
 	for _, def in ipairs(SPY_ITEMS) do
 		local kOperation = GameInfo.UnitOperations["UNITOPERATION_SPY_" .. def.Operation];
 		local kDistrict = GameInfo.Districts[def.District or ""];
@@ -1375,6 +1568,27 @@ local function GetLoyaltyActions(hasCity)
 		Change(50), Change(25), Change(-25), Change(-50),
 		{ Label = T("FREE_CITY"), Confirm = T("FREE_CITY_ASK"), Enabled = hasCity, Tip = T("FREE_CITY_TIP"), Do = LoseCity("FreeCity") },
 	};
+end
+
+-- nil for kinds that are not in here
+local function GetManageActions(kind, hasCity)
+	if kind == "Amenities" then
+		local function Add(amount)
+			return { Label = T("AMENITIES_BY", "+" .. amount), Enabled = hasCity,
+				Do = function() Send("AddAmenities", CityParams({ amount = amount })); end };
+		end
+		return { Add(1), Add(3) };
+	elseif kind == "GiveCity" then
+		return { { Label = T("GIVE_CITY"), Enabled = hasCity and CityPick.GetReceiver() ~= nil,
+			Do = function() LoseCity("GiveCity", { receiver = CityPick.GetReceiver() })(); end } };
+	elseif kind == "FoundCity" then
+		return { { Label = T("PLACE_ON_MAP"), Do = function()
+			StartPlacing(T("FOUND_CITY") .. ": " .. PlayerName(m_target), function(x, y)
+				Send("FoundCity", { target = m_target, x = x, y = y });
+			end, true);
+		end } };
+	end
+	return nil;
 end
 
 local function GetSpyActions(item, hasCity)
@@ -1432,7 +1646,11 @@ Tabs.City = {
 	end,
 	Info = function(item)
 		if item.Kind == "Loyalty" then return GetLoyaltyInfo(); end
-		if item.Kind == "Spy" then return item.Note; end
+		if item.Kind == "Amenities" then
+			local value = Try(function() return FindCity():GetGrowth():GetAmenities(); end);
+			return (value ~= nil and T("NOW_VALUE", value) .. "[NEWLINE]" or "") .. item.Note;
+		end
+		if item.Note ~= nil then return item.Note; end
 		local era = item.Section.Name .. "[NEWLINE]";
 		if item.Kind == "District" then return era .. Locale.Lookup("LOC_DISTRICT_NAME"); end
 		if item.Kind == "Wonder" then return era .. T("WONDER_NOTE"); end
@@ -1443,6 +1661,8 @@ Tabs.City = {
 		local kind = item ~= nil and item.Kind or "Building";
 		local canAct = item ~= nil and FindCity() ~= nil;
 		if kind == "Loyalty" then return GetLoyaltyActions(canAct); end
+		local actions = GetManageActions(kind, canAct);
+		if actions ~= nil then return kind == "GiveCity" and WithCityFate(actions) or actions; end
 		if kind == "Spy" then return GetSpyActions(item, CityPick.HasTarget()); end
 		if kind == "Building" then
 			return WithCityFate({
@@ -1450,7 +1670,7 @@ Tabs.City = {
 				{ Label = T("REMOVE_BUILDING"), Enabled = canAct, Do = function() Send("RemoveBuilding", CityParams({ buildingType = item.Row.BuildingType })); end },
 			});
 		end
-		local actions = { { Label = T("PLACE_ON_MAP"), Enabled = canAct, Do = function()
+		actions = { { Label = T("PLACE_ON_MAP"), Enabled = canAct, Do = function()
 			StartPlacing(T("PLACING_FOR", item.Name, Locale.Lookup(FindCity():GetName())), function(x, y)
 				if kind == "Wonder" then
 					Send("PlaceWonder", CityParams({ buildingType = item.Row.BuildingType, x = x, y = y }));
@@ -1478,6 +1698,7 @@ local ERASERS = {
 	{ "EraseRoute", T("ERASE_ROUTE"), "ICON_UNITOPERATION_BUILD_ROUTE", T("ERASE_ROUTE_TIP") },
 	{ "EraseResource", T("ERASE_RESOURCE"), "ICON_UNITOPERATION_REMOVE_FEATURE", T("ERASE_RESOURCE_TIP") },
 	{ "EraseUnits", T("ERASE_UNITS"), "ICON_UNITCOMMAND_DELETE", T("ERASE_UNITS_TIP") },
+	{ "EraseFallout", T("ERASE_FALLOUT"), "ICON_UNITOPERATION_CLEAR_CONTAMINATION", T("ERASE_FALLOUT_TIP") },
 	{ "Repair", T("REPAIR"), "ICON_UNITOPERATION_REPAIR", T("REPAIR_TIP") },
 };
 
@@ -1591,6 +1812,9 @@ Tabs.Map = {
 		for row in GameInfo.Terrains() do
 			if not row.Water and not row.Mountain then
 				Add(row, "Terrain", COAST, row.TerrainType, { "ICON_" .. row.TerrainType });
+			elseif row.TerrainType == "TERRAIN_COAST" then
+				local item = Add(row, "Terrain", OCEAN, row.TerrainType, { "ICON_" .. row.TerrainType });
+				item.Edit, item.Note = "Water", T("WATER_NOTE");
 			end
 		end
 		SortByEra(items);
@@ -1638,7 +1862,7 @@ local EMPIRE_ITEMS = {
 	{ "EraScore", Locale.Lookup("LOC_CATEGORY_ERA_SCORE_NAME"), CLAY, "[ICON_GLORY_NORMAL_AGE]", 10,
 		function(p) return Game.GetEras():GetPlayerCurrentScore(p:GetID()); end },
 };
-local CAN_TAKE = { Gold = true, Faith = true, Favor = true, EraScore = true };
+local CAN_TAKE = { Gold = true, Faith = true, Favor = true, EraScore = true, WMD = true };
 
 do -- Empire tab
 -- Art borrows a picture from the first items. All but Save belong to the chosen player.
@@ -1664,10 +1888,49 @@ local function ToggleSwitch(item)
 	RefreshSlip();
 end
 
+local function AddHeroes(items)
+	if GameInfo.HeroClasses == nil or Try(function() return Game.GetHeroesManager() ~= nil; end) ~= true then return; end
+	table.insert(Tabs.Empire.Filters, 5, { "Hero", T("HEROES"), 60 });
+	local list = {};
+	for row in GameInfo.HeroClasses() do
+		local item = MakeItem(Locale.Lookup(row.Name), "Hero", VIOLET, { "ICON_" .. row.UnitType .. "_PORTRAIT", "ICON_" .. row.UnitType }, row, "Hero");
+		item.Options, item.Note = {}, T("HERO_NOTE");
+		table.insert(list, item);
+	end
+	for _, item in ipairs(SortByName(list)) do table.insert(items, item); end
+end
+
+-- Last in the list, as only these have eras
+local function AddPeople(items)
+	local dater, list = MakeDater(), {};
+	for row in GameInfo.GreatPersonIndividuals() do
+		local kClass = GameInfo.GreatPersonClasses[row.GreatPersonClassType];
+		local section = dater.OfEra(row.EraType);
+		if kClass ~= nil and section ~= nil then
+			local item = MakeItem(Locale.Lookup(row.Name), "Person", GRASS, { "ICON_" .. kClass.UnitType .. "_PORTRAIT" }, row, "Person");
+			item.Options, item.Section, item.ClassName = {}, section, Locale.Lookup(kClass.Name);
+			table.insert(list, item);
+		end
+	end
+	for _, item in ipairs(SortByEra(list)) do table.insert(items, item); end
+end
+
+-- index -> player. The gameplay script is asked first, as it is up to date.
+local function GetClaimed()
+	local claimed = Try(function() return ExposedMembers.CheatStudio.GetClaimedPeople(); end);
+	if claimed ~= nil then return claimed; end
+	claimed = {};
+	for _, entry in ipairs(Game.GetGreatPeople():GetPastTimeline()) do
+		local row = GameInfo.GreatPersonIndividuals[entry.Individual];
+		if row ~= nil and entry.Claimant ~= nil then claimed[row.Index] = entry.Claimant; end
+	end
+	return claimed;
+end
+
 Tabs.Empire = {
 	Label = Locale.Lookup("LOC_HUD_EMPIRE_LENS"), Hint = T("SEARCH"), Prompt = T("PICK_EMPIRE"), Filter = "All",
 	Filters = { { "All", T("ALL"), 50 }, { "Treasury", T("TREASURY"), 80 }, { "GreatPeople", Locale.Lookup("LOC_PEDIA_GREATPEOPLE_TITLE"), 104 },
-		{ "Auto", T("AUTOMATIC"), 80 } },
+		{ "Person", T("PERSONS"), 70 }, { "Auto", T("AUTOMATIC"), 80 } },
 	Options = { "Amount" },
 	Build = function()
 		local isAvailable = {
@@ -1683,6 +1946,20 @@ Tabs.Empire = {
 				table.insert(items, item);
 			end
 		end
+		if GameInfo.WMDs ~= nil then
+			for row in GameInfo.WMDs() do
+				local item = MakeItem(Locale.Lookup(row.Name), "Treasury", CLAY, { "ICON_UNITOPERATION_WMD_STRIKE" }, row, "WMD");
+				item.Amount = 1;
+				item.Get = function(p) return p:GetWMDs():GetWeaponCount(row.Index); end;
+				table.insert(items, item);
+			end
+		end
+		if GameInfo.Units_XP2 ~= nil then
+			local item = MakeItem(T("LIGHT_YEARS"), "Treasury", OCEAN, { "ICON_DISTRICT_SPACEPORT" }, nil, "Science");
+			item.Amount, item.More = 1, T("LIGHT_YEARS_NOTE");
+			item.Get = function(p) return p:GetStats():GetScienceVictoryPoints(); end;
+			table.insert(items, item);
+		end
 		for row in GameInfo.GreatPersonClasses() do
 			local item = MakeItem(Locale.Lookup(row.Name), "GreatPeople", GRASS, { "ICON_" .. row.UnitType .. "_PORTRAIT" }, row, "GreatPeople");
 			item.Amount = 100;
@@ -1697,13 +1974,32 @@ Tabs.Empire = {
 		local item = MakeItem(T("AUTO_PLAY"), "Auto", OCEAN, { "ICON_UNITOPERATION_SKIP_TURN" }, nil, "Autoplay");
 		item.Note, item.Amount = T("AUTO_PLAY_NOTE"), 10;
 		table.insert(items, item);
+		AddHeroes(items);
+		AddPeople(items);
 		return items;
 	end,
-	IsOwned = function(item) return item.Kind == "Switch" and AskIsSwitchedOn(item.Key); end,
+	-- Hundreds of names would bury the rest, so under "All" they only come up in a search
+	Update = function()
+		local tab = Tabs.Empire;
+		local isListed = tab.Filter ~= "All" or (Controls.Search:GetText() or "") ~= "";
+		for _, item in ipairs(tab.Items) do
+			if item.Kind == "Person" or item.Kind == "Hero" then item.IsHidden = not isListed; end
+		end
+		tab.Claimed = Try(GetClaimed) or {};
+	end,
+	IsOwned = function(item)
+		if item.Kind == "Person" then return Tabs.Empire.Claimed[item.Row.Index] ~= nil; end
+		if item.Kind == "Hero" then return Game.GetHeroesManager():IsHeroDiscovered(m_target, item.Row.Index); end
+		return item.Kind == "Switch" and AskIsSwitchedOn(item.Key);
+	end,
 	Info = function(item)
 		if item.Note ~= nil then return item.Note; end
+		if item.Kind == "Person" then
+			local claimant = Tabs.Empire.Claimed[item.Row.Index];
+			return item.Section.Name .. "[NEWLINE]" .. item.ClassName .. (claimant ~= nil and "[NEWLINE]" .. PlayerName(claimant) or "");
+		end
 		local value = Try(function() return item.Get(Players[m_target]); end);
-		return value ~= nil and T("NOW_VALUE", math.floor(value)) or "";
+		return (value ~= nil and T("NOW_VALUE", math.floor(value)) or "") .. (item.More ~= nil and "[NEWLINE]" .. item.More or "");
 	end,
 	Actions = function(item)
 		if item ~= nil and item.Kind == "Switch" then
@@ -1714,8 +2010,23 @@ Tabs.Empire = {
 				SaveThen(function() Autoplay.Start(turns); end, true);
 			end } };
 		end
+		if item ~= nil and item.Kind == "Person" then
+			return { { Label = T("RECRUIT"), Enabled = Tabs.Empire.Claimed[item.Row.Index] == nil, Do = function()
+				Send("Recruit", { target = m_target, personType = item.Row.GreatPersonIndividualType });
+			end } };
+		elseif item ~= nil and item.Kind == "Hero" then
+			return {
+				{ Label = T("DISCOVER"), Do = function() Send("DiscoverHero", { target = m_target, heroType = item.Row.HeroClassType }); end },
+				{ Label = T("SPAWN_CAPITAL"), Do = function() Send("SpawnUnit", { target = m_target, unitType = item.Row.UnitType, count = 1 }); end },
+			};
+		end
 		local function Change(sign)
-			if item.Kind == "GreatPeople" then
+			if item.Kind == "WMD" then
+				Send("Weapons", { target = m_target, weaponType = item.Row.WeaponType, amount = sign * m_amount });
+			elseif item.Kind == "Science" then		-- can win the game
+				local params = { target = m_target, kind = "Science", amount = m_amount };
+				SaveThen(function() Send("Empire", params); end);
+			elseif item.Kind == "GreatPeople" then
 				Send("GreatPeople", { target = m_target, classType = item.Row.GreatPersonClassType, amount = m_amount });
 			else
 				Send("Empire", { target = m_target, kind = item.Kind, amount = sign * m_amount });
@@ -1838,9 +2149,11 @@ Tabs.Religion = {
 			end } };
 		end
 		local wanted = GetWanted(item);
+		-- A city-state has one city, so there "all" means all city-states
+		local isState = CityPick.IsCityState(m_target);
 		local function Edit(label, edit, isAll)
 			return { Label = label, Enabled = item ~= nil and (isAll or hasCity), Tip = edit ~= "Convert" and T("FAITH_TIP") or "", Do = function()
-				local params = { edit = edit, religion = item.Row.Index, target = m_target };
+				local params = { edit = edit, religion = item.Row.Index, target = m_target, states = isAll and isState };
 				if not isAll then params.owner, params.cityID = m_cityOwner, m_cityID; end
 				Send("EditFaith", params);
 			end };
@@ -1850,11 +2163,11 @@ Tabs.Religion = {
 				Send("SetFollowers", { owner = m_cityOwner, cityID = m_cityID, religion = item.Row.Index, count = wanted });
 			end },
 			Edit(T("CONVERT"), "Convert"),
-			Edit(T("CONVERT_ALL"), "Convert", true),
+			Edit(isState and T("CONVERT_STATES") or T("CONVERT_ALL"), "Convert", true),
 			Edit(T("FAITH_REMOVE"), "Remove"),
-			Edit(T("FAITH_REMOVE_ALL"), "Remove", true),
+			Edit(isState and T("REMOVE_STATES") or T("FAITH_REMOVE_ALL"), "Remove", true),
 			Edit(T("FAITH_ONLY"), "KeepOnly"),
-			Edit(T("FAITH_ONLY_ALL"), "KeepOnly", true),
+			Edit(isState and T("ONLY_STATES") or T("FAITH_ONLY_ALL"), "KeepOnly", true),
 		};
 	end,
 };
@@ -1871,11 +2184,11 @@ local RELATION_NAME		= {
 	Allied = Locale.Lookup("LOC_DIPLO_STATE_ALLIED_NAME"), Unmet = T("NOT_MET"),
 };
 
--- Asks the gameplay script first, like AskIsOwned. Returns the relation and whether there is a delegation.
+-- Asks the gameplay script first, like AskIsOwned. Returns the relation, whether there is a delegation and whether they are friends.
 local function AskRelation(playerID, otherID)
-	local relation, hasDelegation = nil, false;
-	Try(function() relation, hasDelegation = ExposedMembers.CheatStudio.GetRelation(playerID, otherID); end);
-	if relation ~= nil then return relation, hasDelegation; end
+	local relation, hasDelegation, isFriend = nil, false, false;
+	Try(function() relation, hasDelegation, isFriend = ExposedMembers.CheatStudio.GetRelation(playerID, otherID); end);
+	if relation ~= nil then return relation, hasDelegation, isFriend; end
 	local pDiplomacy = Players[playerID]:GetDiplomacy();
 	if pDiplomacy:IsAtWarWith(otherID) then return "War", false; end
 	return pDiplomacy:HasMet(otherID) and "Peace" or "Unmet", false;
@@ -1934,7 +2247,7 @@ Tabs.Diplomacy = {
 		for _, item in ipairs(tab.Items) do
 			item.IsHidden = item.PlayerID == m_target or not Players[item.PlayerID]:IsAlive();
 			if not item.IsHidden then
-				item.Group, item.HasDelegation = AskRelation(m_target, item.PlayerID);
+				item.Group, item.HasDelegation, item.IsFriend = AskRelation(m_target, item.PlayerID);
 				item.Paint = RELATION_PAINT[item.Group];
 			elseif tab.Pick == item then
 				tab.Pick = nil;
@@ -1950,6 +2263,7 @@ Tabs.Diplomacy = {
 		if not item.IsMajor or item.Group == "Unmet" or not Players[m_target]:IsMajor() then return text; end
 		local opinion = GetOpinion(item.PlayerID, m_target);
 		if opinion ~= nil then text = text .. "[NEWLINE]" .. T("OPINION", opinion); end
+		if item.IsFriend then text = text .. ", " .. Locale.Lookup("LOC_DIPLO_STATE_DECLARED_FRIEND_NAME"); end
 		if item.HasDelegation then text = text .. "[NEWLINE]" .. T("DELEGATION_SENT"); end
 		return text;
 	end,
@@ -1972,6 +2286,8 @@ Tabs.Diplomacy = {
 				table.insert(actions, isAllied
 					and { Label = Locale.Lookup("LOC_DIPLO_RENEW_ALLIANCE_BUTTON_REJECT"), Do = Do("SetRelation", "EndAlliance") }
 					or { Label = T("ALLY"), Do = Do("SetRelation", "Ally") });
+				table.insert(actions, { Label = Locale.Lookup("LOC_DIPLOACTION_DECLARE_FRIENDSHIP_NAME"),
+					Enabled = not item.IsFriend, Do = Do("Befriend") });
 				table.insert(actions, { Label = Locale.Lookup("LOC_DIPLOACTION_DIPLOMATIC_DELEGATION_NAME"),
 					Enabled = not item.HasDelegation, Do = Do("SendDelegation") });
 			end
@@ -1990,7 +2306,9 @@ local function BuildPlayerPullDown()
 	local ids = { Game.GetLocalPlayer() };
 	for _, list in ipairs({ PlayerManager.GetAliveMajorIDs(), PlayerManager.GetAliveMinorIDs() }) do
 		for _, playerID in ipairs(list) do
-			if playerID ~= ids[1] then table.insert(ids, playerID); end
+			-- Free Cities is always in the game, even while there are none
+			local isEmpty = not Players[playerID]:IsMajor() and not CityPick.IsCityState(playerID) and CityPick.GetFirst(playerID) == nil;
+			if playerID ~= ids[1] and not isEmpty then table.insert(ids, playerID); end
 		end
 	end
 
@@ -2003,7 +2321,7 @@ local function BuildPlayerPullDown()
 		inst.Button:SetText(PlayerName(playerID));
 		inst.Button:RegisterCallback(Mouse.eLClick, function()
 			m_target = playerID;
-			UseCity(Players[playerID]:GetCities():GetCapitalCity());
+			UseCity(CityPick.GetFirst(playerID));
 			Controls.PlayerPullDown:GetButton():SetText(PlayerName(playerID));
 			RefreshTiles(true);
 			RefreshSlip();
@@ -2033,7 +2351,7 @@ end
 function OpenWindow()
 	if Autoplay.IsOn or Game.GetLocalPlayer() < 0 then return; end
 	BuildPlayerPullDown();
-	if FindCity() == nil then UseCity(Players[m_target]:GetCities():GetCapitalCity()); end
+	if FindCity() == nil then UseCity(CityPick.GetFirst(m_target)); end
 	Controls.Window:SetHide(false);
 	ShowTab(m_tab);
 	print("window opened on " .. m_tab .. ". Layer hidden: " .. tostring(ContextPtr:IsHidden())
@@ -2108,6 +2426,7 @@ local function RefreshQuickBar()
 	Controls.QuickBar:SetHide(m_isBarOff or (pUnit == nil and pCity == nil));
 	Controls.QuickUnitActions:SetHide(pUnit == nil);
 	Controls.QuickCityActions:SetHide(pUnit ~= nil or pCity == nil);
+	Controls.QuickBar:SetSizeY(pUnit ~= nil and 148 or 114);		-- three rows of buttons, or two
 	Controls.DockUnit:SetHide(pUnit == nil);
 	Controls.DockCity:SetHide(pUnit ~= nil or pCity == nil);
 	Controls.DockHint:SetHide(pUnit ~= nil or pCity ~= nil);
@@ -2115,7 +2434,9 @@ local function RefreshQuickBar()
 	if pUnit ~= nil then
 		local kUnit = GameInfo.Units[pUnit:GetUnitType()];
 		local maxHP = pUnit:GetMaxDamage();
-		name = WithFormation(Locale.Lookup(pUnit:GetName()), kUnit, GetFormation(pUnit));
+		local given = Try(function() return ExposedMembers.CheatStudio.GetUnitName(pUnit:GetOwner(), pUnit:GetID()); end) or pUnit:GetName();
+		if given ~= pUnit:GetName() then print("the window still has the old name: " .. pUnit:GetName()); end
+		name = WithFormation(Locale.Lookup(given), kUnit, GetFormation(pUnit));
 		info = T("STAT_HEALTH", (maxHP - pUnit:GetDamage()) .. "/" .. maxHP);
 		more = ", " .. T("STAT_MOVES", pUnit:GetMovementMovesRemaining() .. "/" .. pUnit:GetMaxMoves());
 	elseif pCity ~= nil then
@@ -2136,14 +2457,18 @@ local function SetBarOff(isOff)
 	print("quick bar " .. (isOff and "off" or "on"));
 end
 
-local function OpenCityTab(filter)
-	m_tab = "City";
-	Tabs.City.Filter = filter;
-	Tabs.City.Chips.Select(filter);
-	if IsWindowOpen() then ShowTab("City"); else OpenWindow(); end
+local function OpenTab(key, filter, kind)
+	local tab = Tabs[key];
+	m_tab = key;
+	tab.Filter = filter;
+	tab.Chips.Select(filter);
+	for _, item in ipairs(tab.Items) do
+		if kind ~= nil and item.Kind == kind then tab.Pick = item; end
+	end
+	if IsWindowOpen() then ShowTab(key); else OpenWindow(); end
 end
 
--- Shared by the quick bar and the docked menu. Icon, Glyph, Foot and Paint are for the docked tiles.
+-- Shared by the quick bar and the docked menu, which leaves out BarOnly. Icon, Glyph, Foot and Paint are for the docked tiles.
 local UNIT_ACTIONS = {
 	{ Label = T("HEAL"), Tip = T("HEAL_TIP"), Icon = "ICON_UNITOPERATION_HEAL",
 		Do = function() SendForUnit("HealUnit"); end },
@@ -2153,6 +2478,21 @@ local UNIT_ACTIONS = {
 		Do = function() SendForUnit("AddMoves", { amount = 5 }); end },
 	{ Label = T("LEVELUP"), Tip = T("LEVELUP_TIP"), Icon = "ICON_UNITCOMMAND_PROMOTE",
 		Do = function() SendForUnit("LevelUp"); end },
+	{ Label = T("PROMOTIONS"), Tip = T("PROMOTIONS_TIP"), Icon = "ICON_CIVILOPEDIA_UNITPROMOTIONS", Paint = SLATE,
+		Do = function() OpenTab("Units", "Selected"); end },
+	{ Label = T("CHARGES"), Tip = T("CHARGES_TIP"), Icon = "ICON_UNITOPERATION_BUILD_IMPROVEMENT",
+		Do = function() SendForUnit("RefillCharges"); end },
+	{ Label = T("TELEPORT"), Tip = T("TELEPORT_TIP"), Icon = "ICON_UNITOPERATION_TELEPORT_TO_CITY",
+		Do = function()
+			local pUnit = UI.GetHeadSelectedUnit();
+			if pUnit == nil then SetStatus(T("SELECT_UNIT"), false); return; end
+			local owner, unitID = pUnit:GetOwner(), pUnit:GetID();		-- placing deselects it
+			StartPlacing(T("TELEPORT") .. ": " .. Locale.Lookup(pUnit:GetName()), function(x, y)
+				Send("Teleport", { owner = owner, unitID = unitID, x = x, y = y });
+			end, "FromBar");
+		end },
+	{ Label = T("RENAME"), Tip = T("RENAME_TIP"), BarOnly = true,
+		Do = function() OpenTab("Units", "Selected", "Rename"); end },
 	{ Label = T("CORPS"), Tip = T("CORPS_TIP"), Icon = "ICON_UNITCOMMAND_FORM_CORPS",
 		Do = function() SendForUnit("SetFormation", { formation = 1 }); end },
 	{ Label = T("ARMY"), Tip = T("ARMY_TIP"), Icon = "ICON_UNITCOMMAND_FORM_ARMY",
@@ -2183,7 +2523,7 @@ local CITY_ACTIONS = {
 	{ Label = T("LOYALTY"), Tip = T("LOYALTY_TIP"), Icon = "ICON_CIVILOPEDIA_GOVERNORS",
 		Do = function() SendForCity("FullLoyalty"); end },
 	{ Label = Locale.Lookup("LOC_PEDIA_BUILDINGS_TITLE"), Tip = T("BUILDINGS_TIP"), Icon = "ICON_CIVILOPEDIA_BUILDINGS", Paint = SLATE,
-		Do = function() OpenCityTab("Building"); end },
+		Do = function() OpenTab("City", "Building"); end },
 	{ Label = T("POPULATION", "+1"), Tip = "", Icon = "ICON_CITIZEN", Foot = "+1",
 		Do = function() SendForCity("AddPopulation", { amount = 1 }); end },
 	{ Label = T("POPULATION", "+5"), Tip = "", Icon = "ICON_CITIZEN", Foot = "+5",
@@ -2191,7 +2531,7 @@ local CITY_ACTIONS = {
 	{ Label = T("POPULATION", "-1"), Tip = "", Icon = "ICON_CITIZEN", Foot = "-1",
 		Do = function() SendForCity("AddPopulation", { amount = -1 }); end },
 	{ Label = Locale.Lookup("LOC_PEDIA_DISTRICTS_TITLE"), Tip = T("DISTRICTS_TIP"), Icon = "ICON_CIVILOPEDIA_DISTRICTS", Paint = SLATE,
-		Do = function() OpenCityTab("District"); end },
+		Do = function() OpenTab("City", "District"); end },
 };
 
 local function BuildQuickBar()
@@ -2217,7 +2557,7 @@ local function GetEmpireActions()
 	local me = Game.GetLocalPlayer();
 	local actions = {};
 	for _, item in ipairs(Tabs.Empire.Items) do
-		if item.Group == "Treasury" then
+		if item.Group == "Treasury" and item.Glyph ~= nil then
 			local function Change(sign)
 				return function() Send("Empire", { target = me, kind = item.Kind, amount = sign * item.Amount }); end;
 			end
@@ -2245,7 +2585,7 @@ end
 local function BuildDockTiles(parent, actions, columns, isShort, paint)
 	local DOCK_STEP_X, DOCK_STEP_Y = 47, 41;
 	local column, row = 0, 0;
-	for _, action in ipairs(actions) do
+	for _, action in ipairs(actions) do if not action.BarOnly then
 		local inst = {};
 		ContextPtr:BuildInstanceForControl("DockTileInstance", inst, parent);
 		inst.Tile:SetOffsetVal(column * DOCK_STEP_X + (row % 2) * math.floor(DOCK_STEP_X / 2), row * DOCK_STEP_Y);
@@ -2277,7 +2617,7 @@ local function BuildDockTiles(parent, actions, columns, isShort, paint)
 		end);
 		column = column + 1;
 		if column == columns - ((isShort and row % 2 == 1) and 1 or 0) then column, row = 0, row + 1; end
-	end
+	end end
 end
 
 local function RefreshDock()
@@ -2312,7 +2652,7 @@ local function BuildDock()
 	m_isDocked = LoadSetting("Docked", true);
 	m_isFolded = LoadSetting("Folded", false);
 	BuildDockTiles(Controls.DockEmpire, GetEmpireActions(), 6, true);
-	BuildDockTiles(Controls.DockUnit, UNIT_ACTIONS, 4, false, CLAY);
+	BuildDockTiles(Controls.DockUnit, UNIT_ACTIONS, 6, true, CLAY);
 	BuildDockTiles(Controls.DockCity, CITY_ACTIONS, 4, false, GRASS);
 	OnClick(Controls.DockHeader, ToggleFolded);
 	OnClick(Controls.DockOpen, function() if not IsWindowOpen() then ToggleWindow(); end end);
@@ -2363,10 +2703,44 @@ function Stay.OnUpdate(seconds)
 			end
 		end
 	end
-	if Stay.Wait == nil and Stay.RefreshWait == nil and Autoplay.Time == nil then ContextPtr:ClearUpdate(); end
+	if Stay.HushWait ~= nil then
+		Stay.HushWait = Stay.HushWait - seconds;
+		if Stay.HushWait <= 0 then Stay.EndHush(); end
+	end
+	if Stay.Wait == nil and Stay.RefreshWait == nil and Stay.HushWait == nil and Autoplay.Time == nil then ContextPtr:ClearUpdate(); end
 end
 
 function Autoplay.KeepWatching() ContextPtr:SetUpdate(Stay.OnUpdate); end
+
+-- Boosting everything would bring a popup and a notification for each tech. The popups stay off until
+-- no more boosts come in, and then the notifications are dismissed together.
+function Tabs.Research.Hush()
+	Stay.Hushed, Stay.HushWait = {}, 3;
+	LuaEvents.TutorialUIRoot_DisableTechAndCivicPopups();
+	ContextPtr:SetUpdate(Stay.OnUpdate);
+end
+
+function Stay.OnNotification(playerID, notificationID)
+	if Stay.HushWait == nil or playerID ~= Game.GetLocalPlayer() then return; end
+	local pNotification = NotificationManager.Find(playerID, notificationID);
+	local kind = pNotification ~= nil and pNotification:GetType() or nil;
+	if kind ~= nil and (kind == NotificationTypes.TECH_BOOST or kind == NotificationTypes.CIVIC_BOOST) then
+		table.insert(Stay.Hushed, notificationID);
+		Stay.HushWait = 1;
+	end
+end
+
+function Stay.EndHush()
+	if Stay.HushWait == nil then return; end
+	Stay.HushWait = nil;
+	for _, id in ipairs(Stay.Hushed) do
+		Try(function()
+			if NotificationManager.Find(Game.GetLocalPlayer(), id) ~= nil then NotificationManager.Dismiss(Game.GetLocalPlayer(), id); end
+		end);
+	end
+	print("boost notifications dismissed: " .. #Stay.Hushed);
+	LuaEvents.TutorialUIRoot_EnableTechAndCivicPopups();
+end
 
 local function RefreshSoon()
 	Stay.RefreshWait = 0.4;
@@ -2383,6 +2757,14 @@ local function CheckForResult()
 	if kShared == nil or kShared.Seq == nil or kShared.Seq == m_lastSeq then return; end
 	m_lastSeq = kShared.Seq;
 	if m_isPlacing and m_placeOnce and kShared.Ok then StopPlacing(true); end
+	local kSelect = kShared.Select;
+	kShared.Select = nil;
+	if kSelect ~= nil and kSelect.Owner == Game.GetLocalPlayer() then
+		Try(function()
+			UI.DeselectAllUnits();
+			UI.SelectUnit(UnitManager.GetUnit(kSelect.Owner, kSelect.ID));
+		end);
+	end
 	RefreshQuickBar();
 	SetStatus(tostring(kShared.Message), kShared.Ok);
 	if IsWindowOpen() then
@@ -2442,6 +2824,10 @@ end
 
 local function OnSelectionChanged()
 	RefreshQuickBar();
+	if IsWindowOpen() and m_tab == "Units" and Tabs.Units.Filter == "Selected" then
+		RefreshTiles(true);
+		RefreshSlip();
+	end
 	local pCity = UI.GetHeadSelectedCity();
 	if pCity == nil then return; end
 	UseCity(pCity);
@@ -2698,16 +3084,19 @@ local EVENT_HANDLERS = {
 	{ "UnitMovementPointsCleared", OnMovesChanged },
 	{ "GameCoreEventPublishComplete", CheckForResult },
 	{ "SaveComplete", OnSaveComplete },
+	{ "NotificationAdded", Stay.OnNotification },
 	{ "UnitSelectionChanged", Stay.OnSelection },
 	{ "CycleUnitSelectionRequest", Stay.OnCycle },
 	{ "LocalPlayerTurnEnd", Stay.Stop },
 	{ "TurnBegin", Autoplay.FixDate },
+	{ "TurnBegin", Autoplay.ShowTurnsLeft },
 	{ "LocalPlayerTurnBegin", Autoplay.FixDate },
 	{ "LocalPlayerChanged", Autoplay.FixDate },
 	{ "LoadGameViewStateDone", AttachToHud },
 };
 
 local function OnShutdown()
+	Stay.EndHush();
 	MarkTiles(nil);
 	StopDragging();
 	LuaEvents.WorldInput_WBSelectPlot.Remove(OnMapPlotSelected);

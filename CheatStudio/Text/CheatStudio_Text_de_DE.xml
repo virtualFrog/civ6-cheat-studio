@@ -81,6 +81,7 @@
     <Row Tag="LOC_CHEATSTUDIO_CIVICS" Language="de_DE"><Text>Ausrichtungen</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_NO_TECH" Language="de_DE"><Text>Dieser Spieler erforscht gerade nichts.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_NO_CIVIC" Language="de_DE"><Text>Dieser Spieler arbeitet an keiner Ausrichtung.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STATE_BOOSTED" Language="de_DE"><Text>Schub erhalten, noch nicht abgeschlossen</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_STATE_COMPLETE" Language="de_DE"><Text>Abgeschlossen</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_STATE_INCOMPLETE" Language="de_DE"><Text>Noch nicht abgeschlossen</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_COMPLETE" Language="de_DE"><Text>Abschließen</Text></Row>
@@ -167,6 +168,7 @@
     <Row Tag="LOC_CHEATSTUDIO_TURN_ON" Language="de_DE"><Text>Einschalten</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_TURN_OFF" Language="de_DE"><Text>Ausschalten</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_PLAY_TURNS" Language="de_DE"><Text>{1_Count} Runden spielen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TURNS_LEFT" Language="de_DE"><Text>Autoplay, noch {1_Count} Runden</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_STOP" Language="de_DE"><Text>Stopp</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_ON" Language="de_DE"><Text>An: {1_Name}.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_OFF" Language="de_DE"><Text>Aus: {1_Name}.</Text></Row>
@@ -287,7 +289,10 @@
     <Row Tag="LOC_CHEATSTUDIO_E_GROW" Language="de_DE"><Text>{1_Name}: Passt nicht zu diesem Gelände.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_RIVER" Language="de_DE"><Text>{1_Name}: Braucht ein Feld an einem Fluss.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_UNITS" Language="de_DE"><Text>Zuerst die Einheiten vom Feld ziehen.</Text></Row>
-    <Row Tag="LOC_CHEATSTUDIO_E_TERRAIN" Language="de_DE"><Text>Nur flaches Land und Hügel lassen sich ändern.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_TERRAIN" Language="de_DE"><Text>Berge und Wasser bleiben, wie sie sind. Sie zu ändern kann das Spiel viele Runden später abstürzen lassen.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_WATER_NOTE" Language="de_DE"><Text>Nicht umkehrbar. Eventuell erst nach dem Laden sichtbar.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_WATER_RIVER" Language="de_DE"><Text>Neben einem Fluss geht das nicht.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_WATER_LOWLAND" Language="de_DE"><Text>Dieses Feld kann der steigende Meeresspiegel überfluten. Wähle ein anderes.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_CHANGED" Language="de_DE"><Text>Geändert: {1_Name}.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_NO_FIT" Language="de_DE"><Text>{1_Name}: Passt nicht zu Gelände oder Ressource des Feldes.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_ROAD" Language="de_DE"><Text>Straßen brauchen ein freies Landfeld.</Text></Row>
@@ -362,5 +367,68 @@
     <Row Tag="LOC_CHEATSTUDIO_E_SPY_GOLD" Language="de_DE"><Text>{1_Civ} hat kein Gold.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_SPY_BOOST" Language="de_DE"><Text>{1_Civ} hat keine Technologie, für die Ihr noch einen Schub bekommen könnt.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_SPY_PILLAGED" Language="de_DE"><Text>Das ist bereits geplündert: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_POLICIES" Language="de_DE"><Text>Politiken</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SELECTED" Language="de_DE"><Text>Gewählt</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MANAGE" Language="de_DE"><Text>Verwalten</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PERSONS" Language="de_DE"><Text>Nach Namen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_UNLOCK" Language="de_DE"><Text>Freischalten</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_UNLOCK_ALL" Language="de_DE"><Text>Alle freischalten</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SET_GOVERNMENT" Language="de_DE"><Text>Dazu wechseln</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_UNLOCKED" Language="de_DE"><Text>{1_Name} freigeschaltet.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_UNLOCKED_ALL" Language="de_DE"><Text>Freigeschaltet: {1_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_GOVERNMENT" Language="de_DE"><Text>Neue Regierung: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_MAJOR_ONLY" Language="de_DE"><Text>Das geht nur bei Zivilisationen, nicht bei Stadtstaaten.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NEEDS_CAPITAL" Language="de_DE"><Text>Dieser Spieler hat keine Hauptstadt.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_BOOST" Language="de_DE"><Text>Schub auslösen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_BOOST" Language="de_DE"><Text>Schub ausgelöst: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_BOOST_ALL" Language="de_DE"><Text>Alle Schübe auslösen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_BOOST_ALL" Language="de_DE"><Text>Schübe ausgelöst: {1_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_BOOST" Language="de_DE"><Text>{1_Name} hat keinen Schub oder ihn schon bekommen.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_GIVE_CITY" Language="de_DE"><Text>Besitzer wechseln</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_GIVE_NOTE" Language="de_DE"><Text>Die Stadt geht an den neuen Besitzer unten. Vorher wird gespeichert.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RECEIVER" Language="de_DE"><Text>Neuer Besitzer</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RECEIVER_TIP" Language="de_DE"><Text>Klicke für die nächste Zivilisation.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_GIVEN" Language="de_DE"><Text>{1_City} gehört jetzt: {2_Civ}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_FREE_CITY" Language="de_DE"><Text>Das ist eine freie Stadt. Gib ihr zuerst einen Besitzer.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CAPITAL_GIVE" Language="de_DE"><Text>Eine Hauptstadt kann den Besitzer nicht wechseln.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FOUND_CITY" Language="de_DE"><Text>Stadt gründen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FOUND_NOTE" Language="de_DE"><Text>Gründet eine Stadt für den oben gewählten Spieler.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_CITY_FOUNDED" Language="de_DE"><Text>Neue Stadt für: {1_Civ}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CITY_NEAR" Language="de_DE"><Text>Eine andere Stadt ist zu nah. Lass {1_Num} Felder dazwischen.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_TILE_OWNER" Language="de_DE"><Text>Dieses Feld gehört jemand anderem.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AMENITIES_NOTE" Language="de_DE"><Text>Was du hinzufügst, bleibt dauerhaft.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AMENITIES_BY" Language="de_DE"><Text>Annehmlichkeiten {1_Amount}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_AMENITIES" Language="de_DE"><Text>{1_City}: Annehmlichkeiten +{2_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TELEPORT" Language="de_DE"><Text>Teleportieren</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TELEPORT_TIP" Language="de_DE"><Text>Setzt die Einheit auf ein Feld deiner Wahl.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_TELEPORT" Language="de_DE"><Text>Die Einheit ist angekommen.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PROMOTIONS" Language="de_DE"><Text>Beförderungen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PROMOTIONS_TIP" Language="de_DE"><Text>Zeigt alle Beförderungen für diese Einheit zur Auswahl.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PROMOTE" Language="de_DE"><Text>Befördern</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_PROMOTED" Language="de_DE"><Text>Beförderung erhalten: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_HAS_PROMOTION" Language="de_DE"><Text>Die Einheit hat das schon: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CHARGES" Language="de_DE"><Text>Ladungen füllen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CHARGES_TIP" Language="de_DE"><Text>Handwerker, religiöse Einheiten, Helden und Große Persönlichkeiten können wieder handeln.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_CHARGES" Language="de_DE"><Text>Ladungen aufgefüllt.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CHARGES" Language="de_DE"><Text>Diese Einheit hat keine Ladungen.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RENAME" Language="de_DE"><Text>Umbenennen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RENAME_TIP" Language="de_DE"><Text>Gibt der gewählten Einheit einen Namen deiner Wahl.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TYPE_NAME" Language="de_DE"><Text>Namen eingeben</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_RENAMED" Language="de_DE"><Text>Neuer Name: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_FALLOUT" Language="de_DE"><Text>Fallout beseitigen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_FALLOUT_TIP" Language="de_DE"><Text>Entfernt die nukleare Verseuchung vom Feld.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LIGHT_YEARS" Language="de_DE"><Text>Lichtjahre</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LIGHT_YEARS_NOTE" Language="de_DE"><Text>So weit ist die Exoplaneten-Expedition. Kann das Spiel beenden.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RECRUIT" Language="de_DE"><Text>Rekrutieren</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_RECRUITED" Language="de_DE"><Text>{1_Name} schließt sich an: {2_Civ}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_RECRUITED" Language="de_DE"><Text>Bereits rekrutiert: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CONVERT_STATES" Language="de_DE"><Text>Alle Stadtstaaten bekehren</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REMOVE_STATES" Language="de_DE"><Text>Aus Stadtstaaten entfernen</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ONLY_STATES" Language="de_DE"><Text>Nur diese in Stadtstaaten</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_HEROES" Language="de_DE"><Text>Helden</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DISCOVER" Language="de_DE"><Text>Entdecken</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_HERO_NOTE" Language="de_DE"><Text>Entdeckte Helden kann eine Stadt rufen. Oder du erzeugst sie sofort.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_DISCOVERED" Language="de_DE"><Text>Held entdeckt: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_DISCOVERED" Language="de_DE"><Text>Bereits entdeckt: {1_Name}.</Text></Row>
   </LocalizedText>
 </GameData>

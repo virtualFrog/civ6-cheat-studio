@@ -1,5 +1,38 @@
 # Changelog
 
+## 8
+
+**Research**
+- Unlock governments and policy cards, and switch government.
+- Boost a tech or civic instead of finishing it, or boost all of them at once. A blue arrow marks the ones that already have their boost.
+
+**Cities**
+- Change who owns a city. This also lets you take over city-states and free cities. The capital of a civilization can't change hands.
+- Found new cities on the map.
+- Add amenities. You can't take them away again.
+- City-states can now be razed.
+
+**Units**
+- Teleport the selected unit, pick its promotions, refill its charges or rename it.
+
+**Empire**
+- Recruit a Great Person by name.
+- Add nuclear weapons, and light-years for the science victory.
+- Discover heroes, if you play with Heroes & Legends.
+
+**Map**
+- Turn land into a lake or coast. There is no way back, and it doesn't work next to rivers or on land the rising sea will flood.
+- Clean up nuclear fallout.
+- If you try to change a mountain or turn water into land, the mod now tells you why it won't: it can crash the game many turns later.
+
+**Religion and diplomacy**
+- Convert all city-states at once. Pick any city-state at the top of the window first.
+- Declare friendship between two civilizations.
+
+**Other**
+- Autoplay shows how many turns are left.
+- Free Cities is only in the player list while there are any.
+
 ## 7
 
 - Fixed: ships and other fast units still ignored orders to attack again after Restore moves. Restoring now gives a used unit 5 moves on top of its normal ones.

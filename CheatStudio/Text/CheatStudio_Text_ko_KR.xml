@@ -81,6 +81,7 @@
     <Row Tag="LOC_CHEATSTUDIO_CIVICS" Language="ko_KR"><Text>사회 제도</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_NO_TECH" Language="ko_KR"><Text>그 플레이어는 연구 중인 기술이 없습니다.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_NO_CIVIC" Language="ko_KR"><Text>그 플레이어는 진행 중인 사회 제도가 없습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_STATE_BOOSTED" Language="ko_KR"><Text>촉진됨, 아직 완료되지 않음</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_STATE_COMPLETE" Language="ko_KR"><Text>완료됨</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_STATE_INCOMPLETE" Language="ko_KR"><Text>아직 완료되지 않음</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_COMPLETE" Language="ko_KR"><Text>완료</Text></Row>
@@ -167,6 +168,7 @@
     <Row Tag="LOC_CHEATSTUDIO_TURN_ON" Language="ko_KR"><Text>켜기</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_TURN_OFF" Language="ko_KR"><Text>끄기</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_PLAY_TURNS" Language="ko_KR"><Text>{1_Count}턴 진행</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TURNS_LEFT" Language="ko_KR"><Text>자동 플레이, 남은 턴: {1_Count}</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_STOP" Language="ko_KR"><Text>중지</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_ON" Language="ko_KR"><Text>켜짐: {1_Name}.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_OFF" Language="ko_KR"><Text>꺼짐: {1_Name}.</Text></Row>
@@ -287,7 +289,10 @@
     <Row Tag="LOC_CHEATSTUDIO_E_GROW" Language="ko_KR"><Text>{1_Name}: 이 지형에 맞지 않습니다.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_RIVER" Language="ko_KR"><Text>{1_Name}: 강 옆의 타일이 필요합니다.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_UNITS" Language="ko_KR"><Text>먼저 그 타일의 유닛을 옮기세요.</Text></Row>
-    <Row Tag="LOC_CHEATSTUDIO_E_TERRAIN" Language="ko_KR"><Text>평지와 언덕만 변경할 수 있습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_TERRAIN" Language="ko_KR"><Text>산과 물은 바꿀 수 없습니다. 여러 턴 뒤에 게임이 멈출 수 있습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_WATER_NOTE" Language="ko_KR"><Text>되돌릴 수 없습니다. 저장 후 다시 불러와야 보일 수 있습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_WATER_RIVER" Language="ko_KR"><Text>강 옆에는 물을 놓을 수 없습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_WATER_LOWLAND" Language="ko_KR"><Text>해수면 상승으로 잠길 수 있는 타일입니다. 다른 타일을 고르세요.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_CHANGED" Language="ko_KR"><Text>변경됨: {1_Name}</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_NO_FIT" Language="ko_KR"><Text>{1_Name}: 이 타일의 지형이나 자원에 맞지 않습니다.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_ROAD" Language="ko_KR"><Text>도로에는 통행 가능한 육지 타일이 필요합니다.</Text></Row>
@@ -362,5 +367,68 @@
     <Row Tag="LOC_CHEATSTUDIO_E_SPY_GOLD" Language="ko_KR"><Text>{1_Civ}: 금이 없습니다.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_SPY_BOOST" Language="ko_KR"><Text>{1_Civ}: 아직 촉진을 얻을 수 있는 기술이 없습니다.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_SPY_PILLAGED" Language="ko_KR"><Text>이미 약탈되었습니다: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_POLICIES" Language="ko_KR"><Text>정책</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SELECTED" Language="ko_KR"><Text>선택됨</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_MANAGE" Language="ko_KR"><Text>관리</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PERSONS" Language="ko_KR"><Text>이름별</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_UNLOCK" Language="ko_KR"><Text>해제</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_UNLOCK_ALL" Language="ko_KR"><Text>모두 해제</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SET_GOVERNMENT" Language="ko_KR"><Text>이 정부로 변경</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_UNLOCKED" Language="ko_KR"><Text>해제함: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_UNLOCKED_ALL" Language="ko_KR"><Text>해제한 수: {1_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_GOVERNMENT" Language="ko_KR"><Text>새 정부: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_MAJOR_ONLY" Language="ko_KR"><Text>문명에만 쓸 수 있고 도시 국가에는 쓸 수 없습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_NEEDS_CAPITAL" Language="ko_KR"><Text>그 플레이어는 수도가 없습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_BOOST" Language="ko_KR"><Text>촉진 발동</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_BOOST" Language="ko_KR"><Text>촉진됨: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_BOOST_ALL" Language="ko_KR"><Text>모두 촉진</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_BOOST_ALL" Language="ko_KR"><Text>촉진한 수: {1_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_BOOST" Language="ko_KR"><Text>{1_Name}: 촉진이 없거나 이미 받았습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_GIVE_CITY" Language="ko_KR"><Text>주인 변경</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_GIVE_NOTE" Language="ko_KR"><Text>도시가 아래의 새 주인에게 넘어갑니다. 먼저 저장합니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RECEIVER" Language="ko_KR"><Text>새 주인</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RECEIVER_TIP" Language="ko_KR"><Text>클릭하면 다음 문명으로 바뀝니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_GIVEN" Language="ko_KR"><Text>{1_City}의 새 주인: {2_Civ}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_FREE_CITY" Language="ko_KR"><Text>자유 도시입니다. 먼저 주인을 정하세요.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CAPITAL_GIVE" Language="ko_KR"><Text>수도는 주인을 바꿀 수 없습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FOUND_CITY" Language="ko_KR"><Text>도시 건설</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_FOUND_NOTE" Language="ko_KR"><Text>위에서 고른 플레이어의 도시를 세웁니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_CITY_FOUNDED" Language="ko_KR"><Text>새 도시: {1_Civ}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CITY_NEAR" Language="ko_KR"><Text>다른 도시가 너무 가깝습니다. 사이에 타일 {1_Num}개가 필요합니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_TILE_OWNER" Language="ko_KR"><Text>그 타일은 다른 플레이어의 것입니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AMENITIES_NOTE" Language="ko_KR"><Text>추가한 만큼 영구히 유지됩니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AMENITIES_BY" Language="ko_KR"><Text>쾌적도 {1_Amount}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_AMENITIES" Language="ko_KR"><Text>{1_City}: 쾌적도 +{2_Num}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TELEPORT" Language="ko_KR"><Text>순간 이동</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TELEPORT_TIP" Language="ko_KR"><Text>클릭한 타일로 유닛을 옮깁니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_TELEPORT" Language="ko_KR"><Text>유닛이 도착했습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PROMOTIONS" Language="ko_KR"><Text>진급</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PROMOTIONS_TIP" Language="ko_KR"><Text>이 유닛 병과의 모든 진급을 보여 줍니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PROMOTE" Language="ko_KR"><Text>진급 부여</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_PROMOTED" Language="ko_KR"><Text>진급 부여: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_HAS_PROMOTION" Language="ko_KR"><Text>유닛이 이미 가지고 있습니다: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CHARGES" Language="ko_KR"><Text>횟수 충전</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CHARGES_TIP" Language="ko_KR"><Text>건설자, 종교 유닛, 영웅, 위인이 다시 행동할 수 있습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_CHARGES" Language="ko_KR"><Text>횟수를 충전했습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_CHARGES" Language="ko_KR"><Text>이 유닛에는 충전할 횟수가 없습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RENAME" Language="ko_KR"><Text>이름 변경</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RENAME_TIP" Language="ko_KR"><Text>선택한 유닛에 원하는 이름을 붙입니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_TYPE_NAME" Language="ko_KR"><Text>이름 입력</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_RENAMED" Language="ko_KR"><Text>새 이름: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_FALLOUT" Language="ko_KR"><Text>방사능 제거</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ERASE_FALLOUT_TIP" Language="ko_KR"><Text>타일의 방사능 오염을 없앱니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LIGHT_YEARS" Language="ko_KR"><Text>광년</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LIGHT_YEARS_NOTE" Language="ko_KR"><Text>외계 행성 탐사의 진행도. 게임이 끝날 수 있습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RECRUIT" Language="ko_KR"><Text>영입</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_RECRUITED" Language="ko_KR"><Text>{1_Name} 합류: {2_Civ}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_RECRUITED" Language="ko_KR"><Text>이미 영입됨: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_CONVERT_STATES" Language="ko_KR"><Text>모든 도시 국가 개종</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_REMOVE_STATES" Language="ko_KR"><Text>모든 도시 국가에서 제거</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ONLY_STATES" Language="ko_KR"><Text>도시 국가에 이 종교만</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_HEROES" Language="ko_KR"><Text>영웅</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_DISCOVER" Language="ko_KR"><Text>발견</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_HERO_NOTE" Language="ko_KR"><Text>발견한 영웅은 도시에서 부를 수 있습니다. 바로 생성할 수도 있습니다.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_DISCOVERED" Language="ko_KR"><Text>영웅 발견: {1_Name}.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_DISCOVERED" Language="ko_KR"><Text>이미 발견됨: {1_Name}.</Text></Row>
   </LocalizedText>
 </GameData>

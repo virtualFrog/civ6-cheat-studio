@@ -1,40 +1,35 @@
-Find any unit by name, drop an army next to your rival, or finish your research in one click. Cheat Studio puts it all in one searchable window made to look at home in Civilization VI.
+A cheat window for Civilization VI that you can search. Type "tank", click a tile, there's your tank.
 
-Press [b]Ctrl+K[/b] in game, or click the hexagon button in the row at the top left.
+Open it with [b]Ctrl+K[/b] or the hexagon button at the top left. Most cheats also work for the other players in your game, just pick one at the top of the window.
 
-Select a unit or city and a bar with quick cheats appears at the bottom of the screen. [b]Right-click the hexagon button[/b] to hide that bar, or to bring it back after closing it.
-
-[h2]What you can do[/h2]
+[h2]What's in it[/h2]
 [list]
-[*][b]Spawn units:[/b] single, as a corps or as an army, on the map or at your capital. Missionaries, apostles and other religious units come with the religion you choose.
-[*][b]Add resources:[/b] to your stockpile or on the map.
-[*][b]Steer research:[/b] complete or remove any tech or civic.
-[*][b]Build cities:[/b] add or remove buildings and districts, place wonders, and claim the free tiles around them.
-[*][b]Edit the map:[/b] features, improvements, roads, terrain and tribal villages.
-[*][b]Set off disasters:[/b] floods, eruptions, storms, droughts and more, where you click.
-[*][b]Boost your empire:[/b] gold, faith, favor, envoys, governor titles, era score and Great People points.
-[*][b]Let it run by itself:[/b] heal units, finish builds and refill gold every turn, give your units unlimited moves and attacks, or let the AI play for a while.
-[*][b]Control religion:[/b] set followers per city, convert cities, clear out other religions, found new ones, and add beliefs.
-[*][b]Steer diplomacy:[/b] meet anyone, declare war, make peace, send delegations and form alliances, also between other players.
-[*][b]Control loyalty:[/b] raise or lower it in any city, or keep your own cities loyal every turn.
-[*][b]Do what spies do, without a spy:[/b] siphon funds, steal tech boosts, sabotage districts, recruit partisans and foment unrest.
-[*][b]Fix the selected unit or city:[/b] heal, restore moves, level up, duplicate, finish production, add population.
+[*][b]Units:[/b] spawn any unit, also as a corps or army. Religious units come with the religion you choose, so no blank missionaries.
+[*][b]Resources:[/b] fill your stockpile or place them on the map.
+[*][b]Research:[/b] finish or remove techs and civics, or just boost them. Unlock policy cards and switch government.
+[*][b]City:[/b] buildings, districts, wonders, loyalty and amenities. You can found cities, hand them over, take over city-states, or do a spy's job without a spy.
+[*][b]Map:[/b] terrain, features, improvements, roads and tribal villages. With Gathering Storm you can also set off disasters.
+[*][b]Empire:[/b] gold, faith, favor, envoys, governor titles, era score, nukes, and Great People by name.
+[*][b]Religion:[/b] set the followers in each city, convert everyone, or get rid of a religion.
+[*][b]Diplomacy:[/b] war, peace, friendships and alliances, also between two other players.
 [/list]
 
-Units, resources, research and buildings are grouped by era, so you can see at a glance what belongs to the past, the present and the future. A small menu next to your research keeps the most used cheats at hand, and you can switch it off.
+Some cheats can run every turn: healing, finishing builds, topping up gold, unlimited moves and attacks. You can also let the AI play for you for up to 200 turns.
 
-[h2]Good to know[/h2]
+When you select a unit or city, a small bar with quick cheats shows up at the bottom. [b]Right-click the hexagon button[/b] to hide it or get it back.
+
+[h2]Before you start[/h2]
 [list]
-[*][b]Cheats cannot be undone.[/b] The game is saved before the biggest ones, but save yourself before trying things out.
-[*]Cheats are disabled in multiplayer.
-[*]Terrain changes may only show after you save and reload.
-[*]The mod follows the language of your game (12 languages). Corrections are welcome in the comments.
+[*]There is no undo. The mod saves before the big cheats, but make your own save too.
+[*]It's off in multiplayer.
+[*]Some terrain changes only show after you save and reload.
+[*]You can turn land into a lake, but not water into land, and mountains stay where they are. Changing those can crash the game many turns later.
+[*]Made for Gathering Storm. The mod uses the language of your game. If a translation sounds odd, tell me.
 [/list]
 
-[h2]Found a problem?[/h2]
-Leave a comment with what you clicked and the message at the bottom of the window.
+[h2]Found a bug?[/h2]
+Leave a comment with what you clicked and the message at the bottom of the window. Wishes are welcome too.
 
-[h2]Source code[/h2]
-[url=https://github.com/virtualFrog/civ6-cheat-studio]Cheat Studio on GitHub[/url]
+The code is on [url=https://github.com/virtualFrog/civ6-cheat-studio]GitHub[/url].
 
-Inspired by Sparrow's Advanced Cheat Menu. Made by nevi0. This is an unofficial fan project, not affiliated with Firaxis Games or 2K.
+Made by nevi0, inspired by Sparrow's Advanced Cheat Menu. Fan project, not affiliated with Firaxis Games or 2K.
