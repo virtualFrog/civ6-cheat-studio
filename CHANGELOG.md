@@ -1,5 +1,40 @@
 # Changelog
 
+## 9
+
+**Automatic (Empire tab)**
+- Pick research: chooses the next tech and civic when you haven't.
+- Fill production: gives idle cities a building, a Trader or a project. With no building left it trains fighters, a Builder or a Settler. Moving them is up to you. Either-or buildings such as the museums stay your choice.
+- Build districts: in idle cities, on the tile with the best bonus. Tiles with a resource are left free. Government Plaza, Encampment, Spaceport, canals and dams stay your choice.
+- Build wonders: one at a time, in the idle city that finishes it first, if it takes 20 turns or less. It never uses up a tile with a resource.
+- Improve land: up to two new improvements per city each turn, resources first, and pillaged ones repaired, without Builders. It never removes woods or other features.
+- Upgrade units: free for units in your own land. You still need the strategic resources.
+- Promote units: picks a promotion for combat units that have earned one. They keep their turn.
+- Send envoys: to city-states you can win first.
+- Trade routes: idle Traders take the route that brings most, and move to another city if that is clearly better.
+- Policy cards: fills empty slots, and swaps in better cards when a change is free. Dark Age cards stay your choice.
+- Assign governors: spends titles and sends governors to cities without one.
+- Use Great People: recruits them, brings them to a place where they work and uses them. Generals and Admirals are left alone.
+- Choose beliefs: pantheon, religion, beliefs and dedications.
+- Spread religion: leads Missionaries, Apostles and Inquisitors.
+- Bands and parks: Rock Bands go on tour, Naturalists found national parks.
+- Lead spies: one in three guards at home, the others steal boosts, gold and great works.
+- Spies and religious units leave friends, allies and anyone you made a promise to alone.
+- Fewer windows: hides the ones for finished and boosted techs and civics.
+- Skip movies: hides the windows for wonders, disasters, new eras, great works, historic moments, concerts and spy results. Spy results are listed under Recent actions instead.
+- Sort great works: brings matching works together so that museums get their theme bonus.
+- World Congress: votes for you and spends at most half of your favor. It only votes for an emergency against someone you are already at war with. Needs Gathering Storm.
+- Trade luxuries: sells spare luxuries, or swaps them for ones you lack. Needs Gathering Storm.
+- Buy things: buildings, Traders and tiles with resources. It keeps 200 gold, plus 100 for each era. Faith buys religious buildings, and Missionaries if Spread religion is on.
+- Goal: research, buildings, districts, trade, cards, governors and Congress votes lean towards science, culture, religion, diplomacy, conquest or what your leader is best at.
+- Ask first: asks before it picks beliefs or starts a wonder or a district.
+- Presets switch several of these on at once, and Recent actions lists what they did.
+- If the mod Auto Empire is on, these choices are left to it. Only Improve land and Fewer windows keep working.
+
+**Cities (Manage)**
+- Leave to me: the automatic choices for production, districts, wonders and purchases skip this city.
+- Found a city: Show good spots marks up to eight good places near your cities.
+
 ## 8
 
 **Research**

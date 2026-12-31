@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Mod id="7c0e5b0a-3f5d-4e55-9a35-6d2f1c8b9e41" version="8">
+<Mod id="7c0e5b0a-3f5d-4e55-9a35-6d2f1c8b9e41" version="9">
   <Properties>
     <Name>Cheat Studio</Name>
     <Description>LOC_CHEATSTUDIO_MOD_DESCRIPTION</Description>
@@ -48,6 +48,11 @@
       <File>Text/CheatStudio_Text_zh_Hant_HK.xml</File>
     </UpdateText>
   </FrontEndActions>
+  <ActionCriteria>
+    <Criteria id="XP2">
+      <GameCoreInUse>Expansion2</GameCoreInUse>
+    </Criteria>
+  </ActionCriteria>
   <InGameActions>
     <ImportFiles id="CheatStudio_Art">
       <File>Art/CheatStudio_ButtonBrass.dds</File>
@@ -68,6 +73,90 @@
       <File>Art/CheatStudio_ButtonQuiet.dds</File>
       <File>Art/CheatStudio_Wood.dds</File>
     </ImportFiles>
+    <ImportFiles id="CheatStudio_Windows">
+      <File>UI/CheatStudio_Movies.lua</File>
+      <File>UI/GreatWorkShowcase_CheatStudio.lua</File>
+      <File>UI/CheatStudio_WonderBuiltPopup.lua</File>
+      <File>UI/CheatStudio_NaturalWonderPopup.lua</File>
+      <File>UI/CheatStudio_ProjectBuiltPopup.lua</File>
+      <File>UI/CheatStudio_EspionagePopup.lua</File>
+      <File>UI/CheatStudio_EraCompletePopup.lua</File>
+      <File>UI/CheatStudio_NaturalDisasterPopup.lua</File>
+      <File>UI/CheatStudio_RockBandMoviePopup.lua</File>
+      <File>UI/CheatStudio_WorldCongressPopup.lua</File>
+      <File>UI/CheatStudio_WorldCongressIntro.lua</File>
+      <File>UI/CheatStudio_DiplomacyActionView.lua</File>
+    </ImportFiles>
+    <ReplaceUIScript id="CheatStudio_WonderBuiltPopup">
+      <Properties>
+        <LoadOrder>100</LoadOrder>
+        <LuaContext>WonderBuiltPopup</LuaContext>
+        <LuaReplace>UI/CheatStudio_WonderBuiltPopup.lua</LuaReplace>
+      </Properties>
+    </ReplaceUIScript>
+    <ReplaceUIScript id="CheatStudio_NaturalWonderPopup">
+      <Properties>
+        <LoadOrder>100</LoadOrder>
+        <LuaContext>NaturalWonderPopup</LuaContext>
+        <LuaReplace>UI/CheatStudio_NaturalWonderPopup.lua</LuaReplace>
+      </Properties>
+    </ReplaceUIScript>
+    <ReplaceUIScript id="CheatStudio_ProjectBuiltPopup">
+      <Properties>
+        <LoadOrder>100</LoadOrder>
+        <LuaContext>ProjectBuiltPopup</LuaContext>
+        <LuaReplace>UI/CheatStudio_ProjectBuiltPopup.lua</LuaReplace>
+      </Properties>
+    </ReplaceUIScript>
+    <ReplaceUIScript id="CheatStudio_EspionagePopup">
+      <Properties>
+        <LoadOrder>100</LoadOrder>
+        <LuaContext>EspionagePopup</LuaContext>
+        <LuaReplace>UI/CheatStudio_EspionagePopup.lua</LuaReplace>
+      </Properties>
+    </ReplaceUIScript>
+    <ReplaceUIScript id="CheatStudio_EraCompletePopup">
+      <Properties>
+        <LoadOrder>100</LoadOrder>
+        <LuaContext>EraCompletePopup</LuaContext>
+        <LuaReplace>UI/CheatStudio_EraCompletePopup.lua</LuaReplace>
+      </Properties>
+    </ReplaceUIScript>
+    <ReplaceUIScript id="CheatStudio_NaturalDisasterPopup" criteria="XP2">
+      <Properties>
+        <LoadOrder>100</LoadOrder>
+        <LuaContext>NaturalDisasterPopup</LuaContext>
+        <LuaReplace>UI/CheatStudio_NaturalDisasterPopup.lua</LuaReplace>
+      </Properties>
+    </ReplaceUIScript>
+    <ReplaceUIScript id="CheatStudio_RockBandMoviePopup" criteria="XP2">
+      <Properties>
+        <LoadOrder>100</LoadOrder>
+        <LuaContext>RockBandMoviePopup</LuaContext>
+        <LuaReplace>UI/CheatStudio_RockBandMoviePopup.lua</LuaReplace>
+      </Properties>
+    </ReplaceUIScript>
+    <ReplaceUIScript id="CheatStudio_WorldCongressPopup" criteria="XP2">
+      <Properties>
+        <LoadOrder>100</LoadOrder>
+        <LuaContext>WorldCongressPopup</LuaContext>
+        <LuaReplace>UI/CheatStudio_WorldCongressPopup.lua</LuaReplace>
+      </Properties>
+    </ReplaceUIScript>
+    <ReplaceUIScript id="CheatStudio_WorldCongressIntro" criteria="XP2">
+      <Properties>
+        <LoadOrder>100</LoadOrder>
+        <LuaContext>WorldCongressIntro</LuaContext>
+        <LuaReplace>UI/CheatStudio_WorldCongressIntro.lua</LuaReplace>
+      </Properties>
+    </ReplaceUIScript>
+    <ReplaceUIScript id="CheatStudio_DiplomacyActionView" criteria="XP2">
+      <Properties>
+        <LoadOrder>100</LoadOrder>
+        <LuaContext>DiplomacyActionView</LuaContext>
+        <LuaReplace>UI/CheatStudio_DiplomacyActionView.lua</LuaReplace>
+      </Properties>
+    </ReplaceUIScript>
     <AddGameplayScripts id="CheatStudio_Gameplay">
       <File>Scripts/CheatStudio_Gameplay.lua</File>
     </AddGameplayScripts>
@@ -76,6 +165,7 @@
         <Context>InGame</Context>
       </Properties>
       <File>UI/CheatStudio.xml</File>
+      <File>UI/CheatStudio_Auto.xml</File>
     </AddUserInterfaces>
     <UpdateText id="CheatStudio_Text">
       <File>Text/CheatStudio_Text_en_US.xml</File>
@@ -109,6 +199,20 @@
     <File>Scripts/CheatStudio_Gameplay.lua</File>
     <File>UI/CheatStudio.xml</File>
     <File>UI/CheatStudio.lua</File>
+    <File>UI/CheatStudio_Auto.xml</File>
+    <File>UI/CheatStudio_Auto.lua</File>
+    <File>UI/CheatStudio_Movies.lua</File>
+    <File>UI/GreatWorkShowcase_CheatStudio.lua</File>
+    <File>UI/CheatStudio_WonderBuiltPopup.lua</File>
+    <File>UI/CheatStudio_NaturalWonderPopup.lua</File>
+    <File>UI/CheatStudio_ProjectBuiltPopup.lua</File>
+    <File>UI/CheatStudio_EspionagePopup.lua</File>
+    <File>UI/CheatStudio_EraCompletePopup.lua</File>
+    <File>UI/CheatStudio_NaturalDisasterPopup.lua</File>
+    <File>UI/CheatStudio_RockBandMoviePopup.lua</File>
+    <File>UI/CheatStudio_WorldCongressPopup.lua</File>
+    <File>UI/CheatStudio_WorldCongressIntro.lua</File>
+    <File>UI/CheatStudio_DiplomacyActionView.lua</File>
     <File>Art/CheatStudio_ButtonBrass.dds</File>
     <File>Art/CheatStudio_ButtonWood.dds</File>
     <File>Art/CheatStudio_Empire.dds</File>

@@ -163,6 +163,77 @@
     <Row Tag="LOC_CHEATSTUDIO_E_NO_SUITABLE" Language="zh_Hant_HK"><Text>{1_Name}：尚未發現合適的單元格。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_SAVE" Language="zh_Hant_HK"><Text>先存檔</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_SAVE_NOTE" Language="zh_Hant_HK"><Text>重大作弊前儲存，每回合一次，保留最近5個存檔。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_RESEARCH" Language="zh_Hant_HK"><Text>選擇研究</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_RESEARCH_NOTE" Language="zh_Hant_HK"><Text>未選擇時，自動選擇下一項科技和市政。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_PRODUCTION" Language="zh_Hant_HK"><Text>安排生產</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_PRODUCTION_NOTE" Language="zh_Hant_HK"><Text>為閒置城市安排建築、商人或專案，不含奇觀和區域。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_WONDERS" Language="zh_Hant_HK"><Text>建造奇觀</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_WONDERS_NOTE" Language="zh_Hant_HK"><Text>在閒置城市中逐個建造 20 回合內可完成的奇觀。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_IMPROVE" Language="zh_Hant_HK"><Text>改良土地</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_IMPROVE_NOTE" Language="zh_Hant_HK"><Text>每回合改良並修復城市附近的單元格。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_UPGRADE" Language="zh_Hant_HK"><Text>升級單位</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_UPGRADE_NOTE" Language="zh_Hant_HK"><Text>免費升級境內單位，仍需戰略資源。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_PROMOTE" Language="zh_Hant_HK"><Text>晉升單位</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_PROMOTE_NOTE" Language="zh_Hant_HK"><Text>為每個可晉升的戰鬥單位選擇晉升。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_ENVOYS" Language="zh_Hant_HK"><Text>派遣使者</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_ENVOYS_NOTE" Language="zh_Hant_HK"><Text>將使者派往收益最大的城邦。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_QUIET" Language="zh_Hant_HK"><Text>減少視窗</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_QUIET_NOTE" Language="zh_Hant_HK"><Text>研究完成或獲得提升時不彈出視窗。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_DISTRICTS" Language="zh_Hant_HK"><Text>建造區域</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_DISTRICTS_NOTE" Language="zh_Hant_HK"><Text>在閒置城市中，把區域建在加成最好的位置。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_TRADE" Language="zh_Hant_HK"><Text>貿易路線</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_TRADE_NOTE" Language="zh_Hant_HK"><Text>讓閒置的商人走收益最高的路線。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_POLICIES" Language="zh_Hant_HK"><Text>政策卡</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_POLICIES_NOTE" Language="zh_Hant_HK"><Text>填滿空槽位，免費時換上更好的卡。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_GOVERNORS" Language="zh_Hant_HK"><Text>委派總督</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_GOVERNORS_NOTE" Language="zh_Hant_HK"><Text>使用總督頭銜，並把總督派往沒有總督的城市。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_PEOPLE" Language="zh_Hant_HK"><Text>使用偉人</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_PEOPLE_NOTE" Language="zh_Hant_HK"><Text>招募偉人並使用。大將軍和海軍統帥不受影響。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_BELIEFS" Language="zh_Hant_HK"><Text>選擇信仰</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_BELIEFS_NOTE" Language="zh_Hant_HK"><Text>選擇萬神殿、宗教、信仰和著力點。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_MISSIONARIES" Language="zh_Hant_HK"><Text>傳播宗教</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_MISSIONARIES_NOTE" Language="zh_Hant_HK"><Text>指揮傳教士、使徒和審判官。不針對朋友和盟友。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_TOURISM" Language="zh_Hant_HK"><Text>樂隊與公園</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_TOURISM_NOTE" Language="zh_Hant_HK"><Text>派搖滾樂隊巡演，並建立國家公園。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_SPIES" Language="zh_Hant_HK"><Text>指揮間諜</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_SPIES_NOTE" Language="zh_Hant_HK"><Text>三人中一人守家，其餘去偷竊。不針對朋友和盟友。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_MOVIES" Language="zh_Hant_HK"><Text>跳過影片</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_MOVIES_NOTE" Language="zh_Hant_HK"><Text>不顯示奇觀、災難、新時代、巨作、歷史時刻和間諜的視窗。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_GREATWORKS" Language="zh_Hant_HK"><Text>整理巨作</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_GREATWORKS_NOTE" Language="zh_Hant_HK"><Text>把巨作集中到能獲得主題加成的博物館。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_CONGRESS" Language="zh_Hant_HK"><Text>世界議會</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_CONGRESS_NOTE" Language="zh_Hant_HK"><Text>替你投票，並保留一半外交支持。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_DEALS" Language="zh_Hant_HK"><Text>交易奢侈品</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_DEALS_NOTE" Language="zh_Hant_HK"><Text>賣出多餘的奢侈品，換來缺少的。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_BUY" Language="zh_Hant_HK"><Text>購買</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_BUY_NOTE" Language="zh_Hant_HK"><Text>購買建築、商人和有資源的單元格，始終留下一些金幣。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_ASK" Language="zh_Hant_HK"><Text>先詢問</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_ASK_NOTE" Language="zh_Hant_HK"><Text>選擇信仰、開始建造奇觀或區域之前先詢問。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ASK_BUILD" Language="zh_Hant_HK"><Text>{1_City}：建造{2_Name}？</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ASK_BELIEF" Language="zh_Hant_HK"><Text>選擇{1_Name}？</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_GOAL" Language="zh_Hant_HK"><Text>目標</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_GOAL_NOTE" Language="zh_Hant_HK"><Text>研究、建築、貿易、政策和總督都偏向這個目標。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_GOAL_NONE" Language="zh_Hant_HK"><Text>沒有目標</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_GOAL_LEADER" Language="zh_Hant_HK"><Text>我的領袖的長處</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_GOAL_WAR" Language="zh_Hant_HK"><Text>征服</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_GOAL" Language="zh_Hant_HK"><Text>目標已設定。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LEAVE_OUT" Language="zh_Hant_HK"><Text>由我管理</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LEAVE_OUT_NOTE" Language="zh_Hant_HK"><Text>自動作弊不會動這座城市。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPOTS_SHOW" Language="zh_Hant_HK"><Text>顯示好位置</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPOTS_HIDE" Language="zh_Hant_HK"><Text>隱藏好位置</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPOTS_TIP" Language="zh_Hant_HK"><Text>在你的城市附近標出最多八個好位置。遊戲繼續時標記仍會保留。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPOTS_NOTHING" Language="zh_Hant_HK"><Text>你的城市附近沒有好位置。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PRESETS" Language="zh_Hant_HK"><Text>預設</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PRESETS_NOTE" Language="zh_Hant_HK"><Text>一次設定所有自動作弊，先存檔除外。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PRESET_LITTLE" Language="zh_Hant_HK"><Text>少量</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PRESET_ROUTINE" Language="zh_Hant_HK"><Text>日常事務</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PRESET_MOST" Language="zh_Hant_HK"><Text>幾乎全部</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PRESET_OFF" Language="zh_Hant_HK"><Text>全部關閉</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_PRESET" Language="zh_Hant_HK"><Text>已設定自動作弊。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_IMPROVED" Language="zh_Hant_HK"><Text>已改良或修復 {1_Count} 個單元格</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RECENT" Language="zh_Hant_HK"><Text>最近操作</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RECENT_NONE" Language="zh_Hant_HK"><Text>暫無。請先開啟一項自動作弊。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_EMPIRE_ON" Language="zh_Hant_HK"><Text>模組 Auto Empire 已啟用，由它處理。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_PLAY" Language="zh_Hant_HK"><Text>自動遊戲</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_PLAY_NOTE" Language="zh_Hant_HK"><Text>AI代您進行遊戲，之後由您繼續。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_TURN_ON" Language="zh_Hant_HK"><Text>開啟</Text></Row>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Runs the automatic choices in CheatStudio_Auto.lua. The only thing to see is the question of "Ask first". -->
+<Context>
+  <Container ID="Question" Anchor="C,T" Offset="0,134" Size="640,66" ConsumeMouse="1" Hidden="1">
+    <Box Anchor="C,C" Size="parent,parent" Color="20,11,5,255"/>
+    <Box Anchor="C,C" Size="parent-4,parent-4" Color="185,138,60,255"/>
+    <Image Anchor="C,C" Size="parent-6,parent-6" Texture="CheatStudio_Wood.dds" StretchMode="Tile"/>
+    <Label ID="QuestionText" Style="FontNormal16" Anchor="L,C" Offset="18,0" WrapWidth="400" Color="240,220,178,255" String=""/>
+    <GridButton ID="QuestionYes" Anchor="R,C" Offset="110,0" Size="86,32" Texture="CheatStudio_ButtonBrass.dds" SliceCorner="8,8" SliceSize="16,16" SliceTextureSize="32,32" StateOffsetIncrement="0,32">
+      <Label Style="FontNormal14" Anchor="C,C" Color="36,20,8,255" String="LOC_YES"/>
+    </GridButton>
+    <GridButton ID="QuestionNo" Anchor="R,C" Offset="16,0" Size="86,32" Texture="CheatStudio_ButtonBrass.dds" SliceCorner="8,8" SliceSize="16,16" SliceTextureSize="32,32" StateOffsetIncrement="0,32">
+      <Label Style="FontNormal14" Anchor="C,C" Color="36,20,8,255" String="LOC_NO"/>
+    </GridButton>
+  </Container>
+</Context>

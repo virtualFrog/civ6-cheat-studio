@@ -27,7 +27,7 @@ foreach ($file in Get-ChildItem $mod -Recurse -Filter *.lua) {
       if ($block) { $block.Locals += $found } } }
   foreach ($b in $blocks.Values) { for ($i = 0; $i -lt $lines.Count; $i++) { if ($i -lt $b.From -or $i -gt $b.To) {
     $line = $lines[$i] -replace "--.*$" -replace "`"[^`"]*`""
-    foreach ($n in $b.Locals) { if ($line -cmatch "(?<![\w.:])$n\b") { "FAIL: $($file.Name):$($i + 1) uses $n, which exists only in the block $($b.Name)"; exit 1 } } } } }
+    foreach ($n in $b.Locals) { if ($line -cmatch "(?<![\w.:])$n\b" -and -not ($blocks.Values | Where-Object { $i -ge $_.From -and $i -le $_.To -and $_.Locals -ccontains $n })) { "FAIL: $($file.Name):$($i + 1) uses $n, which exists only in the block $($b.Name)"; exit 1 } } } } }
   if ($most -gt 175) { "FAIL: $($file.Name) has $most locals at its top level, the game may refuse it (limit 175)"; exit 1 }
   "$($file.Name): at most $most top-level locals"
 }
@@ -48,7 +48,8 @@ $xml = [xml](Get-Content "$mod\UI\CheatStudio.xml" -Raw)
 $sb = [Text.StringBuilder]::new("METHODS={")
 $names | Where-Object { $_ -notmatch '^\d' } | ForEach-Object { [void]$sb.Append("['$_']=true,") }
 [void]$sb.Append("}`nIDS={")
-$xml.SelectNodes('//*[@ID][not(ancestor::Instance)]') | ForEach-Object { [void]$sb.Append("['$($_.ID)']=$(($_.Hidden -eq '1').ToString().ToLower()),") }
+$auto = [xml](Get-Content "$mod\UI\CheatStudio_Auto.xml" -Raw)
+@($xml.SelectNodes('//*[@ID][not(ancestor::Instance)]')) + @($auto.SelectNodes('//*[@ID]')) | ForEach-Object { [void]$sb.Append("['$($_.ID)']=$(($_.Hidden -eq '1').ToString().ToLower()),") }
 [void]$sb.Append("}`nINSTANCES={")
 $xml.SelectNodes('//Instance') | ForEach-Object {
   [void]$sb.Append("['$($_.Name)']={"); $_.SelectNodes('.//*[@ID]') | ForEach-Object { [void]$sb.Append("['$($_.ID)']=$(($_.Hidden -eq '1').ToString().ToLower()),") }; [void]$sb.Append('},') }
@@ -64,7 +65,7 @@ Get-ChildItem "$GamePath\Base\Assets\Text\en_US", "$GamePath\DLC\Expansion1\Text
 [void]$sb.Append('}')
 try {
   [void]$lua.DoString($sb.ToString())
-  foreach ($f in "$PSScriptRoot\mock.lua", "$mod\Scripts\CheatStudio_Gameplay.lua", "$mod\UI\CheatStudio.lua", "$PSScriptRoot\cases.lua") {
+  foreach ($f in "$PSScriptRoot\mock.lua", "$mod\Scripts\CheatStudio_Gameplay.lua", "$PSScriptRoot\mock-auto.lua", "$mod\UI\CheatStudio_Auto.lua", "$mod\UI\CheatStudio_Movies.lua", "$mod\UI\CheatStudio_WorldCongressPopup.lua", "$mod\UI\CheatStudio_DiplomacyActionView.lua", "$mod\UI\CheatStudio.lua", "$PSScriptRoot\cases.lua", "$PSScriptRoot\cases-auto.lua") {
     $r = $lua.DoString([IO.File]::ReadAllText($f), $null, (Split-Path $f -Leaf)) }
   "PASS: $($r.Number) checks"
 } catch { $e = $_.Exception; while ($e.InnerException) { $e = $e.InnerException }; "FAIL: $($e.DecoratedMessage) $($e.Message)"; exit 1 }

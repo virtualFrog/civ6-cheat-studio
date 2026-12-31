@@ -772,6 +772,7 @@ end
 
 -- Marks tiles the way the game does for airlifts. nil or an empty list takes the marks away.
 local function MarkTiles(plots)
+	Tabs.City.Marked = plots;
 	Try(function()
 		local layer = UILens.CreateLensLayerHash("Hex_Coloring_Placement");
 		UILens.ToggleLayerOff(layer);
@@ -1522,6 +1523,7 @@ local function AddCityActions(items)
 		table.insert(items, item);
 	end
 	AddManage("Amenities", Locale.Lookup("LOC_HUD_CITY_AMENITIES"), VIOLET, "ICON_DISTRICT_ENTERTAINMENT_COMPLEX", T("AMENITIES_NOTE"));
+	AddManage("LeaveOut", T("LEAVE_OUT"), SLATE, "ICON_UNITOPERATION_SKIP_TURN", T("LEAVE_OUT_NOTE"));
 	AddManage("GiveCity", T("GIVE_CITY"), CLAY, "ICON_UNITCOMMAND_GIFT", T("GIVE_NOTE"), { "City", "Receiver" });
 	AddManage("FoundCity", T("FOUND_CITY"), OCEAN, "ICON_UNITOPERATION_FOUND_CITY", T("FOUND_NOTE"), {});
 	for _, def in ipairs(SPY_ITEMS) do
@@ -1570,6 +1572,82 @@ local function GetLoyaltyActions(hasCity)
 	};
 end
 
+-- Good places for a new city: fresh water, rich land and at least four tiles away from every other one
+local Spots = { REACH = 12, APART = 4, MOST = 8, Plots = nil };
+function Spots.IsShown() return Spots.Plots ~= nil and Tabs.City.Marked == Spots.Plots; end
+function Spots.Rate(pPlot)
+	local score = 0;
+	local hasWater = pPlot:IsRiver() or Try(function() return pPlot:IsFreshWater(); end) == true;
+	if hasWater then score = 14; elseif pPlot:IsCoastalLand() then score = 6; end
+	for _, pNear in ipairs(Map.GetNeighborPlots(pPlot:GetX(), pPlot:GetY(), 3)) do
+		if pNear:GetOwner() ~= -1 and pNear:GetOwner() ~= m_target then
+			score = score - 2;
+		else
+			local isFar = Map.GetPlotDistance(pPlot:GetX(), pPlot:GetY(), pNear:GetX(), pNear:GetY()) > 2;
+			local worth = pNear:GetYield(GameInfo.Yields.YIELD_FOOD.Index) + 1.2 * pNear:GetYield(GameInfo.Yields.YIELD_PRODUCTION.Index);
+			local kResource = GameInfo.Resources[pNear:GetResourceType()];
+			if kResource ~= nil and Players[m_target]:GetResources():IsResourceVisible(kResource.Hash) then
+				worth = worth + (kResource.ResourceClassType == "RESOURCECLASS_BONUS" and 1 or 4);
+			end
+			score = score + (isFar and 0.5 or 1) * worth;
+		end
+	end
+	return score;
+end
+
+function Spots.Find()
+	local cities, seen, found = {}, {}, {};
+	for _, pPlayer in ipairs(PlayerManager.GetAlive()) do
+		for _, pCity in pPlayer:GetCities():Members() do table.insert(cities, pCity); end
+	end
+	local function IsFree(x, y, list)
+		for _, other in ipairs(list) do if Map.GetPlotDistance(x, y, other:GetX(), other:GetY()) < Spots.APART then return false; end end
+		return true;
+	end
+	for _, pCity in ipairs(cities) do
+		if pCity:GetOwner() == m_target then
+			for _, pPlot in ipairs(Map.GetNeighborPlots(pCity:GetX(), pCity:GetY(), Spots.REACH)) do
+				local x, y, owner = pPlot:GetX(), pPlot:GetY(), pPlot:GetOwner();
+				if not seen[pPlot:GetIndex()] then
+					seen[pPlot:GetIndex()] = true;
+					if not pPlot:IsWater() and not pPlot:IsImpassable() and (owner == -1 or owner == m_target)
+						and PlayersVisibility[Game.GetLocalPlayer()]:IsRevealed(x, y) and IsFree(x, y, cities) then
+						table.insert(found, { Plot = pPlot, Score = Spots.Rate(pPlot) });
+					end
+				end
+			end
+		end
+	end
+	table.sort(found, function(a, b)
+		if a.Score ~= b.Score then return a.Score > b.Score; end
+		return a.Plot:GetIndex() < b.Plot:GetIndex();
+	end);
+	local best, plots = {}, {};
+	for _, entry in ipairs(found) do
+		if #best < Spots.MOST and IsFree(entry.Plot:GetX(), entry.Plot:GetY(), best) then
+			table.insert(best, entry.Plot);
+			table.insert(plots, entry.Plot:GetIndex());
+		end
+	end
+	return plots;
+end
+
+-- The marks stay on the map while the game goes on, until they are switched off or another cheat marks tiles
+function Spots.Toggle()
+	if Spots.IsShown() then
+		MarkTiles(nil);
+		RefreshSlip();
+		return;
+	end
+	local plots = Spots.Find();
+	if #plots == 0 then SetStatus(T("SPOTS_NOTHING"), false); return; end
+	Spots.Plots = plots;
+	MarkTiles(plots);
+	CloseWindow();
+	ShowNearest(plots);
+	RefreshSlip();
+end
+
 -- nil for kinds that are not in here
 local function GetManageActions(kind, hasCity)
 	if kind == "Amenities" then
@@ -1583,10 +1661,15 @@ local function GetManageActions(kind, hasCity)
 			Do = function() LoseCity("GiveCity", { receiver = CityPick.GetReceiver() })(); end } };
 	elseif kind == "FoundCity" then
 		return { { Label = T("PLACE_ON_MAP"), Do = function()
+
 			StartPlacing(T("FOUND_CITY") .. ": " .. PlayerName(m_target), function(x, y)
 				Send("FoundCity", { target = m_target, x = x, y = y });
 			end, true);
-		end } };
+		end }, { Label = T(Spots.IsShown() and "SPOTS_HIDE" or "SPOTS_SHOW"), Tip = T("SPOTS_TIP"), Do = Spots.Toggle } };
+	elseif kind == "LeaveOut" then
+		local isOut = hasCity and Tabs.City.IsLeftOut();
+		return { { Label = T(isOut and "TURN_OFF" or "TURN_ON"), Enabled = hasCity and m_cityOwner == Game.GetLocalPlayer(),
+			Do = function() Send("LeaveCityOut", CityParams({ on = isOut and 0 or 1 })); end } };
 	end
 	return nil;
 end
@@ -1608,6 +1691,7 @@ Tabs.City = {
 	Label = T("CITY"), Hint = T("SEARCH_CITY"), Prompt = T("PICK_CITY"), Filter = "Building",
 	Filters = CITY_FILTERS,
 	Options = { "City" },
+	IsLeftOut = function() return Try(function() return ExposedMembers.CheatStudio.IsCityLeftOut(m_cityOwner, m_cityID); end) == true; end,
 	Build = function()
 		local replaces = {};
 		for row in GameInfo.DistrictReplaces() do replaces[row.CivUniqueDistrictType] = row.ReplacesDistrictType; end
@@ -1638,6 +1722,7 @@ Tabs.City = {
 	end,
 	IsOwned = function(item)
 		local pCity = FindCity();
+		if pCity ~= nil and item.Kind == "LeaveOut" then return Tabs.City.IsLeftOut(); end
 		if pCity == nil or item.Row == nil then return false; end
 		local isOwned = AskIsOwned(item.Kind, m_cityOwner, item.Row.Index, m_cityID);
 		if isOwned ~= nil then return isOwned; end
@@ -1873,8 +1958,51 @@ local SWITCHES = {
 	{ Key = "Moves", Name = T("AUTO_MOVES"), Note = T("AUTO_MOVES_NOTE"), Icon = "ICON_UNITOPERATION_MOVE_TO", Paint = VIOLET },
 	{ Key = "Faith", Name = T("AUTO_FAITH"), Note = T("AUTO_FAITH_NOTE"), Art = "Faith", Paint = OCEAN },
 	{ Key = "Loyalty", Name = T("AUTO_LOYALTY"), Note = T("AUTO_LOYALTY_NOTE"), Icon = "ICON_CIVILOPEDIA_GOVERNORS", Paint = COAST },
+	{ Key = "Research", Name = T("AUTO_RESEARCH"), Note = T("AUTO_RESEARCH_NOTE"), Icon = "ICON_DISTRICT_CAMPUS", Paint = COAST, IsShared = true },
+	{ Key = "Production", Name = T("AUTO_PRODUCTION"), Note = T("AUTO_PRODUCTION_NOTE"), Icon = "ICON_CIVILOPEDIA_BUILDINGS", Paint = CLAY, IsShared = true },
+	{ Key = "Districts", Name = T("AUTO_DISTRICTS"), Note = T("AUTO_DISTRICTS_NOTE"), Icon = "ICON_CIVILOPEDIA_DISTRICTS", Paint = CLAY, IsShared = true },
+	{ Key = "Wonders", Name = T("AUTO_WONDERS"), Note = T("AUTO_WONDERS_NOTE"), Icon = "ICON_CIVILOPEDIA_WONDERS", Paint = VIOLET, IsShared = true },
+	{ Key = "Improve", Name = T("AUTO_IMPROVE"), Note = T("AUTO_IMPROVE_NOTE"), Icon = "ICON_CIVILOPEDIA_IMPROVEMENTS", Paint = GRASS },
+	{ Key = "Upgrade", Name = T("AUTO_UPGRADE"), Note = T("AUTO_UPGRADE_NOTE"), Icon = "ICON_CIVILOPEDIA_UNITS", Paint = PLAINS, IsShared = true },
+	{ Key = "Promote", Name = T("AUTO_PROMOTE"), Note = T("AUTO_PROMOTE_NOTE"), Icon = "ICON_CIVILOPEDIA_UNITPROMOTIONS", Paint = GRASS, IsShared = true },
+	{ Key = "Envoys", Name = T("AUTO_ENVOYS"), Note = T("AUTO_ENVOYS_NOTE"), Icon = "ICON_CIVILOPEDIA_CITYSTATES", Paint = VIOLET, IsShared = true },
+	{ Key = "Trade", Name = T("AUTO_TRADE"), Note = T("AUTO_TRADE_NOTE"), Icon = "ICON_UNITOPERATION_MAKE_TRADE_ROUTE", Paint = PLAINS, IsShared = true },
+	{ Key = "Policies", Name = T("AUTO_POLICIES"), Note = T("AUTO_POLICIES_NOTE"), Icon = "ICON_CIVILOPEDIA_GOVERNMENTS", Paint = VIOLET, IsShared = true },
+	{ Key = "Governors", Name = T("AUTO_GOVERNORS"), Note = T("AUTO_GOVERNORS_NOTE"), Icon = "ICON_CIVILOPEDIA_GOVERNORS", Paint = COAST, IsShared = true },
+	{ Key = "People", Name = T("AUTO_PEOPLE"), Note = T("AUTO_PEOPLE_NOTE"), Icon = "ICON_CIVILOPEDIA_GREATPEOPLE", Paint = GRASS, IsShared = true },
+	{ Key = "Beliefs", Name = T("AUTO_BELIEFS"), Note = T("AUTO_BELIEFS_NOTE"), Icon = "ICON_CIVILOPEDIA_RELIGIONS", Paint = OCEAN, IsShared = true },
+	{ Key = "Missionaries", Name = T("AUTO_MISSIONARIES"), Note = T("AUTO_MISSIONARIES_NOTE"), Icon = "ICON_UNITOPERATION_SPREAD_RELIGION", Paint = OCEAN, IsShared = true },
+	{ Key = "Tourism", Name = T("AUTO_TOURISM"), Note = T("AUTO_TOURISM_NOTE"), Icon = "ICON_UNITOPERATION_DESIGNATE_PARK", Paint = GRASS, IsShared = true },
+	{ Key = "Spies", Name = T("AUTO_SPIES"), Note = T("AUTO_SPIES_NOTE"), Icon = "ICON_UNITOPERATION_SPY_COUNTERSPY", Paint = SLATE, IsShared = true },
+	{ Key = "Quiet", Name = T("AUTO_QUIET"), Note = T("AUTO_QUIET_NOTE"), Icon = "ICON_CIVILOPEDIA_CONCEPTS", Paint = SLATE },
+	{ Key = "Movies", Name = T("AUTO_MOVIES"), Note = T("AUTO_MOVIES_NOTE"), Icon = "ICON_CIVILOPEDIA_FEATURES", Paint = SLATE, IsShared = true },
+	{ Key = "GreatWorks", Name = T("AUTO_GREATWORKS"), Note = T("AUTO_GREATWORKS_NOTE"), Icon = "ICON_DISTRICT_THEATER", Paint = VIOLET, IsShared = true },
+	{ Key = "Congress", Name = T("AUTO_CONGRESS"), Note = T("AUTO_CONGRESS_NOTE"), Icon = "ICON_STAT_RESOLUTIONS", Paint = COAST, IsShared = true, IsXP2 = true },
+	{ Key = "Deals", Name = T("AUTO_DEALS"), Note = T("AUTO_DEALS_NOTE"), Icon = "ICON_DISTRICT_COMMERCIAL_HUB", Paint = PLAINS, IsShared = true, IsXP2 = true },
+	{ Key = "Buy", Name = T("AUTO_BUY"), Note = T("AUTO_BUY_NOTE"), Icon = "ICON_UNITCOMMAND_GIFT", Paint = PLAINS, IsShared = true },
+	{ Key = "Ask", Name = T("AUTO_ASK"), Note = T("AUTO_ASK_NOTE"), Icon = "ICON_CIVILOPEDIA_CONCEPTS", Paint = SLATE, IsShared = true },
 	{ Key = "Save", Name = T("AUTO_SAVE"), Note = T("AUTO_SAVE_NOTE"), Icon = "ICON_UNITOPERATION_FORTIFY", Paint = SLATE },
 };
+
+-- Sets of switches. Unlimited moves, One religion and Save first are left out on purpose.
+local PRESETS = {
+	{ T("PRESET_LITTLE"), "Research,Promote,Quiet" },
+	{ T("PRESET_ROUTINE"), "Research,Promote,Quiet,Envoys,Upgrade,Improve,Production,Trade,Policies,Governors,People,GreatWorks" },
+	{ T("PRESET_MOST"), "Research,Promote,Quiet,Envoys,Upgrade,Improve,Production,Trade,Policies,Governors,People,GreatWorks,Congress,Deals,Buy,"
+		.. "Beliefs,Missionaries,Tourism,Spies,Districts,Wonders,Movies,Heal,Build,Gold,Loyalty" },
+	{ T("PRESET_OFF"), "" },
+};
+
+-- Auto Empire is another mod that makes the same choices. Then ours leave them to it.
+local function IsLeftToAutoEmpire()
+	return Try(function() return Modding.IsModActive("6f2f0c3e-51f4-4b0b-9a53-8d0c7e1ab942"); end) == true;
+end
+
+local function GetRecent()
+	local did = Try(function() return ExposedMembers.CheatStudio.Did; end) or {};
+	if #did == 0 then return T("RECENT_NONE"); end
+	return table.concat(did, "[NEWLINE]", 1, math.min(#did, 10));
+end
 
 local function ToggleSwitch(item)
 	local isOn = not AskIsSwitchedOn(item.Key);
@@ -1928,6 +2056,16 @@ local function GetClaimed()
 end
 
 Tabs.Empire = {
+	-- What the automatic choices lean towards
+	GOALS = {
+		{ "NONE", T("GOAL_NONE") },
+		{ "LEADER", T("GOAL_LEADER") },
+		{ "SCIENCE", Locale.Lookup("LOC_YIELD_SCIENCE_NAME") },
+		{ "CULTURE", Locale.Lookup("LOC_YIELD_CULTURE_NAME") },
+		{ "FAITH", Locale.Lookup("LOC_UI_RELIGION_TITLE") },
+		{ "DIPLOMACY", Locale.Lookup("LOC_HUD_REPORTS_TRADE_DIPLOMACY") },
+		{ "WAR", T("GOAL_WAR") },
+	},
 	Label = Locale.Lookup("LOC_HUD_EMPIRE_LENS"), Hint = T("SEARCH"), Prompt = T("PICK_EMPIRE"), Filter = "All",
 	Filters = { { "All", T("ALL"), 50 }, { "Treasury", T("TREASURY"), 80 }, { "GreatPeople", Locale.Lookup("LOC_PEDIA_GREATPEOPLE_TITLE"), 104 },
 		{ "Person", T("PERSONS"), 70 }, { "Auto", T("AUTOMATIC"), 80 } },
@@ -1969,8 +2107,19 @@ Tabs.Empire = {
 		for _, def in ipairs(SWITCHES) do
 			local item = MakeItem(def.Name, "Auto", def.Paint, { def.Icon }, nil, "Switch");
 			item.Key, item.Note, item.Art, item.Options = def.Key, def.Note, def.Art, {};
-			if def.Key ~= "Loyalty" or GameInfo.Governors ~= nil then table.insert(items, item); end
+			if def.IsShared and IsLeftToAutoEmpire() then item.Note = T("AUTO_EMPIRE_ON"); end
+			local isThere = (def.Key ~= "Loyalty" and def.Key ~= "Governors") or GameInfo.Governors ~= nil;
+			if isThere and (not def.IsXP2 or GameInfo.Units_XP2 ~= nil) then table.insert(items, item); end
 		end
+		local goal = MakeItem(T("GOAL"), "Auto", CLAY, { "ICON_CIVILOPEDIA_LEADERS" }, nil, "Goal");
+		goal.Note, goal.Options = IsLeftToAutoEmpire() and T("AUTO_EMPIRE_ON") or T("GOAL_NOTE"), {};
+		table.insert(items, goal);
+		local presets = MakeItem(T("PRESETS"), "Auto", PLAINS, { "ICON_CIVILOPEDIA_CIVICS" }, nil, "Presets");
+		presets.Note, presets.Options = T("PRESETS_NOTE"), {};
+		table.insert(items, presets);
+		local recent = MakeItem(T("RECENT"), "Auto", SLATE, { "ICON_CIVILOPEDIA_LEADERS" }, nil, "Recent");
+		recent.Options = {};
+		table.insert(items, recent);
 		local item = MakeItem(T("AUTO_PLAY"), "Auto", OCEAN, { "ICON_UNITOPERATION_SKIP_TURN" }, nil, "Autoplay");
 		item.Note, item.Amount = T("AUTO_PLAY_NOTE"), 10;
 		table.insert(items, item);
@@ -1993,6 +2142,7 @@ Tabs.Empire = {
 		return item.Kind == "Switch" and AskIsSwitchedOn(item.Key);
 	end,
 	Info = function(item)
+		if item.Kind == "Recent" then return GetRecent(); end
 		if item.Note ~= nil then return item.Note; end
 		if item.Kind == "Person" then
 			local claimant = Tabs.Empire.Claimed[item.Row.Index];
@@ -2004,6 +2154,20 @@ Tabs.Empire = {
 	Actions = function(item)
 		if item ~= nil and item.Kind == "Switch" then
 			return { { Label = T(AskIsSwitchedOn(item.Key) and "TURN_OFF" or "TURN_ON"), Do = function() ToggleSwitch(item); end } };
+		elseif item ~= nil and item.Kind == "Goal" then
+			local now, actions = Try(function() return ExposedMembers.CheatStudio.GetGoal(m_target); end), {};
+			for _, goal in ipairs(Tabs.Empire.GOALS) do
+				table.insert(actions, { Label = goal[2], Enabled = goal[1] ~= now, Do = function() Send("SetGoal", { target = m_target, goal = goal[1] }); end });
+			end
+			return actions;
+		elseif item ~= nil and item.Kind == "Recent" then
+			return {};
+		elseif item ~= nil and item.Kind == "Presets" then
+			local actions = {};
+			for _, preset in ipairs(PRESETS) do
+				table.insert(actions, { Label = preset[1], Do = function() Send("SetSwitches", { target = m_target, keys = preset[2] }); end });
+			end
+			return actions;
 		elseif item ~= nil and item.Kind == "Autoplay" then
 			local turns = math.min(m_amount, Autoplay.Max);
 			return { { Label = T("PLAY_TURNS", turns), Do = function()
@@ -2739,7 +2903,10 @@ function Stay.EndHush()
 		end);
 	end
 	print("boost notifications dismissed: " .. #Stay.Hushed);
-	LuaEvents.TutorialUIRoot_EnableTechAndCivicPopups();
+	-- "Fewer windows" keeps them off
+	if Try(function() return ExposedMembers.CheatStudio.IsSwitchedOn(Game.GetLocalPlayer(), "Quiet"); end) ~= true then
+		LuaEvents.TutorialUIRoot_EnableTechAndCivicPopups();
+	end
 end
 
 local function RefreshSoon()

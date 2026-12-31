@@ -54,7 +54,7 @@ local function Table(rows,key) local m={}; for _,r in ipairs(rows) do m[r[key]]=
 local LAND,CIV="FORMATION_CLASS_LAND_COMBAT","FORMATION_CLASS_CIVILIAN"
 GameInfo={ Units_XP2={}, Governors={},
  Units=Table({U(0,"UNIT_WARRIOR","DOMAIN_LAND",LAND),U(1,"UNIT_GALLEY","DOMAIN_SEA","FORMATION_CLASS_NAVAL",{PrereqTech="TECH_CURRENCY"}),
-  U(2,"UNIT_BUILDER","DOMAIN_LAND",CIV,{BuildCharges=3}),U(3,"UNIT_BOMBER","DOMAIN_AIR","FORMATION_CLASS_AIR",{PrereqTech="TECH_FUTURE"}),
+  U(6,"UNIT_SETTLER","DOMAIN_LAND",CIV,{FoundCity=true,Combat=0}),U(2,"UNIT_BUILDER","DOMAIN_LAND",CIV,{BuildCharges=3}),U(3,"UNIT_BOMBER","DOMAIN_AIR","FORMATION_CLASS_AIR",{PrereqTech="TECH_FUTURE"}),
   U(4,"UNIT_MISSIONARY","DOMAIN_LAND",CIV,{SpreadCharges=3,TrackReligion=true}),U(5,"UNIT_GREAT_GENERAL","DOMAIN_LAND",CIV)},"UnitType"),
  GreatPersonClasses=Table({{Index=0,GreatPersonClassType="G",Name="Great General",UnitType="UNIT_GREAT_GENERAL"}},"GreatPersonClassType"),
  Resources=Table({{Index=0,ResourceType="RESOURCE_IRON",Name="Iron",ResourceClassType="RESOURCECLASS_STRATEGIC",SeaFrequency=0,Frequency=1,PrereqTech="TECH_CURRENCY"},
@@ -97,7 +97,7 @@ local function Plot(x,o) local p={x=x,o=o,res=-1,feat=-1,imp=-1,route=-1,terr=o.
   function p:GetFeatureType() return p.feat end function p:GetResourceType() return p.res end function p:GetRouteType() return p.route end function p:GetTerrainType() return p.terr end return p end
 PLOTS={Plot(1,{city=true,coast=true}),Plot(2,{}),Plot(3,{water=true}),Plot(4,{imp=true}),Plot(5,{}),Plot(6,{owner=1}),Plot(7,{})}
 -- plot 3 sits next to the city, so distance 2 is fine there
-Map={GetNeighborPlots=function(x,y,r) assert(r>=1 and r<=5); local n={}; for _,p in ipairs(PLOTS) do if math.abs(p.x-x)<=r then n[#n+1]=p end end return n end,GetPlot=function(x) return PLOTS[x] end,GetPlotByIndex=function(i) return PLOTS[i] end,GetPlotDistance=function(a,b,c,d) assert(d); return math.abs(a-c) end}
+Map={GetNeighborPlots=function(x,y,r) assert(r>=1 and r<=12); local n={}; for _,p in ipairs(PLOTS) do if math.abs(p.x-x)<=r then n[#n+1]=p end end return n end,GetPlot=function(x) return PLOTS[x] end,GetPlotByIndex=function(i) return PLOTS[i] end,GetPlotDistance=function(a,b,c,d) assert(d); return math.abs(a-c) end}
 local function Members(list) return function() local i=0; return function() i=i+1; if list[i] then return i,list[i] end end end end
 local nextID=100
 local function NewUnit(owner,t,x) nextID=nextID+1; local u={id=nextID,t=t,x=x,dmg=40,form=0,owner=owner,rel=-1,xp=5}

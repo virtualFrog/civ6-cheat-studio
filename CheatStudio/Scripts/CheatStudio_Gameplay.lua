@@ -1749,6 +1749,79 @@ end
 -- Switches: cheats that run by themselves at the start of a player's turn.
 -- Kept as properties of the player, so they are part of the saved game.
 -- ===========================================================================
+-- Improves the land without Builders, a few tiles per city and turn, resources first
+local Land = { PerCity = 2, Range = 3, Plain = { "IMPROVEMENT_LUMBER_MILL", "IMPROVEMENT_MINE", "IMPROVEMENT_FARM" } };
+
+function Land.IsUnlocked(pPlayer, row)
+	local kTech, kCivic = GameInfo.Technologies[row.PrereqTech or ""], GameInfo.Civics[row.PrereqCivic or ""];
+	return (kTech == nil or pPlayer:GetTechs():HasTech(kTech.Index)) and (kCivic == nil or pPlayer:GetCulture():HasCivic(kCivic.Index));
+end
+
+-- The improvement a tile should get, and whether it is for a resource
+function Land.Choose(pPlayer, pPlot)
+	local kResource = GameInfo.Resources[pPlot:GetResourceType()];
+	if kResource ~= nil and Land.IsUnlocked(pPlayer, kResource) then
+		for row in GameInfo.Improvement_ValidResources() do
+			local kImprovement = row.ResourceType == kResource.ResourceType and GameInfo.Improvements[row.ImprovementType] or nil;
+			if kImprovement ~= nil and kImprovement.TraitType == nil and Land.IsUnlocked(pPlayer, kImprovement) then return kImprovement, true; end
+		end
+		return nil;		-- keeps the tile free until the right improvement is known
+	end
+	if pPlot:IsWater() then return nil; end
+	local kFeature = GameInfo.Features[pPlot:GetFeatureType()];
+	local isForest = kFeature ~= nil and kFeature.FeatureType == "FEATURE_FOREST";
+	local kImprovement = GameInfo.Improvements[Land.Plain[isForest and 1 or pPlot:IsHills() and 2 or 3]];
+	if kImprovement == nil or not Land.IsUnlocked(pPlayer, kImprovement) then return nil; end
+	return kImprovement, false;
+end
+
+function Land.Improve(pPlot, kImprovement)
+	local old = pPlot:GetImprovementType();
+	-- A resource found later under a farm, mine or lumber mill gets what it needs
+	if old ~= -1 then ImprovementBuilder.SetImprovementType(pPlot, -1); end
+	if ImprovementBuilder.CanHaveImprovement(pPlot, kImprovement.Index, -1) then
+		ImprovementBuilder.SetImprovementType(pPlot, kImprovement.Index, pPlot:GetOwner());
+		return true;
+	end
+	if old ~= -1 then ImprovementBuilder.SetImprovementType(pPlot, old, pPlot:GetOwner()); end
+	return false;
+end
+
+function Land.Run(pPlayer)
+	local isPlain, count = {}, 0;
+	for _, typeName in ipairs(Land.Plain) do
+		if GameInfo.Improvements[typeName] ~= nil then isPlain[GameInfo.Improvements[typeName].Index] = true; end
+	end
+	for _, pCity in pPlayer:GetCities():Members() do
+		local wanted = { [true] = {}, [false] = {} };
+		for _, pPlot in ipairs(Map.GetNeighborPlots(pCity:GetX(), pCity:GetY(), Land.Range)) do
+			if pPlot:GetOwner() == pPlayer:GetID() and GetProtectedReason(pPlot) == nil and not pPlot:IsImpassable() then
+				local old = pPlot:GetImprovementType();
+				if old ~= -1 and pPlot:IsImprovementPillaged() then
+					ImprovementBuilder.SetImprovementPillaged(pPlot, false);
+					count = count + 1;
+				elseif old == -1 or isPlain[old] then
+					local kImprovement, isForResource = Land.Choose(pPlayer, pPlot);
+					if kImprovement ~= nil and kImprovement.Index ~= old and (old == -1 or isForResource) then
+						table.insert(wanted[isForResource], { Plot = pPlot, Row = kImprovement });
+					end
+				end
+			end
+		end
+		local left = Land.PerCity;
+		for _, isForResource in ipairs({ true, false }) do
+			for _, entry in ipairs(wanted[isForResource]) do
+				if left > 0 and Land.Improve(entry.Plot, entry.Row) then left, count = left - 1, count + 1; end
+			end
+		end
+	end
+	if count > 0 and pPlayer:GetID() == Game.GetLocalPlayer() then
+		local did = ExposedMembers.CheatStudio.Did;
+		table.insert(did, 1, Game.GetCurrentGameTurn() .. ": " .. T("M_IMPROVED", count));
+		did[31] = nil;
+	end
+end
+
 local GOLD_LEVEL = 10000;
 local Switches = {
 	Heal  = { Name = "AUTO_HEAL", Run = function(pPlayer) Handlers.HealAllUnits({ target = pPlayer:GetID() }); end },
@@ -1765,6 +1838,30 @@ local Switches = {
 		for _, pCity in pPlayer:GetCities():Members() do Faith.KeepOnly(pCity, religion); end
 	end },
 	Loyalty = { Name = "AUTO_LOYALTY", Run = function(pPlayer) Handlers.FullLoyaltyAll({ target = pPlayer:GetID() }); end },
+	Improve = { Name = "AUTO_IMPROVE", Run = Land.Run },
+	-- These are carried out by CheatStudio_Auto.lua, as only the interface can order them
+	Research   = { Name = "AUTO_RESEARCH", IsOwnOnly = true },
+	Envoys     = { Name = "AUTO_ENVOYS", IsOwnOnly = true },
+	Upgrade    = { Name = "AUTO_UPGRADE", IsOwnOnly = true },
+	Promote    = { Name = "AUTO_PROMOTE", IsOwnOnly = true },
+	Production = { Name = "AUTO_PRODUCTION", IsOwnOnly = true },
+	Wonders    = { Name = "AUTO_WONDERS", IsOwnOnly = true },
+	Quiet      = { Name = "AUTO_QUIET", IsOwnOnly = true },
+	Trade        = { Name = "AUTO_TRADE", IsOwnOnly = true },
+	Policies     = { Name = "AUTO_POLICIES", IsOwnOnly = true },
+	Governors    = { Name = "AUTO_GOVERNORS", IsOwnOnly = true },
+	People       = { Name = "AUTO_PEOPLE", IsOwnOnly = true },
+	Beliefs      = { Name = "AUTO_BELIEFS", IsOwnOnly = true },
+	Missionaries = { Name = "AUTO_MISSIONARIES", IsOwnOnly = true },
+	Tourism      = { Name = "AUTO_TOURISM", IsOwnOnly = true },
+	Spies        = { Name = "AUTO_SPIES", IsOwnOnly = true },
+	Districts    = { Name = "AUTO_DISTRICTS", IsOwnOnly = true },
+	Movies       = { Name = "AUTO_MOVIES", IsOwnOnly = true },
+	GreatWorks   = { Name = "AUTO_GREATWORKS", IsOwnOnly = true },
+	Congress     = { Name = "AUTO_CONGRESS", IsOwnOnly = true },
+	Deals        = { Name = "AUTO_DEALS", IsOwnOnly = true },
+	Buy          = { Name = "AUTO_BUY", IsOwnOnly = true },
+	Ask          = { Name = "AUTO_ASK", IsOwnOnly = true, IsKept = true },		-- the sets of switches leave it as it is
 	-- The window asks for KeepMoves after every move. An AI with endless moves might never end its turn.
 	Moves = { Name = "AUTO_MOVES", IsOwnOnly = true, Start = function(pPlayer) Handlers.RestoreAllMoves({ target = pPlayer:GetID() }); end,
 		Stop = function(pPlayer)		-- the spare moves go
@@ -1806,8 +1903,75 @@ function Handlers.SetSwitch(params)
 	if (params.key == "Faith" or params.key == "Loyalty") and params.on == 1 then def.Run(Players[params.target]); end
 	if def.Start ~= nil and params.on == 1 then def.Start(Players[params.target]); end
 	if def.Stop ~= nil and params.on ~= 1 then def.Stop(Players[params.target]); end
+	ExposedMembers.CheatStudio.SwitchSeq = ExposedMembers.CheatStudio.SwitchSeq + 1;		-- CheatStudio_Auto.lua looks again
 	local owner = params.target ~= Game.GetLocalPlayer() and CivName(params.target) .. ": " or "";
 	return owner .. T(params.on == 1 and "M_ON" or "M_OFF", T(def.Name));
+end
+
+-- All switches at once: those named in keys, separated by commas, go on and the others off
+function Handlers.SetSwitches(params)
+	if params.target ~= Game.GetLocalPlayer() then return nil, T("E_OWN_ONLY"); end
+	for key, def in pairs(Switches) do
+		local isOn = string.find("," .. params.keys .. ",", "," .. key .. ",", 1, true) ~= nil;
+		if not def.IsKept and isOn ~= IsSwitchedOn(params.target, key) then Handlers.SetSwitch({ target = params.target, key = key, on = isOn and 1 or 0 }); end
+	end
+	print("CheatStudio: switches now on: " .. params.keys);
+	return T("M_PRESET");
+end
+
+-- The goal the automatic choices lean towards.
+-- What each civilization is best at. Those not listed are good at a bit of everything.
+local STRENGTHS = {
+	SCIENCE = "KOREA,BABYLON_STK,MAYA,ARABIA,AUSTRALIA,SCOTLAND,NETHERLANDS,GERMANY",
+	CULTURE = "GREECE,FRANCE,AMERICA,BRAZIL,CHINA,ETHIOPIA,EGYPT,PERSIA,ENGLAND",
+	FAITH = "INDIA,SPAIN,RUSSIA,KHMER,BYZANTIUM,POLAND,INDONESIA,MALI",
+	DIPLOMACY = "CANADA,SWEDEN,HUNGARY,GEORGIA,CREE,PORTUGAL,PHOENICIA",
+	WAR = "AZTEC,SCYTHIA,ZULU,MONGOLIA,MACEDON,NORWAY,OTTOMAN,GAUL,GRAN_COLOMBIA,SUMERIA,NUBIA,VIETNAM,JAPAN,ROME,MAPUCHE",
+};
+
+local function GetStrength(playerID)
+	local civilization = string.gsub(PlayerConfigurations[playerID]:GetCivilizationTypeName(), "^CIVILIZATION_", "");
+	for goal, list in pairs(STRENGTHS) do
+		if string.find("," .. list .. ",", "," .. civilization .. ",", 1, true) then return goal; end
+	end
+	return "NONE";
+end
+
+local function GetGoal(playerID, isPlain)
+	local goal = Players[playerID]:GetProperty("CheatStudio_Goal") or "NONE";
+	if isPlain and goal == "LEADER" then return GetStrength(playerID); end
+	return goal;
+end
+
+function Handlers.SetGoal(params)
+	if params.target ~= Game.GetLocalPlayer() then return nil, T("E_OWN_ONLY"); end
+	Players[params.target]:SetProperty("CheatStudio_Goal", params.goal);
+	ExposedMembers.CheatStudio.SwitchSeq = ExposedMembers.CheatStudio.SwitchSeq + 1;
+	return T("M_GOAL");
+end
+
+-- Cities the automatic choices leave alone
+local function IsCityLeftOut(playerID, cityID) return Players[playerID]:GetProperty("CheatStudio_LeftOut_" .. cityID) == 1; end
+
+function Handlers.LeaveCityOut(params)
+	local pCity, err = GetCityFromParams(params);
+	if pCity == nil then return nil, err; end
+	if params.owner ~= Game.GetLocalPlayer() then return nil, T("E_OWN_ONLY"); end
+	Players[params.owner]:SetProperty("CheatStudio_LeftOut_" .. params.cityID, params.on);
+	ExposedMembers.CheatStudio.SwitchSeq = ExposedMembers.CheatStudio.SwitchSeq + 1;
+	return Locale.Lookup(pCity:GetName()) .. ": " .. T(params.on == 1 and "M_ON" or "M_OFF", T("LEAVE_OUT"));
+end
+
+-- For CheatStudio_Auto.lua, without a message
+function Handlers.AutoGold(params)
+	Players[params.target]:GetTreasury():ChangeGoldBalance(params.amount);
+	return "";
+end
+
+function Handlers.AutoMoves(params)
+	local pUnit = GetUnitFromParams(params);
+	if pUnit ~= nil then RefreshUsedUnit(pUnit); end
+	return "";
 end
 
 local function OnTurnStarted(playerID)
@@ -1854,6 +2018,8 @@ function OnCheatStudioCommand(ePlayer, params)
 end
 
 if ExposedMembers.CheatStudio == nil then ExposedMembers.CheatStudio = {}; end
+ExposedMembers.CheatStudio.SwitchSeq = 0;
+ExposedMembers.CheatStudio.Did = {};			-- what the automatic choices did, newest first
 ExposedMembers.CheatStudio.MovesGiven = {};		-- unit ID -> moves after the last KeepMoves
 
 -- The interface's own copy follows changes made by a script late, and for techs not at all
@@ -1875,6 +2041,9 @@ ExposedMembers.CheatStudio.GetRelation = GetRelation;
 ExposedMembers.CheatStudio.GetClaimedPeople = GetClaimedPeople;
 ExposedMembers.CheatStudio.GetDisasterTiles = GetDisasterTiles;
 ExposedMembers.CheatStudio.IsSwitchedOn = IsSwitchedOn;
+ExposedMembers.CheatStudio.GetGoal = GetGoal;
+ExposedMembers.CheatStudio.IsCityLeftOut = IsCityLeftOut;
+ExposedMembers.CheatStudio.DealingWith = nil;		-- a talk that was open when a save was loaded
 ExposedMembers.CheatStudio.GetReligions = Faith.GetWorld;
 ExposedMembers.CheatStudio.GetMainReligion = function(playerID) return FindReligionForPlayer(Players[playerID]); end
 ExposedMembers.CheatStudio.GetFollowers = function(cityOwner, cityID, playerID, religion)

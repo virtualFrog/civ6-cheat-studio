@@ -163,6 +163,77 @@
     <Row Tag="LOC_CHEATSTUDIO_E_NO_SUITABLE" Language="pt_BR"><Text>{1_Name}: nenhum painel adequado descoberto ainda.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_SAVE" Language="pt_BR"><Text>Salvar antes</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_SAVE_NOTE" Language="pt_BR"><Text>Salva antes de trapaças grandes, uma vez por turno. Mantém 5.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_RESEARCH" Language="pt_BR"><Text>Escolher pesquisa</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_RESEARCH_NOTE" Language="pt_BR"><Text>Escolhe a próxima tecnologia e o próximo cívico se não houver.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_PRODUCTION" Language="pt_BR"><Text>Ocupar cidades</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_PRODUCTION_NOTE" Language="pt_BR"><Text>Dá edifícios, comerciantes ou projetos a cidades livres. Sem maravilhas.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_WONDERS" Language="pt_BR"><Text>Erguer maravilhas</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_WONDERS_NOTE" Language="pt_BR"><Text>Uma maravilha por vez em uma cidade livre, se levar até 20 turnos.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_IMPROVE" Language="pt_BR"><Text>Melhorar terras</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_IMPROVE_NOTE" Language="pt_BR"><Text>Melhora e repara painéis perto das cidades a cada turno.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_UPGRADE" Language="pt_BR"><Text>Aprimorar tropas</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_UPGRADE_NOTE" Language="pt_BR"><Text>Aprimora grátis as unidades em seu território. Requer os recursos.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_PROMOTE" Language="pt_BR"><Text>Promover tropas</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_PROMOTE_NOTE" Language="pt_BR"><Text>Escolhe uma promoção para cada unidade que a ganhou.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_ENVOYS" Language="pt_BR"><Text>Mandar emissários</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_ENVOYS_NOTE" Language="pt_BR"><Text>Manda emissários para onde rendem mais.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_QUIET" Language="pt_BR"><Text>Menos janelas</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_QUIET_NOTE" Language="pt_BR"><Text>Sem janelas para pesquisas concluídas ou impulsionadas.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_DISTRICTS" Language="pt_BR"><Text>Construir distritos</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_DISTRICTS_NOTE" Language="pt_BR"><Text>Coloca distritos em cidades paradas onde recebem o melhor bônus.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_TRADE" Language="pt_BR"><Text>Rotas comerciais</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_TRADE_NOTE" Language="pt_BR"><Text>Envia comerciantes parados pela rota que mais rende.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_POLICIES" Language="pt_BR"><Text>Cartas de políticas</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_POLICIES_NOTE" Language="pt_BR"><Text>Preenche espaços vazios e troca por cartas melhores quando é grátis.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_GOVERNORS" Language="pt_BR"><Text>Designar governadores</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_GOVERNORS_NOTE" Language="pt_BR"><Text>Gasta os títulos e envia governadores a cidades sem um.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_PEOPLE" Language="pt_BR"><Text>Usar grandes pessoas</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_PEOPLE_NOTE" Language="pt_BR"><Text>Recruta Grandes Pessoas e as usa. Não mexe em generais e almirantes.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_BELIEFS" Language="pt_BR"><Text>Escolher crenças</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_BELIEFS_NOTE" Language="pt_BR"><Text>Escolhe panteão, religião, crenças e dedicatórias.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_MISSIONARIES" Language="pt_BR"><Text>Espalhar religião</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_MISSIONARIES_NOTE" Language="pt_BR"><Text>Conduz missionários, apóstolos e inquisidores. Poupa amigos e aliados.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_TOURISM" Language="pt_BR"><Text>Bandas e parques</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_TOURISM_NOTE" Language="pt_BR"><Text>Envia bandas de rock em turnê e funda parques nacionais.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_SPIES" Language="pt_BR"><Text>Conduzir espiões</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_SPIES_NOTE" Language="pt_BR"><Text>Um em cada três vigia em casa, os outros roubam. Poupa amigos e aliados.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_MOVIES" Language="pt_BR"><Text>Pular filmes</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_MOVIES_NOTE" Language="pt_BR"><Text>Sem janelas de maravilhas, desastres, eras, grandes obras, momentos históricos e espiões.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_GREATWORKS" Language="pt_BR"><Text>Organizar obras</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_GREATWORKS_NOTE" Language="pt_BR"><Text>Reúne as grandes obras onde um museu ganha o bônus de tema.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_CONGRESS" Language="pt_BR"><Text>Congresso Mundial</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_CONGRESS_NOTE" Language="pt_BR"><Text>Vota por você. Guarda metade do seu favor.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_DEALS" Language="pt_BR"><Text>Trocar luxos</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_DEALS_NOTE" Language="pt_BR"><Text>Vende os luxos que sobram e consegue os que faltam.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_BUY" Language="pt_BR"><Text>Comprar</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_BUY_NOTE" Language="pt_BR"><Text>Compra edifícios, comerciantes e terrenos com recursos. Sempre guarda um pouco de ouro.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_ASK" Language="pt_BR"><Text>Perguntar antes</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_ASK_NOTE" Language="pt_BR"><Text>Pergunta antes de escolher crenças ou começar uma maravilha ou um distrito.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ASK_BUILD" Language="pt_BR"><Text>{1_City}: construir {2_Name}?</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ASK_BELIEF" Language="pt_BR"><Text>Escolher {1_Name}?</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_GOAL" Language="pt_BR"><Text>Objetivo</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_GOAL_NOTE" Language="pt_BR"><Text>Pesquisa, edifícios, comércio, cartas e governadores seguem este objetivo.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_GOAL_NONE" Language="pt_BR"><Text>Sem objetivo</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_GOAL_LEADER" Language="pt_BR"><Text>O forte do meu líder</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_GOAL_WAR" Language="pt_BR"><Text>Conquista</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_GOAL" Language="pt_BR"><Text>Objetivo definido.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LEAVE_OUT" Language="pt_BR"><Text>Deixar comigo</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LEAVE_OUT_NOTE" Language="pt_BR"><Text>Os cheats automáticos não mexem nesta cidade.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPOTS_SHOW" Language="pt_BR"><Text>Mostrar bons locais</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPOTS_HIDE" Language="pt_BR"><Text>Ocultar bons locais</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPOTS_TIP" Language="pt_BR"><Text>Marca até oito bons locais perto das suas cidades. As marcas ficam enquanto você joga.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPOTS_NOTHING" Language="pt_BR"><Text>Não há um bom local perto das suas cidades.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PRESETS" Language="pt_BR"><Text>Predefinições</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PRESETS_NOTE" Language="pt_BR"><Text>Ajusta todos os truques automáticos de uma vez, menos salvar antes.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PRESET_LITTLE" Language="pt_BR"><Text>Um pouco</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PRESET_ROUTINE" Language="pt_BR"><Text>A rotina</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PRESET_MOST" Language="pt_BR"><Text>Quase tudo</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PRESET_OFF" Language="pt_BR"><Text>Desligar tudo</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_PRESET" Language="pt_BR"><Text>Truques automáticos ajustados.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_IMPROVED" Language="pt_BR"><Text>{1_Count} painéis melhorados ou reparados</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RECENT" Language="pt_BR"><Text>Últimas ações</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RECENT_NONE" Language="pt_BR"><Text>Nada ainda. Ative antes um truque automático.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_EMPIRE_ON" Language="pt_BR"><Text>O mod Auto Empire está ativo e cuida disso.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_PLAY" Language="pt_BR"><Text>Jogo automático</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_PLAY_NOTE" Language="pt_BR"><Text>A IA joga por você e depois você reassume.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_TURN_ON" Language="pt_BR"><Text>Ativar</Text></Row>

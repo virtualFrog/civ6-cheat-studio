@@ -163,6 +163,77 @@
     <Row Tag="LOC_CHEATSTUDIO_E_NO_SUITABLE" Language="ru_RU"><Text>{1_Name}: подходящая клетка еще не открыта.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_SAVE" Language="ru_RU"><Text>Сначала сохранить</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_SAVE_NOTE" Language="ru_RU"><Text>Сохраняет перед крупными читами, раз в ход. Хранит 5 сохранений.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_RESEARCH" Language="ru_RU"><Text>Выбор науки</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_RESEARCH_NOTE" Language="ru_RU"><Text>Выбирает следующую технологию и институт, если ничего не выбрано.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_PRODUCTION" Language="ru_RU"><Text>Занять города</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_PRODUCTION_NOTE" Language="ru_RU"><Text>Дает свободным городам здания, торговцев или проекты. Без чудес.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_WONDERS" Language="ru_RU"><Text>Чудеса света</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_WONDERS_NOTE" Language="ru_RU"><Text>Строит по одному чуду в свободном городе, если нужно не больше 20 ходов.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_IMPROVE" Language="ru_RU"><Text>Развитие земель</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_IMPROVE_NOTE" Language="ru_RU"><Text>Каждый ход улучшает и чинит клетки у городов.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_UPGRADE" Language="ru_RU"><Text>Улучшение войск</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_UPGRADE_NOTE" Language="ru_RU"><Text>Бесплатно улучшает юнитов на вашей земле. Нужны ресурсы.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_PROMOTE" Language="ru_RU"><Text>Повышение войск</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_PROMOTE_NOTE" Language="ru_RU"><Text>Выбирает повышение каждому юниту, который его заслужил.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_ENVOYS" Language="ru_RU"><Text>Отправка послов</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_ENVOYS_NOTE" Language="ru_RU"><Text>Шлет послов туда, где от них больше пользы.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_QUIET" Language="ru_RU"><Text>Меньше окон</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_QUIET_NOTE" Language="ru_RU"><Text>Без окон о завершенных и ускоренных исследованиях.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_DISTRICTS" Language="ru_RU"><Text>Строить районы</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_DISTRICTS_NOTE" Language="ru_RU"><Text>Ставит районы в свободных городах там, где бонус лучше всего.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_TRADE" Language="ru_RU"><Text>Торговые пути</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_TRADE_NOTE" Language="ru_RU"><Text>Отправляет свободных торговцев по самому выгодному пути.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_POLICIES" Language="ru_RU"><Text>Карты курсов</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_POLICIES_NOTE" Language="ru_RU"><Text>Заполняет пустые ячейки и меняет карты на лучшие, когда это бесплатно.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_GOVERNORS" Language="ru_RU"><Text>Назначать правителей</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_GOVERNORS_NOTE" Language="ru_RU"><Text>Тратит титулы и отправляет губернаторов в города, где их нет.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_PEOPLE" Language="ru_RU"><Text>Великие люди</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_PEOPLE_NOTE" Language="ru_RU"><Text>Нанимает великих людей и использует их. Генералов и адмиралов не трогает.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_BELIEFS" Language="ru_RU"><Text>Выбирать верования</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_BELIEFS_NOTE" Language="ru_RU"><Text>Выбирает пантеон, религию, верования и посвящения.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_MISSIONARIES" Language="ru_RU"><Text>Нести религию</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_MISSIONARIES_NOTE" Language="ru_RU"><Text>Ведёт миссионеров, апостолов и инквизиторов. Не трогает друзей и союзников.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_TOURISM" Language="ru_RU"><Text>Группы и парки</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_TOURISM_NOTE" Language="ru_RU"><Text>Отправляет рок-группы на гастроли и основывает национальные парки.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_SPIES" Language="ru_RU"><Text>Вести шпионов</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_SPIES_NOTE" Language="ru_RU"><Text>Каждый третий охраняет дом, остальные крадут. Не трогает друзей и союзников.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_MOVIES" Language="ru_RU"><Text>Без роликов</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_MOVIES_NOTE" Language="ru_RU"><Text>Без окон о чудесах, бедствиях, эпохах, шедеврах, исторических моментах и шпионах.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_GREATWORKS" Language="ru_RU"><Text>Шедевры по темам</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_GREATWORKS_NOTE" Language="ru_RU"><Text>Собирает шедевры там, где музей получает бонус за тему.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_CONGRESS" Language="ru_RU"><Text>Всемирный конгресс</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_CONGRESS_NOTE" Language="ru_RU"><Text>Голосует за вас. Сохраняет половину очков влияния.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_DEALS" Language="ru_RU"><Text>Обмен роскошью</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_DEALS_NOTE" Language="ru_RU"><Text>Продаёт лишние редкие ресурсы и добывает недостающие.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_BUY" Language="ru_RU"><Text>Покупки</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_BUY_NOTE" Language="ru_RU"><Text>Покупает здания, торговцев и клетки с ресурсами. Всегда оставляет немного золота.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_ASK" Language="ru_RU"><Text>Сначала спросить</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_ASK_NOTE" Language="ru_RU"><Text>Спрашивает, прежде чем выбрать верования, начать чудо или район.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ASK_BUILD" Language="ru_RU"><Text>{1_City}: строить {2_Name}?</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ASK_BELIEF" Language="ru_RU"><Text>Выбрать {1_Name}?</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_GOAL" Language="ru_RU"><Text>Цель</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_GOAL_NOTE" Language="ru_RU"><Text>Наука, здания, торговля, карты и губернаторы следуют этой цели.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_GOAL_NONE" Language="ru_RU"><Text>Без цели</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_GOAL_LEADER" Language="ru_RU"><Text>Сильная сторона лидера</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_GOAL_WAR" Language="ru_RU"><Text>Завоевание</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_GOAL" Language="ru_RU"><Text>Цель выбрана.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LEAVE_OUT" Language="ru_RU"><Text>Оставить мне</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LEAVE_OUT_NOTE" Language="ru_RU"><Text>Автоматические читы не трогают этот город.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPOTS_SHOW" Language="ru_RU"><Text>Показать места</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPOTS_HIDE" Language="ru_RU"><Text>Скрыть места</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPOTS_TIP" Language="ru_RU"><Text>Отмечает до восьми хороших мест рядом с вашими городами. Отметки видны и во время игры.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPOTS_NOTHING" Language="ru_RU"><Text>Рядом с вашими городами нет хорошего места.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PRESETS" Language="ru_RU"><Text>Наборы</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PRESETS_NOTE" Language="ru_RU"><Text>Настраивает сразу все автоматические читы, кроме сохранения.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PRESET_LITTLE" Language="ru_RU"><Text>Немного</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PRESET_ROUTINE" Language="ru_RU"><Text>Рутина</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PRESET_MOST" Language="ru_RU"><Text>Почти все</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PRESET_OFF" Language="ru_RU"><Text>Выключить все</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_PRESET" Language="ru_RU"><Text>Автоматические читы настроены.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_IMPROVED" Language="ru_RU"><Text>Улучшено или починено клеток: {1_Count}</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RECENT" Language="ru_RU"><Text>Недавние действия</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RECENT_NONE" Language="ru_RU"><Text>Пока ничего. Сначала включите автоматический чит.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_EMPIRE_ON" Language="ru_RU"><Text>Мод Auto Empire включен и делает это сам.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_PLAY" Language="ru_RU"><Text>Автоигра</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_PLAY_NOTE" Language="ru_RU"><Text>ИИ играет за вас, затем управление вернется к вам.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_TURN_ON" Language="ru_RU"><Text>Включить</Text></Row>

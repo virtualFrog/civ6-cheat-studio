@@ -163,6 +163,77 @@
     <Row Tag="LOC_CHEATSTUDIO_E_NO_SUITABLE" Language="ja_JP"><Text>{1_Name}：適したタイルがまだ見つかっていません。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_SAVE" Language="ja_JP"><Text>先にセーブ</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_SAVE_NOTE" Language="ja_JP"><Text>大きなチートの前に1ターン1回セーブし、最新の5つを残します。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_RESEARCH" Language="ja_JP"><Text>研究を選ぶ</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_RESEARCH_NOTE" Language="ja_JP"><Text>未選択のとき、次の技術と社会制度を選びます。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_PRODUCTION" Language="ja_JP"><Text>生産を埋める</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_PRODUCTION_NOTE" Language="ja_JP"><Text>手の空いた都市に建造物、交易商、計画を割り当てます。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_WONDERS" Language="ja_JP"><Text>遺産を建てる</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_WONDERS_NOTE" Language="ja_JP"><Text>手の空いた都市で、20ターン以内に完成する遺産を1つずつ建てます。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_IMPROVE" Language="ja_JP"><Text>土地を改善</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_IMPROVE_NOTE" Language="ja_JP"><Text>毎ターン、都市周辺のタイルを改善・修理します。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_UPGRADE" Language="ja_JP"><Text>部隊を更新</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_UPGRADE_NOTE" Language="ja_JP"><Text>自国領のユニットを無料で更新します。戦略資源は必要です。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_PROMOTE" Language="ja_JP"><Text>部隊を昇進</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_PROMOTE_NOTE" Language="ja_JP"><Text>昇進できる戦闘ユニットの昇進を選びます。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_ENVOYS" Language="ja_JP"><Text>代表団を送る</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_ENVOYS_NOTE" Language="ja_JP"><Text>最も効果のある都市国家に代表団を送ります。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_QUIET" Language="ja_JP"><Text>表示を減らす</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_QUIET_NOTE" Language="ja_JP"><Text>研究の完了やブーストのウィンドウを出しません。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_DISTRICTS" Language="ja_JP"><Text>区域を建設</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_DISTRICTS_NOTE" Language="ja_JP"><Text>手の空いた都市で、隣接ボーナスが最も良い場所に区域を建てます。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_TRADE" Language="ja_JP"><Text>交易路</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_TRADE_NOTE" Language="ja_JP"><Text>手の空いた交易商を、最も得な交易路へ送ります。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_POLICIES" Language="ja_JP"><Text>政策カード</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_POLICIES_NOTE" Language="ja_JP"><Text>空きスロットを埋め、無料のときは良いカードに替えます。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_GOVERNORS" Language="ja_JP"><Text>総督を任命</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_GOVERNORS_NOTE" Language="ja_JP"><Text>総督の称号を使い、総督のいない都市へ送ります。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_PEOPLE" Language="ja_JP"><Text>偉人を使う</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_PEOPLE_NOTE" Language="ja_JP"><Text>偉人を獲得して使います。大将軍と大提督はそのままです。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_BELIEFS" Language="ja_JP"><Text>信仰を選ぶ</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_BELIEFS_NOTE" Language="ja_JP"><Text>パンテオン、宗教、信仰、誓いを選びます。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_MISSIONARIES" Language="ja_JP"><Text>宗教を広める</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_MISSIONARIES_NOTE" Language="ja_JP"><Text>伝道師、使徒、審問官を動かします。友好国と同盟国には送りません。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_TOURISM" Language="ja_JP"><Text>バンドと公園</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_TOURISM_NOTE" Language="ja_JP"><Text>ロックバンドをツアーに送り、国立公園を作ります。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_SPIES" Language="ja_JP"><Text>スパイを動かす</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_SPIES_NOTE" Language="ja_JP"><Text>3人に1人は自国を守り、残りは盗みます。友好国と同盟国は狙いません。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_MOVIES" Language="ja_JP"><Text>映像を省略</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_MOVIES_NOTE" Language="ja_JP"><Text>遺産、災害、新時代、傑作、歴史的瞬間、スパイの画面を出しません。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_GREATWORKS" Language="ja_JP"><Text>傑作を整理</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_GREATWORKS_NOTE" Language="ja_JP"><Text>博物館のテーマボーナスが付くように傑作を集めます。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_CONGRESS" Language="ja_JP"><Text>世界会議</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_CONGRESS_NOTE" Language="ja_JP"><Text>代わりに投票します。外交的支持の半分は残します。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_DEALS" Language="ja_JP"><Text>高級資源の取引</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_DEALS_NOTE" Language="ja_JP"><Text>余った高級資源を売り、足りないものを手に入れます。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_BUY" Language="ja_JP"><Text>購入</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_BUY_NOTE" Language="ja_JP"><Text>建造物、交易商、資源のあるタイルを買います。ゴールドは必ず少し残します。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_ASK" Language="ja_JP"><Text>先に確認</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_ASK_NOTE" Language="ja_JP"><Text>信仰を選ぶ前や、遺産や区域を始める前に確認します。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ASK_BUILD" Language="ja_JP"><Text>{1_City}：{2_Name}を建設しますか？</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_ASK_BELIEF" Language="ja_JP"><Text>{1_Name}を選びますか？</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_GOAL" Language="ja_JP"><Text>目標</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_GOAL_NOTE" Language="ja_JP"><Text>研究、建造物、交易、政策、総督がこの目標に合わせます。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_GOAL_NONE" Language="ja_JP"><Text>目標なし</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_GOAL_LEADER" Language="ja_JP"><Text>指導者の得意分野</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_GOAL_WAR" Language="ja_JP"><Text>征服</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_GOAL" Language="ja_JP"><Text>目標を設定しました。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LEAVE_OUT" Language="ja_JP"><Text>自分で管理</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_LEAVE_OUT_NOTE" Language="ja_JP"><Text>自動チートはこの都市に手を出しません。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPOTS_SHOW" Language="ja_JP"><Text>良い場所を表示</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPOTS_HIDE" Language="ja_JP"><Text>場所の表示を消す</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPOTS_TIP" Language="ja_JP"><Text>自分の都市の近くの良い場所を8つまで示します。印はプレイ中も残ります。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_SPOTS_NOTHING" Language="ja_JP"><Text>都市の近くに良い場所がありません。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PRESETS" Language="ja_JP"><Text>プリセット</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PRESETS_NOTE" Language="ja_JP"><Text>自動チートをまとめて設定します。先にセーブは除きます。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PRESET_LITTLE" Language="ja_JP"><Text>少しだけ</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PRESET_ROUTINE" Language="ja_JP"><Text>日常作業</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PRESET_MOST" Language="ja_JP"><Text>ほぼすべて</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_PRESET_OFF" Language="ja_JP"><Text>すべてオフ</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_PRESET" Language="ja_JP"><Text>自動チートを設定しました。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_M_IMPROVED" Language="ja_JP"><Text>{1_Count}タイルを改善・修理</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RECENT" Language="ja_JP"><Text>最近の動作</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_RECENT_NONE" Language="ja_JP"><Text>まだありません。先に自動チートをオンにしてください。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_EMPIRE_ON" Language="ja_JP"><Text>Mod「Auto Empire」が有効なため、そちらが行います。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_PLAY" Language="ja_JP"><Text>自動プレイ</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_PLAY_NOTE" Language="ja_JP"><Text>AIが代わりにプレイし、その後操作が戻ります。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_TURN_ON" Language="ja_JP"><Text>オンにする</Text></Row>

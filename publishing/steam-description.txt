@@ -14,7 +14,7 @@ Open it with [b]Ctrl+K[/b] or the hexagon button at the top left. Most cheats al
 [*][b]Diplomacy:[/b] war, peace, friendships and alliances, also between two other players.
 [/list]
 
-Some cheats can run every turn: healing, finishing builds, topping up gold, unlimited moves and attacks. You can also let the AI play for you for up to 200 turns.
+Some cheats can run every turn: healing, finishing builds, topping up gold, unlimited moves and attacks. The mod can also run parts of your empire: research, production, districts, trade routes, policies, governors, envoys, spies, purchases, luxury deals, World Congress votes and more. Each one has its own switch, and a list shows what was done. You can set a goal, keep single cities for yourself, or have it ask first. You can also let the AI play for you for up to 200 turns.
 
 When you select a unit or city, a small bar with quick cheats shows up at the bottom. [b]Right-click the hexagon button[/b] to hide it or get it back.
 
@@ -32,4 +32,4 @@ Leave a comment with what you clicked and the message at the bottom of the windo
 
 The code is on [url=https://github.com/virtualFrog/civ6-cheat-studio]GitHub[/url].
 
-Made by nevi0, inspired by Sparrow's Advanced Cheat Menu. Fan project, not affiliated with Firaxis Games or 2K.
+Made by nevi0, inspired by Sparrow's Advanced Cheat Menu and Jasko's Auto Empire. Fan project, not affiliated with Firaxis Games or 2K.

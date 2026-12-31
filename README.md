@@ -4,7 +4,8 @@
 
 One searchable window for spawning units, adding resources and fixing up your
 empire, plus a small menu next to your research. Inspired by Sparrow's
-[Advanced Cheat Menu](https://github.com/sparrow8332/Advanced-Cheat-Menu); no code is shared.
+[Advanced Cheat Menu](https://github.com/sparrow8332/Advanced-Cheat-Menu), and for the automatic
+choices by Jasko's Auto Empire; no code is shared with either.
 
 By nevi0.
 
@@ -16,7 +17,7 @@ By nevi0.
 - **City:** add or remove buildings and districts, place wonders, change loyalty, add amenities, found cities, change a city's owner (city-states too), make a free city or raze it, and do what spies do without a spy.
 - **Map:** change features, improvements, roads and terrain, turn land into a lake, clean up fallout, place tribal villages, or set off disasters by clicking tiles.
 - **Empire:** gold, faith, diplomatic favor, envoys, governor titles, era score, nuclear weapons, light-years and Great People points; recruit Great People by name and discover heroes; heal all units, repair all cities, claim free tiles around them, reveal the map.
-- **Automatic:** heal units, finish builds and refill gold every turn, give your units unlimited moves and attacks, let the AI play for a while, and save before big cheats.
+- **Automatic:** heal units, finish builds and refill gold every turn, give your units unlimited moves and attacks, pick research, production, districts, wonders, policies, governors, beliefs, promotions and envoys, run trade routes, spies, Great People and religious units, vote in the World Congress, trade luxuries, buy what is useful, sort great works, upgrade units, improve the land, skip movies, let the AI play for a while, and save before big cheats. Pick a goal such as science or conquest, leave out single cities, or have it ask first.
 - **Religion:** set followers per city, convert cities or all city-states at once, remove a religion or keep only one, found religions, and add pantheons and beliefs.
 - **Diplomacy:** meet anyone, declare war, make peace, send delegations, declare friendship, and form alliances, also between two other players. Alliances that civilizations agreed on themselves only end when they run out.
 - **Eras:** units, resources, research and buildings are grouped by era. Past eras look faded, the current one stands out, and future ones are only outlined.

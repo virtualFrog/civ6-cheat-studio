@@ -415,4 +415,4 @@ tab("Map"); chip("Erase"); FALLOUT[1]=true; pick("Clean up fallout"); act("Use o
 end
 assert(not CRASHED,"a script asked for a government or policy by hash, which crashes the game")
 for _,l in ipairs(LOG) do assert(not l:find("Error in"), l) end
-return pass
+CHECKED=pass
