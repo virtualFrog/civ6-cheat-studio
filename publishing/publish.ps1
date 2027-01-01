@@ -15,6 +15,7 @@ $ErrorActionPreference = 'Stop'
 $Upload = @($Upload -split ',' | ForEach-Object Trim | Where-Object { $_ })		# pwsh -File hands over "Mod,Text" as one word
 foreach ($part in $Upload) { if ($part -notin 'Mod', 'Text', 'Cover', 'Pictures') { throw "Unknown part: $part" } }
 $ITEM = [uint64]3864409004; $APP = [uint32]289070
+$TOOLS = [uint32]404350	# the development tools made the item, and Steam only takes pictures from the program that did
 $root = Split-Path $PSScriptRoot
 
 # --- What is here
@@ -155,7 +156,7 @@ function Test-Same([object[]]$pairs) {
 	} -ThrottleLimit 6
 }
 
-$env:SteamAppId = "$APP"; $env:SteamGameId = "$APP"
+$env:SteamAppId = "$TOOLS"; $env:SteamGameId = "$TOOLS"
 if (-not [Steam]::SteamAPI_Init()) { throw 'Steam could not be reached. Start it and sign in.' }
 try {
 	$user = [Steam]::SteamAPI_GetHSteamUser()
