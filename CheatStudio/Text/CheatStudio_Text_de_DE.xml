@@ -157,8 +157,9 @@
     <Row Tag="LOC_CHEATSTUDIO_M_DISASTER" Language="de_DE"><Text>Ausgelöst: {1_Name}.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_DISASTER" Language="de_DE"><Text>{1_Name}: Kann auf diesem Feld nicht beginnen.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_MOVES" Language="de_DE"><Text>Endlos ziehen</Text></Row>
-    <Row Tag="LOC_CHEATSTUDIO_AUTO_MOVES_NOTE" Language="de_DE"><Text>Eure Einheiten erhalten Züge und Angriffe nach jeder Aktion zurück.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_MOVES_NOTE" Language="de_DE"><Text>Züge und Angriffe kehren nach jeder Aktion zurück. Runde beenden: Umschalt+Eingabe.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_OWN_ONLY" Language="de_DE"><Text>Das geht nur mit Eurer eigenen Zivilisation.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_HUMANS" Language="de_DE"><Text>Cheats sind aus, solange ein weiterer Mensch mitspielt.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_PLACE_MARKED" Language="de_DE"><Text>Ein markiertes Feld anklicken. Rechtsklick oder Esc bricht ab.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_NO_SUITABLE" Language="de_DE"><Text>{1_Name}: Noch kein passendes Feld entdeckt.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_SAVE" Language="de_DE"><Text>Erst speichern</Text></Row>
@@ -246,6 +247,7 @@
     <Row Tag="LOC_CHEATSTUDIO_SAVING" Language="de_DE"><Text>Das Spiel wird zuerst gespeichert ...</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_SAVE" Language="de_DE"><Text>Speichern fehlgeschlagen, daher wurde nichts geändert. Schalten Sie "Erst speichern" aus, um trotzdem fortzufahren.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_AUTOPLAY" Language="de_DE"><Text>Autoplay ist nicht verfügbar.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_AUTOPLAY_HUMANS" Language="de_DE"><Text>Autoplay geht nur, wenn Ihr der einzige Mensch seid.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_AUTOPLAY_OVER" Language="de_DE"><Text>Autoplay ist beendet. Sie sind am Zug.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_FAVORITES" Language="de_DE"><Text>Favoriten</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_FAV_ADD" Language="de_DE"><Text>Zu Favoriten</Text></Row>

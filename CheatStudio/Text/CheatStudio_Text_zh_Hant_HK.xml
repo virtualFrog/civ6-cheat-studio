@@ -157,8 +157,9 @@
     <Row Tag="LOC_CHEATSTUDIO_M_DISASTER" Language="zh_Hant_HK"><Text>已觸發：{1_Name}。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_DISASTER" Language="zh_Hant_HK"><Text>{1_Name}無法在此單元格發生。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_MOVES" Language="zh_Hant_HK"><Text>無限 移動</Text></Row>
-    <Row Tag="LOC_CHEATSTUDIO_AUTO_MOVES_NOTE" Language="zh_Hant_HK"><Text>每次行動後，您的單位都會恢復移動力和攻擊。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_MOVES_NOTE" Language="zh_Hant_HK"><Text>每次行動後，您的單位都會恢復移動力和攻擊。按 Shift+Enter 結束回合。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_OWN_ONLY" Language="zh_Hant_HK"><Text>僅適用於您自己的文明。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_HUMANS" Language="zh_Hant_HK"><Text>有其他真人玩家時，作弊功能關閉。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_PLACE_MARKED" Language="zh_Hant_HK"><Text>點擊一個醒目的單元格。右鍵或 Esc 取消。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_NO_SUITABLE" Language="zh_Hant_HK"><Text>{1_Name}：尚未發現合適的單元格。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_SAVE" Language="zh_Hant_HK"><Text>先存檔</Text></Row>
@@ -246,6 +247,7 @@
     <Row Tag="LOC_CHEATSTUDIO_SAVING" Language="zh_Hant_HK"><Text>正在先儲存遊戲...</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_SAVE" Language="zh_Hant_HK"><Text>無法儲存，因此未作任何更改。如仍要繼續，請關閉「先存檔」。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_AUTOPLAY" Language="zh_Hant_HK"><Text>自動遊戲不可用。</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_AUTOPLAY_HUMANS" Language="zh_Hant_HK"><Text>只有一名真人玩家時才能使用自動遊戲。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_AUTOPLAY_OVER" Language="zh_Hant_HK"><Text>自動遊戲已結束。輪到您了。</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_FAVORITES" Language="zh_Hant_HK"><Text>收藏</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_FAV_ADD" Language="zh_Hant_HK"><Text>加入收藏</Text></Row>

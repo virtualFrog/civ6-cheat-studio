@@ -157,8 +157,9 @@
     <Row Tag="LOC_CHEATSTUDIO_M_DISASTER" Language="pt_BR"><Text>Provocado: {1_Name}.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_DISASTER" Language="pt_BR"><Text>{1_Name}: não pode começar neste painel.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_MOVES" Language="pt_BR"><Text>Sem limite de passos</Text></Row>
-    <Row Tag="LOC_CHEATSTUDIO_AUTO_MOVES_NOTE" Language="pt_BR"><Text>Suas unidades recuperam movimentos e ataques após cada ação.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_MOVES_NOTE" Language="pt_BR"><Text>Movimentos e ataques voltam após cada ação. Fim do turno: Shift+Enter.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_OWN_ONLY" Language="pt_BR"><Text>Só funciona com a sua própria civilização.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_HUMANS" Language="pt_BR"><Text>Os truques não funcionam com outra pessoa no jogo.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_PLACE_MARKED" Language="pt_BR"><Text>Clique em um painel destacado. Botão direito ou Esc para cancelar.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_NO_SUITABLE" Language="pt_BR"><Text>{1_Name}: nenhum painel adequado descoberto ainda.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_SAVE" Language="pt_BR"><Text>Salvar antes</Text></Row>
@@ -246,6 +247,7 @@
     <Row Tag="LOC_CHEATSTUDIO_SAVING" Language="pt_BR"><Text>Salvando o jogo antes...</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_SAVE" Language="pt_BR"><Text>Não foi possível salvar, então nada mudou. Desative "Salvar antes" para continuar mesmo assim.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_AUTOPLAY" Language="pt_BR"><Text>O jogo automático não está disponível.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_AUTOPLAY_HUMANS" Language="pt_BR"><Text>O jogo automático exige um só jogador humano.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_AUTOPLAY_OVER" Language="pt_BR"><Text>O jogo automático terminou. É a sua vez.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_FAVORITES" Language="pt_BR"><Text>Favoritos</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_FAV_ADD" Language="pt_BR"><Text>Adicionar aos favoritos</Text></Row>

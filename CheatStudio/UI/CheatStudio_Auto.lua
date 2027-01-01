@@ -1,6 +1,8 @@
 -- Cheat Studio: automatic choices for the local player.
 -- The switches are kept by the gameplay script. What is here has to be ordered from the interface,
 -- the same way a click does it. The rest of the automatic cheats is in CheatStudio_Gameplay.lua.
+include("CheatStudio_Allowed");
+
 local ContextPtr = ContextPtr;
 local AUTO_EMPIRE = "6f2f0c3e-51f4-4b0b-9a53-8d0c7e1ab942";	-- a mod that decides the same things
 local Auto = {};			-- the parts, by the key of their switch
@@ -28,6 +30,28 @@ end
 local m_isReady = false;	-- the game drops orders given while it still loads
 local LookNow = nil;		-- set at the end
 
+-- What has to be known for longer than a turn, kept for each player, as several can share the computer in hotseat
+local m_memory = {};
+local function Mine(name)
+	local me = Game.GetLocalPlayer() or -1;
+	if m_memory[me] == nil then m_memory[me] = {}; end
+	if m_memory[me][name] == nil then m_memory[me][name] = {}; end
+	return m_memory[me][name];
+end
+
+-- Another player has sat down
+local m_seat = nil;
+local function TakeSeat(me)
+	if m_seat == me then return; end
+	if m_seat ~= nil then
+		print("player " .. me .. " takes over from " .. m_seat);
+		m_memory[m_seat] = m_memory[m_seat] or {};
+		m_memory[m_seat].Asked = m_asked;
+		m_asked, m_switches, m_isDirty, m_own, m_spent, m_loan, m_loanWait = Mine("Asked"), nil, {}, {}, {}, nil, 0;
+	end
+	m_seat = me;
+end
+
 local function T(key, ...) return Locale.Lookup("LOC_CHEATSTUDIO_" .. key, ...); end
 
 local function Rows(tableName)
@@ -43,7 +67,9 @@ end
 -- The list under Automatic, "What did it do?"
 local function Remember(text)
 	print(text);
-	local did = ExposedMembers.CheatStudio.Did;
+	local all, me = ExposedMembers.CheatStudio.Did, Game.GetLocalPlayer();
+	local did = all[me] or {};
+	all[me] = did;
 	table.insert(did, 1, Game.GetCurrentGameTurn() .. ": " .. text);
 	did[31] = nil;
 end
@@ -126,7 +152,7 @@ end
 -- Ask first: beliefs, wonders and districts wait for a yes. A no is respected for ten turns, and what is not answered
 -- by the end of the turn is asked again.
 -- ===========================================================================
-local Ask = { List = {}, Refused = {}, PAUSE = 10, Answered = 0 };
+local Ask = { List = {}, PAUSE = 10, Answered = 0 };
 function Ask.Show()
 	local question = Ask.List[1];
 	Controls.Question:SetHide(question == nil);
@@ -136,7 +162,7 @@ function Ask.Show()
 	Controls.QuestionText:SetText(total > 1 and (Ask.Answered + 1) .. "/" .. total .. "   " .. question.Text or question.Text);
 end
 
-function Ask.IsRefused(key) return IsOn("Ask") and Game.GetCurrentGameTurn() < (Ask.Refused[key] or 0); end
+function Ask.IsRefused(key) return IsOn("Ask") and Game.GetCurrentGameTurn() < (Mine("Refused")[key] or 0); end
 
 -- act is carried out now, or after a yes. onNo makes room for other choices.
 function Ask.First(key, text, act, onNo)
@@ -153,7 +179,7 @@ function Ask.Answer(isYes)
 	Ask.Answered = Ask.Answered + 1;
 	local ran, message = pcall(function()
 		if isYes then question.Act(); return; end
-		Ask.Refused[question.Key] = Game.GetCurrentGameTurn() + Ask.PAUSE;
+		Mine("Refused")[question.Key] = Game.GetCurrentGameTurn() + Ask.PAUSE;
 		if question.OnNo ~= nil then question.OnNo(); end
 	end);
 	if not ran then print("ERROR in an answer: " .. tostring(message)); end
@@ -601,7 +627,7 @@ end
 -- places = list of { Index = plot index, Worth = number }, act = function(pUnit) that returns true when it was ordered
 -- The second result is true when it looked everywhere and found nothing to do.
 local PATHS, RETRY = 12, 10;	-- places to look at per unit, and turns until a place that did not work is tried again
-local m_refused = {};
+
 local function Lead(pUnit, places, maxTurns, act, paths)
 	local id, turn, asked = pUnit:GetID(), Game.GetCurrentGameTurn(), Asked();
 	local pHere = Map.GetPlot(pUnit:GetX(), pUnit:GetY());
@@ -611,7 +637,7 @@ local function Lead(pUnit, places, maxTurns, act, paths)
 	local open = {};
 	for _, place in ipairs(places) do
 		local pPlot = Map.GetPlotByIndex(place.Index);
-		local refused = m_refused[id .. " " .. place.Index];
+		local refused = Mine("Places")[id .. " " .. place.Index];
 		if (refused == nil or turn - refused >= RETRY) and (asked["Place " .. place.Index] or id) == id then
 			table.insert(open, { Index = place.Index, Plot = pPlot, Worth = place.Worth,
 				Distance = Map.GetPlotDistance(pUnit:GetX(), pUnit:GetY(), pPlot:GetX(), pPlot:GetY()) });
@@ -649,7 +675,7 @@ local function Lead(pUnit, places, maxTurns, act, paths)
 			asked["Place " .. place.Index] = id;
 			return true;
 		end
-		m_refused[id .. " " .. place.Index] = turn;
+		Mine("Places")[id .. " " .. place.Index] = turn;
 	end
 	return false, true;
 end
@@ -676,7 +702,6 @@ end
 do -- Trade
 local WORTH = { YIELD_FOOD = 1, YIELD_PRODUCTION = 1.2, YIELD_GOLD = 0.5, YIELD_SCIENCE = 1, YIELD_CULTURE = 1.1, YIELD_FAITH = 0.6 };
 local MOVE_GAIN, MOVE_REST = 1.5, 5;
-local m_movedAt = {};
 
 local function RateRoute(pFrom, pTo)
 	local trade, score = Game.GetTradeManager(), 0;
@@ -733,7 +758,7 @@ function Auto.Trade(me, pPlayer)
 			local pHere = Cities.GetCityInPlot(x, y);
 			local here = pHere ~= nil and pHere:GetOwner() == me and GetBestRoute(me, pHere, false, known) or nil;
 			local away = nil;
-			if here == nil or m_movedAt[id] == nil or turn - m_movedAt[id] >= MOVE_REST then
+			if here == nil or Mine("Moved")[id] == nil or turn - Mine("Moved")[id] >= MOVE_REST then
 				for _, pCity in pPlayer:GetCities():Members() do
 					if (pHere == nil or pCity:GetID() ~= pHere:GetID())
 						and UnitManager.CanStartOperation(pUnit, UnitOperationTypes.TELEPORT_TO_CITY, nil, At(pCity:GetX(), pCity:GetY())) then
@@ -744,7 +769,7 @@ function Auto.Trade(me, pPlayer)
 			end
 			if away ~= nil and (here == nil or away.Score > here.Score * MOVE_GAIN + 1) then
 				LetGo(pUnit);
-				if Order(pUnit, UnitOperationTypes.TELEPORT_TO_CITY, At(away.From:GetX(), away.From:GetY())) then m_movedAt[id] = turn; end
+				if Order(pUnit, UnitOperationTypes.TELEPORT_TO_CITY, At(away.From:GetX(), away.From:GetY())) then Mine("Moved")[id] = turn; end
 			elseif here ~= nil then
 				local params = {
 					[UnitOperationTypes.PARAM_X0] = here.To:GetX(), [UnitOperationTypes.PARAM_Y0] = here.To:GetY(),
@@ -1257,7 +1282,7 @@ end -- Beliefs
 -- Missionaries, Apostles and Inquisitors: own cities first, then city-states, then civilizations that are neither
 -- friends nor were promised to be left alone
 -- ===========================================================================
-local Missions = { Idle = {} };		-- Idle[religion] = the turn in which a unit of it found nothing to convert
+local Missions = {};		-- Mine("Converted")[religion] = the turn in which a unit of it found nothing to convert
 do -- Missionaries
 local TURNS, PATHS_TO_TRY, REACH, OWN, STATE, CIVILIZATION = 30, 60, 40, 10, 5, 3;
 local LEARN = { PROMOTION_PROSELYTIZER = 1, PROMOTION_TRANSLATOR = 2 };
@@ -1274,7 +1299,7 @@ end
 
 -- Is a new Missionary from this city of any use?
 function Missions.HasWork(me, pPlayer, pFrom, faith)
-	if Missions.Idle[faith] == Game.GetCurrentGameTurn() then return false; end
+	if Mine("Converted")[faith] == Game.GetCurrentGameTurn() then return false; end
 	for _, pOther in ipairs(PlayerManager.GetAlive()) do
 		if not pOther:IsBarbarian() and RateOwner(me, pPlayer, pOther) ~= nil then
 			for _, pCity in pOther:GetCities():Members() do
@@ -1317,7 +1342,7 @@ function Auto.Missionaries(me, pPlayer)
 				return true;
 			end, PATHS_TO_TRY);
 			if isIdle then		-- sleeps until there is work, so that it does not ask the player. It is led from there all the same.
-				if not isInquisitor then Missions.Idle[faith] = Game.GetCurrentGameTurn(); end
+				if not isInquisitor then Mine("Converted")[faith] = Game.GetCurrentGameTurn(); end
 				if UnitManager.GetActivityType(pUnit) ~= ActivityTypes.ACTIVITY_SLEEP then
 					if UI.GetHeadSelectedUnit() == pUnit then UI.DeselectAllUnits(); end
 					print("Spread religion: nothing to do for " .. Name(pUnit) .. ", sleeps: " .. tostring(Act(pUnit, "UNITOPERATION_SLEEP")) .. ", places: " .. #places);
@@ -1574,7 +1599,7 @@ end -- Districts
 do -- Works
 local IS_ART = { GREATWORKOBJECT_SCULPTURE = true, GREATWORKOBJECT_LANDSCAPE = true, GREATWORKOBJECT_PORTRAIT = true, GREATWORKOBJECT_RELIGIOUS = true };
 local ARTIFACT, TRIES = "GREATWORKOBJECT_ARTIFACT", 2;
-local m_tries, m_fits = {}, nil;
+local m_fits = nil;
 
 local function Fits(work, slot)
 	if m_fits == nil then
@@ -1666,7 +1691,7 @@ local function FindMove(plan)
 		if from.Place ~= plan.Place then
 			for _, to in ipairs(plan.Place.Slots) do
 				local key = from.Work.Index .. " " .. plan.Place.City:GetID() .. " " .. plan.Place.Row.Index .. " " .. to.Index;
-				if not stays[to.Index] and CanSwap(from, to) and (m_tries[key] or 0) < TRIES then return from, to, key; end
+				if not stays[to.Index] and CanSwap(from, to) and (Mine("Swaps")[key] or 0) < TRIES then return from, to, key; end
 			end
 		end
 	end
@@ -1689,7 +1714,7 @@ function Auto.GreatWorks(me, pPlayer)
 		local from, to, key = FindMove(plan);
 		if from ~= nil then
 			if not IsNew("Work " .. key) then return; end		-- on its way
-			m_tries[key] = (m_tries[key] or 0) + 1;
+			Mine("Swaps")[key] = (Mine("Swaps")[key] or 0) + 1;
 			Remember(T("AUTO_GREATWORKS") .. ": " .. Locale.Lookup(from.Work.Name) .. ", " .. Name(to.Place.City));
 			UI.RequestPlayerOperation(me, PlayerOperations.MOVE_GREAT_WORK, {
 				[PlayerOperations.PARAM_PLAYER_ONE] = me,
@@ -1822,17 +1847,24 @@ end -- Buy
 -- Deals: spare luxuries for gold or for one that is missing, and missing ones for gold. The other leader is asked the way
 -- the trade screen does it, which stays closed meanwhile (CheatStudio_DiplomacyActionView.lua). One talk at a time.
 -- ===========================================================================
-local Deals = { Queue = {}, Talk = nil, AskedAt = {} };
+local Deals = { Queue = {}, Talk = nil };
 do -- Deals
 local REST, MOST, TIMEOUT, LINGER = 10, 4, 5, 0.5;		-- turns until the same is asked again, talks per turn, and seconds
 local LEAST, HIGHEST, SWAP_LOSS, KEPT = 60, 240, 60, 200;	-- in gold, for the whole time a deal lasts
 local LATER = 0.8;						-- gold per turn is worth a little less than gold now
+local LONGEST_FRAME = 0.1;				-- a picture that takes longer, as after loading, does not count as waiting
+local AFTERWARDS = 3;						-- seconds in which answers may still come in a talk just closed
 
 local function IsTalking(me)
 	for _, pOther in ipairs(PlayerManager.GetAliveMajors()) do
 		if pOther:GetID() ~= me and DiplomacyManager.FindOpenSessionID(me, pOther:GetID()) ~= nil then return true; end
 	end
 	return false;
+end
+
+local function IsLeaderShown()
+	local view = ContextPtr:LookUpControl("/InGame/DiplomacyActionView");
+	return view ~= nil and not view:IsHidden();
 end
 
 -- Luxuries that "from" can give away and "to" has none of
@@ -1849,14 +1881,14 @@ local function GetSpare(from, to, deal)
 end
 
 function Auto.Deals(me, pPlayer)
-	if ExposedMembers.CheatStudio_QuietTalks ~= true or Deals.Talk ~= nil or not IsNew("Deals") or IsTalking(me) then return; end
+	if ExposedMembers.CheatStudio_QuietTalks ~= true or Deals.Talk ~= nil or IsLeaderShown() or not IsNew("Deals") or IsTalking(me) then return; end
 	local turn, taken = Game.GetCurrentGameTurn(), {};
 	Deals.Queue = {};
 	local function PickFrom(list, id)
 		for _, row in ipairs(list) do
 			local key = id .. " " .. row.Index;
-			if not taken[row.Index] and (Deals.AskedAt[key] == nil or turn - Deals.AskedAt[key] >= REST) then
-				taken[row.Index], Deals.AskedAt[key] = true, turn;
+			if not taken[row.Index] and (Mine("Offers")[key] == nil or turn - Mine("Offers")[key] >= REST) then
+				taken[row.Index], Mine("Offers")[key] = true, turn;
 				return row;
 			end
 		end
@@ -1873,6 +1905,10 @@ function Auto.Deals(me, pPlayer)
 	Deals.Next();
 end
 
+-- Shared with the leader screen, which must not show these talks. A session can come long after it was asked for.
+local kTalks = { Sessions = {}, Late = {} };		-- session -> true or the time it was closed; leader -> when we gave up waiting
+ExposedMembers.CheatStudio_Talks = kTalks;
+
 function Deals.Next()
 	if #Deals.Queue == 0 then return; end
 	local talk = table.remove(Deals.Queue, 1);
@@ -1880,6 +1916,7 @@ function Deals.Next()
 	talk.Step, talk.Wait = "Open", 0;
 	Deals.Talk = talk;
 	ExposedMembers.CheatStudio.DealingWith = talk.With;
+	kTalks.Late[talk.With] = nil;
 	SetTick("Deals", Deals.Update);
 	local ran, message = pcall(DiplomacyManager.RequestSession, talk.Me, talk.With, "MAKE_DEAL");
 	if not ran then
@@ -1898,10 +1935,16 @@ function Deals.Close()
 	local talk = Deals.Talk;
 	if talk == nil or talk.Step == "Closed" then return; end
 	talk.Step, talk.Wait = "Closed", 0;
+	ExposedMembers.CheatStudio.DealingWith = nil;		-- from here on only this one talk is hidden
 	pcall(function()
 		DealManager.ClearWorkingDeal(DealDirection.OUTGOING, talk.Me, talk.With);
 		local session = talk.Session or DiplomacyManager.FindOpenSessionID(talk.Me, talk.With);
-		if session ~= nil and IsOurs(talk.Me, session) then DiplomacyManager.CloseSession(session); end
+		if session ~= nil and IsOurs(talk.Me, session) then
+			kTalks.Sessions[session] = os.clock();
+			DiplomacyManager.CloseSession(session);
+		else
+			kTalks.Late[talk.With] = os.clock();		-- the leader screen closes it when it comes
+		end
 	end);
 end
 
@@ -1914,7 +1957,7 @@ end
 function Deals.Update(seconds)
 	local talk = Deals.Talk;
 	if talk == nil then Deals.Finish(); return; end
-	talk.Wait = talk.Wait + seconds;
+	talk.Wait = talk.Wait + math.min(seconds, LONGEST_FRAME);
 	if talk.Step == "Closed" then
 		if talk.Wait >= LINGER then
 			Deals.Finish();
@@ -1984,6 +2027,7 @@ local function OnAnswer(talk, values)
 	local to, action = values.RespondingToDealAction, values.DealAction;
 	if talk.Step == "Open" and (to == nil or to == 0) then
 		talk.Session = values.SessionID;
+		kTalks.Sessions[talk.Session] = true;
 		DealManager.ClearWorkingDeal(DealDirection.OUTGOING, talk.Me, talk.With);
 		local deal = DealManager.GetWorkingDeal(DealDirection.OUTGOING, talk.Me, talk.With);
 		if PutInDeal(deal, talk.Me, talk.Give) and PutInDeal(deal, talk.With, talk.Want) then SendDeal(talk, DealProposalAction.INSPECT, "Inspect"); else Deals.Close(); end
@@ -2011,6 +2055,10 @@ end
 
 function Deals.OnStatement(from, to, values)
 	local talk = Deals.Talk;
+	local me = Game.GetLocalPlayer();
+	local closed = kTalks.Sessions[values.SessionID];
+	if type(closed) == "number" and os.clock() - closed < AFTERWARDS then return; end		-- a last answer in a talk that is over
+	if kTalks.Late[from == me and to or from] ~= nil and IsOurs(me, values.SessionID) then return; end
 	if talk == nil or talk.Step == "Closed" or (from ~= talk.Me and to ~= talk.Me) then return; end
 	if (from == talk.Me and to or from) == talk.With and DiplomacyManager.GetKeyName(values.StatementType) == "MAKE_DEAL" and IsOurs(talk.Me, values.SessionID) then
 		if from == talk.Me then return; end
@@ -2026,7 +2074,14 @@ function Deals.OnStatement(from, to, values)
 end
 
 function Deals.OnClosed(session)
+	if kTalks.Sessions[session] == true then kTalks.Sessions[session] = os.clock(); end
 	if Deals.Talk ~= nil and Deals.Talk.Session == session and Deals.Talk.Step ~= "Closed" then Deals.Talk.Step, Deals.Talk.Wait = "Closed", 0; end
+end
+
+-- The player opens the leader screen: nothing of ours may come up there
+function Deals.StepBack()
+	Deals.Queue = {};
+	Deals.Close();
 end
 end -- Deals
 
@@ -2087,14 +2142,26 @@ end
 
 -- Auto Empire does all of these itself. Comes after every batch of changes in the game. Usually there is nothing to do.
 local EndTurn = {};
+-- Hotseat: goes on once the next player has clicked the screen in between away
+local function WaitForSeat()
+	SetTick("Seat", function()
+		if CheatStudio_IsHandingOver() then return; end
+		SetTick("Seat", nil);
+		LookNow();
+	end);
+end
+
 local function OnChangesDone()
 	if not m_isReady then return; end
 	local me = Game.GetLocalPlayer();
 	local kShared = ExposedMembers.CheatStudio;
-	if me == nil or me < 0 or kShared == nil or kShared.SwitchSeq == nil or GameConfiguration.IsAnyMultiplayer() then return; end
+	if me == nil or me < 0 or kShared == nil or kShared.SwitchSeq == nil or not CheatStudio_IsAllowed() then return; end
 	if AutoplayManager ~= nil and AutoplayManager.IsActive() then return; end
 	local pPlayer = Players[me];
 	if not pPlayer:IsTurnActive() then return; end
+	if Ticks.Seat ~= nil then return; end
+	if CheatStudio_IsHandingOver() then WaitForSeat(); return; end
+	TakeSeat(me);
 
 	if m_switches ~= kShared.SwitchSeq then
 		m_switches = kShared.SwitchSeq;
@@ -2106,7 +2173,7 @@ local function OnChangesDone()
 		if not IsOn("Ask") then Ask.Clear(); end
 		ApplyQuiet();
 		LookAtAll();
-		if Ticks.EndTurn == nil and EndTurn.LeftAt ~= Game.GetCurrentGameTurn() then EndTurn.Start(); end
+		if Ticks.EndTurn == nil and Mine("EndTurn").LeftAt ~= Game.GetCurrentGameTurn() then EndTurn.Start(); end
 	end
 	if #m_spent > 0 then
 		local spent = m_spent;
@@ -2167,8 +2234,8 @@ end
 
 -- Asked by CheatStudio_ActionPanel.lua: is the turn ended here, and not by the game's own check?
 ExposedMembers.CheatStudio_EndsTurn = function()
-	if not m_isReady or GameConfiguration.IsAnyMultiplayer() or (AutoplayManager ~= nil and AutoplayManager.IsActive()) then return false; end
-	return EndTurn.LeftAt ~= Game.GetCurrentGameTurn() and IsAnyOn();
+	if not m_isReady or not CheatStudio_IsAllowed() or (AutoplayManager ~= nil and AutoplayManager.IsActive()) then return false; end
+	return Mine("EndTurn").LeftAt ~= Game.GetCurrentGameTurn() and IsAnyOn();
 end
 
 -- The player may be about to use the unit, also one that was fortified or asleep
@@ -2181,7 +2248,7 @@ end
 local function IsCalm(me)
 	local pPlayer = Players[me];
 	if not m_isReady or not pPlayer:IsTurnActive() or not UserConfiguration.IsAutoEndTurn() or not IsAnyOn() then return false; end
-	if GameConfiguration.IsAnyMultiplayer() or (AutoplayManager ~= nil and AutoplayManager.IsActive()) then return false; end
+	if not CheatStudio_IsAllowed() or (AutoplayManager ~= nil and AutoplayManager.IsActive()) then return false; end
 	if #Ask.List > 0 or Deals.Talk ~= nil or next(m_isDirty) ~= nil then return false; end
 	for key in pairs(Ticks) do if key ~= "EndTurn" then return false; end end
 	if NotificationManager.GetFirstEndTurnBlocking(me) ~= EndTurnBlockingTypes.NO_ENDTURN_BLOCKING or HasCityToShoot(me) then return false; end
@@ -2233,15 +2300,17 @@ function EndTurn.Stop() SetTick("EndTurn", nil); end
 -- For the rest of this turn the game's own check decides
 function EndTurn.Leave()
 	EndTurn.Stop();
-	EndTurn.LeftAt = Game.GetCurrentGameTurn();
+	Mine("EndTurn").LeftAt = Game.GetCurrentGameTurn();
 end
 end -- EndTurn
 
 local function OnTurnBegin()
 	if Game.GetLocalPlayer() < 0 then return; end
+	TakeSeat(Game.GetLocalPlayer());
 	EndTurn.Start();
 	m_own = {};
 	LookAtAll();
+	if GameConfiguration.IsHotseat() then WaitForSeat(); end
 	if ExposedMembers.CheatStudio ~= nil and ExposedMembers.CheatStudio.IsSwitchedOn ~= nil then ApplyQuiet(); end
 end
 
@@ -2252,16 +2321,17 @@ local function OnTurnEnd()
 	SetTick("Production", nil);
 	SetTick("Policies", nil);
 	if m_loan == nil then return; end
-	Send("AutoGold", { target = Game.GetLocalPlayer(), amount = -m_loan });
+	Send("AutoGold", { target = m_seat or Game.GetLocalPlayer(), amount = -m_loan });
 	m_loan = nil;
 end
 
 -- The congress window waits for the click on its welcome, which is not shown when we vote. One moment later, as the
 -- window has to hear of the congress first.
 local function OnCongress(playerID)
-	if playerID ~= Game.GetLocalPlayer() or not IsOn("Congress") or IsAutoEmpireOn() or GameConfiguration.IsAnyMultiplayer() then return; end
+	if playerID ~= Game.GetLocalPlayer() or not IsOn("Congress") or IsAutoEmpireOn() or not CheatStudio_IsAllowed() then return; end
 	if AutoplayManager ~= nil and AutoplayManager.IsActive() then return; end
 	SetTick("Congress", function()
+		if CheatStudio_IsHandingOver() then return; end
 		SetTick("Congress", nil);
 		LuaEvents.WorldCongressIntro_ShowWorldCongress();
 	end);
@@ -2270,8 +2340,9 @@ end
 -- A save made during a session goes on with it
 local function OnLoaded()
 	m_isReady = true;
-	EndTurn.LeftAt = Game.GetCurrentGameTurn();
+	Mine("EndTurn").LeftAt = Game.GetCurrentGameTurn();
 	LookAtAll();
+	if GameConfiguration.IsHotseat() then WaitForSeat(); end
 	OnChangesDone();
 	local stage = Game.GetCurrentTurnSegment();
 	if stage == DB.MakeHash("TURNSEG_WORLDCONGRESS_1") or stage == DB.MakeHash("TURNSEG_WORLDCONGRESS_2") then OnCongress(Game.GetLocalPlayer()); end
@@ -2314,6 +2385,7 @@ local EVENTS = {
 	{ "UnitPromoted", OnUnitChanged },
 };
 local LUA_EVENTS = {
+	{ "DiplomacyActionView_HideIngameUI", Deals.StepBack },
 	{ "HistoricMoments_Opened", Timeline.OnOpened },
 	{ "HistoricMoments_Closed", Timeline.OnClosed },
 	{ "PrideMoments_ToggleTimeline", Timeline.OnAsked },

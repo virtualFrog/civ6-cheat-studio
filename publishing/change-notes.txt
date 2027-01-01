@@ -1,24 +1,11 @@
-[b]Version 9[/b]
+[b]Version 10[/b]
 
-The mod can now run parts of your empire for you. Everything has its own switch on the Empire tab under Automatic, and it's all off until you turn it on.
+[b]Cheat Studio now supports hotseat, and LAN games where only one human plays.[/b]
 
-[b]Automatic (Empire tab)[/b]
 [list]
-[*]Cities: production, districts, wonders, land improvements and purchases.
-[*]Choices: research, policy cards, governors, envoys, beliefs and Great People.
-[*]Units: promotions, upgrades, trade routes, spies, missionaries, Rock Bands and Naturalists.
-[*]World: votes in the World Congress and trades spare luxuries. Both need Gathering Storm.
-[*]Great works are sorted for the theme bonus.
-[*]Fewer windows and Skip movies hide the popups you've seen a hundred times.
-[*]Set a goal such as science or culture, and the choices lean towards it.
-[*]Ask first asks you before it picks beliefs or starts a wonder or a district.
-[*]If you play with the game's Auto End Turn option, quiet turns now end by themselves too. Select a unit or keep a window open to stay in the turn.
-[*]If you use Jasko's Auto Empire, these choices are left to that mod.
-[/list]
-
-[b]City tab[/b]
-[list]
-[*]Leave to me: keeps a city out of the automatic choices.
-[*]Found a city: shows good spots on the map.
-[*]Change owner: cities can now go to city-states, and back to their founder.
+[*]Hotseat: also with several players. Everyone has their own automatic choices, and the window closes when a turn ends. Autoplay needs you to be the only human.
+[*]LAN: everyone else has to be a bot. If a second human joins, the cheats are off.
+[*]Online and cloud games are still left alone.
+[*]Trade luxuries: fixed a leader screen without any buttons. It could appear when a leader answered late, for example right after loading a game.
+[*]Unlimited moves: end the turn with Shift+Enter, as your units never run out of moves. The note on the tile says so now.
 [/list]

@@ -157,8 +157,9 @@
     <Row Tag="LOC_CHEATSTUDIO_M_DISASTER" Language="fr_FR"><Text>Déclenché : {1_Name}.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_DISASTER" Language="fr_FR"><Text>{1_Name} : impossible de commencer sur cette case.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_MOVES" Language="fr_FR"><Text>Sans limite de PM</Text></Row>
-    <Row Tag="LOC_CHEATSTUDIO_AUTO_MOVES_NOTE" Language="fr_FR"><Text>Vos unités récupèrent mouvements et attaques après chaque action.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_MOVES_NOTE" Language="fr_FR"><Text>Mouvements et attaques reviennent après chaque action. Fin du tour : Maj+Entrée.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_OWN_ONLY" Language="fr_FR"><Text>Ne fonctionne que pour votre propre civilisation.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_HUMANS" Language="fr_FR"><Text>Pas de triche tant qu’un autre humain joue.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_PLACE_MARKED" Language="fr_FR"><Text>Cliquez sur une case en surbrillance. Clic droit ou Échap pour annuler.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_NO_SUITABLE" Language="fr_FR"><Text>{1_Name} : aucune case adaptée découverte pour l'instant.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_SAVE" Language="fr_FR"><Text>Sauver d'abord</Text></Row>
@@ -246,6 +247,7 @@
     <Row Tag="LOC_CHEATSTUDIO_SAVING" Language="fr_FR"><Text>Sauvegarde de la partie d'abord...</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_SAVE" Language="fr_FR"><Text>Sauvegarde impossible, rien n'a donc changé. Désactivez "Sauver d'abord" pour continuer quand même.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_AUTOPLAY" Language="fr_FR"><Text>Le jeu automatique n'est pas disponible.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_AUTOPLAY_HUMANS" Language="fr_FR"><Text>Le jeu auto exige que vous soyez le seul humain.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_AUTOPLAY_OVER" Language="fr_FR"><Text>Le jeu automatique est terminé. À vous de jouer.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_FAVORITES" Language="fr_FR"><Text>Favoris</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_FAV_ADD" Language="fr_FR"><Text>Ajouter aux favoris</Text></Row>

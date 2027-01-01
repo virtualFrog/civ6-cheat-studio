@@ -67,7 +67,8 @@ Subscribe on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedet
 
 - Cheats change your game for good. Save first.
 - Made for and played with Gathering Storm. Not every cheat has been tried in a real game yet.
-- Cheats are disabled in multiplayer.
+- Works in single-player, in hotseat, and in LAN games where you are the only human. On a LAN the cheats are off as soon as a second human joins. Online and cloud games are left alone.
+- In hotseat everyone can use the cheats. The automatic choices are switched on by each player for themselves. Autoplay needs you to be the only human.
 - "Now" is the era the world is in, not your own progress.
 - Great People are recruited by name and appear at the capital. They cannot be placed on the map.
 - Alliances made here may lack a type, such as research or military, and its bonuses.

@@ -9,6 +9,7 @@
 -- What only one section needs goes in a "do -- Name" block. The tests count.
 
 include("InstanceManager");
+include("CheatStudio_Allowed");
 
 local ICON_SIZES	= { 50, 64, 42, 38, 40, 32 };	-- spy missions only come in 40, Civilopedia chapters in 32
 local DOCK_SIZES	= { 38, 32, 45, 42, 50 };
@@ -111,6 +112,7 @@ end
 
 local function Send(command, params)
 	if Game.GetLocalPlayer() < 0 then return; end	-- the AI is playing
+	if not CheatStudio_IsAllowed() then SetStatus(T("E_HUMANS"), false); return; end
 	params = params or {};
 	params.command = command;
 	params.OnStart = "CheatStudio_Command";
@@ -536,7 +538,7 @@ end
 
 -- Brings a defeated founder back to life. The game only allows it for cities of the player.
 function CityPick.Liberate(pCity, receiver)
-	if receiver ~= pCity:GetOriginalOwner() or Players[receiver]:IsAlive() then return; end
+	if not CheatStudio_IsAllowed() or receiver ~= pCity:GetOriginalOwner() or Players[receiver]:IsAlive() then return; end
 	local params = { [UnitOperationTypes.PARAM_FLAGS] = CityDestroyDirectives.LIBERATE_FOUNDER };
 	local isAllowed = pCity:GetOwner() == Game.GetLocalPlayer() and CityManager.CanStartCommand(pCity, CityCommandTypes.DESTROY, params);
 	print("liberate for " .. receiver .. ", allowed: " .. tostring(isAllowed));
@@ -926,7 +928,7 @@ function Autoplay.HandOver(seconds)
 			LuaEvents.DiplomacyActionView_ShowIngameUI();
 		end
 	end
-	if Autoplay.IsWaiting and isBack and Autoplay.Scenes <= 0 then
+	if Autoplay.IsWaiting and isBack and Autoplay.Scenes <= 0 and not CheatStudio_IsHandingOver() then
 		Autoplay.IsWaiting = false;
 		OpenWindow();
 	end
@@ -970,8 +972,15 @@ function Autoplay.ShowTurnsLeft()
 	SetFitted(Controls.PlacingLabel, T("TURNS_LEFT", left), 500, 18);
 end
 
+-- Why it cannot run now, if so. Asked before the game is saved for it.
+function Autoplay.GetObstacle()
+	if AutoplayManager == nil then return T("E_AUTOPLAY"); end
+	if not CheatStudio_IsAllowed() then return T("E_HUMANS"); end
+	-- The AI would play the turns of the others too
+	if GameConfiguration.IsHotseat() and #GameConfiguration.GetHumanPlayerIDs() > 1 then return T("E_AUTOPLAY_HUMANS"); end
+end
+
 function Autoplay.Start(turns)
-	if AutoplayManager == nil then SetStatus(T("E_AUTOPLAY"), false); return; end
 	local me = Game.GetLocalPlayer();
 	CloseWindow();
 	UI.DeselectAllUnits();
@@ -1353,7 +1362,7 @@ end -- Resources tab
 -- ===========================================================================
 -- What is in progress, and how much is missing, can only be read on the UI side
 local function FinishCurrent(kind, playerID)
-	if Autoplay.IsOn then return; end
+	if Autoplay.IsOn or CheatStudio_IsHandingOver() then return; end
 	local pPlayer = Players[playerID];
 	if kind == "Tech" then
 		local pTechs = pPlayer:GetTechs();
@@ -2018,7 +2027,7 @@ local function IsLeftToAutoEmpire()
 end
 
 local function GetRecent()
-	local did = Try(function() return ExposedMembers.CheatStudio.Did; end) or {};
+	local did = Try(function() return ExposedMembers.CheatStudio.Did[Game.GetLocalPlayer()]; end) or {};
 	if #did == 0 then return T("RECENT_NONE"); end
 	return table.concat(did, "[NEWLINE]", 1, math.min(#did, 10));
 end
@@ -2190,6 +2199,8 @@ Tabs.Empire = {
 		elseif item ~= nil and item.Kind == "Autoplay" then
 			local turns = math.min(m_amount, Autoplay.Max);
 			return { { Label = T("PLAY_TURNS", turns), Do = function()
+				local obstacle = Autoplay.GetObstacle();
+				if obstacle ~= nil then SetStatus(obstacle, false); return; end
 				SaveThen(function() Autoplay.Start(turns); end, true);
 			end } };
 		end
@@ -2532,7 +2543,7 @@ local function ShowTab(key)
 end
 
 function OpenWindow()
-	if Autoplay.IsOn or Game.GetLocalPlayer() < 0 then return; end
+	if Autoplay.IsOn or Game.GetLocalPlayer() < 0 or CheatStudio_IsHandingOver() then return; end
 	BuildPlayerPullDown();
 	if FindCity() == nil then UseCity(CityPick.GetFirst(m_target)); end
 	Controls.Window:SetHide(false);
@@ -2734,15 +2745,14 @@ local function BuildQuickBar()
 end
 
 -- ===========================================================================
--- Docked menu in the World Tracker, above research. Always acts on the player.
+-- Docked menu in the World Tracker, above research. Always acts on the player whose turn it is, which changes in hotseat.
 -- ===========================================================================
 local function GetEmpireActions()
-	local me = Game.GetLocalPlayer();
 	local actions = {};
 	for _, item in ipairs(Tabs.Empire.Items) do
 		if item.Group == "Treasury" and item.Glyph ~= nil then
 			local function Change(sign)
-				return function() Send("Empire", { target = me, kind = item.Kind, amount = sign * item.Amount }); end;
+				return function() Send("Empire", { target = Game.GetLocalPlayer(), kind = item.Kind, amount = sign * item.Amount }); end;
 			end
 			local canTake = CAN_TAKE[item.Kind] == true;
 			table.insert(actions, { Label = "+" .. item.Amount .. " " .. item.Name, Foot = "+" .. item.Amount, Glyph = item.Glyph,
@@ -2751,16 +2761,16 @@ local function GetEmpireActions()
 		end
 	end
 	table.insert(actions, { Label = T("FINISH_TECH"), Tip = "", Glyph = "[ICON_ScienceLarge]", Paint = OCEAN,
-		Do = function() FinishCurrent("Tech", me); end });
+		Do = function() FinishCurrent("Tech", Game.GetLocalPlayer()); end });
 	table.insert(actions, { Label = T("FINISH_CIVIC"), Tip = "", Glyph = "[ICON_CultureLarge]", Paint = VIOLET,
-		Do = function() FinishCurrent("Civic", me); end });
+		Do = function() FinishCurrent("Civic", Game.GetLocalPlayer()); end });
 	table.insert(actions, { Label = T("STRATEGIC10"), Tip = T("STOCK_TIP"), Icon = "ICON_RESOURCE_IRON", Foot = "+10", Paint = CLAY,
-		Do = function() Send("AddResourceClass", { target = me, class = "RESOURCECLASS_STRATEGIC", amount = 10 }); end });
+		Do = function() Send("AddResourceClass", { target = Game.GetLocalPlayer(), class = "RESOURCECLASS_STRATEGIC", amount = 10 }); end });
 	table.insert(actions, { Label = T("HEAL_ALL"), Tip = "", Icon = "ICON_UNITOPERATION_HEAL", Foot = T("ALL"), Paint = GRASS,
-		Do = function() Send("HealAllUnits", { target = me }); end });
+		Do = function() Send("HealAllUnits", { target = Game.GetLocalPlayer() }); end });
 	table.insert(actions, { Label = T("WHOLE_MAP_TOGGLE"), Tip = T("WHOLE_MAP_TIP"),
 		Icon = "ICON_UNITOPERATION_AUTO_EXPLORE", Paint = COAST,
-		Do = function() Send("ToggleObserver", { owner = me }); end });
+		Do = function() Send("ToggleObserver", { owner = Game.GetLocalPlayer() }); end });
 	return actions;
 end
 
@@ -3193,10 +3203,32 @@ function Stay.OnSettled()
 	if pSelected ~= nil and pSelected:GetOwner() == Game.GetLocalPlayer() then changed[pSelected:GetID()] = true; end
 	for unitID in pairs(changed) do Stay.Restore(unitID); end
 end
+
+-- Hotseat: nothing of one player is left for the next one
+function Stay.LeaveSeat()
+	if not GameConfiguration.IsHotseat() or Autoplay.IsOn then return; end
+	if m_isPlacing then StopPlacing(false); end
+	m_reopenAfter = false;
+	CloseWindow();
+end
+
+function Stay.TakeSeat()
+	local me = Game.GetLocalPlayer();
+	if not GameConfiguration.IsHotseat() or me < 0 or me == Stay.Seat or Autoplay.IsOn then return; end
+	print("player " .. me .. " takes over from " .. tostring(Stay.Seat));
+	Stay.LeaveSeat();
+	Stay.Seat, m_target, m_cityOwner, m_cityID, CityPick.ReceiverFor = me, me, -1, -1, nil;
+	m_savedTurn, m_afterSave, m_confirmAction = -1, nil, nil;
+	m_restores, m_changed, m_stay, m_dropped, Stay.Trips = { Turn = -1 }, {}, nil, { Time = -10 }, {};
+	local kShared = ExposedMembers.CheatStudio;
+	if kShared ~= nil then kShared.MovesGiven, kShared.Select, m_lastSeq = {}, nil, kShared.Seq; end
+	SetStatus("", true);
+	RefreshQuickBar();
+end
 end -- Unlimited moves
 
 local function OnInputAction(actionId)
-	if Autoplay.IsOn then return; end
+	if Autoplay.IsOn or CheatStudio_IsHandingOver() then return; end
 	if actionId == Input.GetActionId("CheatStudio_Toggle") then
 		ToggleWindow();
 	elseif actionId == Input.GetActionId("CheatStudio_Heal") then
@@ -3274,6 +3306,9 @@ local EVENT_HANDLERS = {
 	{ "UnitSelectionChanged", Stay.OnSelection },
 	{ "CycleUnitSelectionRequest", Stay.OnCycle },
 	{ "LocalPlayerTurnEnd", Stay.Stop },
+	{ "LocalPlayerTurnEnd", Stay.LeaveSeat },
+	{ "LocalPlayerTurnBegin", Stay.TakeSeat },
+	{ "LocalPlayerChanged", Stay.TakeSeat },
 	{ "TurnBegin", Autoplay.FixDate },
 	{ "TurnBegin", Autoplay.ShowTurnsLeft },
 	{ "LocalPlayerTurnBegin", Autoplay.FixDate },
@@ -3313,13 +3348,18 @@ local function FitStaticTexts()
 end
 
 local function Initialize()
-	if GameConfiguration.IsAnyMultiplayer() or Game.GetLocalPlayer() < 0 then
+	ExposedMembers.CheatStudio_IsHotseat = GameConfiguration.IsHotseat();		-- for the gameplay script
+	if GameConfiguration.IsAnyMultiplayer() then
+		print("CheatStudio: multiplayer, hotseat: " .. tostring(GameConfiguration.IsHotseat()) .. ", LAN: " .. tostring(GameConfiguration.IsLANMultiplayer()) .. ", humans: " .. #GameConfiguration.GetHumanPlayerIDs());
+	end
+	if not CheatStudio_IsAllowed() or Game.GetLocalPlayer() < 0 then
 		Controls.LaunchHolder:SetHide(true);
-		print("CheatStudio: disabled (multiplayer or no local player)");
+		print("CheatStudio: disabled (other humans, online or no local player)");
 		return;
 	end
 
 	m_target = Game.GetLocalPlayer();
+	Stay.Seat = m_target;
 	m_lastSeq = ExposedMembers.CheatStudio ~= nil and ExposedMembers.CheatStudio.Seq or nil;
 
 	ExposedMembers.CheatStudio_IsWindowOpen = IsWindowOpen;		-- the turn does not end by itself meanwhile

@@ -157,8 +157,9 @@
     <Row Tag="LOC_CHEATSTUDIO_M_DISASTER" Language="pl_PL"><Text>Wywołano: {1_Name}.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_DISASTER" Language="pl_PL"><Text>{1_Name}: nie może zacząć się na tym polu.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_MOVES" Language="pl_PL"><Text>Ruchy bez limitu</Text></Row>
-    <Row Tag="LOC_CHEATSTUDIO_AUTO_MOVES_NOTE" Language="pl_PL"><Text>Twoje jednostki odzyskują ruchy i ataki po każdej akcji.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_MOVES_NOTE" Language="pl_PL"><Text>Twoje jednostki odzyskują ruchy i ataki po każdej akcji. Zakończ turę klawiszami Shift+Enter.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_OWN_ONLY" Language="pl_PL"><Text>Działa tylko dla twojej cywilizacji.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_HUMANS" Language="pl_PL"><Text>Kody nie działają, gdy gra inny człowiek.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_PLACE_MARKED" Language="pl_PL"><Text>Kliknij podświetlone pole. PPM lub Esc anuluje.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_NO_SUITABLE" Language="pl_PL"><Text>{1_Name}: nie odkryto jeszcze odpowiedniego pola.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_SAVE" Language="pl_PL"><Text>Najpierw zapisz</Text></Row>
@@ -246,6 +247,7 @@
     <Row Tag="LOC_CHEATSTUDIO_SAVING" Language="pl_PL"><Text>Najpierw zapisuję grę...</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_SAVE" Language="pl_PL"><Text>Nie udało się zapisać, więc nic nie zmieniono. Wyłącz "Najpierw zapisz", aby mimo to kontynuować.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_AUTOPLAY" Language="pl_PL"><Text>Autogra jest niedostępna.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_AUTOPLAY_HUMANS" Language="pl_PL"><Text>Autogra działa tylko przy jednym ludzkim graczu.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_AUTOPLAY_OVER" Language="pl_PL"><Text>Autogra zakończona. Twoja tura.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_FAVORITES" Language="pl_PL"><Text>Ulubione</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_FAV_ADD" Language="pl_PL"><Text>Dodaj do ulubionych</Text></Row>

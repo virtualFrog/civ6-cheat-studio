@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Mod id="7c0e5b0a-3f5d-4e55-9a35-6d2f1c8b9e41" version="9">
+<Mod id="7c0e5b0a-3f5d-4e55-9a35-6d2f1c8b9e41" version="10">
   <Properties>
     <Name>Cheat Studio</Name>
     <Description>LOC_CHEATSTUDIO_MOD_DESCRIPTION</Description>
@@ -7,22 +7,22 @@
     <Authors>nevi0</Authors>
     <CompatibleVersions>1.2,2.0</CompatibleVersions>
     <AffectsSavedGames>0</AffectsSavedGames>
-    <SupportsMultiplayer>0</SupportsMultiplayer>
+    <SupportsMultiplayer>1</SupportsMultiplayer>
   </Properties>
   <LocalizedText>
     <Text id="LOC_CHEATSTUDIO_MOD_DESCRIPTION">
-      <en_US>Spawn units, add resources, finish research, and edit cities and the map from one searchable window. Single-player only.</en_US>
-      <de_DE>Einheiten erzeugen, Ressourcen hinzufügen, Forschung abschließen sowie Städte und Karte bearbeiten, alles in einem Fenster mit Suche. Nur für Einzelspieler.</de_DE>
-      <es_ES>Crea unidades, añade recursos, completa investigaciones y edita ciudades y el mapa desde una sola ventana con buscador. Solo para un jugador.</es_ES>
-      <fr_FR>Créez des unités, ajoutez des ressources, terminez les recherches et modifiez les villes et la carte dans une seule fenêtre avec recherche. Solo uniquement.</fr_FR>
-      <it_IT>Crea unità, aggiungi risorse, completa le ricerche e modifica città e mappa da un'unica finestra con ricerca. Solo giocatore singolo.</it_IT>
-      <ja_JP>ユニットの作成、資源の追加、研究の完了、都市とマップの編集を、検索できる1つのウィンドウで行えます。シングルプレイ専用。</ja_JP>
-      <ko_KR>유닛 생성, 자원 추가, 연구 완료, 도시와 지도 편집을 검색 가능한 창 하나에서 할 수 있습니다. 싱글 플레이 전용.</ko_KR>
-      <pl_PL>Twórz jednostki, dodawaj zasoby, kończ badania oraz edytuj miasta i mapę w jednym oknie z wyszukiwarką. Tylko dla jednego gracza.</pl_PL>
-      <pt_BR>Crie unidades, adicione recursos, conclua pesquisas e edite cidades e o mapa em uma única janela com busca. Somente para um jogador.</pt_BR>
-      <ru_RU>Создавайте юниты, добавляйте ресурсы, завершайте исследования, меняйте города и карту в одном окне с поиском. Только для одиночной игры.</ru_RU>
-      <zh_Hans_CN>在一个可搜索的窗口中生成单位、添加资源、完成研究、编辑城市和地图。仅限单人游戏。</zh_Hans_CN>
-      <zh_Hant_HK>在一個可搜尋的視窗中產生單位、加入資源、完成研究、編輯城市和地圖。僅限單人遊戲。</zh_Hant_HK>
+      <en_US>Spawn units, add resources, finish research, and edit cities and the map from one searchable window. Single-player, hotseat, or LAN games against bots.</en_US>
+      <de_DE>Einheiten erzeugen, Ressourcen hinzufügen, Forschung abschließen sowie Städte und Karte bearbeiten, alles in einem Fenster mit Suche. Für Einzelspieler, Hotseat oder LAN-Spiele gegen Bots.</de_DE>
+      <es_ES>Crea unidades, añade recursos, completa investigaciones y edita ciudades y el mapa desde una sola ventana con buscador. Para un jugador, hotseat o partidas LAN contra bots.</es_ES>
+      <fr_FR>Créez des unités, ajoutez des ressources, terminez les recherches et modifiez les villes et la carte dans une seule fenêtre avec recherche. En solo, hotseat ou en LAN contre des bots.</fr_FR>
+      <it_IT>Crea unità, aggiungi risorse, completa le ricerche e modifica città e mappa da un'unica finestra con ricerca. Per giocatore singolo, hotseat o partite LAN contro i bot.</it_IT>
+      <ja_JP>ユニットの作成、資源の追加、研究の完了、都市とマップの編集を、検索できる1つのウィンドウで行えます。シングルプレイ、ホットシート、またはボット相手のLANゲーム用。</ja_JP>
+      <ko_KR>유닛 생성, 자원 추가, 연구 완료, 도시와 지도 편집을 검색 가능한 창 하나에서 할 수 있습니다. 싱글 플레이, 핫시트 또는 봇을 상대하는 LAN 게임용.</ko_KR>
+      <pl_PL>Twórz jednostki, dodawaj zasoby, kończ badania oraz edytuj miasta i mapę w jednym oknie z wyszukiwarką. Dla jednego gracza, hotseat lub gier LAN przeciwko botom.</pl_PL>
+      <pt_BR>Crie unidades, adicione recursos, conclua pesquisas e edite cidades e o mapa em uma única janela com busca. Para um jogador, hotseat ou partidas em LAN contra bots.</pt_BR>
+      <ru_RU>Создавайте юниты, добавляйте ресурсы, завершайте исследования, меняйте города и карту в одном окне с поиском. Для одиночной игры, «горячего стула» или игры по LAN против ботов.</ru_RU>
+      <zh_Hans_CN>在一个可搜索的窗口中生成单位、添加资源、完成研究、编辑城市和地图。适用于单人游戏、热座，或只对战电脑的局域网游戏。</zh_Hans_CN>
+      <zh_Hant_HK>在一個可搜尋的視窗中產生單位、加入資源、完成研究、編輯城市和地圖。適用於單人遊戲、熱座，或只對戰電腦的區域網路遊戲。</zh_Hant_HK>
     </Text>
   </LocalizedText>
   <References>
@@ -74,6 +74,7 @@
       <File>Art/CheatStudio_Wood.dds</File>
     </ImportFiles>
     <ImportFiles id="CheatStudio_Windows">
+      <File>UI/CheatStudio_Allowed.lua</File>
       <File>UI/CheatStudio_Movies.lua</File>
       <File>UI/GreatWorkShowcase_CheatStudio.lua</File>
       <File>UI/CheatStudio_WonderBuiltPopup.lua</File>
@@ -209,6 +210,7 @@
     <File>UI/CheatStudio.lua</File>
     <File>UI/CheatStudio_Auto.xml</File>
     <File>UI/CheatStudio_Auto.lua</File>
+    <File>UI/CheatStudio_Allowed.lua</File>
     <File>UI/CheatStudio_Movies.lua</File>
     <File>UI/GreatWorkShowcase_CheatStudio.lua</File>
     <File>UI/CheatStudio_WonderBuiltPopup.lua</File>

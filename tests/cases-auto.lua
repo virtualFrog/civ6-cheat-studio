@@ -5,14 +5,14 @@ local function send(c,p) p.command=c; p.OnStart="CheatStudio_Command"; UI.Reques
 local function switch(k,on) send("SetSwitch",{target=0,key=k,on=on}) end
 local function turn() m=0; TURN=(TURN or 60)+1; ASKED={}; Events.LocalPlayerTurnBegin.fire(); Events.GameCoreEventPublishComplete.fire() end
 Game.GetCurrentGameTurn=function() return TURN or 60 end
-LOCAL=0; AUTO.on=false; REFUSE=nil; P.gone=nil; P.units={}; P.techs={}; P.civics={}; P.boosts={}; P.env=0; P.met={}; P.war={}; shared.Did={}
+LOCAL=0; AUTO.on=false; REFUSE=nil; P.gone=nil; P.units={}; P.techs={}; P.civics={}; P.boosts={}; P.env=0; P.met={}; P.war={}; shared.Did={[0]={}}
 switch("Moves",0)
 turn(); eq(#ASKED,0,"nothing without a switch"); switch("Research",1); eq(#ASKED,0,"nothing while the game loads"); switch("Research",0); Events.LoadScreenClose.fire(); eq(#ASKED,0,"ready")
 -- research
 switch("Research",1); eq(#ASKED,1,"a running tech stays"); eq(ASKED[1].what,350,"only the civic was missing")
 NOWTECH=-1; turn(); eq(ASKED[1].what,301,"cheapest tech"); eq(#ASKED,2,"one tech, one civic"); Events.GameCoreEventPublishComplete.fire(); Events.EndTurnBlockingChanged.fire(); eq(#ASKED,2,"not asked twice")
 P.techs={[7]=true}; NOWTECH=7; turn(); eq(ASKED[1].what,302,"a finished one does not count as running")
-P.techs={[7]=true,[8]=true,[9]=true,[11]=true}; turn(); eq(ASKED[1].what,304,"repeatable last"); assert(shared.Did[1]); eq(shared.Did[2],TURN..": Pick research: Future Tech","remembered")
+P.techs={[7]=true,[8]=true,[9]=true,[11]=true}; turn(); eq(ASKED[1].what,304,"repeatable last"); assert(shared.Did[0][1]); eq(shared.Did[0][2],TURN..": Pick research: Future Tech","remembered")
 TURNACTIVE=false; turn(); eq(#ASKED,0,"not outside the own turn"); TURNACTIVE=true; AUTO.on=true; turn(); eq(#ASKED,0,"not while the AI plays"); AUTO.on=false
 Modding={IsModActive=function(id) return id=="6f2f0c3e-51f4-4b0b-9a53-8d0c7e1ab942" end}; turn(); eq(#ASKED,0,"left to Auto Empire"); Modding={IsModActive=function() return false end}; switch("Research",0)
 -- envoys
@@ -39,7 +39,7 @@ local queue={GetCurrentProductionTypeHash=function() return NOWBUILDING or 0 end
 P.city.GetBuildQueue=function() return queue end; for i,r in ipairs({"BUILDING_LIBRARY","BUILDING_MONUMENT","BUILDING_ORACLE","BUILDING_GOV","BUILDING_POWER_PLANT"}) do GameInfo.Buildings[r].Hash=400+i end
 GameInfo.MutuallyExclusiveBuildings=setmetatable({},{__call=function() local n=0; return function() n=n+1; if n==1 then return {Building="BUILDING_POWER_PLANT"} end end end}); P.GetTrade=function() return {GetOutgoingRouteCapacity=function() return 1 end} end
 CANBUILD={[401]=true,[402]=true,[403]=true,[404]=true,[405]=true}; CITYSIZE=1; turn(); switch("Production",1); eq(#ASKED,0,"busy city left alone")
-CITYSIZE=0; turn(); eq(ASKED[1].what,401,"most for its cost"); eq(#ASKED,1,"one order"); eq(shared.Did[1],TURN..": Rome: Library","remembered by city")
+CITYSIZE=0; turn(); eq(ASKED[1].what,401,"most for its cost"); eq(#ASKED,1,"one order"); eq(shared.Did[0][1],TURN..": Rome: Library","remembered by city")
 CANBUILD={[403]=true,[404]=true,[405]=true}; CITYSIZE=0; turn(); eq(#ASKED,0,"wonders and choices stay with the player"); switch("Production",0)
 -- wonders: 2 is improved, 5 is best, 7 has a resource
 queue.GetCurrentProductionTypeHash=function() return NOWBUILDING or 0 end; queue.GetTurnsLeft=function() return WTURNS end; GameInfo.Buildings[403]=GameInfo.Buildings.BUILDING_ORACLE
@@ -56,7 +56,7 @@ P.techs={}; send("SetSwitch",{target=0,key="Improve",on=1})
 local start=function() GameEvents.PlayerTurnStarted.fire(0) end
 start(); eq(PLOTS[2].imp,0,"farm"); eq(PLOTS[3].imp,-1,"not on water"); eq(PLOTS[4].imp,-1,"not on a mountain"); eq(PLOTS[1].imp,-1,"not in the city")
 PLOTS[2].res=0; start(); eq(PLOTS[2].imp,0,"iron not known yet"); P.techs={[7]=true,[9]=true}; start(); eq(PLOTS[2].imp,20,"a mine replaces the farm once iron is known")
-PLOTS[2].pill=true; start(); eq(PLOTS[2].pill,false,"repaired"); eq(shared.Did[1],TURN..": 1 tiles improved or repaired","remembered"); local n=#shared.Did; start(); eq(#shared.Did,n,"nothing left to do")
+PLOTS[2].pill=true; start(); eq(PLOTS[2].pill,false,"repaired"); eq(shared.Did[0][1],TURN..": 1 tiles improved or repaired","remembered"); local n=#shared.Did[0]; start(); eq(#shared.Did[0],n,"nothing left to do")
 -- PARTS OF VERSION 9
 for _,k in ipairs({"Improve"}) do switch(k,0) end
 do
@@ -92,7 +92,7 @@ local WORTHS={["5>1"]=6,["5>0"]=2,["6>1"]=7,["6>0"]=1}
 local function y(a,b,c) return {WORTHS[b..">"..c] or 0} end; local none=function() return {0} end
 Game.GetTradeManager=function() return {CanStartRoute=function(_,o,oc,d,dc) return not (o==d and oc==dc) end,CalculateOriginYieldsFromPotentialRoute=function(_,a,b,c) return y(a,b,c) end,CalculateOriginYieldsFromPath=none,CalculateOriginYieldsFromModifiers=none,CalculateDestinationYieldsFromPotentialRoute=none,CalculateDestinationYieldsFromPath=none,CalculateDestinationYieldsFromModifiers=none} end
 other.GetX=function() return 6 end; CAN.MAKE_TRADE_ROUTE=true; CAN.TELEPORT_TO_CITY=true
-go("Trade"); eq(#DONE,1,"one route"); eq(DONE[1].op,"MAKE_TRADE_ROUTE","from here"); eq(DONE[1].x,6,"to the richer city"); eq(shared.Did[1],TURN..": Trade routes: Rome, Rome","route remembered"); Events.GameCoreEventPublishComplete.fire(); eq(#DONE,1,"once")
+go("Trade"); eq(#DONE,1,"one route"); eq(DONE[1].op,"MAKE_TRADE_ROUTE","from here"); eq(DONE[1].x,6,"to the richer city"); eq(shared.Did[0][1],TURN..": Trade routes: Rome, Rome","route remembered"); Events.GameCoreEventPublishComplete.fire(); eq(#DONE,1,"once")
 WORTHS["6>1"]=30; DONE={}; turn(); eq(DONE[1].op,"TELEPORT_TO_CITY","moves for much more"); eq(DONE[1].x,7,"to Ostia"); DONE={}; turn(); eq(DONE[1].op,"MAKE_TRADE_ROUTE","then stays a while"); switch("Trade",0); P.GetCities=cities
 -- policy cards
 clear(); local SLOTS={{1,-1},{4,-1}}; local ASK,DONECARD; GameInfo.GovernmentSlots={[1]={GovernmentSlotType="SLOT_ECONOMIC"},[4]={GovernmentSlotType="SLOT_WILDCARD"}}; GameInfo.Policies_XP1=T2({{PolicyType="POLICY_ISOLATIONISM",RequiresDarkAge=true}},"PolicyType")
@@ -150,7 +150,7 @@ if AUTOUPDATE then CITYSIZE=1; AUTOUPDATE(9) end
 LuaEvents.HistoricMoments_Opened.fire(); eq(AUTOUPDATE,nil,"timeline left alone"); switch("Movies",1); local CLOSED=0; LuaEvents.HistoricMoments_Close.Add(function() CLOSED=CLOSED+1; LuaEvents.HistoricMoments_Closed.fire() end); LuaEvents.HistoricMoments_Opened.fire(); AUTOUPDATE(); eq(CLOSED,1,"closed again"); AUTOUPDATE(); eq(AUTOUPDATE,nil,"done")
 LuaEvents.HistoricMoments_Opened.fire(); LuaEvents.PrideMoments_ToggleTimeline.fire(); AUTOUPDATE(); eq(CLOSED,1,"not when the player asked"); 
 Swapped=nil; local shown=0; function OnWonderCompleted() shown=shown+1 end; Events.WonderCompleted.Add(OnWonderCompleted); Events.WonderCompleted.Remove=function(f) assert(f==OnWonderCompleted); local h=Events.WonderCompleted.h; h[#h]=nil end; CheatStudio_Follow("WonderBuiltPopup"); Events.WonderCompleted.fire(); eq(shown,0,"no movie"); switch("Movies",0); Events.WonderCompleted.fire(); eq(shown,1,"movie again")
-OnSpyMissionCompleted=function() shown=shown+1 end; Events.SpyMissionCompleted.Add(OnSpyMissionCompleted); Events.SpyMissionCompleted.Remove=function() local h=Events.SpyMissionCompleted.h; h[#h]=nil end; CheatStudio_Follow("EspionagePopup"); switch("Movies",1); P:GetDiplomacy().GetMission=function() return {Operation=7} end; GetMissionOutcomeDetails=function() return {Description="Stole it."} end; Events.SpyMissionCompleted.fire(0,1); eq(shown,1,"no window"); eq(shared.Did[1],TURN..": Steal, Stole it.","but remembered"); switch("Movies",0)
+OnSpyMissionCompleted=function() shown=shown+1 end; Events.SpyMissionCompleted.Add(OnSpyMissionCompleted); Events.SpyMissionCompleted.Remove=function() local h=Events.SpyMissionCompleted.h; h[#h]=nil end; CheatStudio_Follow("EspionagePopup"); switch("Movies",1); P:GetDiplomacy().GetMission=function() return {Operation=7} end; GetMissionOutcomeDetails=function() return {Description="Stole it."} end; Events.SpyMissionCompleted.fire(0,1); eq(shown,1,"no window"); eq(shared.Did[0][1],TURN..": Steal, Stole it.","but remembered"); switch("Movies",0)
 clear(); for _,u in ipairs(savedUnits) do P.units[#P.units+1]=u end; UnitManager.CanStartCommand,UnitManager.RequestCommand=savedCS,savedRC; Cities.GetCityInPlot=inplot; P.city.GetDistricts=dists
 for _,l in ipairs(LOG) do assert(not l:find("ERROR in",1,true),l) end
 end
@@ -188,7 +188,7 @@ GameInfo.GreatWorks={[0]={Name="Lake",GreatWorkObjectType="GREATWORKOBJECT_LANDS
 local SLOT={[1]={10,11,12},[2]={13,14}}; local KIND={[10]=0,[11]=0,[12]=1,[13]=0,[14]=0}; local WHO={[10]="Monet",[11]="Turner",[12]="Klimt",[13]="Monet",[14]="Hokusai"}; local BORN=0; Game.GetGreatWorkPlayer=function() return 0 end; P.blds={[1]=true,[2]=true}
 P.city.GetBuildings=function(s) local b=gb(s); b.GetNumGreatWorkSlots=function(_,i) return #SLOT[i] end; b.GetGreatWorkInSlot=function(_,i,n) return SLOT[i][n+1] end; b.GetGreatWorkSlotType=function() return 0 end; b.GetGreatWorkTypeFromIndex=function(_,w) return KIND[w] end; b.GetCreatorNameFromIndex=function(_,w) return WHO[w] end; b.GetTurnFromIndex=function() return BORN end
  b.IsBuildingThemedCorrectly=function(_,i) if i~=1 then return false end; local seen={}; for _,w in ipairs(SLOT[1]) do if w<0 or KIND[w]~=0 or seen[WHO[w]] then return false end; seen[WHO[w]]=true end; return true end; return b end
-BORN=TURN; turn(); switch("GreatWorks",1); eq(#ASKED,0,"new art stays for a while"); BORN=0; turn(); eq(#ASKED,1,"one move"); local mv=ASKED[1].params; eq(mv.PARAM_GREAT_WORK_INDEX,14,"not another Monet"); eq(mv.PARAM_BUILDING_DEST,1,"to the museum"); eq(mv.PARAM_SLOT,2,"in place of the portrait"); eq(shared.Did[1],TURN..": Sort great works: Lake, Rome","remembered")
+BORN=TURN; turn(); switch("GreatWorks",1); eq(#ASKED,0,"new art stays for a while"); BORN=0; turn(); eq(#ASKED,1,"one move"); local mv=ASKED[1].params; eq(mv.PARAM_GREAT_WORK_INDEX,14,"not another Monet"); eq(mv.PARAM_BUILDING_DEST,1,"to the museum"); eq(mv.PARAM_SLOT,2,"in place of the portrait"); eq(shared.Did[0][1],TURN..": Sort great works: Lake, Rome","remembered")
 pump(); eq(#ASKED,1,"on its way"); SLOT[1][3],SLOT[2][2]=14,12; Events.GreatWorkMoved.fire(); pump(); eq(#ASKED,1,"themed, so done"); turn(); eq(#ASKED,0,"stays"); none(); P.city.GetBuildings=gb
 -- purchases
 CityCommandTypes=CityCommandTypes or {}; for _,n in ipairs({"PURCHASE","PARAM_BUILDING_TYPE","PARAM_UNIT_TYPE","PARAM_YIELD_TYPE","PARAM_MILITARY_FORMATION_TYPE","PARAM_PLOT_PURCHASE","PARAM_X","PARAM_Y"}) do CityCommandTypes[n]=n end; CityCommandResults={PLOTS="plots"}; UI.GetInterfaceModeParameter=function() return 1 end
@@ -208,6 +208,7 @@ GOES=1; UnitManager.InitUnit(0,"UNIT_WARRIOR",2); local u=P.units[#P.units]; Gam
 for _,l in ipairs(LOG) do assert(not l:find("ERROR in",1,true),l) end; switch("Missionaries",0); P.GetReligion,GameInfo.Units.UNIT_MISSIONARY,P.city.GetReligion,Players[1].city.GetReligion,P.city.GetGold,PlayerManager.GetAlive=r,mr,c0,c1,gg,al end
 none()
 -- deals: one spare silk against gold
+local function PASS(s) for _=1,s*10+1 do if AUTOUPDATE==nil then return end; AUTOUPDATE(0.1) end end
 local res=GameInfo.Resources; GameInfo.Resources=T2({{Index=21,ResourceType="RESOURCE_SILK",Name="Silk",ResourceClassType="RESOURCECLASS_LUXURY"},{Index=22,ResourceType="RESOURCE_IRON",Name="Iron",ResourceClassType="RESOURCECLASS_STRATEGIC"}},"ResourceType"); HOLD={[21]=2,[22]=9}
 Players[1].GetResources=function() return {GetResourceAmount=function() return 0 end} end; Players[1].IsHuman=function() return false end; PlayerManager.GetAliveMajors=function() return {P,Players[1]} end; P.met[1]=true; P.war={}
 DealItemTypes={RESOURCES=1,GOLD=2,FAVOR=3}; DealDirection={OUTGOING=1,INCOMING=2}; DealProposalAction={INSPECT=11,EQUALIZE=12,ADJUSTED=13,ACCEPTED=14,REJECTED=15}; TALKS={}
@@ -215,15 +216,23 @@ local function item(k,from,v,n,d) local i={k=k,from=from,v=v,n=n,d=d or 0}; retu
 local OUT,INC,SENT={},{},{}; local function deal(l) return {AddItemOfType=function(_,k,from) l[#l+1]=item(k,from); return l[#l] end,Items=function() local i=0; return function() i=i+1; return l[i] end end} end
 DealManager={HasPendingDeal=function() return false end,ClearWorkingDeal=function() for i=#OUT,1,-1 do OUT[i]=nil end end,GetWorkingDeal=function(d) return deal(d==1 and OUT or INC) end,CopyIncomingToOutgoingWorkingDeal=function() end,SendWorkingDeal=function(a) SENT[#SENT+1]=a end,
  GetPossibleDealItems=function(from) return from==0 and {{ForType=21,MaxAmount=2,IsValid=true},{ForType=22,MaxAmount=9,IsValid=true}} or {} end}
-DiplomacyManager.RequestSession=function(a,b,k) eq(k,"MAKE_DEAL","asks for a deal"); TALKS[b]=77; Events.DiplomacyStatement.fire(b,a,{SessionID=77,StatementType="MAKE_DEAL"}) end
-local function answer(to,action,sub) Events.DiplomacyStatement.fire(1,0,{SessionID=77,StatementType="MAKE_DEAL",StatementSubType=sub or "NONE",RespondingToDealAction=to,DealAction=action}) end
-turn(); switch("Deals",1); eq(SENT[1],11,"shown first"); eq(#OUT,1,"one thing offered"); eq(OUT[1]:GetValueType(),21,"the silk"); SHOWN=0; OnDiplomacyStatement(1,0,{SessionID=77,StatementType="MAKE_DEAL"}); eq(SHOWN,0,"trade screen stays closed"); OnDiplomacyStatement(1,0,{SessionID=78,StatementType="DENOUNCE"}); eq(SHOWN,1,"other talks open it")
-SESSIONBY=1; OnDiplomacyStatement(1,0,{SessionID=79,StatementType="MAKE_DEAL"}); eq(SHOWN,2,"a deal they offer is shown"); SESSIONBY=nil
-answer(11); eq(SENT[2],12,"asks what is fair"); INC[1],INC[2]=item(1,0,21,1,30),item(2,1,nil,5,30); answer(12,13); eq(SENT[3],14,"150 gold is fine"); answer(14,14,"AI_ACCEPT_DEAL"); eq(TALKS[1],nil,"talk over"); eq(shared.Did[1],TURN..": Trade luxuries: Egypt, Silk","remembered")
-AUTOUPDATE(1); eq(shared.DealingWith,nil,"screen free again"); eq(AUTOUPDATE,nil,"no more updates"); SENT={}; turn(); eq(#SENT,0,"not asked again so soon")
-TURN=TURN+10; turn(); INC[2]=item(2,1,nil,1,30); answer(11); answer(12,13); eq(#SENT,2,"24 gold is not enough"); eq(TALKS[1],nil,"talk closed"); AUTOUPDATE(1); SENT={}; TURN=TURN+10; turn(); INC[2]=item(2,1,nil,9,30); INC[3]=item(1,0,22,1,30); answer(11); answer(12,13); eq(#SENT,2,"nothing else is given away"); AUTOUPDATE(1); INC[3]=nil
-SENT={}; TURN=TURN+10; turn(); eq(TALKS[1],77,"talking"); AUTOUPDATE(6); eq(TALKS[1],nil,"no answer, so closed"); AUTOUPDATE(1); eq(AUTOUPDATE,nil,"tidy"); TURN=TURN+10; turn(); Events.LocalPlayerTurnEnd.fire(); eq(TALKS[1],nil,"nothing open at the end of the turn"); eq(shared.DealingWith,nil,"nor held back")
-TURN=TURN+10; TALKS[1]=80; SENT={}; turn(); eq(#SENT,0,"not while the player talks"); TALKS={}; none(); GameInfo.Resources=res
+DiplomacyManager.RequestSession=function(a,b,k) eq(k,"MAKE_DEAL","asks for a deal"); SID=(SID or 76)+1; TALKS[b]=SID; Events.DiplomacyStatement.fire(b,a,{SessionID=SID,StatementType="MAKE_DEAL"}) end
+local function answer(to,action,sub) Events.DiplomacyStatement.fire(1,0,{SessionID=SID,StatementType="MAKE_DEAL",StatementSubType=sub or "NONE",RespondingToDealAction=to,DealAction=action}) end
+turn(); switch("Deals",1); eq(SENT[1],11,"shown first"); eq(#OUT,1,"one thing offered"); eq(OUT[1]:GetValueType(),21,"the silk"); SHOWN=0; OnDiplomacyStatement(1,0,{SessionID=77,StatementType="MAKE_DEAL"}); eq(SHOWN,0,"trade screen stays closed"); OnDiplomacyStatement(1,0,{SessionID=178,StatementType="DENOUNCE"}); eq(SHOWN,1,"other talks open it")
+SESSIONBY=1; OnDiplomacyStatement(1,0,{SessionID=179,StatementType="MAKE_DEAL"}); eq(SHOWN,2,"a deal they offer is shown"); SESSIONBY=nil
+answer(11); eq(SENT[2],12,"asks what is fair"); INC[1],INC[2]=item(1,0,21,1,30),item(2,1,nil,5,30); answer(12,13); eq(SENT[3],14,"150 gold is fine"); answer(14,14,"AI_ACCEPT_DEAL"); eq(TALKS[1],nil,"talk over"); eq(shared.Did[0][1],TURN..": Trade luxuries: Egypt, Silk","remembered")
+PASS(1); eq(shared.DealingWith,nil,"screen free again"); eq(AUTOUPDATE,nil,"no more updates"); SENT={}; turn(); eq(#SENT,0,"not asked again so soon")
+TURN=TURN+10; turn(); INC[2]=item(2,1,nil,1,30); answer(11); answer(12,13); eq(#SENT,2,"24 gold is not enough"); eq(TALKS[1],nil,"talk closed"); PASS(1); SENT={}; TURN=TURN+10; turn(); INC[2]=item(2,1,nil,9,30); INC[3]=item(1,0,22,1,30); answer(11); answer(12,13); eq(#SENT,2,"nothing else is given away"); PASS(1); INC[3]=nil
+SENT={}; TURN=TURN+10; turn(); eq(TALKS[1],SID,"talking"); PASS(6); eq(TALKS[1],nil,"no answer, so closed"); PASS(1); eq(AUTOUPDATE,nil,"tidy"); TURN=TURN+10; turn(); Events.LocalPlayerTurnEnd.fire(); eq(TALKS[1],nil,"nothing open at the end of the turn"); eq(shared.DealingWith,nil,"nor held back")
+TURN=TURN+10; TALKS[1]=180; SENT={}; turn(); eq(#SENT,0,"not while the player talks"); TALKS={}; none(); GameInfo.Resources=res
+-- deals: a session that comes after the waiting is over
+local res2,ask=GameInfo.Resources,DiplomacyManager.RequestSession; GameInfo.Resources=T2({{Index=21,ResourceType="RESOURCE_SILK",Name="Silk",ResourceClassType="RESOURCECLASS_LUXURY"}},"ResourceType"); HOLD={[21]=2}; SESSIONBY=0
+DiplomacyManager.RequestSession=function() end; TALKS={}; TURN=TURN+10; turn(); switch("Deals",1); eq(shared.DealingWith,1,"waits for them"); AUTOUPDATE(30); eq(shared.DealingWith,1,"a long picture after loading is not five seconds"); PASS(6); eq(shared.DealingWith,nil,"gave up")
+local function come(id) TALKS[1]=id; SENT={}; SHOWN=0; Events.DiplomacyStatement.fire(1,0,{SessionID=id,StatementType="MAKE_DEAL"}); OnDiplomacyStatement(1,0,{SessionID=id,StatementType="MAKE_DEAL"}); OnDiplomacyStatement(1,0,{SessionID=id,StatementType="MAKE_DEAL"}) end
+come(190); eq(SHOWN,0,"no trade window for a late talk"); eq(TALKS[1],nil,"late talk closed"); eq(#SENT,0,"nothing sent")
+come(191); eq(SHOWN,2,"the trade of the player opens"); eq(TALKS[1],191,"and stays"); TALKS={}
+TURN=TURN+10; turn(); eq(shared.DealingWith,1,"waits again"); LuaEvents.DiplomacyActionView_HideIngameUI.fire(); eq(shared.DealingWith,nil,"steps back for the leader screen"); come(192); eq(SHOWN,0,"late there too"); eq(TALKS[1],nil,"closed there too"); come(193); eq(SHOWN,2,"own trade right after"); TALKS={}; PASS(2)
+DiplomacyManager.RequestSession=ask; GameInfo.Resources=res2; SESSIONBY=nil; none()
 -- congress
 GameInfo.Resolutions={[1]={Index=1,Hash=901,ResolutionType="WC_RES_DIPLOVICTORY",Name="Victory"},[2]={Index=2,Hash=902,ResolutionType="WC_RES_LUXURY",Name="Luxury"},[3]={Index=3,Hash=903,ResolutionType="WC_RES_NEW",Name="New"}}; GameInfo.VotingBlockers={[5]={NoDownvote=true}}
 local LISTS={{Type=1,TargetType="PlayerType",PossibleTargets={"1","0"}},{Type=2,TargetType="X",PossibleTargets={"Iron","Silk"}},{Type=3,TargetType="X",PossibleTargets={"A"}},Stage=1}; local PROPS={}
@@ -247,7 +256,7 @@ local function pick(t) for _,b in ipairs(BUILT) do if b.name=="TileInstance" and
 if Controls.Window._hidden then Click(Controls.LaunchButton) end
 Click(find("TabInstance","Empire").Button); Click(find("FilterInstance","Automatic").Button)
 pick("Presets"); Click(find("SecondaryInstance","The routine").Button); eq(shared.IsSwitchedOn(0,"Production"),true,"preset from the window"); eq(shared.IsSwitchedOn(0,"Gold"),false,"but no gold"); find("SecondaryInstance","Almost everything"); Click(find("SecondaryInstance","All off").Button); eq(shared.IsSwitchedOn(0,"Production"),false,"off again")
-shared.Did={TURN..": 1 tiles improved or repaired"}; pick("Recent actions"); assert(Controls.PickInfo._text:find("tiles improved",1,true)); shared.Did={}; pick("Presets"); pick("Recent actions"); eq(Controls.PickInfo._text,"Nothing yet. Turn on an automatic cheat first.","empty list")
+shared.Did={[0]={TURN..": 1 tiles improved or repaired"}}; pick("Recent actions"); assert(Controls.PickInfo._text:find("tiles improved",1,true)); shared.Did={[0]={}}; pick("Presets"); pick("Recent actions"); eq(Controls.PickInfo._text,"Nothing yet. Turn on an automatic cheat first.","empty list")
 pick("Fewer windows"); Click(find("PrimaryInstance","Turn on").Button); eq(POPUPS,false,"from the window")
 send("SetSwitches",{target=0,keys=""})
 -- goal, a city left out and good spots in the window
@@ -279,5 +288,28 @@ holds("another mode",function() UI.SetInterfaceMode(99) end,function() UI.SetInt
 SKIP=true; begin(); wait(4); eq(ended,0,"the game wants a pause"); wait(3); eq(ended,1,"but only one"); SKIP=false; local can=UI.CanEndTurn; UI.CanEndTurn=function() return false end; begin(); wait(4); eq(ended,0,"not ready yet"); wait(3); eq(ended,1,"then like the game"); UI.CanEndTurn=can; UI.RequestAction=function() ended=ended+1 end; begin(); wait(60); eq(ended,3,"gives up when the turn does not end"); eq(AllowAutoEndTurn_Expansion(),true,"and leaves it to the game"); TURN=TURN+1
 local stack=UIManager.GetPopupStack; UIManager.GetPopupStack=nil; begin(); wait(10); eq(ended,0,"left alone after an error"); eq(AllowAutoEndTurn_Expansion(),true,"the game decides"); TURN=TURN+1; UIManager.GetPopupStack=stack; for i=#LOG,1,-1 do if LOG[i]:find("ERROR in EndTurn",1,true) then table.remove(LOG,i) end end
 switch("Research",0); AUTOEND=false; Events.LocalPlayerTurnEnd.fire(); P.GetUnits=gu; Game.GetWorldCongress=gc end
+-- hotseat: two players take turns, with the game's own screen in between
+do local from=#LOG; local look,human,active=ContextPtr.LookUpControl,HUMANS,Players[1].IsTurnActive; local up=false; MODE="HOTSEAT"; HUMANS={0,1}; AUTOEND=false; ExposedMembers.CheatStudio_IsHotseat=true
+ContextPtr.LookUpControl=function(s,path) if path=="/InGame/PlayerChange" then return {IsHidden=function() return not up end} end return look(s,path) end
+Players[1].IsTurnActive=function() return LOCAL==1 end; PANELS["/InGame/PlayerChange"]={IsHidden=function() return not up end}
+eq(CheatStudio_IsAllowed(),true,"hotseat"); eq(CheatStudio_IsHandingOver(),false,"nobody waits")
+-- the window does not outlive a turn
+if Controls.Window._hidden then Click(Controls.LaunchButton) end; eq(Controls.Window._hidden,false,"open"); Events.LocalPlayerTurnEnd.fire(); eq(Controls.Window._hidden,true,"closed for the next one")
+up=true; Click(Controls.LaunchButton); eq(Controls.Window._hidden,true,"not over the screen in between"); up=false
+-- choices wait for the click
+switch("Research",1); TURN=TURN+1; up=true; ASKED={}; Events.LocalPlayerTurnBegin.fire(); AUTOUPDATE(1); Events.GameCoreEventPublishComplete.fire(); eq(#ASKED,0,"waits for the player"); up=false; AUTOUPDATE(1); assert(#ASKED>0,"then chooses")
+local mine=#shared.Did[0]; assert(mine>0,"remembered")
+-- the next player: own switches, own list, own target
+Events.LocalPlayerTurnEnd.fire(); LOCAL=1; shared.Did[1]=nil; ASKED={}; Events.LocalPlayerChanged.fire(1,0); Events.LocalPlayerTurnBegin.fire(); if AUTOUPDATE then AUTOUPDATE(1) end; Events.GameCoreEventPublishComplete.fire()
+eq(#ASKED,0,"the switch of the other player does not count"); eq(#(shared.Did[1] or {}),0,"own list"); eq(#shared.Did[0],mine,"the other list is kept")
+local sent=nil; local request=UI.RequestPlayerOperation; UI.RequestPlayerOperation=function(p,op,params) sent={p,params} end
+local quick={}; for _,b in ipairs(BUILT) do if b.name=="DockTileInstance" then sent=nil; Click(b.inst.Button); if sent and (sent[2].target or sent[2].owner)~=nil then quick[#quick+1]=sent[2].target or sent[2].owner end end end; assert(#quick>5,"quick buttons"); for _,who in ipairs(quick) do eq(who,1,"quick buttons are for the second") end
+Click(Controls.CloseButton); Click(Controls.LaunchButton); eq(Controls.Window._hidden,false,"opens for the second"); Click(find("TabInstance","Empire").Button); pick("Pick research"); Click(find("PrimaryInstance","Turn on").Button); eq(sent[1],1,"sent by the second"); eq(sent[2].target,1,"and for the second"); UI.RequestPlayerOperation=request
+AUTO.on=false; Events.LocalPlayerTurnEnd.fire(); eq(Controls.Window._hidden,true,"closed again")
+-- and back
+LOCAL=0; TURN=TURN+1; ASKED={}; Events.LocalPlayerChanged.fire(0,1); Events.LocalPlayerTurnBegin.fire(); AUTOUPDATE(1); assert(#ASKED>0,"the first one's choices go on")
+for i=from+1,#LOG do assert(not LOG[i]:find("ERROR in",1,true),LOG[i]) end
+switch("Research",0); Events.LocalPlayerTurnEnd.fire(); Events.LocalPlayerTurnBegin.fire(); if AUTOUPDATE then AUTOUPDATE(1) end
+MODE=nil; ExposedMembers.CheatStudio_IsHotseat=false; HUMANS=human; Players[1].IsTurnActive=active; ContextPtr.LookUpControl=look; PANELS["/InGame/PlayerChange"]=nil end
 AUTOSHUTDOWN(); switch("Research",1); ASKED={}; Events.GameCoreEventPublishComplete.fire(); eq(#ASKED,0,"silent after shutdown"); switch("Research",0)
 return CHECKED+pass

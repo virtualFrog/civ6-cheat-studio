@@ -21,7 +21,7 @@ When you select a unit or city, a small bar with quick cheats shows up at the bo
 [h2]Before you start[/h2]
 [list]
 [*]There is no undo. The mod saves before the big cheats, but make your own save too.
-[*]It's off in multiplayer.
+[*]It works in single-player, in hotseat, and in LAN games where only one human plays. Online, and with a second human on a LAN, it's off.
 [*]Some terrain changes only show after you save and reload.
 [*]You can turn land into a lake, but not water into land, and mountains stay where they are. Changing those can crash the game many turns later.
 [*]Made for Gathering Storm. The mod uses the language of your game. If a translation sounds odd, tell me.

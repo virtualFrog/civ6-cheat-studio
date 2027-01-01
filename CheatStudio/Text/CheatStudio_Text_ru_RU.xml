@@ -157,8 +157,9 @@
     <Row Tag="LOC_CHEATSTUDIO_M_DISASTER" Language="ru_RU"><Text>Вызвано: {1_Name}.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_DISASTER" Language="ru_RU"><Text>{1_Name}: не может начаться на этой клетке.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_MOVES" Language="ru_RU"><Text>Ходы без границ</Text></Row>
-    <Row Tag="LOC_CHEATSTUDIO_AUTO_MOVES_NOTE" Language="ru_RU"><Text>Ваши юниты получают ходы и атаки назад после каждого действия.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_MOVES_NOTE" Language="ru_RU"><Text>Ходы и атаки возвращаются после каждого действия. Конец хода: Shift+Enter.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_OWN_ONLY" Language="ru_RU"><Text>Работает только для вашей цивилизации.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_HUMANS" Language="ru_RU"><Text>Читы отключены, пока в игре есть другой человек.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_PLACE_MARKED" Language="ru_RU"><Text>Щелкните по выделенной клетке. ПКМ или Esc – отмена.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_NO_SUITABLE" Language="ru_RU"><Text>{1_Name}: подходящая клетка еще не открыта.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_SAVE" Language="ru_RU"><Text>Сначала сохранить</Text></Row>
@@ -246,6 +247,7 @@
     <Row Tag="LOC_CHEATSTUDIO_SAVING" Language="ru_RU"><Text>Сначала сохраняю игру...</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_SAVE" Language="ru_RU"><Text>Не удалось сохранить, поэтому ничего не изменено. Выключите "Сначала сохранить", чтобы все равно продолжить.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_AUTOPLAY" Language="ru_RU"><Text>Автоигра недоступна.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_AUTOPLAY_HUMANS" Language="ru_RU"><Text>Автоигра работает, только если вы единственный человек.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_AUTOPLAY_OVER" Language="ru_RU"><Text>Автоигра окончена. Ваш ход.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_FAVORITES" Language="ru_RU"><Text>Избранное</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_FAV_ADD" Language="ru_RU"><Text>В избранное</Text></Row>

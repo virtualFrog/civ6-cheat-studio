@@ -160,7 +160,7 @@ PlayerConfigurations={}; for i,n in pairs({[0]="Rome",[1]="Egypt",[2]="Geneva",[
 PlayerTypes={OBSERVER=1000}; OBS=0; PlayerManager.SetLocalObserverTo=function(i) OBS=i end
 CityManager={TransferCityToFreeCities=function() Players[0].gone="free" end}; Cities={DestroyCity=function(c) Players[c:GetOwner()].gone="razed" end}
 ERA=1; Game={GetCurrentGameTurn=function() return 60 end,GetLocalObserver=function() return OBS end,GetLocalPlayer=function() return LOCAL end,GetEras=function() return {GetCurrentEra=function() return ERA end,ChangePlayerEraScore=function(_,p,n) Players[p].era=Players[p].era+n end,GetPlayerCurrentScore=function(_,p) return Players[p].era end} end}
-CONFIG={}; GameConfiguration={SetValue=function(k,v) CONFIG[k]=v end,GetValue=function(k) return CONFIG[k] end,IsAnyMultiplayer=function() return false end}
+CONFIG={}; GameConfiguration={SetValue=function(k,v) CONFIG[k]=v end,GetValue=function(k) return CONFIG[k] end,IsAnyMultiplayer=function() return MODE~=nil end,IsLANMultiplayer=function() return MODE=="LAN" end,IsHotseat=function() return MODE=="HOTSEAT" end,GetHumanPlayerIDs=function() return HUMANS end}; HUMANS={0}
 -- SLOWSAVE: the save is not done yet, NOSAVE: saving fails
 LOCAL=0; SAVES={}; SaveLocations={LOCAL_STORAGE=1}; Network={GetGameConfigurationSaveType=function() return 1 end,SaveGame=function(s) assert(s.Name and s.Location and s.Type and not NOSAVE,"save"); SAVES[#SAVES+1]=s.Name; if not SLOWSAVE then Events.SaveComplete.fire() end end}
 AUTO={}; AutoplayManager={SetTurns=function(n) AUTO.turns=n end,SetReturnAsPlayer=function(p) AUTO.back=p end,SetObserveAsPlayer=function(p) AUTO.see=p end,SetActive=function(v) AUTO.on=v; LOCAL=v and -1 or 0 end}

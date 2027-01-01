@@ -157,8 +157,9 @@
     <Row Tag="LOC_CHEATSTUDIO_M_DISASTER"><Text>Set off: {1_Name}.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_DISASTER"><Text>{1_Name} cannot start on this tile.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_MOVES"><Text>Unlimited moves</Text></Row>
-    <Row Tag="LOC_CHEATSTUDIO_AUTO_MOVES_NOTE"><Text>Your units get moves and attacks back after every action.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_MOVES_NOTE"><Text>Your units get moves and attacks back after every action. End the turn with Shift+Enter.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_OWN_ONLY"><Text>This only works for your own civilization.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_HUMANS"><Text>Cheats are off while another human is in the game.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_PLACE_MARKED"><Text>Click a highlighted tile. Right-click or Esc to cancel.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_NO_SUITABLE"><Text>{1_Name}: no suitable tile discovered yet.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_SAVE"><Text>Save first</Text></Row>
@@ -246,6 +247,7 @@
     <Row Tag="LOC_CHEATSTUDIO_SAVING"><Text>Saving the game first...</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_SAVE"><Text>Could not save, so nothing was changed. Turn off "Save first" to go ahead anyway.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_AUTOPLAY"><Text>Autoplay is not available.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_AUTOPLAY_HUMANS"><Text>Autoplay only works if you are the only human.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_AUTOPLAY_OVER"><Text>Autoplay is over. It is your turn.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_FAVORITES"><Text>Favorites</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_FAV_ADD"><Text>Add to favorites</Text></Row>

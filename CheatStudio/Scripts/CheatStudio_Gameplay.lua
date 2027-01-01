@@ -1827,8 +1827,10 @@ function Land.Run(pPlayer)
 			end
 		end
 	end
-	if count > 0 and pPlayer:GetID() == Game.GetLocalPlayer() then
-		local did = ExposedMembers.CheatStudio.Did;
+	if count > 0 then
+		local all, me = ExposedMembers.CheatStudio.Did, pPlayer:GetID();
+		local did = all[me] or {};
+		all[me] = did;
 		table.insert(did, 1, Game.GetCurrentGameTurn() .. ": " .. T("M_IMPROVED", count));
 		did[31] = nil;
 	end
@@ -1986,8 +1988,19 @@ function Handlers.AutoMoves(params)
 	return "";
 end
 
+-- The interface also checks the kind of game. Here only the humans at other computers count: each runs the
+-- cheats itself, and with a second one they could end up with different games.
+local function HasOtherHumans()
+	if not GameConfiguration.IsAnyMultiplayer() or ExposedMembers.CheatStudio_IsHotseat then return false; end
+	local count = 0;
+	for _, playerID in ipairs(PlayerManager.GetAliveMajorIDs()) do
+		if Players[playerID]:IsHuman() then count = count + 1; end
+	end
+	return count > 1;
+end
+
 local function OnTurnStarted(playerID)
-	if GameConfiguration.IsAnyMultiplayer() then return; end
+	if HasOtherHumans() then return; end
 	for key, def in pairs(Switches) do
 		if def.Run ~= nil and IsSwitchedOn(playerID, key) then
 			print("CheatStudio: automatic: " .. key .. " for player " .. playerID);
@@ -2009,6 +2022,7 @@ local function Report(isOk, message, command)
 end
 
 function OnCheatStudioCommand(ePlayer, params)
+	if HasOtherHumans() then Report(false, T("E_HUMANS"), params.command); return; end
 	local handler = Handlers[params.command];
 	if handler == nil then
 		print("CheatStudio: Error, unknown command " .. tostring(params.command));
@@ -2031,7 +2045,7 @@ end
 
 if ExposedMembers.CheatStudio == nil then ExposedMembers.CheatStudio = {}; end
 ExposedMembers.CheatStudio.SwitchSeq = 0;
-ExposedMembers.CheatStudio.Did = {};			-- what the automatic choices did, newest first
+ExposedMembers.CheatStudio.Did = {};			-- player ID -> what the automatic choices did, newest first
 ExposedMembers.CheatStudio.MovesGiven = {};		-- unit ID -> moves after the last KeepMoves
 
 -- The interface's own copy follows changes made by a script late, and for techs not at all

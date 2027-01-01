@@ -218,6 +218,7 @@ pick("Autoplay"); act("Play 10 turns"); eq(#SAVES,n+1,"always saves first"); eq(
 Click(Controls.LaunchButton); eq(Controls.Window._hidden,true,"no window while the AI plays"); Events.InputActionTriggered.fire("CheatStudio_Tech"); Click(Controls.PlacingDone); eq(AUTO.on,false,"stopped"); eq(Controls.Window._hidden,false,"window back"); eq(Controls.PlacingDoneText._text,"Done","button text back"); eq(Controls.PlacingBanner._hidden,true,"banner gone")
 chip("1000"); act("Play 200 turns"); eq(AUTO.turns,200,"has a limit"); AutoplayManager.SetActive(false); LuaEvents.AutoPlayEnd.fire(); eq(Controls.Window._hidden,false,"ends by itself"); eq(status(),"Autoplay is over. It is your turn.","says so")
 local am=AutoplayManager; AutoplayManager=nil; act("Play 200 turns"); eq(status(),"Autoplay is not available.","missing"); eq(Controls.Window._hidden,false,"stays open"); AutoplayManager=am
+MODE="HOTSEAT"; HUMANS={0,1}; local find0=ContextPtr.LookUpControl; ContextPtr.LookUpControl=function() return nil end; AUTO.on=false; local saved=#SAVES; act("Play 200 turns"); eq(#SAVES,saved,"no save for nothing"); eq(status(),"Autoplay only works if you are the only human.","not over the heads of others"); eq(AUTO.on,false,"not started"); ContextPtr.LookUpControl=find0; HUMANS={0}; MODE=nil
 -- favorites
 tab("Units"); chip("All"); eq(heading("Favorites"),nil,"none yet"); pick("BOMBER"); act("Add to favorites"); eq(heading("Favorites").Group._y,0,"at the top"); eq(tile("BOMBER").Tile._y,36,"listed there"); eq(look("BOMBER"),2,"keeps its era look")
 local function copies(t) local n=0; for _,b in ipairs(BUILT) do if b.name=="TileInstance" and b.inst.Name._text==t and not b.inst.Tile._hidden then n=n+1 end end return n end
@@ -419,6 +420,16 @@ PLOTS[1].o.city=wascity; CLICKCITY,CityManager.CanStartCommand,CityManager.Reque
 PLOTS[1].o.owner=nil; P.capital=nil; FOUNDER=nil; player(3); pick("Change owner"); player(1); pick("Change owner"); GIVEN=nil; P.capital={GetID=function() return 9 end,GetOwner=function() return 0 end}; act("Change owner"); eq(GIVEN,1,"else a civilization first"); PLOTS[1].o.owner=nil; P.capital=nil; player(1); pick("Change owner"); Click(find("ChipInstance",nil,"Egypt").Button); GIVEN=nil; P.capital={GetID=function() return 9 end,GetOwner=function() return 0 end}; act("Change owner"); eq(GIVEN,2,"a city-state is next, no free city"); PLOTS[1].o.owner=nil; P.capital=nil; P.capital=nil; player(1) end
 tab("Map"); chip("Erase"); FALLOUT[1]=true; pick("Clean up fallout"); act("Use on map"); place(1); eq(FALLOUT[1],nil,"even in a city"); place(1); assert(Controls.PlacingStatus._text:find("There is no",1,true),"clean"); done()
 end
+-- multiplayer: only a LAN game without other humans. The gameplay script counts them itself.
+do local was={}; for i=0,1 do was[i]=Players[i].IsHuman; Players[i].IsHuman=function() for _,id in ipairs(HUMANS) do if id==i then return true end end return false end end
+local sent,request=0,UI.RequestPlayerOperation; UI.RequestPlayerOperation=function(...) sent=sent+1; return request(...) end
+local off="Cheats are off while another human is in the game."
+local function try() sent=0; tab("Empire"); act("Heal all units"); return status() end
+eq(CheatStudio_IsAllowed(),true,"single-player"); MODE="LAN"; eq(CheatStudio_IsAllowed(),true,"LAN against bots"); assert(try()~=off,"cheats in LAN"); eq(sent,1,"sent in LAN")
+HUMANS={0,1}; eq(CheatStudio_IsAllowed(),false,"a second human"); eq(try(),off,"says so"); eq(sent,0,"nothing sent")
+GameEvents.CheatStudio_Command.fire(0,{command="NoSuchThing"}); eq(ExposedMembers.CheatStudio.Message,off,"the gameplay script refuses too"); eq(ExposedMembers.CheatStudio.Ok,false,"as a failure")
+HUMANS={0}; MODE="INTERNET"; eq(CheatStudio_IsAllowed(),false,"online")
+MODE="HOTSEAT"; HUMANS={0,1}; eq(CheatStudio_IsAllowed(),true,"hotseat"); HUMANS={0}; MODE=nil; assert(try()~=off,"back to normal"); UI.RequestPlayerOperation=request; for i=0,1 do Players[i].IsHuman=was[i] end end
 assert(not CRASHED,"a script asked for a government or policy by hash, which crashes the game")
 for _,l in ipairs(LOG) do assert(not l:find("Error in"), l) end
 CHECKED=pass

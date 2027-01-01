@@ -157,8 +157,9 @@
     <Row Tag="LOC_CHEATSTUDIO_M_DISASTER" Language="it_IT"><Text>Scatenato: {1_Name}.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_DISASTER" Language="it_IT"><Text>{1_Name}: non può iniziare su questa casella.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_MOVES" Language="it_IT"><Text>Mosse senza limiti</Text></Row>
-    <Row Tag="LOC_CHEATSTUDIO_AUTO_MOVES_NOTE" Language="it_IT"><Text>Le tue unità recuperano mosse e attacchi dopo ogni azione.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_MOVES_NOTE" Language="it_IT"><Text>Mosse e attacchi tornano dopo ogni azione. Fine turno: Maiusc+Invio.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_OWN_ONLY" Language="it_IT"><Text>Funziona solo con la tua civiltà.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_HUMANS" Language="it_IT"><Text>I trucchi sono disattivati se gioca un’altra persona.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_PLACE_MARKED" Language="it_IT"><Text>Clicca su una casella evidenziata. Clic destro o Esc per annullare.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_NO_SUITABLE" Language="it_IT"><Text>{1_Name}: nessuna casella adatta ancora scoperta.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_SAVE" Language="it_IT"><Text>Prima salva</Text></Row>
@@ -246,6 +247,7 @@
     <Row Tag="LOC_CHEATSTUDIO_SAVING" Language="it_IT"><Text>Prima salvo la partita...</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_SAVE" Language="it_IT"><Text>Salvataggio non riuscito, quindi non è cambiato nulla. Disattiva "Prima salva" per procedere comunque.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_AUTOPLAY" Language="it_IT"><Text>Il gioco automatico non è disponibile.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_AUTOPLAY_HUMANS" Language="it_IT"><Text>Il gioco automatico richiede un solo giocatore umano.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_AUTOPLAY_OVER" Language="it_IT"><Text>Il gioco automatico è finito. Tocca a te.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_FAVORITES" Language="it_IT"><Text>Preferiti</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_FAV_ADD" Language="it_IT"><Text>Aggiungi ai preferiti</Text></Row>

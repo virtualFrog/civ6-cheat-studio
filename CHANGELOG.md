@@ -1,5 +1,16 @@
 # Changelog
 
+## 10
+
+**New: hotseat and LAN games**
+- Hotseat is now supported, also with several players. Everyone has their own switches, goal and list of recent actions, and the window closes at the end of a turn. Autoplay needs you to be the only human.
+- LAN games are now supported when only one human plays and everyone else is a bot. If a second human joins, the cheats are off.
+- Online and cloud games are still left alone.
+
+**Also**
+- Trade luxuries: fixed a leader screen without any buttons. It could appear when a leader answered late, for example right after loading a game.
+- Unlimited moves: the note now says how to end the turn, as units never run out of moves (Shift+Enter).
+
 ## 9
 
 **Automatic (Empire tab)**

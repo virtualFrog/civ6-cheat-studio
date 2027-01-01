@@ -1,22 +1,26 @@
 -- Cheat Studio: what our versions of the game's windows share.
 -- Keeps the big windows of the game closed while "Skip movies" is on.
 -- Each of them is loaded as always and then calls CheatStudio_Follow with its own name.
+include("CheatStudio_Allowed");
+
 local function IsSkipped()
-	local ran, isOn = pcall(function() return ExposedMembers.CheatStudio.IsSwitchedOn(Game.GetLocalPlayer(), "Movies"); end);
+	local ran, isOn = pcall(function() return CheatStudio_IsAllowed() and ExposedMembers.CheatStudio.IsSwitchedOn(Game.GetLocalPlayer(), "Movies"); end);
 	return ran and isOn == true;
 end
 
 -- For the choices that Auto Empire makes itself when it is on
 function CheatStudio_IsOn(key)
 	local ran, isOn = pcall(function()
-		return not GameConfiguration.IsAnyMultiplayer() and not Modding.IsModActive("6f2f0c3e-51f4-4b0b-9a53-8d0c7e1ab942")
+		return CheatStudio_IsAllowed() and not Modding.IsModActive("6f2f0c3e-51f4-4b0b-9a53-8d0c7e1ab942")
 			and not (AutoplayManager ~= nil and AutoplayManager.IsActive()) and ExposedMembers.CheatStudio.IsSwitchedOn(Game.GetLocalPlayer(), key);
 	end);
 	return ran and isOn == true;
 end
 
 function CheatStudio_Remember(text)
-	local did = ExposedMembers.CheatStudio.Did;
+	local all, me = ExposedMembers.CheatStudio.Did, Game.GetLocalPlayer();
+	local did = all[me] or {};
+	all[me] = did;
 	table.insert(did, 1, Game.GetCurrentGameTurn() .. ": " .. text);
 	did[31] = nil;
 end

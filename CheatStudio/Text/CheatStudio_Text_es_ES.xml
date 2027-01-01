@@ -157,8 +157,9 @@
     <Row Tag="LOC_CHEATSTUDIO_M_DISASTER" Language="es_ES"><Text>Provocado: {1_Name}.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_DISASTER" Language="es_ES"><Text>{1_Name}: no puede empezar en esta casilla.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_MOVES" Language="es_ES"><Text>Sin límite de pasos</Text></Row>
-    <Row Tag="LOC_CHEATSTUDIO_AUTO_MOVES_NOTE" Language="es_ES"><Text>Tus unidades recuperan movimientos y ataques tras cada acción.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_AUTO_MOVES_NOTE" Language="es_ES"><Text>Movimientos y ataques vuelven tras cada acción. Fin del turno: Mayús+Intro.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_OWN_ONLY" Language="es_ES"><Text>Solo funciona con tu propia civilización.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_HUMANS" Language="es_ES"><Text>Los trucos no funcionan si juega otra persona.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_PLACE_MARKED" Language="es_ES"><Text>Haz clic en una casilla resaltada. Clic derecho o Esc para cancelar.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_NO_SUITABLE" Language="es_ES"><Text>{1_Name}: aún no has descubierto ninguna casilla adecuada.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_AUTO_SAVE" Language="es_ES"><Text>Guardar antes</Text></Row>
@@ -246,6 +247,7 @@
     <Row Tag="LOC_CHEATSTUDIO_SAVING" Language="es_ES"><Text>Guardando antes la partida...</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_SAVE" Language="es_ES"><Text>No se pudo guardar, así que no ha cambiado nada. Desactiva "Guardar antes" para continuar igualmente.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_E_AUTOPLAY" Language="es_ES"><Text>El juego automático no está disponible.</Text></Row>
+    <Row Tag="LOC_CHEATSTUDIO_E_AUTOPLAY_HUMANS" Language="es_ES"><Text>El juego automático requiere que no haya otras personas.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_M_AUTOPLAY_OVER" Language="es_ES"><Text>El juego automático ha terminado. Es tu turno.</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_FAVORITES" Language="es_ES"><Text>Favoritos</Text></Row>
     <Row Tag="LOC_CHEATSTUDIO_FAV_ADD" Language="es_ES"><Text>Añadir a favoritos</Text></Row>
