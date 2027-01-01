@@ -1,5 +1,10 @@
 # Changelog
 
+## 11
+
+- Trade luxuries: a trade window could open by itself and leave you in front of a leader without any buttons. Version 10 did not fix this for good. A trade that is already over is no longer shown.
+- If a leader is ever left without buttons, Escape now closes the screen.
+
 ## 10
 
 **New: hotseat and LAN games**

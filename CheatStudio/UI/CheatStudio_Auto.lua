@@ -2057,7 +2057,7 @@ function Deals.OnStatement(from, to, values)
 	local talk = Deals.Talk;
 	local me = Game.GetLocalPlayer();
 	local closed = kTalks.Sessions[values.SessionID];
-	if type(closed) == "number" and os.clock() - closed < AFTERWARDS then return; end		-- a last answer in a talk that is over
+	if type(closed) == "number" and (os.clock() - closed < AFTERWARDS or not DiplomacyManager.IsSessionIDOpen(values.SessionID)) then return; end		-- a last answer in a talk that is over
 	if kTalks.Late[from == me and to or from] ~= nil and IsOurs(me, values.SessionID) then return; end
 	if talk == nil or talk.Step == "Closed" or (from ~= talk.Me and to ~= talk.Me) then return; end
 	if (from == talk.Me and to or from) == talk.With and DiplomacyManager.GetKeyName(values.StatementType) == "MAKE_DEAL" and IsOurs(talk.Me, values.SessionID) then

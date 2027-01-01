@@ -21,9 +21,19 @@ local function IsOurTalk(from, to, session)
 	return true;
 end
 
+-- The game can deliver a statement long after the talk was closed. A trade window for it would have no way out: its
+-- "Nevermind" only closes talks that are still open.
+local function IsOver(session)
+	return session ~= ms_ActiveSessionID and not DiplomacyManager.IsSessionIDOpen(session);
+end
+
 local BASE_OnDiplomacyStatement = OnDiplomacyStatement;
 function OnDiplomacyStatement(from, to, values, ...)
 	if values ~= nil and DiplomacyManager.GetKeyName(values.StatementType) == "MAKE_DEAL" then
+		if IsOver(values.SessionID) then
+			print("a trade that is already over stays hidden, player " .. tostring(from) .. " to " .. tostring(to));
+			return;
+		end
 		local info = DiplomacyManager.GetSessionInfo(values.SessionID);
 		if info == nil or info.FromPlayer == nil or info.FromPlayer == Game.GetLocalPlayer() then
 			local kShared = ExposedMembers.CheatStudio;
@@ -33,4 +43,16 @@ function OnDiplomacyStatement(from, to, values, ...)
 	end
 	return BASE_OnDiplomacyStatement(from, to, values, ...);
 end
+-- A way out if the leader is ever left without any buttons: Escape closes the screen
+local BASE_CloseFocusedState = CloseFocusedState;
+function CloseFocusedState(...)
+	ValidateActiveSession();
+	if ms_ActiveSessionID == nil and Controls.OverviewContainer:IsHidden() and Controls.ConversationContainer:IsHidden()
+		and Controls.VoiceoverTextContainer:IsHidden() then
+		Close();
+		return;
+	end
+	return BASE_CloseFocusedState(...);
+end
+
 ExposedMembers.CheatStudio_QuietTalks = true;

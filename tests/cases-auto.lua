@@ -232,6 +232,11 @@ local function come(id) TALKS[1]=id; SENT={}; SHOWN=0; Events.DiplomacyStatement
 come(190); eq(SHOWN,0,"no trade window for a late talk"); eq(TALKS[1],nil,"late talk closed"); eq(#SENT,0,"nothing sent")
 come(191); eq(SHOWN,2,"the trade of the player opens"); eq(TALKS[1],191,"and stays"); TALKS={}
 TURN=TURN+10; turn(); eq(shared.DealingWith,1,"waits again"); LuaEvents.DiplomacyActionView_HideIngameUI.fire(); eq(shared.DealingWith,nil,"steps back for the leader screen"); come(192); eq(SHOWN,0,"late there too"); eq(TALKS[1],nil,"closed there too"); come(193); eq(SHOWN,2,"own trade right after"); TALKS={}; PASS(2)
+-- the talk is open at once, but the game tells the screens only long after it was closed again
+do local clock,late=os.clock,0; os.clock=function() return clock()+late end; DiplomacyManager.RequestSession=function(_,b) TALKS[b]=195 end; TURN=TURN+10; turn(); PASS(6); eq(TALKS[1],nil,"closed after waiting"); late=100; SHOWN=0
+OnDiplomacyStatement(1,0,{SessionID=195,StatementType="MAKE_DEAL"}); eq(SHOWN,0,"no window for a trade that is over"); ms_ActiveSessionID=195; OnDiplomacyStatement(1,0,{SessionID=195,StatementType="MAKE_DEAL"}); eq(SHOWN,1,"the talk on the screen gets its last words"); ms_ActiveSessionID=nil; OnDiplomacyStatement(1,0,{SessionID=196,StatementType="MAKE_DEAL"}); eq(SHOWN,2,"an open trade is shown")
+local seen={}; for _,n in ipairs({"OverviewContainer","ConversationContainer","VoiceoverTextContainer"}) do seen[n]=true; Controls[n]={IsHidden=function() return seen[n] end} end; LEFT,BASECLOSE=0,0
+ms_ActiveSessionID=195; CloseFocusedState(false); eq(LEFT,1,"Escape leaves a screen without buttons"); ms_ActiveSessionID=196; CloseFocusedState(false); eq(LEFT,1,"not while a trade is open"); eq(BASECLOSE,1,"as the game does it"); ms_ActiveSessionID=nil; seen.OverviewContainer=false; CloseFocusedState(false); eq(BASECLOSE,2,"overview as always"); os.clock=clock; PASS(2) end
 DiplomacyManager.RequestSession=ask; GameInfo.Resources=res2; SESSIONBY=nil; none()
 -- congress
 GameInfo.Resolutions={[1]={Index=1,Hash=901,ResolutionType="WC_RES_DIPLOVICTORY",Name="Victory"},[2]={Index=2,Hash=902,ResolutionType="WC_RES_LUXURY",Name="Luxury"},[3]={Index=3,Hash=903,ResolutionType="WC_RES_NEW",Name="New"}}; GameInfo.VotingBlockers={[5]={NoDownvote=true}}

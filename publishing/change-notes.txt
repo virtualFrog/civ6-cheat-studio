@@ -1,11 +1,6 @@
-[b]Version 10[/b]
-
-[b]Cheat Studio now supports hotseat, and LAN games where only one human plays.[/b]
+[b]Version 11[/b]
 
 [list]
-[*]Hotseat: also with several players. Everyone has their own automatic choices, and the window closes when a turn ends. Autoplay needs you to be the only human.
-[*]LAN: everyone else has to be a bot. If a second human joins, the cheats are off.
-[*]Online and cloud games are still left alone.
-[*]Trade luxuries: fixed a leader screen without any buttons. It could appear when a leader answered late, for example right after loading a game.
-[*]Unlimited moves: end the turn with Shift+Enter, as your units never run out of moves. The note on the tile says so now.
+[*]Trade luxuries: a trade window could open by itself and leave you in front of a leader without any buttons. Version 10 did not fix this for good. A trade that is already over is no longer shown.
+[*]If a leader is ever left without buttons, Escape now closes the screen.
 [/list]

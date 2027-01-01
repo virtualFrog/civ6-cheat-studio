@@ -28,6 +28,8 @@ MilitaryFormationTypes.STANDARD_MILITARY_FORMATION=0
 function HasChoices() return CHOICES==true end
 function OnDiplomacyStatement() SHOWN=(SHOWN or 0)+1 end
 DB={MakeHash=function(s) return s end}; SEGMENT=nil; Game.GetCurrentTurnSegment=function() return SEGMENT end
+CLOSEDIDS={}; do local close=DiplomacyManager.CloseSession; DiplomacyManager.CloseSession=function(id) CLOSEDIDS[id]=true; close(id) end end; DiplomacyManager.IsSessionIDOpen=function(id) return not CLOSEDIDS[id] end
+function ValidateActiveSession() if ms_ActiveSessionID~=nil and CLOSEDIDS[ms_ActiveSessionID] then ms_ActiveSessionID=nil end end; function Close() LEFT=(LEFT or 0)+1 end; function CloseFocusedState() BASECLOSE=(BASECLOSE or 0)+1 end
 DiplomacyManager.GetKeyName=function(k) return k end; DiplomacyManager.GetSessionInfo=function(s) return {FromPlayer=SESSIONBY or 0} end
 for _,n in ipairs({"MOVE_GREAT_WORK","WORLD_CONGRESS_RESOLUTION_VOTE","WORLD_CONGRESS_DISCUSSION_VOTE","PARAM_CITY_SRC","PARAM_BUILDING_SRC","PARAM_BUILDING_DEST","PARAM_GREAT_WORK_INDEX","PARAM_SLOT","PARAM_PLAYER_TWO","PARAM_RESOLUTION_TYPE","PARAM_WORLD_CONGRESS_VOTES","PARAM_RESOLUTION_OPTION","PARAM_RESOLUTION_SELECTION"}) do ops[n]=n end
 function AllowAutoEndTurn_Expansion() ALLOWED=true; return true end

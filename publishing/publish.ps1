@@ -9,6 +9,7 @@
 # Title, tags and visibility are never touched.
 param(
 	[string[]]$Upload = @(),
+	[switch]$GameOpen,	# upload although the game is running. Steam may refresh the subscribed copy, so save first.
 	[string]$Game = "D:\SteamLibrary\steamapps\common\Sid Meier's Civilization VI"
 )
 $ErrorActionPreference = 'Stop'
@@ -44,7 +45,7 @@ if ([Text.Encoding]::UTF8.GetByteCount($notes) -ge 8000) { Add-Problem Mod 'the 
 if ([Text.Encoding]::UTF8.GetByteCount($text) -ge 8000) { Add-Problem Text 'the description is too long for Steam' }
 if ($cover.Length -ge 1MB) { Add-Problem Cover 'must be smaller than 1 MB' }
 foreach ($p in $pictures) { if ($p.Length -ge 1MB) { Add-Problem Pictures "$($p.Name) must be smaller than 1 MB" } }
-if (Get-Process 'CivilizationVI*' -ErrorAction SilentlyContinue) { Add-Problem Mod 'the game is running, close it first' }
+if (-not $GameOpen -and (Get-Process 'CivilizationVI*' -ErrorAction SilentlyContinue)) { Add-Problem Mod 'the game is running, close it first, or add -GameOpen' }
 
 # --- Steam
 $library = Join-Path $Game 'Base\Binaries\Win64Steam\steam_api64.dll'
