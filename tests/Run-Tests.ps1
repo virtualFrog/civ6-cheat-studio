@@ -65,7 +65,7 @@ Get-ChildItem "$GamePath\Base\Assets\Text\en_US", "$GamePath\DLC\Expansion1\Text
 [void]$sb.Append('}')
 try {
   [void]$lua.DoString($sb.ToString())
-  foreach ($f in "$PSScriptRoot\mock.lua", "$mod\Scripts\CheatStudio_Gameplay.lua", "$PSScriptRoot\mock-auto.lua", "$mod\UI\CheatStudio_Auto.lua", "$mod\UI\CheatStudio_Movies.lua", "$mod\UI\CheatStudio_WorldCongressPopup.lua", "$mod\UI\CheatStudio_DiplomacyActionView.lua", "$mod\UI\CheatStudio.lua", "$PSScriptRoot\cases.lua", "$PSScriptRoot\cases-auto.lua") {
+  foreach ($f in "$PSScriptRoot\mock.lua", "$mod\Scripts\CheatStudio_Gameplay.lua", "$PSScriptRoot\mock-auto.lua", "$mod\UI\CheatStudio_Auto.lua", "$mod\UI\CheatStudio_Movies.lua", "$mod\UI\CheatStudio_WorldCongressPopup.lua", "$mod\UI\CheatStudio_DiplomacyActionView.lua", "$mod\UI\CheatStudio_ActionPanel.lua", "$mod\UI\CheatStudio.lua", "$PSScriptRoot\cases.lua", "$PSScriptRoot\cases-auto.lua") {
     $r = $lua.DoString([IO.File]::ReadAllText($f), $null, (Split-Path $f -Leaf)) }
   "PASS: $($r.Number) checks"
 } catch { $e = $_.Exception; while ($e.InnerException) { $e = $e.InnerException }; "FAIL: $($e.DecoratedMessage) $($e.Message)"; exit 1 }

@@ -695,14 +695,26 @@ function Handlers.FreeCity(params)
 	return T("M_FREE", name);
 end
 
+-- A defeated founder only lives again through the game's own liberation, which the window asks for before this runs
 function Handlers.GiveCity(params)
+	local pReceiver, pPlot = Players[params.receiver], Map.GetPlot(params.x, params.y);
+	if pPlot:IsCity() and pPlot:GetOwner() == params.receiver then
+		local name = Locale.Lookup(Cities.GetCityInPlot(params.x, params.y):GetName());
+		print("CheatStudio: " .. name .. " was liberated. Owner alive: " .. tostring(pReceiver:IsAlive()));
+		return T("M_GIVEN", name, CivName(params.receiver));
+	end
 	local pCity, err = GetCityFromParams(params);
 	if pCity == nil then return nil, err; end
 	if IsRealCapital(pCity) then return nil, T("E_CAPITAL_GIVE"); end
-	local name, pPlot = Locale.Lookup(pCity:GetName()), Map.GetPlot(pCity:GetX(), pCity:GetY());
-	CityManager.TransferCity(pCity, params.receiver, CityTransferTypes.BY_GIFT);
-	print("CheatStudio: gave " .. name .. " to " .. params.receiver .. ", now belongs to " .. pPlot:GetOwner());
+	local name = Locale.Lookup(pCity:GetName());
+	CityManager.TransferCity(pCity, params.receiver, pReceiver:IsAlive() and CityTransferTypes.BY_GIFT or CityTransferTypes.BY_LIBERATION);
+	print("CheatStudio: gave " .. name .. " to " .. params.receiver .. ", now belongs to " .. pPlot:GetOwner() .. ", alive: " .. tostring(pReceiver:IsAlive()));
 	if pPlot:GetOwner() ~= params.receiver then return nil, T("E_REFUSED", name); end
+	if not pReceiver:IsAlive() then		-- a city of the dead is of no use to anyone
+		CityManager.TransferCity(Cities.GetCityInPlot(params.x, params.y), params.owner, CityTransferTypes.BY_GIFT);
+		print("CheatStudio: taken back, now belongs to " .. pPlot:GetOwner());
+		return nil, T("E_REFUSED", name);
+	end
 	return T("M_GIVEN", name, CivName(params.receiver));
 end
 

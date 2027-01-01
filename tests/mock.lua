@@ -186,7 +186,7 @@ Map.GetPlotCount=function() return 8 end
 UILens={CreateLensLayerHash=function(n) assert(n=="Hex_Coloring_Placement"); return 77 end,ToggleLayerOn=function(l) assert(l==77) end,ToggleLayerOff=function(l) assert(l==77) end,ClearLayerHexes=function(l) assert(l==77); MARKED=nil end,SetLayerHexesArea=function(l,p,t) assert(l==77 and p==0); MARKED=table.concat(t,",") end}
 CAMERA=2; UI.GetMapLookAtWorldTarget=function() return CAMERA*10,0 end; UI.GetPlotCoordFromWorld=function(x,y) assert(y); return x/10,0 end; UI.LookAtPlot=function(x,y) assert(y); CAMERA=x end
 UI.SelectUnit=function(u) assert(SEL==nil,"two units selected"); SEL=u end
-NOW=100; os={clock=function() return NOW end,time=os and os.time}; ActivityTypes={ACTIVITY_AWAKE=1,ACTIVITY_SLEEP=2,ACTIVITY_HEAL=3,ACTIVITY_HOLD=4,ACTIVITY_SENTRY=5}; UnitManager.GetActivityType=function(u) return u.asleep and 2 or 1 end
+NOW=100; os={clock=function() return NOW end,time=os and os.time}; ActivityTypes={ACTIVITY_AWAKE=1,ACTIVITY_SLEEP=2,ACTIVITY_HEAL=3,ACTIVITY_HOLD=4,ACTIVITY_SENTRY=5,ACTIVITY_OPERATION=6}; UnitManager.GetActivityType=function(u) return u.asleep and 2 or 1 end
 function SETTLE() if UPDATE then UPDATE(0.15) end end
 Map.IsPlot=function(i) return PLOTS[i]~=nil end
 UnitOperationTypes=UnitOperationTypes or {}; UnitOperationTypes.PARAM_X="x"; UnitOperationTypes.PARAM_Y="y"; UnitOperationTypes.PARAM_MODIFIERS="m"; UnitOperationTypes.MOVE_TO="move"
@@ -244,7 +244,7 @@ GameInfo.GreatPersonIndividuals=Table({{Index=0,Hash=500,GreatPersonIndividualTy
 GameInfo.HeroClasses=Table({{Index=0,HeroClassType="HEROCLASS_MAUI",UnitType="UNIT_WARRIOR",Name="Maui"}},"HeroClassType")
 PAST={{Individual=1,Claimant=1}}; Game.GetGreatPeople=function() return {GetPastTimeline=function() return PAST end,GrantPerson=function(_,i,c,e,cost,p,b) assert(i==500 and c==70 and e==62 and cost==0 and b==false); if not REFUSE then UnitManager.InitUnit(p,"UNIT_GREAT_GENERAL",1); PAST[#PAST+1]={Individual=0,Claimant=p} end end} end
 HEROES={}; Game.GetHeroesManager=function() return {IsHeroDiscovered=function(_,p,i) assert(p and i); return HEROES[i]==p end,SetHeroDiscovered=function(_,p,i,v) assert(v==true); HEROES[i]=p end} end
-CityTransferTypes={BY_GIFT=3}; CityManager.TransferCity=function(c,p,t) assert(t==3); GIVEN=p; if not REFUSE then PLOTS[1].o.owner=p end end
+for id,p in pairs(Players) do p.city.GetOriginalOwner=function() return FOUNDER or id end end; CityTransferTypes={BY_GIFT=3,BY_LIBERATION=4}; CityManager.TransferCity=function(c,p,t) assert(t==(Players[p]:IsAlive() and 3 or 4)); GIVEN=p; if not REFUSE then PLOTS[1].o.owner=p end end
 CityManager.SetAsCapital=function(c) local p=Players[c:GetOwner()]; if not REFUSE and (not NEEDPALACE or (p.blds[0] and not p.oldpalace)) then p.capital=c end end
 UnitManager.PlaceUnit=function(u,x,y) assert(y); if not REFUSE then u.x=x end end
 FALLOUT={}; do local old=Game.GetFalloutManager; Game.GetFalloutManager=function() local f=old(); f.HasFallout=function(_,i) return FALLOUT[i]==true end; f.RemoveFallout=function(_,i) FALLOUT[i]=nil end; return f end end

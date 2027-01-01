@@ -1,6 +1,8 @@
 -- What CheatStudio_Auto.lua needs on top of mock.lua. ASKED collects what it asks the game to do.
 local real=ContextPtr
-ContextPtr={SetShutdown=function(_,f) AUTOSHUTDOWN=f; ContextPtr=real end,SetHide=function(_,v) assert(v==false) end,SetInitHandler=function(_,f) f(false) end,SetUpdate=function(_,f) AUTOUPDATE=f end,ClearUpdate=function() AUTOUPDATE=nil end}
+ContextPtr={SetShutdown=function(_,f) AUTOSHUTDOWN=f; ContextPtr=real end,SetHide=function(_,v) assert(v==false) end,SetInitHandler=function(_,f) f(false) end,SetUpdate=function(_,f) AUTOUPDATE=f end,ClearUpdate=function() AUTOUPDATE=nil end,LookUpControl=function(_,path) return PANELS[path] end}
+UserConfiguration=UserConfiguration or {}; UserConfiguration.IsAutoEndTurn=function() return false end
+PANELS={}; POPUPSTACK={}; UIManager=UIManager or {}; UIManager.GetPopupStack=function() return POPUPSTACK end
 ASKED={}; CITYSIZE=0; TURNACTIVE=true
 AutoplayManager.IsActive=function() return AUTO.on==true end
 for _,p in pairs(Players) do p.IsTurnActive=function() return TURNACTIVE end end
@@ -28,3 +30,4 @@ function OnDiplomacyStatement() SHOWN=(SHOWN or 0)+1 end
 DB={MakeHash=function(s) return s end}; SEGMENT=nil; Game.GetCurrentTurnSegment=function() return SEGMENT end
 DiplomacyManager.GetKeyName=function(k) return k end; DiplomacyManager.GetSessionInfo=function(s) return {FromPlayer=SESSIONBY or 0} end
 for _,n in ipairs({"MOVE_GREAT_WORK","WORLD_CONGRESS_RESOLUTION_VOTE","WORLD_CONGRESS_DISCUSSION_VOTE","PARAM_CITY_SRC","PARAM_BUILDING_SRC","PARAM_BUILDING_DEST","PARAM_GREAT_WORK_INDEX","PARAM_SLOT","PARAM_PLAYER_TWO","PARAM_RESOLUTION_TYPE","PARAM_WORLD_CONGRESS_VOTES","PARAM_RESOLUTION_OPTION","PARAM_RESOLUTION_SELECTION"}) do ops[n]=n end
+function AllowAutoEndTurn_Expansion() ALLOWED=true; return true end

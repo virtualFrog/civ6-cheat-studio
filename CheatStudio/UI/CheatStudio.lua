@@ -511,20 +511,36 @@ function CityPick.GetLabel()
 end
 
 -- Who gets a city that changes its owner. For cities of others that is the player, until another one is chosen.
+-- The founder comes first, also when defeated. Then the civilizations, then the city-states.
 function CityPick.GetReceiver(isNext)
-	if CityPick.ReceiverFor ~= m_cityOwner then
-		CityPick.ReceiverFor, CityPick.Receiver = m_cityOwner, Game.GetLocalPlayer();
+	local key = m_cityOwner .. " " .. m_cityID;
+	if CityPick.ReceiverFor ~= key then
+		CityPick.ReceiverFor, CityPick.Receiver = key, Game.GetLocalPlayer();
 	end
-	local list, current = {}, 1;
-	for _, playerID in ipairs(PlayerManager.GetAliveMajorIDs()) do
-		if playerID ~= m_cityOwner then
-			table.insert(list, playerID);
-			if playerID == CityPick.Receiver then current = #list; end
-		end
+	local list, current, seen = {}, 1, { [m_cityOwner] = true };
+	local function Add(playerID)
+		if seen[playerID] or not (Players[playerID]:IsMajor() or CityPick.IsCityState(playerID)) then return; end
+		seen[playerID] = true;
+		table.insert(list, playerID);
+		if playerID == CityPick.Receiver then current = #list; end
 	end
+	local pCity = FindCity();
+	local founder = pCity ~= nil and pCity:GetOriginalOwner() or -1;
+	if founder >= 0 and Players[founder] ~= nil then Add(founder); end
+	for _, playerID in ipairs(PlayerManager.GetAliveMajorIDs()) do Add(playerID); end
+	for _, playerID in ipairs(PlayerManager.GetAliveMinorIDs()) do Add(playerID); end
 	if isNext then current = current % math.max(#list, 1) + 1; end
 	CityPick.Receiver = list[current];
 	return CityPick.Receiver;
+end
+
+-- Brings a defeated founder back to life. The game only allows it for cities of the player.
+function CityPick.Liberate(pCity, receiver)
+	if receiver ~= pCity:GetOriginalOwner() or Players[receiver]:IsAlive() then return; end
+	local params = { [UnitOperationTypes.PARAM_FLAGS] = CityDestroyDirectives.LIBERATE_FOUNDER };
+	local isAllowed = pCity:GetOwner() == Game.GetLocalPlayer() and CityManager.CanStartCommand(pCity, CityCommandTypes.DESTROY, params);
+	print("liberate for " .. receiver .. ", allowed: " .. tostring(isAllowed));
+	if isAllowed then CityManager.RequestCommand(pCity, CityCommandTypes.DESTROY, params); end
 end
 
 local function BuildSlip()
@@ -1472,9 +1488,12 @@ end
 local function LoseCity(command, extra)
 	return function()
 		local params = CityParams(extra or {});
+		local pCity = FindCity();
+		if pCity ~= nil then params.x, params.y = pCity:GetX(), pCity:GetY(); end
 		SaveThen(function()
 			UI.DeselectAllCities();
 			UseCity(nil);
+			if params.receiver ~= nil and pCity ~= nil then Try(function() CityPick.Liberate(pCity, params.receiver); end); end
 			Send(command, params);
 		end);
 	end
@@ -3303,6 +3322,7 @@ local function Initialize()
 	m_target = Game.GetLocalPlayer();
 	m_lastSeq = ExposedMembers.CheatStudio ~= nil and ExposedMembers.CheatStudio.Seq or nil;
 
+	ExposedMembers.CheatStudio_IsWindowOpen = IsWindowOpen;		-- the turn does not end by itself meanwhile
 	FitStaticTexts();
 	BuildSlip();
 	BuildTabs();

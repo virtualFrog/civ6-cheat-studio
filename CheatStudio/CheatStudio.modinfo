@@ -86,6 +86,7 @@
       <File>UI/CheatStudio_WorldCongressPopup.lua</File>
       <File>UI/CheatStudio_WorldCongressIntro.lua</File>
       <File>UI/CheatStudio_DiplomacyActionView.lua</File>
+      <File>UI/CheatStudio_ActionPanel.lua</File>
     </ImportFiles>
     <ReplaceUIScript id="CheatStudio_WonderBuiltPopup">
       <Properties>
@@ -157,6 +158,13 @@
         <LuaReplace>UI/CheatStudio_DiplomacyActionView.lua</LuaReplace>
       </Properties>
     </ReplaceUIScript>
+    <ReplaceUIScript id="CheatStudio_ActionPanel" criteria="XP2">
+      <Properties>
+        <LoadOrder>100</LoadOrder>
+        <LuaContext>ActionPanel</LuaContext>
+        <LuaReplace>UI/CheatStudio_ActionPanel.lua</LuaReplace>
+      </Properties>
+    </ReplaceUIScript>
     <AddGameplayScripts id="CheatStudio_Gameplay">
       <File>Scripts/CheatStudio_Gameplay.lua</File>
     </AddGameplayScripts>
@@ -213,6 +221,7 @@
     <File>UI/CheatStudio_WorldCongressPopup.lua</File>
     <File>UI/CheatStudio_WorldCongressIntro.lua</File>
     <File>UI/CheatStudio_DiplomacyActionView.lua</File>
+    <File>UI/CheatStudio_ActionPanel.lua</File>
     <File>Art/CheatStudio_ButtonBrass.dds</File>
     <File>Art/CheatStudio_ButtonWood.dds</File>
     <File>Art/CheatStudio_Empire.dds</File>

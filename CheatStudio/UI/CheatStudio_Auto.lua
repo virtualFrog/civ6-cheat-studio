@@ -12,6 +12,19 @@ local m_loan = nil;			-- gold lent for upgrades
 local m_loanWait = 0;
 local m_own = {};			-- units upgraded or promoted here, which get their moves back
 local m_spent = {};
+
+-- A promotion or an upgrade ends what a unit is doing. One that explores by itself or is on its way is left alone.
+local function IsBusy(pUnit, why)
+	local activity = UnitManager.GetActivityType(pUnit);
+	local isAutomated = pUnit.IsAutomated ~= nil and pUnit:IsAutomated() == true;
+	local isReady = pUnit.IsReadyToMove == nil or pUnit:IsReadyToMove() == true;
+	local isBusy = isAutomated or activity == ActivityTypes.ACTIVITY_OPERATION
+		or (activity == ActivityTypes.ACTIVITY_AWAKE and not isReady and pUnit:GetMovementMovesRemaining() > 0);
+	print(why .. ": " .. Locale.Lookup(pUnit:GetName()) .. " " .. pUnit:GetID() .. (isBusy and " is busy" or " is free") .. ", activity "
+		.. tostring(activity) .. ", ready " .. tostring(isReady) .. ", automated " .. tostring(pUnit.IsAutomated ~= nil and isAutomated or nil));
+	return isBusy;
+end
+
 local m_isReady = false;	-- the game drops orders given while it still loads
 local LookNow = nil;		-- set at the end
 
@@ -113,11 +126,14 @@ end
 -- Ask first: beliefs, wonders and districts wait for a yes. A no is respected for ten turns, and what is not answered
 -- by the end of the turn is asked again.
 -- ===========================================================================
-local Ask = { List = {}, Refused = {}, PAUSE = 10 };
+local Ask = { List = {}, Refused = {}, PAUSE = 10, Answered = 0 };
 function Ask.Show()
 	local question = Ask.List[1];
 	Controls.Question:SetHide(question == nil);
-	if question ~= nil then Controls.QuestionText:SetText(question.Text); end
+	if question == nil then Ask.Answered = 0; return; end
+	-- Several in a row look alike, so they are counted
+	local total = Ask.Answered + #Ask.List;
+	Controls.QuestionText:SetText(total > 1 and (Ask.Answered + 1) .. "/" .. total .. "   " .. question.Text or question.Text);
 end
 
 function Ask.IsRefused(key) return IsOn("Ask") and Game.GetCurrentGameTurn() < (Ask.Refused[key] or 0); end
@@ -134,6 +150,7 @@ end
 function Ask.Answer(isYes)
 	if #Ask.List == 0 then return; end
 	local question = table.remove(Ask.List, 1);
+	Ask.Answered = Ask.Answered + 1;
 	local ran, message = pcall(function()
 		if isYes then question.Act(); return; end
 		Ask.Refused[question.Key] = Game.GetCurrentGameTurn() + Ask.PAUSE;
@@ -265,7 +282,7 @@ function Auto.Upgrade(me, pPlayer)
 	for _, pUnit in pPlayer:GetUnits():Members() do
 		local pPlot = Map.GetPlot(pUnit:GetX(), pUnit:GetY());
 		if pPlot ~= nil and pPlot:GetOwner() == me and pUnit:GetMovementMovesRemaining() > 0
-			and UnitManager.CanStartCommand(pUnit, UnitCommandTypes.UPGRADE, true) then
+			and UnitManager.CanStartCommand(pUnit, UnitCommandTypes.UPGRADE, true) and not IsBusy(pUnit, "Upgrade") then
 			table.insert(units, pUnit);
 			price = price + (pUnit:GetUpgradeCost() or 0);
 		end
@@ -314,7 +331,7 @@ function Auto.Promote(me, pPlayer)
 				local score = row.Level * 100 + (opens[row.UnitPromotionType] or 0) - row.Index / 10000;
 				if most == nil or score > most then best, most = row, score; end
 			end
-			if best ~= nil and IsNew("Promote " .. pUnit:GetID()) then table.insert(orders, { Unit = pUnit, Row = best }); end
+			if best ~= nil and IsNew("Promote " .. pUnit:GetID()) and not IsBusy(pUnit, "Promote") then table.insert(orders, { Unit = pUnit, Row = best }); end
 		end
 	end
 	for _, order in ipairs(orders) do
@@ -582,9 +599,10 @@ end
 
 -- Units with something to do somewhere: go to the best place that is not too far, and do it there.
 -- places = list of { Index = plot index, Worth = number }, act = function(pUnit) that returns true when it was ordered
+-- The second result is true when it looked everywhere and found nothing to do.
 local PATHS, RETRY = 12, 10;	-- places to look at per unit, and turns until a place that did not work is tried again
 local m_refused = {};
-local function Lead(pUnit, places, maxTurns, act)
+local function Lead(pUnit, places, maxTurns, act, paths)
 	local id, turn, asked = pUnit:GetID(), Game.GetCurrentGameTurn(), Asked();
 	local pHere = Map.GetPlot(pUnit:GetX(), pUnit:GetY());
 	if pHere == nil then return false; end		-- units on a journey can be off the map
@@ -603,7 +621,7 @@ local function Lead(pUnit, places, maxTurns, act)
 		if a.Distance ~= b.Distance then return a.Distance < b.Distance; end
 		return a.Index < b.Index;
 	end);
-	for i = 1, math.min(#open, PATHS) do
+	for i = 1, math.min(#open, paths or PATHS) do
 		local place = open[i];
 		if place.Index == here then
 			place.Turns = 0;
@@ -618,7 +636,7 @@ local function Lead(pUnit, places, maxTurns, act)
 		return a.Index < b.Index;
 	end);
 	for _, place in ipairs(open) do
-		if (place.Score or 0) <= 0 then return false; end
+		if (place.Score or 0) <= 0 then return false, true; end
 		local isDone = nil;
 		if place.Turns == 0 then
 			isDone = act(pUnit);
@@ -633,7 +651,7 @@ local function Lead(pUnit, places, maxTurns, act)
 		end
 		m_refused[id .. " " .. place.Index] = turn;
 	end
-	return false;
+	return false, true;
 end
 
 -- Promotions of units that do not fight. True while one is on its way.
@@ -1239,8 +1257,9 @@ end -- Beliefs
 -- Missionaries, Apostles and Inquisitors: own cities first, then city-states, then civilizations that are neither
 -- friends nor were promised to be left alone
 -- ===========================================================================
+local Missions = { Idle = {} };		-- Idle[religion] = the turn in which a unit of it found nothing to convert
 do -- Missionaries
-local TURNS, OWN, STATE, CIVILIZATION = 20, 10, 5, 3;
+local TURNS, PATHS_TO_TRY, REACH, OWN, STATE, CIVILIZATION = 30, 60, 40, 10, 5, 3;
 local LEARN = { PROMOTION_PROSELYTIZER = 1, PROMOTION_TRANSLATOR = 2 };
 
 local function RateOwner(me, pPlayer, pOther)
@@ -1253,10 +1272,25 @@ local function RateOwner(me, pPlayer, pOther)
 	return CIVILIZATION;
 end
 
+-- Is a new Missionary from this city of any use?
+function Missions.HasWork(me, pPlayer, pFrom, faith)
+	if Missions.Idle[faith] == Game.GetCurrentGameTurn() then return false; end
+	for _, pOther in ipairs(PlayerManager.GetAlive()) do
+		if not pOther:IsBarbarian() and RateOwner(me, pPlayer, pOther) ~= nil then
+			for _, pCity in pOther:GetCities():Members() do
+				local x, y = pCity:GetX(), pCity:GetY();
+				if PlayersVisibility[me]:IsRevealed(x, y) and pCity:GetReligion():GetMajorityReligion() ~= faith
+					and Map.GetPlotDistance(pFrom:GetX(), pFrom:GetY(), x, y) <= REACH then return true; end
+			end
+		end
+	end
+	return false;
+end
+
 function Auto.Missionaries(me, pPlayer)
 	for _, pUnit in pPlayer:GetUnits():Members() do
 		local row = GameInfo.Units[pUnit:GetUnitType()];
-		local isInquisitor = (row.ReligionEvictPercent or 0) > 0;
+		local isInquisitor = row.RequiresInquisition == true or row.RequiresInquisition == 1;		-- the others can remove religions too, but badly
 		local faith = pUnit:GetReligionType();
 		if ((row.SpreadCharges or 0) > 0 or isInquisitor) and faith > 0 and pUnit:GetMovesRemaining() > 0 and not Learn(pUnit, LEARN) then
 			local places = {};
@@ -1276,13 +1310,19 @@ function Auto.Missionaries(me, pPlayer)
 				end
 			end
 			local where = nil;
-			local isLed = Lead(pUnit, places, TURNS, function(pMissionary)
+			local isLed, isIdle = Lead(pUnit, places, TURNS, function(pMissionary)
 				if not Act(pMissionary, isInquisitor and "UNITOPERATION_REMOVE_HERESY" or "UNITOPERATION_SPREAD_RELIGION") then return false; end
 				local pCity = Cities.GetPlotPurchaseCity(Map.GetPlot(pMissionary:GetX(), pMissionary:GetY()));
 				Remember(T("AUTO_MISSIONARIES") .. ": " .. Name(pMissionary) .. (pCity ~= nil and ", " .. Name(pCity) or ""));
 				return true;
-			end);
-			if isLed then
+			end, PATHS_TO_TRY);
+			if isIdle then		-- sleeps until there is work, so that it does not ask the player. It is led from there all the same.
+				if not isInquisitor then Missions.Idle[faith] = Game.GetCurrentGameTurn(); end
+				if UnitManager.GetActivityType(pUnit) ~= ActivityTypes.ACTIVITY_SLEEP then
+					if UI.GetHeadSelectedUnit() == pUnit then UI.DeselectAllUnits(); end
+					print("Spread religion: nothing to do for " .. Name(pUnit) .. ", sleeps: " .. tostring(Act(pUnit, "UNITOPERATION_SLEEP")) .. ", places: " .. #places);
+				end
+			elseif isLed then
 				for _, place in ipairs(places) do		-- one unit per city and turn
 					if where == nil and Asked()["Place " .. place.Index] == pUnit:GetID() then where = place.Key; end
 				end
@@ -1729,7 +1769,8 @@ end
 
 local function AddMissionary(me, offers, pPlayer, pCity, left)
 	local row, faith = GameInfo.Units.UNIT_MISSIONARY, pPlayer:GetReligion():GetReligionTypeCreated();
-	if row == nil or faith < 0 or not IsOn("Missionaries") or pCity:GetReligion():GetMajorityReligion() ~= faith then return; end
+	if row == nil or faith < 0 or not IsOn("Missionaries") or pCity:GetReligion():GetMajorityReligion() ~= faith
+		or not Missions.HasWork(me, pPlayer, pCity, faith) then return; end
 	local count = 0;
 	for _, pUnit in pPlayer:GetUnits():Members() do if (GameInfo.Units[pUnit:GetUnitType()].SpreadCharges or 0) > 0 then count = count + 1; end end
 	local price = GetPrice(pCity, "PARAM_UNIT_TYPE", row, "YIELD_FAITH") or 0;
@@ -2045,6 +2086,7 @@ local function IsAutoEmpireOn()
 end
 
 -- Auto Empire does all of these itself. Comes after every batch of changes in the game. Usually there is nothing to do.
+local EndTurn = {};
 local function OnChangesDone()
 	if not m_isReady then return; end
 	local me = Game.GetLocalPlayer();
@@ -2064,6 +2106,7 @@ local function OnChangesDone()
 		if not IsOn("Ask") then Ask.Clear(); end
 		ApplyQuiet();
 		LookAtAll();
+		if Ticks.EndTurn == nil and EndTurn.LeftAt ~= Game.GetCurrentGameTurn() then EndTurn.Start(); end
 	end
 	if #m_spent > 0 then
 		local spent = m_spent;
@@ -2084,14 +2127,126 @@ end
 
 LookNow = OnChangesDone;
 
+-- ===========================================================================
+-- "Auto End Turn" of the game only looks when the last thing that needs the player is done. With our choices there is
+-- often nothing to begin with, and the turn would stay open. So look again, and end it once all has been calm for a while.
+-- ===========================================================================
+do -- EndTurn
+local CALM, TRIES = 3, 3;		-- seconds, and requests per turn
+-- Panels that are not in the game's list of popups
+local PANELS = {
+	"CityStates", "EspionageOverview", "WorldRankings", "TradeOverview", "ReportsList", "ProductionPanel", "ResearchChooser", "CivicsChooser",
+	"TradeRouteChooser", "TradeOriginChooser", "EspionageChooser", "PantheonChooser", "ModalLensPanel", "TechTree", "CivicsTree", "Civilopedia",
+	"DiplomacyActionView", "DiplomacyDealView", "TopOptionsMenu",
+};
+
+-- The name of what the player has open, if anything
+local function GetOpenWindow()
+	local isOurs = ExposedMembers.CheatStudio_IsWindowOpen;
+	if isOurs == nil or isOurs() then return "Cheat Studio"; end
+	local popup = UIManager:GetPopupStack()[1];
+	if popup ~= nil then return tostring(popup.ID); end
+	for _, name in ipairs(PANELS) do
+		local panel = ContextPtr:LookUpControl("/InGame/" .. name);
+		if panel ~= nil and not panel:IsHidden() then return name; end
+	end
+	return nil;
+end
+
+local function HasCityToShoot(me)
+	if not UserConfiguration.IsCityRangeAttackTurnBlocking() then return false; end
+	local pNotification = NotificationManager.FindType(NotificationTypes.CITY_RANGE_ATTACK, me);
+	return pNotification ~= nil and not pNotification:IsDismissed();
+end
+
+local function IsAnyOn()
+	if IsAutoEmpireOn() then return false; end
+	for _, key in ipairs(ORDER) do if IsOn(key) then return true; end end
+	return false;
+end
+
+-- Asked by CheatStudio_ActionPanel.lua: is the turn ended here, and not by the game's own check?
+ExposedMembers.CheatStudio_EndsTurn = function()
+	if not m_isReady or GameConfiguration.IsAnyMultiplayer() or (AutoplayManager ~= nil and AutoplayManager.IsActive()) then return false; end
+	return EndTurn.LeftAt ~= Game.GetCurrentGameTurn() and IsAnyOn();
+end
+
+-- The player may be about to use the unit, also one that was fortified or asleep
+local function IsUnitInHand()
+	local pUnit = UI.GetHeadSelectedUnit();
+	return pUnit ~= nil and pUnit:GetMovementMovesRemaining() > 0 and UnitManager.GetActivityType(pUnit) ~= ActivityTypes.ACTIVITY_OPERATION;
+end
+
+-- Nothing for the player to do, and nothing of ours on its way
+local function IsCalm(me)
+	local pPlayer = Players[me];
+	if not m_isReady or not pPlayer:IsTurnActive() or not UserConfiguration.IsAutoEndTurn() or not IsAnyOn() then return false; end
+	if GameConfiguration.IsAnyMultiplayer() or (AutoplayManager ~= nil and AutoplayManager.IsActive()) then return false; end
+	if #Ask.List > 0 or Deals.Talk ~= nil or next(m_isDirty) ~= nil then return false; end
+	for key in pairs(Ticks) do if key ~= "EndTurn" then return false; end end
+	if NotificationManager.GetFirstEndTurnBlocking(me) ~= EndTurnBlockingTypes.NO_ENDTURN_BLOCKING or HasCityToShoot(me) then return false; end
+	if pPlayer:GetUnits():GetFirstReadyUnit() ~= nil or UI.GetHeadSelectedCity() ~= nil then return false; end
+	if UI.GetInterfaceMode() ~= InterfaceModeTypes.SELECTION then return false; end
+	local congress = Game.GetWorldCongress ~= nil and Game.GetWorldCongress() or nil;
+	if congress ~= nil and congress:IsInSession() then return false; end
+	local window = IsUnitInHand() and "the selected unit" or GetOpenWindow();
+	if window ~= nil and EndTurn.Window ~= window then print("End turn: waits for " .. window); end
+	EndTurn.Window = window;
+	return window == nil;
+end
+
+function EndTurn.Update(seconds)
+	local me = Game.GetLocalPlayer();
+	if me < 0 or UI.HasSentTurnComplete() then return; end
+	local ran, isCalm = pcall(IsCalm, me);
+	if not ran then		-- better a click too many than a turn that ends too early
+		print("ERROR in EndTurn: " .. tostring(isCalm));
+		EndTurn.Leave();
+		return;
+	end
+	EndTurn.Calm = isCalm and EndTurn.Calm + seconds or 0;
+	if EndTurn.Calm < CALM then return; end
+	EndTurn.Calm = 0;
+	-- The game may ask for a pause, once. Its own check goes on without asking CanEndTurn.
+	local isSkipped, canEnd = UI.SkipNextAutoEndTurn(), UI.CanEndTurn();
+	if (isSkipped or not canEnd) and not EndTurn.HasPaused then
+		EndTurn.HasPaused = true;
+		print("End turn: one more moment. Skipped: " .. tostring(isSkipped) .. ", can end: " .. tostring(canEnd));
+		return;
+	end
+	EndTurn.Tries = EndTurn.Tries + 1;
+	if EndTurn.Tries > TRIES then
+		print("End turn: left to the player. Skipped: " .. tostring(isSkipped) .. ", can end: " .. tostring(canEnd));
+		EndTurn.Leave();
+		return;
+	end
+	print("End turn: nothing left to do");
+	UI.RequestAction(ActionTypes.ACTION_ENDTURN);
+end
+
+function EndTurn.Start()
+	EndTurn.Calm, EndTurn.Tries, EndTurn.Window, EndTurn.HasPaused = 0, 0, nil, false;
+	if m_isReady and UserConfiguration.IsAutoEndTurn() then SetTick("EndTurn", EndTurn.Update); end
+end
+function EndTurn.Stop() SetTick("EndTurn", nil); end
+
+-- For the rest of this turn the game's own check decides
+function EndTurn.Leave()
+	EndTurn.Stop();
+	EndTurn.LeftAt = Game.GetCurrentGameTurn();
+end
+end -- EndTurn
+
 local function OnTurnBegin()
 	if Game.GetLocalPlayer() < 0 then return; end
+	EndTurn.Start();
 	m_own = {};
 	LookAtAll();
 	if ExposedMembers.CheatStudio ~= nil and ExposedMembers.CheatStudio.IsSwitchedOn ~= nil then ApplyQuiet(); end
 end
 
 local function OnTurnEnd()
+	EndTurn.Stop();
 	Ask.Clear();
 	Deals.Stop();
 	SetTick("Production", nil);
@@ -2115,6 +2270,7 @@ end
 -- A save made during a session goes on with it
 local function OnLoaded()
 	m_isReady = true;
+	EndTurn.LeftAt = Game.GetCurrentGameTurn();
 	LookAtAll();
 	OnChangesDone();
 	local stage = Game.GetCurrentTurnSegment();
@@ -2172,6 +2328,7 @@ ContextPtr:SetInitHandler(function(isReload) if isReload then m_isReady = true; 
 ContextPtr:SetHide(false);		-- a hidden one gets no updates
 ContextPtr:SetShutdown(function()
 	Deals.Stop();
+	ExposedMembers.CheatStudio_EndsTurn = nil;
 	for _, entry in ipairs(EVENTS) do if Events[entry[1]] ~= nil then Events[entry[1]].Remove(entry[2]); end end
 	for _, entry in ipairs(LUA_EVENTS) do LuaEvents[entry[1]].Remove(entry[2]); end
 end);

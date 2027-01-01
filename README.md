@@ -35,11 +35,16 @@ By nevi0.
 | ![Wonders](publishing/screenshots/07-city-wonders.jpg)<br>Wonders | ![Loyalty](publishing/screenshots/08-city-loyalty.jpg)<br>Loyalty |
 | ![What spies do, without a spy](publishing/screenshots/09-city-spy.jpg)<br>What spies do, without a spy | ![Map features](publishing/screenshots/10-map-features.jpg)<br>Map features |
 | ![Disasters](publishing/screenshots/11-map-disasters.jpg)<br>Disasters | ![Where a disaster can start](publishing/screenshots/12-disaster-placing.jpg)<br>Where a disaster can start |
-| ![Empire](publishing/screenshots/13-empire.jpg)<br>Empire | ![Great People points](publishing/screenshots/14-great-people.jpg)<br>Great People points |
-| ![Unlimited moves and other automatic cheats](publishing/screenshots/15-empire-automatic.jpg)<br>Unlimited moves and other automatic cheats | ![Followers of a religion](publishing/screenshots/16-religion.jpg)<br>Followers of a religion |
+| ![Empire](publishing/screenshots/13-empire.jpg)<br>Empire | ![Great People by name](publishing/screenshots/14-great-people.jpg)<br>Great People by name |
+| ![Automatic cheats and choices, with presets](publishing/screenshots/15-empire-automatic.jpg)<br>Automatic cheats and choices, with presets | ![Followers of a religion](publishing/screenshots/16-religion.jpg)<br>Followers of a religion |
 | ![Beliefs](publishing/screenshots/17-religion-beliefs.jpg)<br>Beliefs | ![Diplomacy](publishing/screenshots/18-diplomacy.jpg)<br>Diplomacy |
 | ![Placing a unit](publishing/screenshots/19-placing.jpg)<br>Placing a unit | ![Docked menu next to your research](publishing/screenshots/20-docked-menu.jpg)<br>Docked menu next to your research |
 | ![Bar for the selected unit](publishing/screenshots/21-selected-unit.jpg)<br>Bar for the selected unit | ![Bar for the selected city](publishing/screenshots/22-selected-city.jpg)<br>Bar for the selected city |
+| ![A goal for the automatic choices](publishing/screenshots/23-goal.jpg)<br>A goal for the automatic choices | ![What the automatic choices did](publishing/screenshots/24-recent-actions.jpg)<br>What the automatic choices did |
+| ![Governments](publishing/screenshots/25-governments.jpg)<br>Governments | ![Boosts](publishing/screenshots/26-boosts.jpg)<br>Boosts |
+| ![Policy cards](publishing/screenshots/27-policy-cards.jpg)<br>Policy cards | ![A city left out of the automatic choices](publishing/screenshots/28-leave-to-me.jpg)<br>A city left out of the automatic choices |
+| ![Good spots for a new city](publishing/screenshots/29-good-spots.jpg)<br>Good spots for a new city | ![A new owner for a city](publishing/screenshots/30-change-owner.jpg)<br>A new owner for a city |
+| ![Ask first](publishing/screenshots/31-ask-first.jpg)<br>Ask first | |
 
 ## Use
 
@@ -86,6 +91,7 @@ The scripts need PowerShell 7.
 - `tests\Check-Texts.ps1` checks the translations in `CheatStudio\Text`: nothing missing, and labels that fit their buttons.
 - `tools\make-art.ps1` paints the textures, `tools\make-symbols.ps1` the government icons, `tools\make-cover.ps1` the cover images.
 - `tools\capture-game.ps1` takes screenshots while you play.
+- `publishing\publish.ps1` compares the Steam Workshop page with this folder and, with `-Upload`, updates it. It only works for the owner of the page.
 
 ## Licence
 
